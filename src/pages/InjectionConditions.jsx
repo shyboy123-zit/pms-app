@@ -1,13 +1,84 @@
 import React, { useState } from 'react';
 import Table from '../components/Table';
 import Modal from '../components/Modal';
-import { Settings, Plus, Edit, Trash2 } from 'lucide-react';
+import { Settings, Plus, Edit, Trash2, History, RotateCcw } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { supabase } from '../lib/supabase';
+
+// 변경 이력에서 보여줄 항목 이름 (DB 컬럼 → 한글)
+const FIELD_LABELS = {
+    equipment_id: '호기', hopper_temp: '호퍼온도',
+    cylinder_temp_zone1: '실린더1존', cylinder_temp_zone2: '실린더2존',
+    cylinder_temp_zone3: '실린더3존', cylinder_temp_zone4: '실린더4존',
+    nozzle_temp: '노즐온도', mold_temp_fixed: '금형온도(고정)', mold_temp_moving: '금형온도(가동)',
+    injection_pressure: '사출압력', injection_speed: '사출속도', injection_time: '사출시간',
+    dosing_position_1: '계량위치1',
+    injection_pressure_2: '사출압력2', injection_speed_2: '사출속도2', injection_time_2: '사출시간2',
+    dosing_position_2: '계량위치2',
+    holding_pressure: '보압', holding_speed: '보압속도', holding_time: '보압시간',
+    back_pressure: '배압', cooling_time: '냉각시간', cycle_time: '사이클타임',
+    shot_size: '계량(샷)', screw_rpm: '스크류회전수', cushion: '쿠션', notes: '비고'
+};
+const IGNORED_FIELDS = ['id', 'product_id', 'created_at', 'updated_at'];
 
 const InjectionConditions = () => {
     const { injectionConditions, products, equipments, addInjectionCondition, updateInjectionCondition, deleteInjectionCondition } = useData();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingCondition, setEditingCondition] = useState(null);
+
+    // 변경 이력 (audit_log)
+    const [historyRow, setHistoryRow] = useState(null);
+    const [historyLogs, setHistoryLogs] = useState([]);
+    const [historyLoading, setHistoryLoading] = useState(false);
+
+    const openHistory = async (row) => {
+        setHistoryRow(row);
+        setHistoryLogs([]);
+        setHistoryLoading(true);
+        try {
+            const { data, error } = await supabase
+                .from('audit_log')
+                .select('*')
+                .eq('table_name', 'injection_conditions')
+                .eq('record_id', String(row.id))
+                .order('created_at', { ascending: false })
+                .limit(100);
+            if (error) throw error;
+            setHistoryLogs(data || []);
+        } catch (e) {
+            console.error('사출조건 이력 조회 실패:', e);
+        } finally {
+            setHistoryLoading(false);
+        }
+    };
+
+    const fmtValue = (field, v) => {
+        if (v === null || v === undefined || v === '') return '(없음)';
+        if (field === 'equipment_id') {
+            return (equipments || []).find(eq => eq.id === v)?.name || v;
+        }
+        return String(v);
+    };
+
+    // UPDATE 로그에서 실제로 바뀐 항목만 뽑는다
+    const diffFields = (log) => {
+        const oldD = log.old_data || {};
+        const newD = log.new_data || {};
+        return Object.keys({ ...oldD, ...newD })
+            .filter(k => !IGNORED_FIELDS.includes(k))
+            .filter(k => JSON.stringify(oldD[k] ?? null) !== JSON.stringify(newD[k] ?? null))
+            .map(k => ({ field: k, label: FIELD_LABELS[k] || k, from: oldD[k], to: newD[k] }));
+    };
+
+    // 이력에 남은 예전 값을 입력폼으로 되돌린다 (저장은 사용자가 직접)
+    const restoreFromLog = (snapshot) => {
+        if (!snapshot) return;
+        const { id: _i, created_at: _c, updated_at: _u, ...rest } = snapshot;
+        setFormData(prev => ({ ...prev, ...rest }));
+        setEditingCondition(historyRow);
+        setHistoryRow(null);
+        setIsModalOpen(true);
+    };
 
     // 필터 상태
     const [filterProduct, setFilterProduct] = useState('');
@@ -142,6 +213,9 @@ const InjectionConditions = () => {
         <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button className="icon-btn" onClick={() => handleOpenModal(row)} title="수정">
                 <Edit size={16} />
+            </button>
+            <button className="icon-btn" onClick={() => openHistory(row)} title="변경 이력">
+                <History size={16} />
             </button>
             <button className="icon-btn" onClick={() => handleDelete(row.id)} title="삭제" style={{ color: 'var(--danger)' }}>
                 <Trash2 size={16} />
@@ -500,6 +574,69 @@ const InjectionConditions = () => {
                             {editingCondition ? '수정' : '등록'}
                         </button>
                     </div>
+                </div>
+            </Modal>
+
+            {/* 변경 이력 — 사출조건은 덮어쓰면 되돌릴 수 없어서 전/후를 남긴다 */}
+            <Modal
+                title={`사출조건 변경 이력 — ${products.find(p => p.id === historyRow?.product_id)?.name || ''}`}
+                isOpen={!!historyRow}
+                onClose={() => setHistoryRow(null)}
+                width="760px"
+            >
+                <div style={{ maxHeight: '70vh', overflowY: 'auto' }}>
+                    {historyLoading && <p style={{ color: '#64748b' }}>불러오는 중...</p>}
+
+                    {!historyLoading && historyLogs.length === 0 && (
+                        <div style={{ padding: '1rem', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', color: '#92400e', fontSize: '0.9rem' }}>
+                            기록된 변경 이력이 없습니다.<br />
+                            이력은 <strong>2026-12-11부터</strong> 쌓이기 시작합니다. 그 전에 수정된 내용은 남아 있지 않습니다.
+                        </div>
+                    )}
+
+                    {!historyLoading && historyLogs.map(log => {
+                        const changes = log.action === 'UPDATE' ? diffFields(log) : [];
+                        const snapshot = log.action === 'DELETE' ? log.old_data : (log.old_data || log.new_data);
+                        return (
+                            <div key={log.id} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.9rem', marginBottom: '0.75rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                                        {log.action === 'INSERT' ? '최초 등록' : log.action === 'UPDATE' ? '수정' : '삭제'}
+                                        <span style={{ fontWeight: 400, color: '#64748b', marginLeft: '0.5rem' }}>
+                                            {new Date(log.created_at).toLocaleString('ko-KR')}
+                                        </span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                        <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{log.changed_by_name || '-'}</span>
+                                        {snapshot && log.action !== 'INSERT' && (
+                                            <button className="btn-cancel" style={{ padding: '0.25rem 0.6rem', fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                                                onClick={() => restoreFromLog(snapshot)}
+                                                title="이 시점의 값을 수정 폼에 불러옵니다 (저장은 직접 하셔야 합니다)">
+                                                <RotateCcw size={13} /> 이 값 불러오기
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+
+                                {log.action === 'UPDATE' && (
+                                    changes.length === 0
+                                        ? <div style={{ fontSize: '0.84rem', color: '#94a3b8', marginTop: '0.4rem' }}>바뀐 항목 없음</div>
+                                        : <table style={{ width: '100%', marginTop: '0.55rem', fontSize: '0.85rem', borderCollapse: 'collapse' }}>
+                                            <tbody>
+                                                {changes.map(c => (
+                                                    <tr key={c.field} style={{ borderTop: '1px solid #f1f5f9' }}>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#64748b', width: '35%' }}>{c.label}</td>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#dc2626', textDecoration: 'line-through' }}>{fmtValue(c.field, c.from)}</td>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#94a3b8', width: '24px' }}>→</td>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#059669', fontWeight: 600 }}>{fmtValue(c.field, c.to)}</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                )}
+                            </div>
+                        );
+                    })}
                 </div>
             </Modal>
 

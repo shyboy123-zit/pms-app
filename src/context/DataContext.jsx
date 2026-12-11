@@ -1086,6 +1086,28 @@ export const DataProvider = ({ children }) => {
     };
 
     // --- Injection Conditions Functions ---
+    // 사출조건은 한 번 덮어쓰면 되돌릴 수 없어서, 변경 전/후를 audit_log에 남긴다.
+    // (2026-12-11 GBB0317 최초 조건 분실 건)
+    const injectionAuditLabel = (conditionRow) => {
+        const pid = conditionRow?.product_id;
+        const prod = (products || []).find(p => p.id === pid);
+        return prod ? `사출조건:${prod.name}` : 'injection_conditions';
+    };
+
+    // 변경 전 스냅샷은 DB에서 직접 읽는다 (화면 상태가 오래됐을 수 있으므로)
+    const fetchInjectionConditionRow = async (id) => {
+        try {
+            const { data } = await supabase
+                .from('injection_conditions')
+                .select('*')
+                .eq('id', id)
+                .maybeSingle();
+            return data || null;
+        } catch {
+            return null;
+        }
+    };
+
     const addInjectionCondition = async (conditionData) => {
         try {
             const { data, error } = await supabase
@@ -1094,7 +1116,16 @@ export const DataProvider = ({ children }) => {
                 .select();
 
             if (error) throw error;
-            if (data) setInjectionConditions(prev => [data[0], ...prev]);
+            if (data) {
+                setInjectionConditions(prev => [data[0], ...prev]);
+                logAudit({
+                    tableName: 'injection_conditions',
+                    recordId: data[0].id,
+                    action: 'INSERT',
+                    newData: data[0],
+                    context: injectionAuditLabel(data[0])
+                });
+            }
             return data?.[0];
         } catch (error) {
             console.error('Error adding injection condition:', error);
@@ -1109,6 +1140,9 @@ export const DataProvider = ({ children }) => {
             // Remove non-schema fields if any (id, product_name etc should not be in updates)
             const { id: _, created_at: __, product_name: ___, ...cleanUpdates } = updates;
 
+            // 덮어쓰기 전 원본 확보 — 이게 없으면 되돌릴 수 없다
+            const oldRow = await fetchInjectionConditionRow(id);
+
             const { error } = await supabase
                 .from('injection_conditions')
                 .update({ ...cleanUpdates, updated_at: new Date().toISOString() })
@@ -1118,6 +1152,14 @@ export const DataProvider = ({ children }) => {
             setInjectionConditions(prev => prev.map(c =>
                 c.id === id ? { ...c, ...cleanUpdates, updated_at: new Date().toISOString() } : c
             ));
+            logAudit({
+                tableName: 'injection_conditions',
+                recordId: id,
+                action: 'UPDATE',
+                oldData: oldRow,
+                newData: { ...(oldRow || {}), ...cleanUpdates },
+                context: injectionAuditLabel(oldRow || cleanUpdates)
+            });
             return { success: true };
         } catch (error) {
             console.error('Error updating injection condition:', error);
@@ -1129,6 +1171,9 @@ export const DataProvider = ({ children }) => {
 
     const deleteInjectionCondition = async (id) => {
         try {
+            // 삭제 전 원본 확보 (복구는 감사 로그의 old_data로만 가능)
+            const oldRow = await fetchInjectionConditionRow(id);
+
             const { error } = await supabase
                 .from('injection_conditions')
                 .delete()
@@ -1136,6 +1181,13 @@ export const DataProvider = ({ children }) => {
 
             if (error) throw error;
             setInjectionConditions(prev => prev.filter(c => c.id !== id));
+            logAudit({
+                tableName: 'injection_conditions',
+                recordId: id,
+                action: 'DELETE',
+                oldData: oldRow,
+                context: injectionAuditLabel(oldRow)
+            });
         } catch (error) {
             console.error('Error deleting injection condition:', error);
             alert('사출조건 삭제에 실패했습니다.');

@@ -385,6 +385,7 @@ const Molds = () => {
                         <option value="점검필요">점검필요</option>
                         <option value="수리중">수리중</option>
                         <option value="폐기">폐기</option>
+                        <option value="단종">단종</option>
                     </select>
                 </div>
 

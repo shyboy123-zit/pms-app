@@ -97,11 +97,25 @@ const Materials = () => {
 
     const [trackingDate, setTrackingDate] = useState(new Date().toISOString().split('T')[0]);
 
+    const [matTab, setMatTab] = useState('원재료');   // '원재료' | '부자재' | '전체'
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
     const [isUsageModalOpen, setIsUsageModalOpen] = useState(false);
 
-    const [newItem, setNewItem] = useState({ name: '', type: '플라스틱', stock: 0, unit: 'kg', minStock: 0, unit_price: '', supplier: '' });
+    const [newItem, setNewItem] = useState({ name: '', type: '원재료', stock: 0, unit: 'kg', minStock: 0, unit_price: '', supplier: '' });
+
+    const isSubMaterial = (m) => m?.type === '부자재';
+    const matCounts = useMemo(() => {
+        const list = materials || [];
+        const sub = list.filter(isSubMaterial).length;
+        return { 전체: list.length, 부자재: sub, 원재료: list.length - sub };
+    }, [materials]);
+    const tabMaterials = useMemo(() => {
+        const list = materials || [];
+        if (matTab === '전체') return list;
+        if (matTab === '부자재') return list.filter(isSubMaterial);
+        return list.filter(m => !isSubMaterial(m));
+    }, [materials, matTab]);
     const [orderItem, setOrderItem] = useState(null);
     const [usageItem, setUsageItem] = useState({
         materialId: '',
@@ -178,7 +192,7 @@ const Materials = () => {
         setIsModalOpen(false);
         setIsEditingMaterial(false);
         setEditingMaterialId(null);
-        setNewItem({ name: '', type: '플라스틱', stock: 0, unit: 'kg', minStock: 0, unit_price: '', supplier: '' });
+        setNewItem({ name: '', type: '원재료', stock: 0, unit: 'kg', minStock: 0, unit_price: '', supplier: '' });
     };
 
     const handleEditMaterial = (material) => {
@@ -521,7 +535,7 @@ const Materials = () => {
                         data={materials || []}
                         columns={[
                             { key: 'name', label: '자재명', sample: '예: PP-001', parse: parsers.string },
-                            { key: 'type', label: '종류', sample: '플라스틱', parse: parsers.string },
+                            { key: 'type', label: '종류', sample: '원재료', parse: parsers.string },
                             { key: 'stock', label: '현재재고', sample: 100, parse: parsers.number, format: (v) => parseFloat(v || 0) },
                             { key: 'unit', label: '단위', sample: 'kg', parse: parsers.string },
                             { key: 'min_stock', label: '안전재고', sample: 50, parse: parsers.number, format: (v) => parseFloat(v || 0) },
@@ -538,7 +552,7 @@ const Materials = () => {
                                 try {
                                     await addMaterial({
                                         name: r.name,
-                                        type: r.type || '기타',
+                                        type: r.type || '원재료',
                                         stock: parseFloat(r.stock) || 0,
                                         unit: r.unit || 'kg',
                                         min_stock: parseFloat(r.min_stock) || 0,
@@ -645,9 +659,25 @@ const Materials = () => {
                 )}
             </div>
 
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: '0.75rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'inline-flex', gap: 2, background: 'var(--bg-subtle)', borderRadius: 8, padding: 2 }}>
+                    {['원재료', '부자재', '전체'].map(t => (
+                        <button key={t} onClick={() => setMatTab(t)}
+                            style={{ padding: '6px 14px', borderRadius: 6, fontSize: '0.82rem', fontWeight: 700, border: 'none', cursor: 'pointer',
+                                background: matTab === t ? 'var(--bg-card, #fff)' : 'transparent',
+                                color: matTab === t ? 'var(--primary)' : 'var(--text-muted)' }}>
+                            {t} <span style={{ fontWeight: 600, opacity: 0.75 }}>{matCounts[t]}</span>
+                        </button>
+                    ))}
+                </div>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    {matTab === '부자재' ? '종이박스 · 포장비닐 등 포장 부자재' : matTab === '원재료' ? '사출 수지 · 분쇄재 · 스크랩' : '원재료 + 부자재 전체'}
+                </span>
+            </div>
+
             <Table
                 columns={columns}
-                data={materials || []}
+                data={tabMaterials}
                 pageSize={50}
                 actions={(row) => (
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -699,7 +729,7 @@ const Materials = () => {
                     setIsModalOpen(false);
                     setIsEditingMaterial(false);
                     setEditingMaterialId(null);
-                    setNewItem({ name: '', type: '플라스틱', stock: 0, unit: 'kg', minStock: 0, supplier: '' });
+                    setNewItem({ name: '', type: '원재료', stock: 0, unit: 'kg', minStock: 0, supplier: '' });
                 }}
             >
                 <div className="form-group">
@@ -709,9 +739,7 @@ const Materials = () => {
                 <div className="form-group">
                     <label className="form-label">유형</label>
                     <select className="form-input" value={newItem.type} onChange={(e) => setNewItem({ ...newItem, type: e.target.value })}>
-                        <option value="플라스틱">플라스틱</option>
-                        <option value="금속">금속</option>
-                        <option value="도료">도료</option>
+                        <option value="원재료">원재료</option>
                         <option value="부자재">부자재</option>
                     </select>
                 </div>
@@ -753,7 +781,7 @@ const Materials = () => {
                         setIsModalOpen(false);
                         setIsEditingMaterial(false);
                         setEditingMaterialId(null);
-                        setNewItem({ name: '', type: '플라스틱', stock: 0, unit: 'kg', minStock: 0, supplier: '' });
+                        setNewItem({ name: '', type: '원재료', stock: 0, unit: 'kg', minStock: 0, supplier: '' });
                     }}>취소</button>
                     <button className="btn-submit" onClick={confirmMaterial}>
                         {isEditingMaterial ? '수정' : '등록'}

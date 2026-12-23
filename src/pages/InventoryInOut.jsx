@@ -251,6 +251,13 @@ const InventoryInOut = () => {
             filtered = filtered.filter(t => (t.item_name || '') === itemFilter);
         }
 
+        // 표시 직전 항상 날짜 내림차순 (등록 순서와 무관하게 날짜순을 보장)
+        filtered = [...filtered].sort((a, b) =>
+            String(b.transaction_date || '').localeCompare(String(a.transaction_date || ''))
+            || String(b.created_at || '').localeCompare(String(a.created_at || ''))
+            || (Number(b.id) || 0) - (Number(a.id) || 0)
+        );
+
         setFilteredTransactions(filtered);
     };
 

@@ -16,6 +16,19 @@ const DataContext = createContext(null);
 // ============================================================
 const PAGE_SIZE = 1000;
 
+/**
+ * 입출고 내역 정렬 — DB 조회( transaction_date desc, created_at desc )와 같은 순서.
+ * 앱에서 등록·수정한 직후에도 목록이 날짜순을 유지하도록 state를 다시 정렬한다.
+ * (예전엔 신규 건을 무조건 맨 앞에 붙여서, 22일 건을 23일 건보다 나중에 등록하면
+ *  22일이 위로 올라왔다.)
+ */
+const sortTransactions = (rows) =>
+    [...(rows || [])].sort((a, b) =>
+        String(b.transaction_date || '').localeCompare(String(a.transaction_date || ''))
+        || String(b.created_at || '').localeCompare(String(a.created_at || ''))
+        || (Number(b.id) || 0) - (Number(a.id) || 0)
+    );
+
 const fetchAllRows = async (buildQuery) => {
     const rows = [];
     for (let from = 0; ; from += PAGE_SIZE) {
@@ -464,7 +477,7 @@ export const DataProvider = ({ children }) => {
     const addInventoryTransaction = async (item, auditMeta = {}) => {
         const { data, error } = await supabase.from('inventory_transactions').insert([item]).select();
         if (!error && data) {
-            setInventoryTransactions(prev => [data[0], ...prev]);
+            setInventoryTransactions(prev => sortTransactions([data[0], ...prev]));
             logAudit({
                 tableName: 'inventory_transactions',
                 recordId: data[0].id,
@@ -482,7 +495,7 @@ export const DataProvider = ({ children }) => {
         const oldRow = inventoryTransactions.find(t => t.id === id) || null;
         const { error } = await supabase.from('inventory_transactions').update(fields).eq('id', id);
         if (!error) {
-            setInventoryTransactions(prev => prev.map(t => t.id === id ? { ...t, ...fields } : t));
+            setInventoryTransactions(prev => sortTransactions(prev.map(t => t.id === id ? { ...t, ...fields } : t)));
             logAudit({
                 tableName: 'inventory_transactions',
                 recordId: id,

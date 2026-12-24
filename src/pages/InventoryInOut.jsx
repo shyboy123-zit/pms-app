@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BOX_TYPES } from '../lib/packaging';
 import Table from '../components/Table';
 import Modal from '../components/Modal';
 import DateRangePicker from '../components/DateRangePicker';
@@ -24,6 +25,7 @@ const InventoryInOut = () => {
         deleteInventoryTransaction,
         getTransactionsByDateRange,
         vouchers,
+        packagingStandards,
         addVoucher,
         updateVoucher,
         deleteVoucher
@@ -44,6 +46,34 @@ const InventoryInOut = () => {
         (itemName) => getLotsForItem(lotLedger, itemName, { onlyRemaining: true }),
         [lotLedger]
     );
+    // ── 포장표준 기반 박스/봉지 소요량 ──
+    // 제품 1개가 쓰는 비닐은 (1 ÷ 포장수량) 으로 고정이라 박스 종류와 무관하다.
+    // 박스 수만 박스 종류에 따라 달라지므로, 표준이 여러 건이면 박스 종류로 먼저 맞춘다.
+    const findPackaging = React.useCallback((productId, boxType) => {
+        if (!productId) return null;
+        const rows = (packagingStandards || []).filter(p => p.product_id === productId);
+        if (!rows.length) return null;
+        if (boxType) {
+            const hit = rows.find(p => (p.box_spec || '').trim() === boxType);
+            if (hit) return hit;
+        }
+        return rows[0];
+    }, [packagingStandards]);
+
+    // 출하수량 → 봉지 수 / 박스 수 (올림: 남는 수량도 한 봉지·한 박스를 쓴다)
+    const calcPacking = React.useCallback((productId, quantity, boxType) => {
+        const pkg = findPackaging(productId, boxType);
+        const qty = parseFloat(quantity) || 0;
+        if (!pkg || qty <= 0) return { bagCount: null, boxCount: null, pkg: null };
+        const per = parseFloat(pkg.packing_quantity) || 0;
+        const perBox = parseFloat(pkg.box_quantity) || 0;
+        return {
+            bagCount: per > 0 ? Math.ceil(qty / per) : null,
+            boxCount: perBox > 0 ? Math.ceil(qty / perBox) : null,
+            pkg
+        };
+    }, [findPackaging]);
+
     // 납품서 LOT ≠ 시스템 LOT 인 출고 (항상 상단에 경고로 띄운다)
     const lotMismatches = React.useMemo(
         () => (inventoryTransactions || []).filter(t => deliveryLotStatus(t) === 'mismatch'),
@@ -78,7 +108,10 @@ const InventoryInOut = () => {
         client: '',
         notes: '',
         lotNo: '',
-        deliveryLotNo: ''
+        deliveryLotNo: '',
+        boxType: '',
+        boxCount: '',
+        bagCount: ''
     });
 
     // 다건 등록용 state
@@ -86,7 +119,8 @@ const InventoryInOut = () => {
         transactionType: 'IN',
         transactionDate: new Date().toISOString().split('T')[0],
         client: '',
-        notes: ''
+        notes: '',
+        boxType: ''
     });
     const emptyBatchItem = { productId: '', itemName: '', itemCode: '', quantity: 0, unit: 'EA', unitPrice: 0, lotNo: '', deliveryLotNo: '' };
     const [batchItems, setBatchItems] = useState([{ ...emptyBatchItem }]);
@@ -547,7 +581,10 @@ const InventoryInOut = () => {
                     lot_no: toStoredLot(newItem.lotNo),
                     delivery_lot_no: newItem.transactionType === 'OUT'
                         ? (toStoredLot(newItem.deliveryLotNo))
-                        : null
+                        : null,
+                    box_type: newItem.boxType?.trim() || null,
+                    box_count: newItem.boxCount === '' || newItem.boxCount == null ? null : parseFloat(newItem.boxCount),
+                    bag_count: newItem.bagCount === '' || newItem.bagCount == null ? null : parseFloat(newItem.bagCount)
                 }, { context: 'inventory:update' });
 
                 // ── 매출 전표 동기화 (OUT 거래 변경 시) ──
@@ -735,7 +772,10 @@ const InventoryInOut = () => {
                 lot_no: toStoredLot(item.lotNo),
                 delivery_lot_no: batchCommon.transactionType === 'OUT'
                     ? (toStoredLot(item.deliveryLotNo))
-                    : null
+                    : null,
+                box_type: batchCommon.boxType?.trim() || null,
+                bag_count: calcPacking(item.productId, item.quantity, batchCommon.boxType).bagCount,
+                box_count: calcPacking(item.productId, item.quantity, batchCommon.boxType).boxCount
             }, { context: `inventory:batch_${batchCommon.transactionType.toLowerCase()}` });
             const newTxId = txData && txData[0] ? txData[0].id : null;
 
@@ -798,7 +838,10 @@ const InventoryInOut = () => {
             client: row.client || '',
             notes: row.notes || '',
             lotNo: row.lot_no || '',
-            deliveryLotNo: row.delivery_lot_no || ''
+            deliveryLotNo: row.delivery_lot_no || '',
+            boxType: row.box_type || '',
+            boxCount: row.box_count ?? '',
+            bagCount: row.bag_count ?? ''
         });
         // 거래처가 활성 거래처 목록에 없으면 직접입력 모드로 초기화
         const clientInList = !!row.client && activeSuppliers.some(s => s.name === row.client);
@@ -855,7 +898,8 @@ const InventoryInOut = () => {
             transactionType: 'IN',
             transactionDate: new Date().toISOString().split('T')[0],
             client: '',
-            notes: ''
+            notes: '',
+            boxType: ''
         });
         setBatchItems([{ ...emptyBatchItem }]);
         setActiveBatchDropdown(-1);
@@ -1675,6 +1719,45 @@ const InventoryInOut = () => {
                                 )}
                             </div>
                         )}
+                        {newItem.transactionType !== 'ADJUST' && (
+                            <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+                                <label className="form-label">포장 (박스 종류 / 박스 수 / 비닐 봉지 수)</label>
+                                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                    <select className="form-input" style={{ flex: '1 1 140px' }}
+                                        value={newItem.boxType}
+                                        onChange={(e) => {
+                                            const boxType = e.target.value;
+                                            const c = calcPacking(newItem.productId, newItem.quantity, boxType);
+                                            setNewItem({
+                                                ...newItem,
+                                                boxType,
+                                                boxCount: c.boxCount ?? newItem.boxCount,
+                                                bagCount: c.bagCount ?? newItem.bagCount
+                                            });
+                                        }}>
+                                        <option value="">박스 종류</option>
+                                        {BOX_TYPES.map(bt => <option key={bt} value={bt}>{bt}</option>)}
+                                    </select>
+                                    <input type="number" min="0" className="form-input" style={{ flex: '1 1 100px' }}
+                                        value={newItem.boxCount} placeholder="박스 수"
+                                        onChange={(e) => setNewItem({ ...newItem, boxCount: e.target.value })} />
+                                    <input type="number" min="0" className="form-input" style={{ flex: '1 1 100px' }}
+                                        value={newItem.bagCount} placeholder="봉지 수"
+                                        onChange={(e) => setNewItem({ ...newItem, bagCount: e.target.value })} />
+                                    <button type="button" className="btn-cancel" style={{ padding: '0.5rem 0.75rem', fontSize: '0.85rem' }}
+                                        onClick={() => {
+                                            const c = calcPacking(newItem.productId, newItem.quantity, newItem.boxType);
+                                            if (!c.pkg) return alert('이 품목의 포장표준이 없습니다. 포장표준관리에서 먼저 등록해주세요.');
+                                            setNewItem({ ...newItem, boxCount: c.boxCount ?? '', bagCount: c.bagCount ?? '' });
+                                        }}>
+                                        수량으로 자동계산
+                                    </button>
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.35rem' }}>
+                                    귤박스는 무상입니다. 비워두면 기록하지 않습니다.
+                                </div>
+                            </div>
+                        )}
                         <div className="form-group">
                             <label className="form-label">비고</label>
                             <textarea className="form-input" value={newItem.notes}
@@ -1755,6 +1838,53 @@ const InventoryInOut = () => {
                                 )}
                             </div>
                         )}
+
+                        {batchCommon.transactionType !== 'ADJUST' && (
+                            <div className="form-group">
+                                <label className="form-label">박스 종류</label>
+                                <select className="form-input" value={batchCommon.boxType}
+                                    onChange={(e) => setBatchCommon({ ...batchCommon, boxType: e.target.value })}>
+                                    <option value="">선택 안 함</option>
+                                    {BOX_TYPES.map(b => <option key={b} value={b}>{b}</option>)}
+                                </select>
+                                <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.35rem' }}>
+                                    귤박스는 무상입니다. 박스·봉지 수는 포장표준에서 수량에 맞춰 자동 계산됩니다.
+                                </div>
+                            </div>
+                        )}
+
+                        {batchCommon.transactionType !== 'ADJUST' && (() => {
+                            const rowsWithPkg = batchItems
+                                .filter(it => it.productId && parseFloat(it.quantity) > 0)
+                                .map(it => ({ it, ...calcPacking(it.productId, it.quantity, batchCommon.boxType) }))
+                                .filter(x => x.pkg);
+                            if (!rowsWithPkg.length) return null;
+                            const totalBags = rowsWithPkg.reduce((a, x) => a + (x.bagCount || 0), 0);
+                            const totalBoxes = rowsWithPkg.reduce((a, x) => a + (x.boxCount || 0), 0);
+                            return (
+                                <div style={{ gridColumn: '1 / -1', marginTop: '0.5rem', padding: '0.6rem 0.8rem', background: '#f1f5f9', borderRadius: 6, fontSize: '0.8rem' }}>
+                                    <strong>포장 소요량(자동)</strong>
+                                    <div style={{ marginTop: '0.35rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                                        {rowsWithPkg.map((x, i) => (
+                                            <span key={i} style={{ color: '#475569' }}>
+                                                {x.it.itemName}: {x.pkg.vinyl_spec ? `${x.pkg.vinyl_spec} ` : ''}
+                                                {x.bagCount != null ? `${x.bagCount.toLocaleString()}봉` : '봉지?'}
+                                                {x.boxCount != null ? ` / ${x.boxCount.toLocaleString()}박스` : ''}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <div style={{ marginTop: '0.35rem', color: '#0f172a' }}>
+                                        합계 : 비닐 {totalBags.toLocaleString()}봉 · 박스 {totalBoxes.toLocaleString()}개
+                                        {batchCommon.boxType ? ` (${batchCommon.boxType})` : ''}
+                                    </div>
+                                    {batchItems.some(it => it.productId && parseFloat(it.quantity) > 0 && !findPackaging(it.productId, batchCommon.boxType)) && (
+                                        <div style={{ marginTop: '0.35rem', color: '#b45309' }}>
+                                            ⚠ 포장표준이 없는 품목이 있어 일부는 계산되지 않았습니다. (포장표준관리에서 등록)
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })()}
 
                         {batchCommon.transactionType === 'ADJUST' ? (
                             /* 재고조정은 단일 품목만 */

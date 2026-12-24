@@ -4,12 +4,14 @@ import Modal from '../components/Modal';
 import ExcelToolbar from '../components/ExcelToolbar';
 import { PackageCheck, Plus, Edit, Trash2 } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { VINYL_SPECS, BOX_TYPES } from '../lib/packaging';
 
 const emptyForm = {
     product_id: '',
     client: '',
     packing_quantity: '',
     box_quantity: '',
+    vinyl_spec: '',
     box_spec: '',
     vinyl_color: '',
     notes: ''
@@ -65,7 +67,19 @@ const PackagingStandards = () => {
             header: '박스수량', accessor: 'box_quantity',
             render: (row) => row.box_quantity != null && row.box_quantity !== '' ? `${Number(row.box_quantity).toLocaleString()} EA` : '-'
         },
-        { header: '포장박스 사양', accessor: 'box_spec', render: (row) => row.box_spec || '-' },
+        {
+            header: '박스당 봉지수', accessor: 'bags_per_box',
+            render: (row) => {
+                const b = Number(row.box_quantity), p = Number(row.packing_quantity);
+                if (!b || !p) return '-';
+                const n = b / p;
+                return Number.isInteger(n)
+                    ? `${n} 봉`
+                    : <span style={{ color: 'var(--danger)' }} title="박스수량이 포장수량의 배수가 아닙니다">{n.toFixed(2)} 봉 ⚠</span>;
+            }
+        },
+        { header: '비닐규격', accessor: 'vinyl_spec', render: (row) => row.vinyl_spec || '-' },
+        { header: '박스 종류', accessor: 'box_spec', render: (row) => row.box_spec || '-' },
         { header: '비닐색상', accessor: 'vinyl_color', render: (row) => row.vinyl_color || '-' },
         { header: '비고', accessor: 'notes', render: (row) => row.notes || '-' }
     ];
@@ -78,6 +92,7 @@ const PackagingStandards = () => {
                 client: row.client || '',
                 packing_quantity: row.packing_quantity ?? '',
                 box_quantity: row.box_quantity ?? '',
+                vinyl_spec: row.vinyl_spec || '',
                 box_spec: row.box_spec || '',
                 vinyl_color: row.vinyl_color || '',
                 notes: row.notes || ''
@@ -94,6 +109,16 @@ const PackagingStandards = () => {
     const handleSave = async () => {
         if (!formData.product_id) return alert('제품을 선택해주세요.');
 
+        // 박스수량이 포장수량의 배수인지 확인 (봉지가 딱 떨어지지 않으면 소요량 계산이 어긋난다)
+        const pq = Number(formData.packing_quantity), bq = Number(formData.box_quantity);
+        if (pq > 0 && bq > 0 && !Number.isInteger(bq / pq)) {
+            const ok = window.confirm(
+                `박스수량(${bq.toLocaleString()})이 포장수량(${pq.toLocaleString()})의 배수가 아닙니다.\n` +
+                `박스당 봉지수가 ${(bq / pq).toFixed(2)}봉으로 떨어지지 않습니다.\n\n그대로 저장할까요?`
+            );
+            if (!ok) return;
+        }
+
         // 숫자 필드 정제: 빈 값은 null, 값이 있으면 숫자로
         const toNum = (v) => (v === '' || v == null ? null : Number(v));
         const payload = {
@@ -101,6 +126,7 @@ const PackagingStandards = () => {
             client: formData.client?.trim() || null,
             packing_quantity: toNum(formData.packing_quantity),
             box_quantity: toNum(formData.box_quantity),
+            vinyl_spec: formData.vinyl_spec?.trim() || null,
             box_spec: formData.box_spec?.trim() || null,
             vinyl_color: formData.vinyl_color?.trim() || null,
             notes: formData.notes?.trim() || null
@@ -138,7 +164,7 @@ const PackagingStandards = () => {
             <div className="page-header-row">
                 <div>
                     <h2 className="page-subtitle">포장표준관리</h2>
-                    <p className="page-description">아이템별 포장 표준(포장수량·박스수량·박스사양·비닐색상)을 관리합니다. 동일 아이템도 납품처별로 여러 건 등록할 수 있습니다.</p>
+                    <p className="page-description">아이템별 포장 표준(포장수량·박스수량·비닐규격·박스종류)을 관리합니다. 동일 아이템도 납품처별로 여러 건 등록할 수 있습니다.</p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                     <ExcelToolbar
@@ -148,7 +174,8 @@ const PackagingStandards = () => {
                             { key: 'client', label: '납품처' },
                             { key: 'packing_quantity', label: '포장수량', format: (v) => (v == null || v === '' ? '' : Number(v)) },
                             { key: 'box_quantity', label: '박스수량', format: (v) => (v == null || v === '' ? '' : Number(v)) },
-                            { key: 'box_spec', label: '포장박스사양' },
+                            { key: 'vinyl_spec', label: '비닐규격' },
+                            { key: 'box_spec', label: '박스종류' },
                             { key: 'vinyl_color', label: '비닐색상' },
                             { key: 'notes', label: '비고' }
                         ]}
@@ -226,9 +253,27 @@ const PackagingStandards = () => {
                                 onChange={(e) => updateField('box_quantity', e.target.value)} placeholder="예: 2000" />
                         </div>
                         <div className="form-group">
-                            <label className="form-label">포장박스 사양</label>
-                            <input className="form-input" value={formData.box_spec}
-                                onChange={(e) => updateField('box_spec', e.target.value)} placeholder="예: A골 40×30×25, 종이박스" />
+                            <label className="form-label">비닐규격</label>
+                            <input className="form-input" list="pkg-vinyl-list"
+                                value={formData.vinyl_spec}
+                                onChange={(e) => updateField('vinyl_spec', e.target.value)}
+                                placeholder="예: 25*35 (선택 또는 직접 입력)" />
+                            <datalist id="pkg-vinyl-list">
+                                {VINYL_SPECS.map(v => <option key={v} value={v} />)}
+                            </datalist>
+                        </div>
+                        <div className="form-group">
+                            <label className="form-label">박스 종류</label>
+                            <input className="form-input" list="pkg-box-list"
+                                value={formData.box_spec}
+                                onChange={(e) => updateField('box_spec', e.target.value)}
+                                placeholder="예: 귤박스 (선택 또는 직접 입력)" />
+                            <datalist id="pkg-box-list">
+                                {BOX_TYPES.map(b => <option key={b} value={b} />)}
+                            </datalist>
+                            <small style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
+                                귤박스는 무상이라 비용이 발생하지 않습니다.
+                            </small>
                         </div>
                         <div className="form-group">
                             <label className="form-label">비닐색상</label>
@@ -236,6 +281,13 @@ const PackagingStandards = () => {
                                 onChange={(e) => updateField('vinyl_color', e.target.value)} placeholder="예: 투명 / 청색 / 유백" />
                         </div>
                     </div>
+                    {Number(formData.packing_quantity) > 0 && Number(formData.box_quantity) > 0 && (
+                        <div style={{ marginTop: '0.75rem', padding: '0.6rem 0.8rem', background: 'var(--bg-subtle, #f5f7fa)', borderRadius: 6, fontSize: '0.85rem' }}>
+                            박스당 봉지수 = {Number(formData.box_quantity).toLocaleString()} ÷ {Number(formData.packing_quantity).toLocaleString()} ={' '}
+                            <strong>{(Number(formData.box_quantity) / Number(formData.packing_quantity)).toFixed(2)} 봉</strong>
+                        </div>
+                    )}
+
                     <div className="form-group" style={{ marginTop: '0.5rem' }}>
                         <label className="form-label">비고</label>
                         <textarea className="form-input" rows="3" value={formData.notes}

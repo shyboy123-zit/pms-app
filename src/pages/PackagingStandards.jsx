@@ -4,7 +4,7 @@ import Modal from '../components/Modal';
 import ExcelToolbar from '../components/ExcelToolbar';
 import { PackageCheck, Plus, Edit, Trash2 } from 'lucide-react';
 import { useData } from '../context/DataContext';
-import { VINYL_SPECS, BOX_TYPES } from '../lib/packaging';
+import { VINYL_SPECS, VINYL_COLORS, BOX_TYPES } from '../lib/packaging';
 
 const emptyForm = {
     product_id: '',
@@ -278,7 +278,11 @@ const PackagingStandards = () => {
                         <div className="form-group">
                             <label className="form-label">비닐색상</label>
                             <input className="form-input" value={formData.vinyl_color}
-                                onChange={(e) => updateField('vinyl_color', e.target.value)} placeholder="예: 투명 / 청색 / 유백" />
+                                onChange={(e) => updateField('vinyl_color', e.target.value)}
+                                list="pkg-color-list" placeholder="예: 투명 / 파랑 / 노랑" />
+                            <datalist id="pkg-color-list">
+                                {VINYL_COLORS.map(c => <option key={c} value={c} />)}
+                            </datalist>
                         </div>
                     </div>
                     {Number(formData.packing_quantity) > 0 && Number(formData.box_quantity) > 0 && (

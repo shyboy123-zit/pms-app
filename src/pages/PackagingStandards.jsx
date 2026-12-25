@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import Table from '../components/Table';
 import Modal from '../components/Modal';
 import ExcelToolbar from '../components/ExcelToolbar';
-import { PackageCheck, Plus, Edit, Trash2 } from 'lucide-react';
+import { PackageCheck, Plus, Edit, Trash2, Copy } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { VINYL_SPECS, VINYL_COLORS, BOX_TYPES } from '../lib/packaging';
 
@@ -33,6 +33,23 @@ const PackagingStandards = () => {
 
     const productName = (id) => products.find(p => p.id === id)?.name || '-';
 
+    // 한 제품이 여러 박스로 나가면 행이 여러 개다. 박스 '가짓수'를 세어 목록에 표시한다.
+    // (같은 박스가 납품처만 달라 두 행인 경우를 2종으로 세지 않도록 종류로 집계한다)
+    const boxCountByProduct = useMemo(() => {
+        const m = {};
+        (packagingStandards || []).forEach(p => {
+            (m[p.product_id] ||= new Set()).add((p.box_spec || '').trim());
+        });
+        return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.size]));
+    }, [packagingStandards]);
+
+    // 모달에서 편집 중인 제품의 '다른 박스' 행 (박스 종류 칸이 하나뿐이라 따로 보여준다)
+    const siblingRows = useMemo(() => {
+        if (!formData.product_id) return [];
+        return (packagingStandards || [])
+            .filter(p => p.product_id === formData.product_id && p.id !== editing?.id);
+    }, [packagingStandards, formData.product_id, editing]);
+
     // 납품처 자동완성 후보: 거래처명 + 이미 입력된 납품처
     const clientOptions = useMemo(() => {
         const set = new Set();
@@ -57,7 +74,27 @@ const PackagingStandards = () => {
     }, [packagingStandards, filterProduct, filterClient]);
 
     const columns = [
-        { header: '제품명', accessor: 'product_name', render: (row) => productName(row.product_id) },
+        {
+            header: '제품명', accessor: 'product_name',
+            render: (row) => {
+                const n = boxCountByProduct[row.product_id] || 1;
+                return (
+                    <span>
+                        {productName(row.product_id)}
+                        {n > 1 && (
+                            <span title={`이 제품은 박스 ${n}종으로 나갑니다 (행 ${n}개)`}
+                                style={{
+                                    marginLeft: 6, padding: '1px 6px', borderRadius: 10, fontSize: '0.7rem',
+                                    background: 'var(--warning-bg, #fff4d6)', color: 'var(--warning-fg, #8a6100)',
+                                    whiteSpace: 'nowrap'
+                                }}>
+                                박스 {n}종
+                            </span>
+                        )}
+                    </span>
+                );
+            }
+        },
         { header: '납품처', accessor: 'client', render: (row) => row.client || '-' },
         {
             header: '포장수량', accessor: 'packing_quantity',
@@ -101,6 +138,22 @@ const PackagingStandards = () => {
             setEditing(null);
             setFormData(emptyForm);
         }
+        setIsModalOpen(true);
+    };
+
+    // 같은 제품에 박스만 다른 행을 추가한다. 비닐 정보는 그대로 두고 박스 칸만 비운다.
+    const openAddBox = (row) => {
+        setEditing(null);
+        setFormData({
+            product_id: row.product_id || '',
+            client: row.client || '',
+            packing_quantity: row.packing_quantity ?? '',
+            box_quantity: '',
+            vinyl_spec: row.vinyl_spec || '',
+            box_spec: '',
+            vinyl_color: row.vinyl_color || '',
+            notes: ''
+        });
         setIsModalOpen(true);
     };
 
@@ -152,6 +205,10 @@ const PackagingStandards = () => {
         <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button className="icon-btn" onClick={() => openModal(row)} title="수정">
                 <Edit size={16} />
+            </button>
+            <button className="icon-btn" onClick={() => openAddBox(row)}
+                title="이 제품에 다른 박스 추가 (비닐 정보는 그대로, 박스만 새로 입력)">
+                <Copy size={16} />
             </button>
             <button className="icon-btn" onClick={() => handleDelete(row.id)} title="삭제" style={{ color: 'var(--danger)' }}>
                 <Trash2 size={16} />
@@ -272,7 +329,7 @@ const PackagingStandards = () => {
                                 {BOX_TYPES.map(b => <option key={b} value={b} />)}
                             </datalist>
                             <small style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
-                                귤박스는 무상이라 비용이 발생하지 않습니다.
+                                귤박스는 무상이라 비용이 발생하지 않습니다. 한 칸에 한 종류만 넣습니다.
                             </small>
                         </div>
                         <div className="form-group">
@@ -285,6 +342,30 @@ const PackagingStandards = () => {
                             </datalist>
                         </div>
                     </div>
+
+                    {/* 박스 종류 칸은 하나뿐이다. 같은 제품의 다른 박스 행을 여기서 보여준다. */}
+                    {siblingRows.length > 0 && (
+                        <div style={{
+                            marginTop: '0.75rem', padding: '0.6rem 0.8rem', borderRadius: 6,
+                            background: 'var(--warning-bg, #fff4d6)', fontSize: '0.85rem'
+                        }}>
+                            <strong>이 제품은 박스 {siblingRows.length + 1}종으로 나갑니다.</strong>
+                            {' '}박스 종류는 한 칸에 하나씩만 들어가므로, 박스마다 행이 따로 있습니다.
+                            <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.1rem' }}>
+                                {siblingRows.map(r => (
+                                    <li key={r.id}>
+                                        {r.box_spec || '(박스 미지정)'} — 박스당{' '}
+                                        {r.box_quantity != null ? Number(r.box_quantity).toLocaleString() : '-'} EA
+                                        {r.client ? ` · ${r.client}` : ''}
+                                    </li>
+                                ))}
+                            </ul>
+                            <div style={{ marginTop: '0.35rem', color: 'var(--text-muted)' }}>
+                                박스를 더 넣으려면 목록에서 이 제품 행의 <Copy size={12} style={{ verticalAlign: 'middle' }} /> 버튼을 누르세요.
+                            </div>
+                        </div>
+                    )}
+
                     {Number(formData.packing_quantity) > 0 && Number(formData.box_quantity) > 0 && (
                         <div style={{ marginTop: '0.75rem', padding: '0.6rem 0.8rem', background: 'var(--bg-subtle, #f5f7fa)', borderRadius: 6, fontSize: '0.85rem' }}>
                             박스당 봉지수 = {Number(formData.box_quantity).toLocaleString()} ÷ {Number(formData.packing_quantity).toLocaleString()} ={' '}

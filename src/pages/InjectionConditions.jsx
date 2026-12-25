@@ -193,7 +193,29 @@ const InjectionConditions = () => {
             if (existingCondition) {
                 const product = products.find(p => p.id === formData.product_id);
                 const equipment = equipments.find(e => e.id === formData.equipment_id);
-                return alert(`${product?.name} - ${equipment?.name}의 사출조건이 이미 등록되어 있습니다.`);
+
+                // 같은 품목 x 같은 호기는 1행만 둔다(DB에도 UNIQUE 제약).
+                // 조건이 바뀌어 새로 적으려는 경우가 대부분이므로,
+                // 막다른 경고 대신 기존 행 수정으로 바로 넘겨준다.
+                // 예전 값은 updateInjectionCondition이 audit_log에 남기므로 사라지지 않는다.
+                const goEdit = window.confirm(
+                    `${product?.name} - ${equipment?.name}의 사출조건이 이미 등록되어 있습니다.\n\n`
+                    + `조건이 바뀌었다면 기존 조건을 수정하시면 됩니다.\n`
+                    + `예전 값은 [변경 이력]에 그대로 남으니 사라지지 않습니다.\n\n`
+                    + `기존 조건을 불러와서 수정할까요?`
+                );
+                if (goEdit) {
+                    // 방금 입력한 값만 기존 행 위에 덮는다
+                    // (비워둔 칸까지 null로 밀어버리면 멀쩡한 기존 값이 날아간다)
+                    const typed = Object.fromEntries(
+                        Object.entries(formData).filter(([k, v]) =>
+                            v !== null && v !== '' && k !== 'product_id' && k !== 'equipment_id'
+                        )
+                    );
+                    setEditingCondition(existingCondition);
+                    setFormData({ ...existingCondition, ...typed });
+                }
+                return;
             }
         }
 

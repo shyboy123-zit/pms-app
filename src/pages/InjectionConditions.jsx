@@ -7,10 +7,11 @@ import { supabase } from '../lib/supabase';
 
 // 변경 이력에서 보여줄 항목 이름 (DB 컬럼 → 한글)
 const FIELD_LABELS = {
-    equipment_id: '호기', hopper_temp: '호퍼온도',
+    equipment_id: '호기', hopper_temp: '호퍼온도', tcu_temp: '온조기온도',
     cylinder_temp_zone1: '실린더1존', cylinder_temp_zone2: '실린더2존',
     cylinder_temp_zone3: '실린더3존', cylinder_temp_zone4: '실린더4존',
     nozzle_temp: '노즐온도', mold_temp_fixed: '금형온도(고정)', mold_temp_moving: '금형온도(가동)',
+    hydraulic_oil_temp: '작동유온도',
     injection_pressure: '사출압력', injection_speed: '사출속도', injection_time: '사출시간',
     dosing_position_1: '계량위치1',
     injection_pressure_2: '사출압력2', injection_speed_2: '사출속도2', injection_time_2: '사출시간2',
@@ -87,9 +88,10 @@ const InjectionConditions = () => {
     const [formData, setFormData] = useState({
         product_id: '',
         equipment_id: '',
-        hopper_temp: null, cylinder_temp_zone1: null, cylinder_temp_zone2: null,
+        hopper_temp: null, tcu_temp: null,
+        cylinder_temp_zone1: null, cylinder_temp_zone2: null,
         cylinder_temp_zone3: null, cylinder_temp_zone4: null, nozzle_temp: null,
-        mold_temp_fixed: null, mold_temp_moving: null,
+        mold_temp_fixed: null, mold_temp_moving: null, hydraulic_oil_temp: null,
         injection_pressure: null, injection_speed: null, injection_time: null, dosing_position_1: null,
         injection_pressure_2: null, injection_speed_2: null, injection_time_2: null, dosing_position_2: null,
         holding_pressure: null, holding_speed: null, holding_time: null,
@@ -131,6 +133,16 @@ const InjectionConditions = () => {
             render: (row) => row.nozzle_temp ? `${row.nozzle_temp}°C` : '-'
         },
         {
+            header: '온조기온도',
+            accessor: 'tcu_temp',
+            render: (row) => row.tcu_temp != null ? `${row.tcu_temp}°C` : '-'
+        },
+        {
+            header: '작동유온도',
+            accessor: 'hydraulic_oil_temp',
+            render: (row) => row.hydraulic_oil_temp != null ? `${row.hydraulic_oil_temp}°C` : '-'
+        },
+        {
             header: '등록일',
             accessor: 'created_at',
             render: (row) => new Date(row.created_at).toLocaleDateString('ko-KR')
@@ -152,9 +164,10 @@ const InjectionConditions = () => {
         setFormData({
             product_id: '',
             equipment_id: '',
-            hopper_temp: null, cylinder_temp_zone1: null, cylinder_temp_zone2: null,
+            hopper_temp: null, tcu_temp: null,
+            cylinder_temp_zone1: null, cylinder_temp_zone2: null,
             cylinder_temp_zone3: null, cylinder_temp_zone4: null, nozzle_temp: null,
-            mold_temp_fixed: null, mold_temp_moving: null,
+            mold_temp_fixed: null, mold_temp_moving: null, hydraulic_oil_temp: null,
             injection_pressure: null, injection_speed: null, injection_time: null, dosing_position_1: null,
             injection_pressure_2: null, injection_speed_2: null, injection_time_2: null, dosing_position_2: null,
             holding_pressure: null, holding_speed: null, holding_time: null,
@@ -353,6 +366,13 @@ const InjectionConditions = () => {
                                 />
                             </div>
                             <div className="form-group">
+                                <label className="form-label">온조기 온도</label>
+                                <input type="number" step="0.1" className="form-input"
+                                    value={formData.tcu_temp ?? ''}
+                                    onChange={(e) => updateField('tcu_temp', e.target.value)}
+                                />
+                            </div>
+                            <div className="form-group">
                                 <label className="form-label">실린더 Zone 1</label>
                                 <input type="number" step="0.1" className="form-input"
                                     value={formData.cylinder_temp_zone1 ?? ''}
@@ -399,6 +419,13 @@ const InjectionConditions = () => {
                                 <input type="number" step="0.1" className="form-input"
                                     value={formData.mold_temp_moving ?? ''}
                                     onChange={(e) => updateField('mold_temp_moving', e.target.value)}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">작동유 온도</label>
+                                <input type="number" step="0.1" className="form-input"
+                                    value={formData.hydraulic_oil_temp ?? ''}
+                                    onChange={(e) => updateField('hydraulic_oil_temp', e.target.value)}
                                 />
                             </div>
                         </div>

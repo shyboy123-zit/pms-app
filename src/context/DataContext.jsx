@@ -202,7 +202,10 @@ export const DataProvider = ({ children }) => {
             }
 
             try {
-                const { data: conditions } = await supabase.from('injection_conditions').select('*').order('created_at', { ascending: false });
+                // 품목 x 호기 조합이라 행이 계속 늘어난다 → 1000행 잘림 방지 (CLAUDE.md)
+                const conditions = await fetchAllRows(() =>
+                    supabase.from('injection_conditions').select('*').order('created_at', { ascending: false })
+                );
                 if (conditions) setInjectionConditions(conditions);
             } catch (e) {
                 console.warn('injection_conditions table not available:', e.message);

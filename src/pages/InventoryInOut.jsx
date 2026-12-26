@@ -572,8 +572,11 @@ const InventoryInOut = () => {
     // (텔레그램 봇·중복 입력·수정과 겹쳐 전표가 부풀어 거래처 대사가 틀어지는 문제 방지)
     // LOT 분할 출고 주의: 같은 날 같은 거래처에 같은 품목·같은 수량이 LOT만 다르게
     // 두 번 나갈 수 있다. 이때 전표를 '중복'으로 보고 건너뛰면 매출이 누락되므로,
-    // 기존 전표에 [LOT:xxx] 태그가 있으면 LOT까지 같을 때만 중복으로 판정한다.
-    const salesVoucherExists = (date, item, qty, client, lotNo = null) =>
+    // 시스템 LOT([LOT:xxx])로 먼저 가리고, 그것으로 못 가리면 납품 LOT([납품LOT:xxx])로 가린다.
+    // ⚠ 2026-12-01 FIAT 139 2호·12-02 GBB0317 전표 누락(1,607,200원)의 원인:
+    //   LOT 관리 도입(11-23) 직전 행은 시스템 LOT가 비어 있어, 납품 LOT만 다른 두 출고가
+    //   같은 것으로 묶여 두 번째 전표가 조용히 빠졌다. 그래서 납품 LOT를 판정에 넣었다.
+    const salesVoucherExists = (date, item, qty, client, lotNo = null, deliveryLotNo = null) =>
         (vouchers || []).some(v => {
             if (v.voucher_type !== '매출') return false;
             if (v.voucher_date !== date) return false;
@@ -582,7 +585,14 @@ const InventoryInOut = () => {
             if ((v.client || '') !== (client || '')) return false;
             const tag = (v.notes || '').match(/\[LOT:([^\]]*)\]/);
             if (lotNo && tag) return isSameLot(tag[1], lotNo);
-            return true; // LOT 태그가 없는 옛 전표는 보수적으로 중복 취급
+            // 시스템 LOT로 못 가리면 납품 LOT로 — 양쪽 다 있을 때만 비교한다.
+            // (이 변경 이전 전표에는 납품LOT 태그가 없다. 태그가 없다고 '다른 건'으로 보면
+            //  같은 출고를 재등록할 때 전표가 중복 생성되므로, 그때는 보수적으로 중복 취급하고
+            //  대신 등록 후 사용자에게 '전표를 건너뛴 건'으로 알려 눈으로 확인하게 한다.)
+            const dlvTag = (v.notes || '').match(/\[납품LOT:([^\]]*)\]/);
+            const dlv = (deliveryLotNo || '').trim();
+            if (dlv && dlvTag) return isSameLot(dlvTag[1], dlv);
+            return true;
         });
 
     // ── 텔레그램 출하요청서 ↔ 앱 입출고 자동 대사 ──
@@ -740,7 +750,7 @@ const InventoryInOut = () => {
                                 client: newItem.client,
                                 notes: tagNote('수정')
                             });
-                        } else if (addVoucher && !salesVoucherExists(newItem.transactionDate, newItem.itemName, newItem.quantity, newItem.client, newItem.lotNo)) {
+                        } else if (addVoucher && !salesVoucherExists(newItem.transactionDate, newItem.itemName, newItem.quantity, newItem.client, newItem.lotNo, newItem.deliveryLotNo)) {
                             // 기존 voucher가 없으면 신규 생성 (과거 누락분 보완) — 단, 동일 전표 중복 방지
                             await addVoucher({
                                 voucher_date: newItem.transactionDate, voucher_type: '매출',
@@ -750,7 +760,7 @@ const InventoryInOut = () => {
                                 notes: tagNote('수정생성')
                             });
                         }
-                    } else if (!wasOut && isOut && addVoucher && !salesVoucherExists(newItem.transactionDate, newItem.itemName, newItem.quantity, newItem.client, newItem.lotNo)) {
+                    } else if (!wasOut && isOut && addVoucher && !salesVoucherExists(newItem.transactionDate, newItem.itemName, newItem.quantity, newItem.client, newItem.lotNo, newItem.deliveryLotNo)) {
                         // non-OUT → OUT: voucher 신규 생성 (동일 전표 중복 방지)
                         await addVoucher({
                             voucher_date: newItem.transactionDate, voucher_type: '매출',
@@ -863,6 +873,7 @@ const InventoryInOut = () => {
         }
 
         const voucherFailures = [];
+        const voucherSkipped = [];   // 중복으로 판단해 전표를 만들지 않은 출고 (사용자에게 알린다)
         const createdVoucherKeys = new Set(); // 한 배치 내 동일 전표 중복 방지
         const reconciledTgIds = new Set(); // 이번 등록에서 상쇄한 텔레그램 재고행 (중복매칭 방지)
         const reconciledLog = [];           // 상쇄 결과 안내용
@@ -904,9 +915,25 @@ const InventoryInOut = () => {
 
             // 출고 → 매출 전표 자동 생성 (입고는 제품 입고이므로 매입 아님)
             if (addVoucher && batchCommon.transactionType === 'OUT') {
-                // 중복 방지: 동일 (일자/품목/수량/거래처) 전표가 이미 있거나 이번 배치에서 만들었으면 스킵
-                const dupKey = `${batchCommon.transactionDate}|${item.itemName}|${parseFloat(item.quantity)}|${batchCommon.client || ''}|${normalizeLot(item.lotNo)}`;
-                if (salesVoucherExists(batchCommon.transactionDate, item.itemName, item.quantity, batchCommon.client, item.lotNo) || createdVoucherKeys.has(dupKey)) {
+                // 중복 방지: 동일 (일자/품목/수량/거래처/시스템LOT/납품LOT) 전표가 이미 있거나
+                // 이번 배치에서 이미 만들었으면 스킵. 납품 LOT가 키에 들어가므로, 시스템 LOT가 없고
+                // 납품 LOT만 다른 두 출고(= 실제로 따로 나간 건)는 이제 각각 전표가 생긴다.
+                const dupKey = `${batchCommon.transactionDate}|${item.itemName}|${parseFloat(item.quantity)}|${batchCommon.client || ''}|${normalizeLot(item.lotNo)}|${normalizeLot(item.deliveryLotNo)}`;
+                const dupInDb = salesVoucherExists(
+                    batchCommon.transactionDate, item.itemName, item.quantity,
+                    batchCommon.client, item.lotNo, item.deliveryLotNo
+                );
+                if (dupInDb || createdVoucherKeys.has(dupKey)) {
+                    // 조용히 넘기지 않는다 — 실제로는 따로 나간 출고일 수 있다(전표 누락 1,607,200원 사고)
+                    voucherSkipped.push({
+                        item: item.itemName,
+                        qty: parseFloat(item.quantity),
+                        unit: item.unit,
+                        amount: parseFloat(item.quantity) * parseFloat(item.unitPrice || 0),
+                        lot: item.lotNo || '',
+                        dlv: item.deliveryLotNo || '',
+                        where: dupInDb ? '기존 전표와 동일' : '이번 등록 안에서 동일'
+                    });
                     continue;
                 }
                 createdVoucherKeys.add(dupKey);
@@ -920,7 +947,10 @@ const InventoryInOut = () => {
                         unit: item.unit,
                         unit_price: parseFloat(item.unitPrice),
                         client: batchCommon.client,
-                        notes: `[자동-입출고${newTxId ? '#' + newTxId : ''}]${item.lotNo?.trim() ? ` [LOT:${item.lotNo.trim()}]` : ''} ${item.itemName} ${item.quantity}${item.unit} 출고`
+                        notes: `[자동-입출고${newTxId ? '#' + newTxId : ''}]`
+                            + `${item.lotNo?.trim() ? ` [LOT:${item.lotNo.trim()}]` : ''}`
+                            + `${item.deliveryLotNo?.trim() ? ` [납품LOT:${item.deliveryLotNo.trim()}]` : ''}`
+                            + ` ${item.itemName} ${item.quantity}${item.unit} 출고`
                     }) || {};
                     if (vErr) voucherFailures.push({ item: item.itemName, error: vErr.message || String(vErr) });
                 } catch (e) {
@@ -933,12 +963,23 @@ const InventoryInOut = () => {
             ? `\n\n🔄 텔레그램 예정출고 ${reconciledLog.length}건 자동 대사(중복 제거):\n` +
               reconciledLog.map(r => `  - ${r}`).join('\n')
             : '';
+        const skipMsg = voucherSkipped.length > 0
+            ? `\n\n⚠️ 매출 전표를 만들지 않은 출고 ${voucherSkipped.length}건 ` +
+              `(합계 ₩${voucherSkipped.reduce((a, x) => a + x.amount, 0).toLocaleString()})\n` +
+              voucherSkipped.map(x =>
+                  `  - ${x.item} ${x.qty.toLocaleString()}${x.unit}` +
+                  `${x.lot ? ` [LOT:${x.lot}]` : ''}${x.dlv ? ` [납품:${x.dlv}]` : ''}` +
+                  ` → ${x.where}`
+              ).join('\n') +
+              `\n재고는 등록됐지만 매출 전표는 중복으로 판단해 건너뛰었습니다.\n` +
+              `실제로 따로 나간 출고라면 매입매출 페이지에서 전표를 직접 추가하세요.`
+            : '';
         if (voucherFailures.length > 0) {
             alert(`⚠️ ${validItems.length}건 입출고는 등록되었으나, 매출 전표 ${voucherFailures.length}건 생성 실패\n` +
                   voucherFailures.map(f => `  - ${f.item}: ${f.error}`).join('\n') +
-                  '\n매입매출 페이지에서 수동 보충 필요.' + reconMsg);
+                  '\n매입매출 페이지에서 수동 보충 필요.' + reconMsg + skipMsg);
         } else {
-            alert(`${validItems.length}건의 거래가 등록되었습니다.` + reconMsg);
+            alert(`${validItems.length}건의 거래가 등록되었습니다.` + reconMsg + skipMsg);
         }
         resetForm();
     };

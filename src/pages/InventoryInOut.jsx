@@ -6,11 +6,11 @@ import DateRangePicker from '../components/DateRangePicker';
 import ExcelToolbar from '../components/ExcelToolbar';
 import BarcodeScannerModal from '../components/BarcodeScannerModal';
 import InventoryValuation from '../components/InventoryValuation';
-import { Package, TrendingUp, TrendingDown, Edit, Trash2, Plus, RefreshCw, X, Camera, Search, Layers, AlertTriangle, CheckCircle2, Split } from 'lucide-react';
+import { Package, TrendingUp, TrendingDown, Edit, Trash2, Plus, RefreshCw, X, Camera, Search, Layers, AlertTriangle, CheckCircle2, Split, ClipboardCheck } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import {
-    UNSPECIFIED_LOT, normalizeLot, isSameLot, suggestLotNo, lotDateLabel, toStoredLot,
+    UNSPECIFIED_LOT, normalizeLot, canonicalLot, isSameLot, suggestLotNo, lotDateLabel, toStoredLot,
     buildLotLedger, getLotsForItem, allocateFifo, lotAgeDays, getLotRemain,
     deliveryLotStatus
 } from '../lib/lotUtils';
@@ -1176,6 +1176,188 @@ const InventoryInOut = () => {
             });
     }, [lotLedger, lotSearch, lotOnlyRemaining]);
 
+    // ──────────────────────────────────────────────────────────────
+    // 실사(재고조사) — LOT 단위로 세고 차이분만 한 번에 조정한다.
+    // 품목 전체(LOT 미지정)로 조정하면 차이분이 '(미지정)' 덩어리로 들어가
+    // 총 재고만 맞고 LOT별 잔량은 틀어지므로, 여기서는 항상 LOT를 지정해 조정한다.
+    // ──────────────────────────────────────────────────────────────
+    const [countDate, setCountDate] = useState(new Date().toISOString().split('T')[0]);
+    const [countSearch, setCountSearch] = useState('');
+    const [countOnlyRemaining, setCountOnlyRemaining] = useState(true);
+    const [countInputs, setCountInputs] = useState({});   // key → { counted, note }
+    const [isCountSaving, setIsCountSaving] = useState(false);
+
+    const countKey = (r) => `${r.itemName}\u0000${canonicalLot(r.lotNo)}`;
+
+    const countRows = React.useMemo(() => {
+        const q = countSearch.trim().toLowerCase();
+        return lotLedger
+            .filter(r => (countOnlyRemaining ? r.remain !== 0 : true))
+            .filter(r => !q
+                || r.itemName.toLowerCase().includes(q)
+                || r.lotNo.toLowerCase().includes(q)
+                || (r.itemCode || '').toLowerCase().includes(q))
+            .sort((a, b) => {
+                const byName = a.itemName.localeCompare(b.itemName, 'ko');
+                if (byName !== 0) return byName;
+                return (a.firstInDate || '9999').localeCompare(b.firstInDate || '9999');
+            });
+    }, [lotLedger, countSearch, countOnlyRemaining]);
+
+    // 실사 시트 컬럼 (내보내기/가져오기 공용 — 라벨로 매칭하므로 양쪽이 같아야 한다)
+    const countSheetColumns = [
+        { key: 'itemCode', label: '품목코드' },
+        { key: 'itemName', label: '품목명' },
+        { key: 'lotNo', label: 'LOT' },
+        { key: 'unit', label: '단위' },
+        { key: 'bookQty', label: '장부수량', format: (v) => parseFloat(v || 0), parse: (v) => parseFloat(v) || 0 },
+        { key: 'countedQty', label: '실사수량', parse: (v) => (v === '' || v === null || v === undefined ? '' : parseFloat(v)) },
+        { key: 'note', label: '비고' }
+    ];
+
+    // 입력된 실사수량 → 차이 집계
+    const countDiffs = React.useMemo(() => {
+        const out = [];
+        countRows.forEach(r => {
+            const inp = countInputs[countKey(r)] || {};
+            const raw = inp.counted;
+            if (raw === '' || raw === null || raw === undefined) return;
+            const counted = parseFloat(raw);
+            if (!Number.isFinite(counted)) return;
+            out.push({
+                row: r,
+                counted,
+                diff: counted - r.remain,
+                note: inp.note || '',
+                invalid: counted < 0
+            });
+        });
+        return out;
+    }, [countRows, countInputs]);
+
+    const countStats = React.useMemo(() => {
+        const changed = countDiffs.filter(d => d.diff !== 0 && !d.invalid);
+        return {
+            entered: countDiffs.length,
+            changed: changed.length,
+            invalid: countDiffs.filter(d => d.invalid).length,
+            plus: changed.filter(d => d.diff > 0).reduce((a, d) => a + d.diff, 0),
+            minus: changed.filter(d => d.diff < 0).reduce((a, d) => a + d.diff, 0)
+        };
+    }, [countDiffs]);
+
+    // 실사일 이후 거래 — 장부수량에 실사 이후 입출고가 섞여 있다는 뜻이라 경고한다
+    const txAfterCountDate = React.useMemo(
+        () => (inventoryTransactions || []).filter(t => (t.transaction_date || '') > countDate).length,
+        [inventoryTransactions, countDate]
+    );
+
+    const setCountValue = (r, field, value) => {
+        const k = countKey(r);
+        setCountInputs(prev => ({ ...prev, [k]: { ...(prev[k] || {}), [field]: value } }));
+    };
+
+    // 실사 시트(엑셀) 가져오기 → 품목명+LOT으로 맞춰 실사수량을 채운다
+    const handleCountImport = (rows) => {
+        const byKey = {};
+        countRows.forEach(r => { byKey[countKey(r)] = r; });
+        let hit = 0;
+        const missed = [];
+        const next = { ...countInputs };
+        rows.forEach(row => {
+            const name = (row.itemName || '').toString().trim();
+            const lot = normalizeLot(row.lotNo);
+            const k = `${name}\u0000${canonicalLot(lot)}`;
+            if (!byKey[k]) {
+                if (name) missed.push(`${name} [${lot}]`);
+                return;
+            }
+            const c = row.countedQty;
+            if (c === '' || c === null || c === undefined || !Number.isFinite(parseFloat(c))) return;
+            next[k] = { ...(next[k] || {}), counted: parseFloat(c), note: (row.note || '').toString() };
+            hit += 1;
+        });
+        setCountInputs(next);
+        alert(
+            `실사 시트 ${rows.length}행 중 ${hit}건의 실사수량을 채웠습니다.` +
+            (missed.length ? `\n\n목록에 없는 품목·LOT ${missed.length}건은 건너뛰었습니다:\n` +
+                missed.slice(0, 10).map(m => `  - ${m}`).join('\n') +
+                (missed.length > 10 ? `\n  … 외 ${missed.length - 10}건` : '') +
+                `\n(검색어·'잔량 있는 LOT만' 필터 때문일 수 있습니다)` : '')
+        );
+    };
+
+    // 차이분을 LOT별 ADJUST 로 한 번에 등록
+    const handleCountSubmit = async () => {
+        if (isCountSaving) return;
+        if (countStats.invalid > 0) {
+            return alert('실사수량이 음수인 행이 있습니다. 0 이상으로 고쳐주세요.');
+        }
+        const targets = countDiffs.filter(d => d.diff !== 0);
+        if (targets.length === 0) {
+            return alert('차이가 있는 LOT가 없습니다.\n실사수량을 입력하면 장부수량과 비교해 차이분만 등록합니다.');
+        }
+        const reasonLabel = ADJUST_REASONS.find(r => r.code === 'PHYSICAL_COUNT')?.label || '실사 오차';
+        const lines = targets.slice(0, 15).map(d =>
+            `  - ${d.row.itemName} [${d.row.lotNo}] ${d.row.remain.toLocaleString()} → ${d.counted.toLocaleString()}` +
+            ` (${d.diff > 0 ? '+' : ''}${d.diff.toLocaleString()}${d.row.unit})`
+        ).join('\n');
+        const ok = window.confirm(
+            `실사일 ${countDate} 기준으로 ${targets.length}건의 재고조정을 등록합니다.\n\n` +
+            lines + (targets.length > 15 ? `\n  … 외 ${targets.length - 15}건` : '') +
+            `\n\n증가 +${countStats.plus.toLocaleString()} / 감소 ${countStats.minus.toLocaleString()}` +
+            (txAfterCountDate > 0
+                ? `\n\n⚠️ 실사일 이후 거래가 ${txAfterCountDate}건 있습니다. 장부수량에 그 거래가 포함돼 있으니,` +
+                  `\n실사 시점 기준으로 맞추려면 실사일을 다시 확인하세요.`
+                : '') +
+            `\n\n등록할까요?`
+        );
+        if (!ok) return;
+
+        setIsCountSaving(true);
+        const fails = [];
+        let done = 0;
+        try {
+            for (const d of targets) {
+                const r = d.row;
+                const product = products.find(pp =>
+                    (r.itemCode && pp.product_code === r.itemCode) || pp.name === r.itemName
+                );
+                const price = parseFloat(product?.unit_price ?? r.lastPrice ?? 0) || 0;
+                try {
+                    await addInventoryTransaction({
+                        transaction_type: 'ADJUST',
+                        item_name: r.itemName,
+                        item_code: r.itemCode || '',
+                        quantity: d.diff,
+                        unit: r.unit,
+                        unit_price: price,
+                        transaction_date: countDate,
+                        client: '',
+                        lot_no: toStoredLot(r.lotNo),
+                        delivery_lot_no: null,
+                        notes: `[재고조정:PHYSICAL_COUNT] [LOT:${r.lotNo}] 시스템재고: ${r.remain} → `
+                            + `실제재고: ${d.counted} (차이: ${d.diff > 0 ? '+' : ''}${d.diff})`
+                            + ` / 사유: ${reasonLabel} / 실사일 ${countDate}`
+                            + `${d.note ? ' / ' + d.note : ''}`
+                    }, { reason: reasonLabel, context: 'inventory:physical_count' });
+                    done += 1;
+                } catch (e) {
+                    console.error('실사 조정 등록 실패:', e);
+                    fails.push({ item: `${r.itemName} [${r.lotNo}]`, error: e.message || String(e) });
+                }
+            }
+        } finally {
+            setIsCountSaving(false);
+        }
+        setCountInputs({});
+        alert(
+            `실사 반영 완료 — ${done}건 등록${fails.length ? `, ${fails.length}건 실패` : ''}\n` +
+            (fails.length ? fails.map(f => `  - ${f.item}: ${f.error}`).join('\n') + '\n' : '') +
+            `\nLOT별로 조정했으므로 LOT 잔량과 총 재고가 함께 맞춰집니다.`
+        );
+    };
+
     // 드릴다운: 선택한 LOT의 입출고 이력 (최신순)
     const lotDetailTxs = React.useMemo(() => {
         if (!lotDetail) return [];
@@ -1334,6 +1516,12 @@ const InventoryInOut = () => {
                     LOT 현황
                 </button>
                 <button
+                    className={`tab ${activeTab === 'count' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('count')}
+                >
+                    실사
+                </button>
+                <button
                     className={`tab ${activeTab === 'valuation' ? 'active' : ''}`}
                     onClick={() => setActiveTab('valuation')}
                 >
@@ -1342,7 +1530,7 @@ const InventoryInOut = () => {
             </div>
 
             {/* Date Range + Item Filter */}
-            {activeTab !== 'status' && activeTab !== 'valuation' && activeTab !== 'lot' && (
+            {activeTab !== 'status' && activeTab !== 'valuation' && activeTab !== 'lot' && activeTab !== 'count' && (
                 <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
                     <DateRangePicker onApply={handleDateRangeApply} />
                     <div className="item-filter">
@@ -1366,7 +1554,7 @@ const InventoryInOut = () => {
             )}
 
             {/* 조회 기간·품목 합계 (필터 결과 기준) */}
-            {activeTab !== 'status' && activeTab !== 'valuation' && activeTab !== 'lot' && filteredTransactions.length > 0 && (
+            {activeTab !== 'status' && activeTab !== 'valuation' && activeTab !== 'lot' && activeTab !== 'count' && filteredTransactions.length > 0 && (
                 <div className="filtered-summary-bar" style={{
                     display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center',
                     padding: '0.65rem 1rem', margin: '0.5rem 0',
@@ -1525,6 +1713,142 @@ const InventoryInOut = () => {
                                                     onClick={() => setLotDetail({ itemName: r.itemName, lotNo: r.lotNo })} title="이 LOT의 입출고 이력">
                                                     <Layers size={13} /> 이력
                                                 </button>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            ) : activeTab === 'count' ? (
+                <div className="inventory-status-table">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+                        <h3 className="section-title" style={{ margin: 0 }}>
+                            <ClipboardCheck size={17} style={{ verticalAlign: '-3px', marginRight: '6px' }} />
+                            재고 실사 (LOT 단위)
+                        </h3>
+                        <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: '#475569' }}>
+                                실사일
+                                <input type="date" className="form-input" value={countDate}
+                                    onChange={(e) => setCountDate(e.target.value)}
+                                    style={{ padding: '0.35rem 0.5rem', fontSize: '0.85rem' }} />
+                            </label>
+                            <div className="item-filter">
+                                <Search size={15} />
+                                <input value={countSearch} onChange={(e) => setCountSearch(e.target.value)}
+                                    placeholder="품목·LOT 검색" style={{ border: 'none', outline: 'none', fontSize: '0.85rem', width: '150px' }} />
+                                {countSearch && (
+                                    <button className="item-filter-clear" onClick={() => setCountSearch('')} title="검색 해제">✕</button>
+                                )}
+                            </div>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: '#475569', cursor: 'pointer' }}>
+                                <input type="checkbox" checked={countOnlyRemaining}
+                                    onChange={(e) => setCountOnlyRemaining(e.target.checked)} />
+                                잔량 있는 LOT만
+                            </label>
+                            <ExcelToolbar
+                                data={countRows.map(r => ({
+                                    itemCode: r.itemCode, itemName: r.itemName, lotNo: r.lotNo, unit: r.unit,
+                                    bookQty: r.remain,
+                                    countedQty: (countInputs[countKey(r)] || {}).counted ?? '',
+                                    note: (countInputs[countKey(r)] || {}).note ?? ''
+                                }))}
+                                columns={countSheetColumns}
+                                fileName="재고실사시트"
+                                onImport={handleCountImport}
+                                showTemplate={false}
+                            />
+                        </div>
+                    </div>
+
+                    <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 8, fontSize: '0.85rem', color: '#1e40af', lineHeight: 1.7 }}>
+                        <strong>진행 방법</strong> — ① 엑셀 내보내기로 실사 시트를 뽑아 현장에서 LOT별로 센다
+                        (시트의 <strong>실사수량</strong> 열에 적는다) → ② 엑셀 가져오기로 올리거나 아래 표에 직접 입력
+                        → ③ 차이 있는 LOT만 한 번에 등록. <strong>LOT를 지정해 조정</strong>하므로 LOT 잔량과 총 재고가 함께 맞습니다.
+                        <br />LOT 표식이 없는 옛 재고는 <strong>(미지정)</strong> 행에 세면 됩니다. 센 결과가 장부와 같으면 등록되지 않습니다.
+                    </div>
+
+                    {txAfterCountDate > 0 && (
+                        <div style={{ padding: '0.6rem 1rem', marginBottom: '1rem', background: '#fef3c7', border: '1px solid #fcd34d', borderRadius: 8, fontSize: '0.85rem', color: '#92400e' }}>
+                            ⚠️ 실사일({countDate}) <strong>이후</strong> 거래가 {txAfterCountDate}건 있습니다.
+                            아래 장부수량에는 그 거래가 포함돼 있으니, 실사 시점으로 맞추려면 실사일을 확인하세요.
+                        </div>
+                    )}
+
+                    <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8, fontSize: '0.9rem' }}>
+                        <span><strong>{countRows.length}</strong> LOT</span>
+                        <span style={{ color: '#475569' }}>입력 <strong>{countStats.entered}</strong></span>
+                        <span style={{ color: countStats.changed ? '#d97706' : '#94a3b8' }}>차이 <strong>{countStats.changed}</strong></span>
+                        {countStats.plus > 0 && <span style={{ color: '#059669' }}>증가 <strong>+{countStats.plus.toLocaleString()}</strong></span>}
+                        {countStats.minus < 0 && <span style={{ color: '#dc2626' }}>감소 <strong>{countStats.minus.toLocaleString()}</strong></span>}
+                        {countStats.invalid > 0 && <span style={{ color: '#dc2626' }}>⚠ 음수 입력 <strong>{countStats.invalid}</strong></span>}
+                        <span style={{ marginLeft: 'auto' }}>
+                            {can('delivery', 'create') && (
+                                <button className="btn-primary" disabled={isCountSaving || countStats.changed === 0}
+                                    onClick={handleCountSubmit}
+                                    style={{ opacity: (isCountSaving || countStats.changed === 0) ? 0.5 : 1 }}>
+                                    {isCountSaving ? '등록 중...' : `차이 ${countStats.changed}건 일괄 조정`}
+                                </button>
+                            )}
+                        </span>
+                    </div>
+
+                    <div style={{ overflowX: 'auto' }}>
+                        <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white', fontSize: '0.9rem' }}>
+                            <thead>
+                                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                                    <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
+                                    <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목명</th>
+                                    <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>LOT</th>
+                                    <th style={{ padding: '0.7rem', textAlign: 'right', fontWeight: 600 }}>장부수량</th>
+                                    <th style={{ padding: '0.7rem', textAlign: 'right', fontWeight: 600 }}>실사수량</th>
+                                    <th style={{ padding: '0.7rem', textAlign: 'right', fontWeight: 600 }}>차이</th>
+                                    <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>비고</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {countRows.length === 0 ? (
+                                    <tr><td colSpan={7} style={{ padding: '1.5rem', textAlign: 'center', color: '#94a3b8' }}>
+                                        표시할 LOT가 없습니다.
+                                    </td></tr>
+                                ) : countRows.map(r => {
+                                    const inp = countInputs[countKey(r)] || {};
+                                    const raw = inp.counted;
+                                    const has = !(raw === '' || raw === null || raw === undefined);
+                                    const counted = has ? parseFloat(raw) : null;
+                                    const bad = has && (!Number.isFinite(counted) || counted < 0);
+                                    const diff = (has && !bad) ? counted - r.remain : null;
+                                    return (
+                                        <tr key={countKey(r)} style={{ borderBottom: '1px solid #e2e8f0', background: diff ? '#fffbeb' : undefined }}>
+                                            <td style={{ padding: '0.5rem 0.7rem', color: '#64748b' }}>{r.itemCode || '-'}</td>
+                                            <td style={{ padding: '0.5rem 0.7rem' }}>{r.itemName}</td>
+                                            <td style={{ padding: '0.5rem 0.7rem' }}>
+                                                {r.lotNo === UNSPECIFIED_LOT
+                                                    ? <span style={{ color: '#94a3b8' }}>{r.lotNo}</span>
+                                                    : <strong>{r.lotNo}</strong>}
+                                                {lotDateLabel(r.lotNo) && (
+                                                    <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}> ({lotDateLabel(r.lotNo)})</span>
+                                                )}
+                                            </td>
+                                            <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right' }}>{r.remain.toLocaleString()} {r.unit}</td>
+                                            <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right' }}>
+                                                <input type="number" min="0" className="form-input"
+                                                    value={raw ?? ''}
+                                                    onChange={(e) => setCountValue(r, 'counted', e.target.value)}
+                                                    onFocus={(e) => e.target.select()}
+                                                    placeholder="—"
+                                                    style={{ width: '110px', textAlign: 'right', padding: '0.3rem 0.45rem', fontSize: '0.85rem', borderColor: bad ? '#fca5a5' : undefined }} />
+                                            </td>
+                                            <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right', fontWeight: 700, color: diff > 0 ? '#059669' : diff < 0 ? '#dc2626' : '#94a3b8' }}>
+                                                {bad ? '입력오류' : diff == null ? '-' : `${diff > 0 ? '+' : ''}${diff.toLocaleString()}`}
+                                            </td>
+                                            <td style={{ padding: '0.5rem 0.7rem' }}>
+                                                <input className="form-input" value={inp.note ?? ''}
+                                                    onChange={(e) => setCountValue(r, 'note', e.target.value)}
+                                                    placeholder="차이 사유 등"
+                                                    style={{ width: '180px', padding: '0.3rem 0.45rem', fontSize: '0.85rem' }} />
                                             </td>
                                         </tr>
                                     );

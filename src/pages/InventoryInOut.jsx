@@ -385,8 +385,9 @@ const InventoryInOut = () => {
             outQty: 0, outAmount: 0,
             adjustQty: 0,
             unit: '',
-            boxes: {},      // 박스 종류별 개수
-            bagTotal: 0     // 비닐 봉지 합계
+            boxesOut: {},   // 출고(납품) 박스 종류별 개수 — 포장비 집계의 기준
+            boxesIn: {},    // 입고(생산) 박스 종류별 개수
+            bagOut: 0, bagIn: 0
         };
         (filteredTransactions || []).forEach(t => {
             const qty = parseFloat(t.quantity) || 0;
@@ -396,12 +397,17 @@ const InventoryInOut = () => {
             else if (t.transaction_type === 'OUT') { s.outQty += qty; s.outAmount += amt; }
             else if (t.transaction_type === 'ADJUST') { s.adjustQty += qty; }
             // 포장 집계 — 박스 수가 적힌 건만 (종류 미기재는 '(미지정)'으로 모아 누락을 드러낸다)
+            // 입고/출고를 섞으면 같은 박스를 두 번 세게 되므로 구분해서 쌓는다.
+            const bucket = t.transaction_type === 'OUT' ? s.boxesOut
+                : t.transaction_type === 'IN' ? s.boxesIn : null;
             const bc = parseFloat(t.box_count) || 0;
-            if (bc > 0) {
+            if (bucket && bc > 0) {
                 const key = (t.box_type || '').trim() || '(미지정)';
-                s.boxes[key] = (s.boxes[key] || 0) + bc;
+                bucket[key] = (bucket[key] || 0) + bc;
             }
-            s.bagTotal += parseFloat(t.bag_count) || 0;
+            const bgc = parseFloat(t.bag_count) || 0;
+            if (t.transaction_type === 'OUT') s.bagOut += bgc;
+            else if (t.transaction_type === 'IN') s.bagIn += bgc;
         });
         // 여러 품목이 섞이면 단위 혼재 → 단위 표기 생략
         if (itemFilter === 'all') s.unit = '';
@@ -1346,16 +1352,19 @@ const InventoryInOut = () => {
                             재고조정 <strong>{filteredSummary.adjustQty > 0 ? '+' : ''}{filteredSummary.adjustQty.toLocaleString()}{filteredSummary.unit ? ' ' + filteredSummary.unit : ''}</strong>
                         </span>
                     )}
-                    {Object.keys(filteredSummary.boxes).length > 0 && (
-                        <span style={{ color: '#7c3aed' }}>
-                            박스{' '}
-                            {Object.entries(filteredSummary.boxes)
+                    {[
+                        { label: '출고 박스', boxes: filteredSummary.boxesOut, bag: filteredSummary.bagOut, color: '#7c3aed' },
+                        { label: '입고 박스', boxes: filteredSummary.boxesIn, bag: filteredSummary.bagIn, color: '#9f7aea' }
+                    ].filter(g => Object.keys(g.boxes).length > 0).map(g => (
+                        <span key={g.label} style={{ color: g.color }}>
+                            {g.label}{' '}
+                            {Object.entries(g.boxes)
                                 .sort((a, b) => b[1] - a[1])
                                 .map(([k, v]) => `${k}${FREE_BOX_TYPES.includes(k) ? '(무상)' : ''} ${v.toLocaleString()}개`)
                                 .join(' · ')}
-                            {filteredSummary.bagTotal > 0 && <> / 비닐 <strong>{filteredSummary.bagTotal.toLocaleString()}봉</strong></>}
+                            {g.bag > 0 && <> / 비닐 <strong>{g.bag.toLocaleString()}봉</strong></>}
                         </span>
-                    )}
+                    ))}
                 </div>
             )}
 

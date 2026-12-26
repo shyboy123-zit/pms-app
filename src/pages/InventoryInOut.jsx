@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BOX_TYPES } from '../lib/packaging';
+import { BOX_TYPES, FREE_BOX_TYPES } from '../lib/packaging';
 import Table from '../components/Table';
 import Modal from '../components/Modal';
 import DateRangePicker from '../components/DateRangePicker';
@@ -61,18 +61,80 @@ const InventoryInOut = () => {
     }, [packagingStandards]);
 
     // 출하수량 → 봉지 수 / 박스 수 (올림: 남는 수량도 한 봉지·한 박스를 쓴다)
+    // 박스 종류를 지정했는데 그 박스의 표준이 없으면(= findPackaging 이 rows[0]으로 폴백한 경우)
+    // '박스당 수량'을 믿을 수 없으므로 박스 수는 계산하지 않고 비운다. 틀린 수를 넣는 것보다 낫다.
+    // 비닐 봉지는 (1 ÷ 포장수량)이라 박스 종류와 무관하므로 그대로 계산한다.
     const calcPacking = React.useCallback((productId, quantity, boxType) => {
         const pkg = findPackaging(productId, boxType);
         const qty = parseFloat(quantity) || 0;
-        if (!pkg || qty <= 0) return { bagCount: null, boxCount: null, pkg: null };
+        if (!pkg || qty <= 0) return { bagCount: null, boxCount: null, pkg: null, boxMatched: true };
+        const want = (boxType || '').trim();
+        const boxMatched = !want || (pkg.box_spec || '').trim() === want;
         const per = parseFloat(pkg.packing_quantity) || 0;
         const perBox = parseFloat(pkg.box_quantity) || 0;
         return {
             bagCount: per > 0 ? Math.ceil(qty / per) : null,
-            boxCount: perBox > 0 ? Math.ceil(qty / perBox) : null,
-            pkg
+            boxCount: (boxMatched && perBox > 0) ? Math.ceil(qty / perBox) : null,
+            pkg,
+            boxMatched
         };
     }, [findPackaging]);
+
+    // 제품의 포장표준에 등록된 박스 종류들 (행별 드롭다운 후보)
+    const boxOptionsFor = React.useCallback((productId) => {
+        if (!productId) return [];
+        return [...new Set((packagingStandards || [])
+            .filter(p => p.product_id === productId)
+            .map(p => (p.box_spec || '').trim())
+            .filter(Boolean))];
+    }, [packagingStandards]);
+
+    // 행 기본 박스 종류: 포장표준에 박스가 한 종류뿐이면 자동 지정, 여러 종류면 사용자가 고르게 비워둔다
+    const defaultBoxTypeFor = React.useCallback((productId) => {
+        const opts = boxOptionsFor(productId);
+        return opts.length === 1 ? opts[0] : '';
+    }, [boxOptionsFor]);
+
+    // ── 박스 종류 검증 ──
+    // findPackaging()은 박스 종류가 안 맞으면 조용히 rows[0]으로 폴백한다. 그래서 박스를 안 고르면
+    // 엉뚱한 포장표준의 '박스당 수량'으로 박스 수가 계산되고 포장비 집계가 틀어진다.
+    // 포장표준에 박스가 등록된 제품은 박스 종류를 반드시 고르게 막는다.
+    // entries: [{ productId, itemName, boxType }] / hard=false 면 차단 대신 확인만 (수정 모드)
+    const validateBoxTypes = React.useCallback((entries, { hard = true } = {}) => {
+        const missing = [];
+        const unknown = [];
+        entries.forEach(({ productId, itemName, boxType }) => {
+            const opts = boxOptionsFor(productId);
+            if (!opts.length) return;                       // 포장표준 없음 → 대조할 기준이 없다
+            const box = (boxType || '').trim();
+            if (!box) missing.push({ itemName, opts });
+            else if (!opts.includes(box)) unknown.push({ itemName, box, opts });
+        });
+        if (missing.length > 0) {
+            const detail = missing.map(m => `  • ${m.itemName} → ${m.opts.join(' / ')} 중 선택`).join('\n');
+            if (hard) {
+                alert(
+                    `박스 종류를 지정하지 않은 품목이 ${missing.length}건 있습니다.\n${detail}\n\n` +
+                    `박스 종류가 비어 있으면 박스 수가 엉뚱한 포장표준으로 계산되고 포장비 집계가 틀어집니다.\n` +
+                    `각 행에서 박스를 고른 뒤 다시 등록해주세요.`
+                );
+                return false;
+            }
+            if (!window.confirm(
+                `박스 종류가 비어 있는 품목이 ${missing.length}건 있습니다.\n${detail}\n\n` +
+                `이대로 저장하면 이 거래는 박스 사용량 집계에서 빠집니다.\n계속할까요?`
+            )) return false;
+        }
+        if (unknown.length > 0) {
+            if (!window.confirm(
+                `포장표준에 없는 박스를 고른 품목이 ${unknown.length}건 있습니다.\n` +
+                unknown.map(u => `  • ${u.itemName}: ${u.box} (표준: ${u.opts.join(' / ')})`).join('\n') +
+                `\n\n이 박스의 포장표준(박스당 수량)이 없어 박스 수는 비워둔 채로 저장됩니다.\n` +
+                `박스 수가 필요하면 포장표준관리에 이 박스를 먼저 등록하세요.\n\n그대로 등록할까요?`
+            )) return false;
+        }
+        return true;
+    }, [boxOptionsFor]);
 
     // 납품서 LOT ≠ 시스템 LOT 인 출고 (항상 상단에 경고로 띄운다)
     const lotMismatches = React.useMemo(
@@ -122,7 +184,7 @@ const InventoryInOut = () => {
         notes: '',
         boxType: ''
     });
-    const emptyBatchItem = { productId: '', itemName: '', itemCode: '', quantity: 0, unit: 'EA', unitPrice: 0, lotNo: '', deliveryLotNo: '' };
+    const emptyBatchItem = { productId: '', itemName: '', itemCode: '', quantity: 0, unit: 'EA', unitPrice: 0, lotNo: '', deliveryLotNo: '', boxType: '' };
     const [batchItems, setBatchItems] = useState([{ ...emptyBatchItem }]);
     const [activeBatchDropdown, setActiveBatchDropdown] = useState(-1);
 
@@ -168,6 +230,19 @@ const InventoryInOut = () => {
     const [adjustReason, setAdjustReason] = useState('PHYSICAL_COUNT');
     const [isSaving, setIsSaving] = useState(false); // 등록/수정 중복 제출(더블클릭) 방지
 
+    // 행에 실제로 적용될 박스 종류 — 행에서 고른 값이 우선, 비어 있으면 상단 공통값
+    const rowBoxType = React.useCallback(
+        (item) => ((item && item.boxType) || '').trim() || (batchCommon.boxType || '').trim(),
+        [batchCommon.boxType]
+    );
+
+    // 포장표준에 박스가 등록된 제품인데 박스를 고르지 않은 행 = 등록이 막히는 행
+    const missingBoxRows = React.useMemo(() => (
+        batchCommon.transactionType === 'ADJUST' ? [] : batchItems
+            .map((it, idx) => ({ idx, itemName: it.itemName, productId: it.productId, qty: parseFloat(it.quantity) || 0, box: rowBoxType(it) }))
+            .filter(r => r.productId && r.qty > 0 && !r.box && boxOptionsFor(r.productId).length > 0)
+    ), [batchItems, batchCommon.transactionType, rowBoxType, boxOptionsFor]);
+
     const addBatchItemRow = () => setBatchItems(prev => [...prev, { ...emptyBatchItem }]);
     const removeBatchItemRow = (idx) => { if (batchItems.length > 1) setBatchItems(prev => prev.filter((_, i) => i !== idx)); };
     const updateBatchItem = (idx, field, value) => setBatchItems(prev => prev.map((item, i) => i === idx ? { ...item, [field]: value } : item));
@@ -186,7 +261,8 @@ const InventoryInOut = () => {
             unitPrice: product.unit_price || 0,
             unit: product.unit || 'EA',
             lotNo: defaultLot,
-            deliveryLotNo: ''
+            deliveryLotNo: '',
+            boxType: item.boxType || defaultBoxTypeFor(product.id)
         } : item));
         setActiveBatchDropdown(-1);
     };
@@ -308,7 +384,9 @@ const InventoryInOut = () => {
             inQty: 0, inAmount: 0,
             outQty: 0, outAmount: 0,
             adjustQty: 0,
-            unit: ''
+            unit: '',
+            boxes: {},      // 박스 종류별 개수
+            bagTotal: 0     // 비닐 봉지 합계
         };
         (filteredTransactions || []).forEach(t => {
             const qty = parseFloat(t.quantity) || 0;
@@ -317,6 +395,13 @@ const InventoryInOut = () => {
             if (t.transaction_type === 'IN') { s.inQty += qty; s.inAmount += amt; }
             else if (t.transaction_type === 'OUT') { s.outQty += qty; s.outAmount += amt; }
             else if (t.transaction_type === 'ADJUST') { s.adjustQty += qty; }
+            // 포장 집계 — 박스 수가 적힌 건만 (종류 미기재는 '(미지정)'으로 모아 누락을 드러낸다)
+            const bc = parseFloat(t.box_count) || 0;
+            if (bc > 0) {
+                const key = (t.box_type || '').trim() || '(미지정)';
+                s.boxes[key] = (s.boxes[key] || 0) + bc;
+            }
+            s.bagTotal += parseFloat(t.bag_count) || 0;
         });
         // 여러 품목이 섞이면 단위 혼재 → 단위 표기 생략
         if (itemFilter === 'all') s.unit = '';
@@ -453,6 +538,28 @@ const InventoryInOut = () => {
             )
         },
         { header: '거래처', accessor: 'client', render: (row) => row.client || '-' },
+        {
+            // 박스/봉지는 지금까지 저장만 되고 어디에도 안 보였다 → 등록 결과를 바로 확인할 수 있게 노출
+            header: '포장',
+            accessor: 'box_type',
+            render: (row) => {
+                const bt = (row.box_type || '').trim();
+                const bc = (row.box_count == null || row.box_count === '') ? null : parseFloat(row.box_count);
+                const bg = (row.bag_count == null || row.bag_count === '') ? null : parseFloat(row.bag_count);
+                if (!bt && bc == null && bg == null) return <span style={{ color: '#cbd5e1' }}>-</span>;
+                return (
+                    <span style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
+                        {bt
+                            ? <strong style={{ color: FREE_BOX_TYPES.includes(bt) ? '#64748b' : '#0f172a' }}>
+                                {bt}{FREE_BOX_TYPES.includes(bt) ? '(무상)' : ''}
+                              </strong>
+                            : <span style={{ color: '#b45309' }}>박스 미기재</span>}
+                        {bc != null ? ` ${bc.toLocaleString()}박스` : ''}
+                        {bg != null ? ` · ${bg.toLocaleString()}봉` : ''}
+                    </span>
+                );
+            }
+        },
     ];
 
     // 중복 매출전표 방지: 같은 (일자/품목/수량/거래처) 매출 전표가 이미 있으면 true
@@ -566,6 +673,11 @@ const InventoryInOut = () => {
                 if (newItem.transactionType === 'IN' && !newItem.lotNo?.trim()) {
                     if (!window.confirm('LOT 번호가 비어 있습니다.\nLOT 없이 입고하면 이 재고는 \'(미지정)\'으로 묶여 납품 LOT 대조가 안 됩니다.\n계속하시겠습니까?')) return;
                 }
+                // 박스 종류 — 과거 거래 수정까지 막으면 다른 항목을 못 고치므로 확인만 받는다
+                if (!validateBoxTypes(
+                    [{ productId: newItem.productId, itemName: newItem.itemName, boxType: newItem.boxType }],
+                    { hard: false }
+                )) return;
 
                 const original = inventoryTransactions.find(t => t.id === editingId);
                 await updateInventoryTransaction(editingId, {
@@ -688,6 +800,11 @@ const InventoryInOut = () => {
         const validItems = batchItems.filter(item => item.productId && item.itemName && item.quantity > 0);
         if (validItems.length === 0) return alert('최소 1개 이상의 품목을 입력해주세요.');
 
+        // ── 박스 종류 검증 (포장표준에 박스가 있는 제품은 필수) ──
+        if (!validateBoxTypes(validItems.map(it => ({
+            productId: it.productId, itemName: it.itemName, boxType: rowBoxType(it)
+        })))) return;
+
         // 출고 시 음수 재고 사전 시뮬레이션 (같은 품목 누적 출고도 함께 체크)
         if (batchCommon.transactionType === 'OUT') {
             const cumulativeOut = {};
@@ -773,9 +890,9 @@ const InventoryInOut = () => {
                 delivery_lot_no: batchCommon.transactionType === 'OUT'
                     ? (toStoredLot(item.deliveryLotNo))
                     : null,
-                box_type: batchCommon.boxType?.trim() || null,
-                bag_count: calcPacking(item.productId, item.quantity, batchCommon.boxType).bagCount,
-                box_count: calcPacking(item.productId, item.quantity, batchCommon.boxType).boxCount
+                box_type: rowBoxType(item) || null,
+                bag_count: calcPacking(item.productId, item.quantity, rowBoxType(item)).bagCount,
+                box_count: calcPacking(item.productId, item.quantity, rowBoxType(item)).boxCount
             }, { context: `inventory:batch_${batchCommon.transactionType.toLowerCase()}` });
             const newTxId = txData && txData[0] ? txData[0].id : null;
 
@@ -1043,6 +1160,9 @@ const InventoryInOut = () => {
                             { key: 'unit_price', label: '단가', format: (v) => parseFloat(v || 0) },
                             { key: 'total_amount', label: '금액', format: (v) => parseFloat(v || 0) },
                             { key: 'client', label: '거래처' },
+                            { key: 'box_type', label: '박스종류' },
+                            { key: 'box_count', label: '박스수', format: (v) => (v == null || v === '') ? '' : parseFloat(v) },
+                            { key: 'bag_count', label: '봉지수', format: (v) => (v == null || v === '') ? '' : parseFloat(v) },
                             { key: 'notes', label: '비고' }
                         ]}
                         fileName="입출고내역"
@@ -1224,6 +1344,16 @@ const InventoryInOut = () => {
                     {(activeTab === 'all' || activeTab === 'adjust') && filteredSummary.adjustQty !== 0 && (
                         <span style={{ color: '#d97706' }}>
                             재고조정 <strong>{filteredSummary.adjustQty > 0 ? '+' : ''}{filteredSummary.adjustQty.toLocaleString()}{filteredSummary.unit ? ' ' + filteredSummary.unit : ''}</strong>
+                        </span>
+                    )}
+                    {Object.keys(filteredSummary.boxes).length > 0 && (
+                        <span style={{ color: '#7c3aed' }}>
+                            박스{' '}
+                            {Object.entries(filteredSummary.boxes)
+                                .sort((a, b) => b[1] - a[1])
+                                .map(([k, v]) => `${k}${FREE_BOX_TYPES.includes(k) ? '(무상)' : ''} ${v.toLocaleString()}개`)
+                                .join(' · ')}
+                            {filteredSummary.bagTotal > 0 && <> / 비닐 <strong>{filteredSummary.bagTotal.toLocaleString()}봉</strong></>}
                         </span>
                     )}
                 </div>
@@ -1736,7 +1866,11 @@ const InventoryInOut = () => {
                                             });
                                         }}>
                                         <option value="">박스 종류</option>
-                                        {BOX_TYPES.map(bt => <option key={bt} value={bt}>{bt}</option>)}
+                                        {[...new Set([...boxOptionsFor(newItem.productId), ...BOX_TYPES])].map(bt => (
+                                            <option key={bt} value={bt}>
+                                                {bt}{boxOptionsFor(newItem.productId).includes(bt) ? ' ✔ 포장표준' : ''}
+                                            </option>
+                                        ))}
                                     </select>
                                     <input type="number" min="0" className="form-input" style={{ flex: '1 1 100px' }}
                                         value={newItem.boxCount} placeholder="박스 수"
@@ -1748,7 +1882,12 @@ const InventoryInOut = () => {
                                         onClick={() => {
                                             const c = calcPacking(newItem.productId, newItem.quantity, newItem.boxType);
                                             if (!c.pkg) return alert('이 품목의 포장표준이 없습니다. 포장표준관리에서 먼저 등록해주세요.');
+                                            // 계산 가능한 값은 채우고, 박스 수를 못 구했으면 그 이유를 알린다
                                             setNewItem({ ...newItem, boxCount: c.boxCount ?? '', bagCount: c.bagCount ?? '' });
+                                            if (!c.boxMatched) {
+                                                alert(`'${newItem.boxType}'의 포장표준(박스당 수량)이 없어 박스 수는 계산하지 못했습니다.\n` +
+                                                      `비닐 봉지 수만 채웠습니다. 박스 수는 직접 입력하거나, 포장표준관리에 이 박스를 등록해주세요.`);
+                                            }
                                         }}>
                                         수량으로 자동계산
                                     </button>
@@ -1841,14 +1980,26 @@ const InventoryInOut = () => {
 
                         {batchCommon.transactionType !== 'ADJUST' && (
                             <div className="form-group">
-                                <label className="form-label">박스 종류</label>
-                                <select className="form-input" value={batchCommon.boxType}
-                                    onChange={(e) => setBatchCommon({ ...batchCommon, boxType: e.target.value })}>
-                                    <option value="">선택 안 함</option>
-                                    {BOX_TYPES.map(b => <option key={b} value={b}>{b}</option>)}
-                                </select>
+                                <label className="form-label">박스 종류 (기본값)</label>
+                                <div style={{ display: 'flex', gap: '4px' }}>
+                                    <select className="form-input" value={batchCommon.boxType} style={{ flex: 1 }}
+                                        onChange={(e) => setBatchCommon({ ...batchCommon, boxType: e.target.value })}>
+                                        <option value="">선택 안 함</option>
+                                        {BOX_TYPES.map(b => <option key={b} value={b}>{b}</option>)}
+                                    </select>
+                                    <button type="button"
+                                        onClick={() => {
+                                            if (!batchCommon.boxType) return alert('먼저 기본 박스 종류를 선택하세요.');
+                                            setBatchItems(prev => prev.map(it => ({ ...it, boxType: batchCommon.boxType })));
+                                        }}
+                                        style={{ background: '#f1f5f9', color: '#475569', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0 0.7rem', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}
+                                        title="아래 모든 품목의 박스 종류를 이 값으로 덮어씁니다">
+                                        전체 적용
+                                    </button>
+                                </div>
                                 <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.35rem' }}>
-                                    귤박스는 무상입니다. 박스·봉지 수는 포장표준에서 수량에 맞춰 자동 계산됩니다.
+                                    품목마다 박스가 다르면 아래 각 행에서 따로 고르세요. 행에서 고른 값이 우선이고, 비워둔 행에만 이 기본값이 적용됩니다.
+                                    귤박스는 무상이며, 박스·봉지 수는 포장표준에서 수량에 맞춰 자동 계산됩니다.
                                 </div>
                             </div>
                         )}
@@ -1856,7 +2007,7 @@ const InventoryInOut = () => {
                         {batchCommon.transactionType !== 'ADJUST' && (() => {
                             const rowsWithPkg = batchItems
                                 .filter(it => it.productId && parseFloat(it.quantity) > 0)
-                                .map(it => ({ it, ...calcPacking(it.productId, it.quantity, batchCommon.boxType) }))
+                                .map(it => ({ it, box: rowBoxType(it), ...calcPacking(it.productId, it.quantity, rowBoxType(it)) }))
                                 .filter(x => x.pkg);
                             if (!rowsWithPkg.length) return null;
                             const totalBags = rowsWithPkg.reduce((a, x) => a + (x.bagCount || 0), 0);
@@ -1869,17 +2020,36 @@ const InventoryInOut = () => {
                                             <span key={i} style={{ color: '#475569' }}>
                                                 {x.it.itemName}: {x.pkg.vinyl_spec ? `${x.pkg.vinyl_spec} ` : ''}
                                                 {x.bagCount != null ? `${x.bagCount.toLocaleString()}봉` : '봉지?'}
-                                                {x.boxCount != null ? ` / ${x.boxCount.toLocaleString()}박스` : ''}
+                                                {x.boxCount != null ? ` / ${x.boxCount.toLocaleString()}박스${x.box ? `(${x.box})` : ''}` : ''}
                                             </span>
                                         ))}
                                     </div>
                                     <div style={{ marginTop: '0.35rem', color: '#0f172a' }}>
                                         합계 : 비닐 {totalBags.toLocaleString()}봉 · 박스 {totalBoxes.toLocaleString()}개
-                                        {batchCommon.boxType ? ` (${batchCommon.boxType})` : ''}
                                     </div>
-                                    {batchItems.some(it => it.productId && parseFloat(it.quantity) > 0 && !findPackaging(it.productId, batchCommon.boxType)) && (
+                                    {(() => {
+                                        const byBox = {};
+                                        rowsWithPkg.forEach(x => {
+                                            if (!x.boxCount) return;
+                                            const k = x.box || '(박스 미지정)';
+                                            byBox[k] = (byBox[k] || 0) + x.boxCount;
+                                        });
+                                        const keys = Object.keys(byBox);
+                                        if (keys.length === 0) return null;
+                                        return (
+                                            <div style={{ marginTop: '0.25rem', color: '#475569' }}>
+                                                박스 종류별 : {keys.map(k => `${k} ${byBox[k].toLocaleString()}개`).join(' · ')}
+                                            </div>
+                                        );
+                                    })()}
+                                    {batchItems.some(it => it.productId && parseFloat(it.quantity) > 0 && !findPackaging(it.productId, rowBoxType(it))) && (
                                         <div style={{ marginTop: '0.35rem', color: '#b45309' }}>
                                             ⚠ 포장표준이 없는 품목이 있어 일부는 계산되지 않았습니다. (포장표준관리에서 등록)
+                                        </div>
+                                    )}
+                                    {rowsWithPkg.some(x => !x.boxMatched) && (
+                                        <div style={{ marginTop: '0.35rem', color: '#b45309' }}>
+                                            ⚠ 고른 박스의 포장표준이 없는 품목({rowsWithPkg.filter(x => !x.boxMatched).map(x => x.it.itemName).join(', ')})은 박스 수가 비어 있습니다.
                                         </div>
                                     )}
                                 </div>
@@ -1964,7 +2134,15 @@ const InventoryInOut = () => {
                             /* 입고/출고: 다건 품목 */
                             <>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0.75rem 0 0.5rem' }}>
-                                    <label className="form-label" style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem' }}>📦 제품 목록 ({batchItems.filter(i => i.itemName).length}건)</label>
+                                    <label className="form-label" style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                                        📦 제품 목록 ({batchItems.filter(i => i.itemName).length}건)
+                                        {missingBoxRows.length > 0 && (
+                                            <span style={{ background: '#fef3c7', color: '#b45309', borderRadius: '999px', padding: '0.1rem 0.5rem', fontSize: '0.72rem', fontWeight: 700 }}
+                                                title={`박스 종류를 골라야 등록됩니다: ${missingBoxRows.map(m => m.itemName).join(', ')}`}>
+                                                박스 미지정 {missingBoxRows.length}건 — 등록 불가
+                                            </span>
+                                        )}
+                                    </label>
                                     <button type="button" onClick={addBatchItemRow}
                                         style={{ background: '#4f46e5', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                         <Plus size={14} /> 제품 추가
@@ -1984,8 +2162,11 @@ const InventoryInOut = () => {
                                         const dlvTrim = (item.deliveryLotNo || '').trim();
                                         const dlvMatch = dlvTrim ? isSameLot(dlvTrim, item.lotNo) : null;
                                         const overDraw = isOutRow && lotRemain != null && (parseFloat(item.quantity) || 0) > lotRemain;
+                                        // 포장표준에 박스가 있는데 행에도 공통값에도 박스가 없으면 등록이 막힌다 → 테두리로 미리 표시
+                                        const boxMissing = missingBoxRows.some(m => m.idx === idx);
+                                        const rowBorder = !item.itemName ? '#fca5a5' : (boxMissing ? '#fcd34d' : '#e2e8f0');
                                         return (
-                                        <div key={idx} style={{ background: item.itemName ? '#f8fafc' : '#fff', border: `1px solid ${item.itemName ? '#e2e8f0' : '#fca5a5'}`, borderRadius: '10px', padding: '0.6rem 0.75rem', position: 'relative' }}>
+                                        <div key={idx} style={{ background: item.itemName ? '#f8fafc' : '#fff', border: `1px solid ${rowBorder}`, borderRadius: '10px', padding: '0.6rem 0.75rem', position: 'relative' }}>
                                             {batchItems.length > 1 && (
                                                 <button type="button" onClick={() => removeBatchItemRow(idx)}
                                                     style={{ position: 'absolute', top: '4px', right: '4px', background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', padding: '2px' }} title="삭제">
@@ -2126,6 +2307,51 @@ const InventoryInOut = () => {
                                                     )}
                                                 </div>
                                             )}
+
+                                            {/* 박스 종류 — 품목마다 다르므로 행별로 지정 (비우면 상단 기본값) */}
+                                            {(() => {
+                                                const opts = boxOptionsFor(item.productId);
+                                                const effective = rowBoxType(item);
+                                                const pk = calcPacking(item.productId, item.quantity, effective);
+                                                const merged = [...new Set([...opts, ...BOX_TYPES])];
+                                                return (
+                                                    <div>
+                                                        <div style={{ fontSize: '0.68rem', color: boxMissing ? '#b45309' : '#94a3b8', marginBottom: '2px', fontWeight: boxMissing ? 700 : 400 }}>
+                                                            박스 종류{boxMissing ? ' * (필수)' : ''}
+                                                        </div>
+                                                        <select className="form-input" value={item.boxType}
+                                                            style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem', width: '100%', borderColor: boxMissing ? '#fcd34d' : '#e2e8f0' }}
+                                                            onChange={(e) => updateBatchItem(idx, 'boxType', e.target.value)}>
+                                                            <option value="">
+                                                                {batchCommon.boxType ? `기본값 사용 (${batchCommon.boxType})` : '선택 안 함'}
+                                                            </option>
+                                                            {merged.map(b => (
+                                                                <option key={b} value={b}>
+                                                                    {b}{opts.includes(b) ? ' ✔ 포장표준' : ''}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                        {boxMissing && (
+                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#b45309' }}>
+                                                                {opts.length > 1
+                                                                    ? `포장표준에 박스가 ${opts.length}종(${opts.join(', ')}) 등록돼 있습니다 — 어느 박스인지 골라주세요.`
+                                                                    : `포장표준 박스: ${opts.join(', ')} — 골라야 등록됩니다.`}
+                                                            </div>
+                                                        )}
+                                                        {item.productId && effective && !pk.boxMatched && pk.pkg && (
+                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#b45309' }}>
+                                                                '{effective}'의 포장표준이 없어 박스 수는 계산되지 않습니다 (비닐만 계산).
+                                                            </div>
+                                                        )}
+                                                        {item.productId && pk.boxCount != null && (
+                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#64748b' }}>
+                                                                {effective || '박스 미지정'} {pk.boxCount.toLocaleString()}박스
+                                                                {pk.bagCount != null ? ` · 비닐 ${pk.bagCount.toLocaleString()}봉` : ''}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })()}
 
                                         </div>
                                         );

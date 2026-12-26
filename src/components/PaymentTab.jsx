@@ -26,9 +26,28 @@ const PaymentTab = () => {
         payment_notes: ''
     });
 
+    const [monthFilter, setMonthFilter] = useState('all');  // 'all' | 'YYYY-MM' (전표 발행월)
+
     // 일괄 결제용 — 선택된 전표 id 집합 + 결제일
     const [selectedIds, setSelectedIds] = useState(new Set());
     const [bulkDate, setBulkDate] = useState(new Date().toISOString().split('T')[0]);
+
+    // 세금계산서 금액 — 월 마감 때 우리 매출과 맞는지 대조하는 용도.
+    // DB 컬럼이 아니라 이 PC에만 저장한다(localStorage). 대조는 매달 눈으로 확인하는 작업이라
+    // 기록을 남기되, 전표 데이터를 건드리지 않기 위해 이렇게 분리했다.
+    const TAX_STORE_KEY = 'pms_tax_invoice_amounts';
+    const [taxAmounts, setTaxAmounts] = useState(() => {
+        try { return JSON.parse(localStorage.getItem(TAX_STORE_KEY) || '{}'); } catch { return {}; }
+    });
+    const taxKey = (month) => `${filter}|${clientFilter}|${month}`;
+    const setTaxAmount = (month, value) => {
+        setTaxAmounts(prev => {
+            const next = { ...prev, [taxKey(month)]: value };
+            if (value === '') delete next[taxKey(month)];
+            try { localStorage.setItem(TAX_STORE_KEY, JSON.stringify(next)); } catch { /* 저장 실패는 무시 */ }
+            return next;
+        });
+    };
 
     // payment_status가 없는 옛 데이터(컬럼 추가 전)는 paid_amount/total_amount로 계산
     const getPaymentStatus = (v) => {
@@ -55,6 +74,7 @@ const PaymentTab = () => {
             if (filter === 'receivable' && v.voucher_type !== '매출') return false;
             if (filter === 'payable' && v.voucher_type !== '매입') return false;
             if (clientFilter !== 'all' && (v.client || '미지정') !== clientFilter) return false;
+            if (monthFilter !== 'all' && (v.voucher_date || '').slice(0, 7) !== monthFilter) return false;
             return true;
         }).sort((a, b) => {
             // 결제완료 보기에선 결제일 내림차순, 미결제 보기에선 발행일 내림차순
@@ -65,7 +85,7 @@ const PaymentTab = () => {
             }
             return a.voucher_date < b.voucher_date ? 1 : -1;
         });
-    }, [vouchers, filter, clientFilter, view]);
+    }, [vouchers, filter, clientFilter, view, monthFilter]);
 
     // 결제완료 합계 (보기 모드에 따라 노출)
     const paidTotals = useMemo(() => {
@@ -109,6 +129,38 @@ const PaymentTab = () => {
             payable: acc.payable + b.payable
         }), { receivable: 0, payable: 0 });
     }, [clientBalances]);
+
+    // ── 월별 마감 집계 ──────────────────────────────────────────
+    // 세금계산서는 '그 달에 발행한 전표 전체' 기준이므로 미결제/결제완료를 가리지 않는다.
+    // (목록 쪽 filteredVouchers 는 view 로 걸러지므로 집계에 쓰면 안 된다)
+    const monthlyRows = useMemo(() => {
+        const type = filter === 'payable' ? '매입' : '매출';
+        const map = {};
+        (vouchers || []).forEach(v => {
+            if (v.voucher_type !== type) return;
+            if (clientFilter !== 'all' && (v.client || '미지정') !== clientFilter) return;
+            const m = (v.voucher_date || '').slice(0, 7);
+            if (!m) return;
+            if (!map[m]) map[m] = { month: m, count: 0, total: 0, paid: 0, outstanding: 0, unpaidCount: 0, unpaidIds: [] };
+            const total = parseFloat(v.total_amount || v.quantity * v.unit_price || 0);
+            const out = getOutstanding(v);
+            map[m].count += 1;
+            map[m].total += total;
+            map[m].paid += parseFloat(v.paid_amount || 0);
+            map[m].outstanding += out;
+            if (out > 0) { map[m].unpaidCount += 1; map[m].unpaidIds.push(v.id); }
+        });
+        return Object.values(map).sort((a, b) => b.month.localeCompare(a.month));
+    }, [vouchers, filter, clientFilter]);
+
+    const monthOptions = useMemo(() => monthlyRows.map(r => r.month), [monthlyRows]);
+
+    // 그 달 미결제 전표를 한 번에 선택 (목록도 그 달로 맞춘다)
+    const selectMonthUnpaid = (row) => {
+        setView('outstanding');
+        setMonthFilter(row.month);
+        setSelectedIds(new Set(row.unpaidIds));
+    };
 
     // 거래처 목록 (필터 드롭다운용)
     const allClients = useMemo(() => {
@@ -186,8 +238,10 @@ const PaymentTab = () => {
     };
 
     // ===== 일괄 결제 =====
-    // 필터/보기 변경 시 선택 초기화 (다른 목록의 선택이 남지 않도록)
-    useEffect(() => { setSelectedIds(new Set()); }, [filter, view, clientFilter]);
+    // 구분/거래처가 바뀌면 선택 초기화 (다른 목록의 선택이 남지 않도록).
+    // view·monthFilter 는 '월 전체 선택'이 같은 렌더에서 함께 바꾸므로 여기에 넣지 않는다.
+    // (선택 id가 현재 목록에 없으면 selectedVouchers 에서 자동으로 빠진다)
+    useEffect(() => { setSelectedIds(new Set()); }, [filter, clientFilter]);
 
     const selectedVouchers = useMemo(
         () => filteredVouchers.filter(v => selectedIds.has(v.id)),
@@ -220,9 +274,14 @@ const PaymentTab = () => {
 
     const handleBulkPay = async () => {
         if (selectedVouchers.length === 0) return;
+        const dates = selectedVouchers.map(v => v.voucher_date).filter(Boolean).sort();
+        const span = dates.length ? `${dates[0]} ~ ${dates[dates.length - 1]}` : '-';
+        const clients = Array.from(new Set(selectedVouchers.map(v => v.client || '(미지정)')));
         if (!window.confirm(
-            `선택한 ${selectedVouchers.length}건을 ${bulkDate} 자로 일괄 결제 처리합니다.\n` +
-            `합계 ₩${selectedTotal.toLocaleString()}\n\n진행하시겠습니까?`
+            `선택한 ${selectedVouchers.length}건을 ${bulkDate} 자로 일괄 결제 처리합니다.\n\n` +
+            `전표 기간 : ${span}\n` +
+            `거래처    : ${clients.join(', ')}\n` +
+            `합계      : ₩${selectedTotal.toLocaleString()}\n\n진행하시겠습니까?`
         )) return;
 
         await Promise.all(selectedVouchers.map(v => {
@@ -336,6 +395,83 @@ const PaymentTab = () => {
                 )}
             </div>
 
+            {/* 월별 마감 집계 — 세금계산서 대조 + 월 단위 일괄 결제 */}
+            <div className="section-card">
+                <div className="section-header">
+                    <h3 className="section-title" style={{ margin: 0 }}>
+                        <Calendar size={16} style={{ verticalAlign: '-2px', marginRight: '6px' }} />
+                        월별 마감 집계 ({filter === 'payable' ? '매입' : '매출'}
+                        {clientFilter !== 'all' ? ` · ${clientFilter}` : ' · 전체 거래처'})
+                    </h3>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                        세금계산서 금액을 넣으면 차액을 바로 보여줍니다. 거래처를 고르면 그 거래처 기준으로 바뀝니다.
+                    </div>
+                </div>
+                {monthlyRows.length === 0 ? (
+                    <div className="empty-msg">집계할 전표가 없습니다.</div>
+                ) : (
+                    <div style={{ overflowX: 'auto' }}>
+                        <table className="voucher-table">
+                            <thead>
+                                <tr>
+                                    <th>월</th>
+                                    <th style={{ textAlign: 'right' }}>건수</th>
+                                    <th style={{ textAlign: 'right' }}>청구 합계</th>
+                                    <th style={{ textAlign: 'right' }}>결제완료</th>
+                                    <th style={{ textAlign: 'right' }}>미수 잔액</th>
+                                    <th style={{ textAlign: 'right' }}>세금계산서 금액</th>
+                                    <th style={{ textAlign: 'right' }}>차액</th>
+                                    <th style={{ textAlign: 'center' }}>월 단위 처리</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {monthlyRows.slice(0, 18).map(r => {
+                                    const raw = taxAmounts[taxKey(r.month)] ?? '';
+                                    const taxNum = raw === '' ? null : parseFloat(String(raw).replace(/,/g, ''));
+                                    const gap = (taxNum == null || !Number.isFinite(taxNum)) ? null : taxNum - r.total;
+                                    return (
+                                        <tr key={r.month} style={{ background: monthFilter === r.month ? '#eff6ff' : undefined }}>
+                                            <td style={{ fontWeight: 700, cursor: 'pointer' }}
+                                                onClick={() => { setMonthFilter(r.month); setSelectedIds(new Set()); }}
+                                                title="이 달만 목록에 보기">
+                                                {r.month}
+                                            </td>
+                                            <td style={{ textAlign: 'right', color: 'var(--text-muted)' }}>{r.count}건</td>
+                                            <td style={{ textAlign: 'right', fontWeight: 700 }}>₩{r.total.toLocaleString()}</td>
+                                            <td style={{ textAlign: 'right', color: 'var(--success)' }}>₩{r.paid.toLocaleString()}</td>
+                                            <td style={{ textAlign: 'right', color: r.outstanding > 0 ? 'var(--danger)' : 'var(--text-muted)' }}>
+                                                ₩{r.outstanding.toLocaleString()}
+                                                {r.unpaidCount > 0 && <span style={{ fontSize: '0.75rem' }}> ({r.unpaidCount}건)</span>}
+                                            </td>
+                                            <td style={{ textAlign: 'right' }}>
+                                                <input type="number" value={raw}
+                                                    onChange={(e) => setTaxAmount(r.month, e.target.value)}
+                                                    placeholder="입력"
+                                                    style={{ width: '130px', textAlign: 'right', padding: '0.3rem 0.45rem', fontSize: '0.85rem', border: '1px solid var(--border)', borderRadius: '4px' }} />
+                                            </td>
+                                            <td style={{ textAlign: 'right', fontWeight: 700, color: gap === null ? 'var(--text-muted)' : gap === 0 ? 'var(--success)' : 'var(--danger)' }}>
+                                                {gap === null ? '-' : gap === 0 ? '✅ 일치' : `${gap > 0 ? '+' : ''}₩${gap.toLocaleString()}`}
+                                            </td>
+                                            <td style={{ textAlign: 'center' }}>
+                                                {r.unpaidCount > 0 ? (
+                                                    <button className="bulk-pay-btn" style={{ padding: '0.3rem 0.6rem', fontSize: '0.78rem' }}
+                                                        onClick={() => selectMonthUnpaid(r)}
+                                                        title="이 달 미결제 전표를 모두 선택합니다 (결제일 지정 후 아래 '선택 일괄 결제')">
+                                                        미결제 {r.unpaidCount}건 선택
+                                                    </button>
+                                                ) : (
+                                                    <span style={{ fontSize: '0.8rem', color: 'var(--success)' }}>전액 결제됨</span>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+            </div>
+
             {/* 전표 리스트 (미결제 / 결제완료 보기) */}
             <div className="section-card">
                 <div className="section-header">
@@ -362,6 +498,11 @@ const PaymentTab = () => {
                         <select className="client-select" value={clientFilter} onChange={(e) => setClientFilter(e.target.value)}>
                             <option value="all">전체 거래처</option>
                             {allClients.map(c => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                        <select className="client-select" value={monthFilter}
+                            onChange={(e) => { setMonthFilter(e.target.value); setSelectedIds(new Set()); }}>
+                            <option value="all">전체 기간</option>
+                            {monthOptions.map(m => <option key={m} value={m}>{m.replace('-', '년 ')}월</option>)}
                         </select>
                     </div>
                 </div>

@@ -13,7 +13,7 @@ import MiniBar from './viz/MiniBar';
  * - 결제 입력 모달 (paid_amount, paid_date, payment_notes)
  */
 const PaymentTab = () => {
-    const { vouchers, updateVoucher } = useData();
+    const { vouchers, updateVoucher, taxInvoices, saveTaxInvoice } = useData();
 
     const [filter, setFilter] = useState('receivable'); // 'receivable'(미수금) | 'payable'(미지급)
     const [view, setView] = useState('outstanding');    // 'outstanding'(미결제) | 'paid'(결제완료)
@@ -33,20 +33,49 @@ const PaymentTab = () => {
     const [bulkDate, setBulkDate] = useState(new Date().toISOString().split('T')[0]);
 
     // 세금계산서 금액 — 월 마감 때 우리 매출과 맞는지 대조하는 용도.
-    // DB 컬럼이 아니라 이 PC에만 저장한다(localStorage). 대조는 매달 눈으로 확인하는 작업이라
-    // 기록을 남기되, 전표 데이터를 건드리지 않기 위해 이렇게 분리했다.
-    const TAX_STORE_KEY = 'pms_tax_invoice_amounts';
-    const [taxAmounts, setTaxAmounts] = useState(() => {
-        try { return JSON.parse(localStorage.getItem(TAX_STORE_KEY) || '{}'); } catch { return {}; }
-    });
-    const taxKey = (month) => `${filter}|${clientFilter}|${month}`;
-    const setTaxAmount = (month, value) => {
-        setTaxAmounts(prev => {
-            const next = { ...prev, [taxKey(month)]: value };
-            if (value === '') delete next[taxKey(month)];
-            try { localStorage.setItem(TAX_STORE_KEY, JSON.stringify(next)); } catch { /* 저장 실패는 무시 */ }
-            return next;
+    // tax_invoices 테이블에 (구분 × 거래처 × 월) 1건으로 저장한다. 전표 데이터는 건드리지 않는다.
+    // 입력 중에는 draft 에 들고 있다가 포커스를 벗어날 때(onBlur) 한 번만 저장한다.
+    const [taxDraft, setTaxDraft] = useState({});
+    const [taxSaving, setTaxSaving] = useState('');
+    const taxType = filter === 'payable' ? '매입' : '매출';
+    const taxClient = clientFilter === 'all' ? '전체' : clientFilter;
+    const draftKey = (month) => `${taxType}|${taxClient}|${month}`;
+
+    const taxStored = (month) => {
+        const row = (taxInvoices || []).find(x =>
+            x.voucher_type === taxType && (x.client || '전체') === taxClient && x.month === month);
+        return row ? String(row.amount ?? '') : '';
+    };
+    const taxValue = (month) => {
+        const k = draftKey(month);
+        return (k in taxDraft) ? taxDraft[k] : taxStored(month);
+    };
+    const onTaxChange = (month, value) =>
+        setTaxDraft(prev => ({ ...prev, [draftKey(month)]: value }));
+
+    const onTaxCommit = async (month) => {
+        const k = draftKey(month);
+        if (!(k in taxDraft)) return;                 // 손대지 않았으면 저장하지 않는다
+        const value = taxDraft[k];
+        if (String(value) === String(taxStored(month))) {
+            setTaxDraft(prev => { const n = { ...prev }; delete n[k]; return n; });
+            return;
+        }
+        setTaxSaving(month);
+        const res = await saveTaxInvoice({
+            voucher_type: taxType, client: taxClient, month,
+            amount: value === '' ? '' : value
         });
+        setTaxSaving('');
+        if (res?.error) {
+            alert(
+                `세금계산서 금액 저장 실패: ${res.error.message || res.error}\n\n` +
+                `tax_invoices 테이블이 없으면 Supabase SQL Editor에서 ` +
+                `pms-app/tax_invoices_schema.sql 을 1회 실행해야 합니다.`
+            );
+            return;                                   // draft 를 남겨 입력값이 사라지지 않게 한다
+        }
+        setTaxDraft(prev => { const n = { ...prev }; delete n[k]; return n; });
     };
 
     // payment_status가 없는 옛 데이터(컬럼 추가 전)는 paid_amount/total_amount로 계산
@@ -404,7 +433,8 @@ const PaymentTab = () => {
                         {clientFilter !== 'all' ? ` · ${clientFilter}` : ' · 전체 거래처'})
                     </h3>
                     <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                        세금계산서 금액을 넣으면 차액을 바로 보여줍니다. 거래처를 고르면 그 거래처 기준으로 바뀝니다.
+                        세금계산서 금액을 넣으면 차액을 바로 보여줍니다 (입력 후 Enter 또는 다른 곳 클릭 시 저장).
+                        거래처를 고르면 그 거래처 기준으로 바뀝니다.
                     </div>
                 </div>
                 {monthlyRows.length === 0 ? (
@@ -426,7 +456,7 @@ const PaymentTab = () => {
                             </thead>
                             <tbody>
                                 {monthlyRows.slice(0, 18).map(r => {
-                                    const raw = taxAmounts[taxKey(r.month)] ?? '';
+                                    const raw = taxValue(r.month);
                                     const taxNum = raw === '' ? null : parseFloat(String(raw).replace(/,/g, ''));
                                     const gap = (taxNum == null || !Number.isFinite(taxNum)) ? null : taxNum - r.total;
                                     return (
@@ -445,8 +475,11 @@ const PaymentTab = () => {
                                             </td>
                                             <td style={{ textAlign: 'right' }}>
                                                 <input type="number" value={raw}
-                                                    onChange={(e) => setTaxAmount(r.month, e.target.value)}
-                                                    placeholder="입력"
+                                                    onChange={(e) => onTaxChange(r.month, e.target.value)}
+                                                    onBlur={() => onTaxCommit(r.month)}
+                                                    onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+                                                    placeholder={taxSaving === r.month ? '저장 중...' : '입력'}
+                                                    disabled={taxSaving === r.month}
                                                     style={{ width: '130px', textAlign: 'right', padding: '0.3rem 0.45rem', fontSize: '0.85rem', border: '1px solid var(--border)', borderRadius: '4px' }} />
                                             </td>
                                             <td style={{ textAlign: 'right', fontWeight: 700, color: gap === null ? 'var(--text-muted)' : gap === 0 ? 'var(--success)' : 'var(--danger)' }}>

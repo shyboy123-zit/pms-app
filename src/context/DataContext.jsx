@@ -96,6 +96,7 @@ export const DataProvider = ({ children }) => {
     const [notifications, setNotifications] = useState([]);
     const [injectionConditions, setInjectionConditions] = useState([]);
     const [packagingStandards, setPackagingStandards] = useState([]);
+    const [taxInvoices, setTaxInvoices] = useState([]);   // 월별 세금계산서 금액 (마감 대조용)
     const [productionLogs, setProductionLogs] = useState([]);
     const [boardPosts, setBoardPosts] = useState([]);
     const [boardComments, setBoardComments] = useState([]);
@@ -216,6 +217,13 @@ export const DataProvider = ({ children }) => {
                 if (pkg) setPackagingStandards(pkg);
             } catch (e) {
                 console.warn('packaging_standards table not available:', e.message);
+            }
+
+            try {
+                const { data: tax } = await supabase.from('tax_invoices').select('*').order('month', { ascending: false });
+                if (tax) setTaxInvoices(tax);
+            } catch (e) {
+                console.warn('tax_invoices table not available:', e.message);
             }
 
             try {
@@ -1250,6 +1258,38 @@ export const DataProvider = ({ children }) => {
         }
     };
 
+    // --- 세금계산서 금액 (월 마감 대조) ---
+    // (voucher_type, client, month) 당 1건. 금액을 비우면 행을 지운다.
+    // client 는 '전체 거래처' 기준일 때 '전체' 로 들어간다.
+    const saveTaxInvoice = async ({ voucher_type, client, month, amount, notes = null }) => {
+        try {
+            const key = { voucher_type, client: client || '전체', month };
+            if (amount === '' || amount === null || amount === undefined) {
+                const { error } = await supabase.from('tax_invoices').delete()
+                    .eq('voucher_type', key.voucher_type).eq('client', key.client).eq('month', key.month);
+                if (error) throw error;
+                setTaxInvoices(prev => prev.filter(t =>
+                    !(t.voucher_type === key.voucher_type && t.client === key.client && t.month === key.month)));
+                return { success: true, deleted: true };
+            }
+            const payload = { ...key, amount: parseFloat(amount) || 0, notes, updated_at: new Date().toISOString() };
+            const { data, error } = await supabase.from('tax_invoices')
+                .upsert(payload, { onConflict: 'voucher_type,client,month' })
+                .select();
+            if (error) throw error;
+            const row = data?.[0] || payload;
+            setTaxInvoices(prev => {
+                const rest = prev.filter(t =>
+                    !(t.voucher_type === key.voucher_type && t.client === key.client && t.month === key.month));
+                return [row, ...rest];
+            });
+            return { success: true, data: row };
+        } catch (error) {
+            console.error('Error saving tax invoice:', error);
+            return { error };
+        }
+    };
+
     const deletePackagingStandard = async (id) => {
         try {
             const { error } = await supabase
@@ -1505,6 +1545,7 @@ export const DataProvider = ({ children }) => {
             notifications, addNotification, markNotificationAsRead, markAllNotificationsAsRead, deleteNotification,
             injectionConditions, addInjectionCondition, updateInjectionCondition, deleteInjectionCondition, getConditionByProduct,
             packagingStandards, addPackagingStandard, updatePackagingStandard, deletePackagingStandard,
+            taxInvoices, saveTaxInvoice,
             suppliers, addSupplier, updateSupplier, deleteSupplier,
             purchaseRequests, addPurchaseRequest, updatePurchaseRequest, deletePurchaseRequest,
             productionLogs, addProductionLog, updateProductionLog, deleteProductionLog,

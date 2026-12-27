@@ -32,6 +32,10 @@ const PaymentTab = () => {
     const [selectedIds, setSelectedIds] = useState(new Set());
     const [bulkDate, setBulkDate] = useState(new Date().toISOString().split('T')[0]);
 
+    // 이월용 — 선택한 전표를 어느 청구월로 넘길지
+    const [carryTo, setCarryTo] = useState('');
+    const [carryBusy, setCarryBusy] = useState(false);
+
     // 세금계산서 금액 — 월 마감 때 우리 매출과 맞는지 대조하는 용도.
     // tax_invoices 테이블에 (구분 × 거래처 × 월) 1건으로 저장한다. 전표 데이터는 건드리지 않는다.
     // 입력 중에는 draft 에 들고 있다가 포커스를 벗어날 때(onBlur) 한 번만 저장한다.
@@ -88,6 +92,20 @@ const PaymentTab = () => {
         return '부분결제';
     };
 
+    // ── 청구월 ──────────────────────────────────────────────
+    // 출고일(voucher_date)은 재고·실적의 근거라 절대 바꾸지 않는다.
+    // 거래처가 "이 건은 다음 달로 넘겨 달라"고 하면 billing_month 만 옮긴다.
+    // billing_month 가 비어 있으면 출고일의 월이 곧 청구월.
+    const issueMonth   = (v) => (v.voucher_date || '').slice(0, 7);
+    const billingMonth = (v) => (v.billing_month || issueMonth(v));
+    const isCarried    = (v) => !!v.billing_month && v.billing_month !== issueMonth(v);
+    const shiftMonth = (ym, n) => {
+        const [y, m] = (ym || '').split('-').map(Number);
+        if (!y || !m) return '';
+        const d = new Date(y, m - 1 + n, 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    };
+
     const getOutstanding = (v) => {
         const paid = parseFloat(v.paid_amount || 0);
         const total = parseFloat(v.total_amount || v.quantity * v.unit_price || 0);
@@ -103,7 +121,7 @@ const PaymentTab = () => {
             if (filter === 'receivable' && v.voucher_type !== '매출') return false;
             if (filter === 'payable' && v.voucher_type !== '매입') return false;
             if (clientFilter !== 'all' && (v.client || '미지정') !== clientFilter) return false;
-            if (monthFilter !== 'all' && (v.voucher_date || '').slice(0, 7) !== monthFilter) return false;
+            if (monthFilter !== 'all' && billingMonth(v) !== monthFilter) return false;
             return true;
         }).sort((a, b) => {
             // 결제완료 보기에선 결제일 내림차순, 미결제 보기에선 발행일 내림차순
@@ -168,16 +186,29 @@ const PaymentTab = () => {
         (vouchers || []).forEach(v => {
             if (v.voucher_type !== type) return;
             if (clientFilter !== 'all' && (v.client || '미지정') !== clientFilter) return;
-            const m = (v.voucher_date || '').slice(0, 7);
+            const m = billingMonth(v);
             if (!m) return;
-            if (!map[m]) map[m] = { month: m, count: 0, total: 0, paid: 0, outstanding: 0, unpaidCount: 0, unpaidIds: [] };
+            const mk = (k) => {
+                if (!map[k]) map[k] = { month: k, count: 0, total: 0, paid: 0, outstanding: 0, unpaidCount: 0, unpaidIds: [], carriedIn: 0, carriedInCount: 0, carriedOut: 0, carriedOutCount: 0 };
+                return map[k];
+            };
+            const row = mk(m);
             const total = parseFloat(v.total_amount || v.quantity * v.unit_price || 0);
             const out = getOutstanding(v);
-            map[m].count += 1;
-            map[m].total += total;
-            map[m].paid += parseFloat(v.paid_amount || 0);
-            map[m].outstanding += out;
-            if (out > 0) { map[m].unpaidCount += 1; map[m].unpaidIds.push(v.id); }
+            row.count += 1;
+            row.total += total;
+            row.paid += parseFloat(v.paid_amount || 0);
+            row.outstanding += out;
+            if (out > 0) { row.unpaidCount += 1; row.unpaidIds.push(v.id); }
+            // 이월된 건이면: 들어온 달에 '이월 유입', 원래 달에 '이월 유출'로 따로 적어 둔다
+            // (원래 달 행은 그 달에 다른 전표가 없어도 보이도록 만들어 준다)
+            if (isCarried(v)) {
+                row.carriedIn += total;
+                row.carriedInCount += 1;
+                const from = mk(issueMonth(v));
+                from.carriedOut += total;
+                from.carriedOutCount += 1;
+            }
         });
         return Object.values(map).sort((a, b) => b.month.localeCompare(a.month));
     }, [vouchers, filter, clientFilter]);
@@ -298,6 +329,52 @@ const PaymentTab = () => {
             const next = new Set(prev);
             next.has(id) ? next.delete(id) : next.add(id);
             return next;
+        });
+    };
+
+    // ── 이월 처리 ───────────────────────────────────────────
+    // 거래처가 "이 건은 다음 달로 넘겨 달라"고 할 때, 선택한 전표의 청구월만 옮긴다.
+    // 출고일·수량·금액은 그대로. 재고와 생산실적에 영향 없음.
+    const handleBulkCarryover = async () => {
+        if (selectedVouchers.length === 0) return;
+        const target = carryTo || shiftMonth(billingMonth(selectedVouchers[0]), 1);
+        if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(target)) {
+            alert('이월할 청구월을 YYYY-MM 형식으로 지정해 주세요.');
+            return;
+        }
+        const sum = selectedVouchers.reduce((a, v) => a + parseFloat(v.total_amount || v.quantity * v.unit_price || 0), 0);
+        const froms = [...new Set(selectedVouchers.map(billingMonth))].sort().join(', ');
+        if (!window.confirm(
+            `전표 ${selectedVouchers.length}건 (₩${sum.toLocaleString()}) 의 청구월을\n` +
+            `${froms}  →  ${target} 로 이월합니다.\n\n` +
+            `출고일·수량·금액은 그대로이고, 청구월만 바뀝니다.\n` +
+            `(재고와 생산실적에는 영향이 없습니다)`
+        )) return;
+
+        setCarryBusy(true);
+        const stamp = new Date().toISOString().split('T')[0];
+        let ok = 0, fail = 0;
+        for (const v of selectedVouchers) {
+            const prev = v.carryover_notes ? v.carryover_notes + '\n' : '';
+            const { error } = await updateVoucher(v.id, {
+                billing_month: target,
+                carryover_notes: `${prev}[${stamp}] 청구월 ${billingMonth(v)} → ${target} 이월`
+            });
+            if (error) { fail += 1; console.error('이월 실패', v.id, error); } else { ok += 1; }
+        }
+        setCarryBusy(false);
+        setSelectedIds(new Set());
+        if (fail > 0) alert(`${ok}건 이월 완료, ${fail}건 실패했습니다. 콘솔을 확인해 주세요.`);
+    };
+
+    // 이월 되돌리기 — billing_month 를 지우면 출고일의 월로 돌아간다
+    const handleUncarry = async (v) => {
+        if (!window.confirm(`${v.item_name} 의 이월을 취소하고 청구월을 ${issueMonth(v)} (출고일 기준) 으로 되돌립니다.`)) return;
+        const prev = v.carryover_notes ? v.carryover_notes + '\n' : '';
+        const stamp = new Date().toISOString().split('T')[0];
+        await updateVoucher(v.id, {
+            billing_month: null,
+            carryover_notes: `${prev}[${stamp}] 이월 취소 → ${issueMonth(v)} 로 복귀`
         });
     };
 
@@ -435,6 +512,10 @@ const PaymentTab = () => {
                     <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                         세금계산서 금액을 넣으면 차액을 바로 보여줍니다 (입력 후 Enter 또는 다른 곳 클릭 시 저장).
                         거래처를 고르면 그 거래처 기준으로 바뀝니다.
+                        <br />
+                        <b>집계 기준은 청구월</b>입니다. 거래처가 특정 건을 다음 달로 넘겨 달라고 하면,
+                        미결제 목록에서 그 전표를 골라 <b>선택 이월</b>을 누르세요.
+                        출고일은 그대로 두고 청구월만 옮기므로 재고·생산실적에는 영향이 없습니다.
                     </div>
                 </div>
                 {monthlyRows.length === 0 ? (
@@ -465,6 +546,18 @@ const PaymentTab = () => {
                                                 onClick={() => { setMonthFilter(r.month); setSelectedIds(new Set()); }}
                                                 title="이 달만 목록에 보기">
                                                 {r.month}
+                                                {r.carriedInCount > 0 && (
+                                                    <div style={{ fontSize: '0.68rem', color: 'var(--warning, #b45309)', fontWeight: 600, whiteSpace: 'nowrap' }}
+                                                        title={`다른 달 출고분 ${r.carriedInCount}건이 이 달로 이월되어 청구 합계에 포함돼 있습니다`}>
+                                                        ↪ 이월 유입 {r.carriedInCount}건 ₩{r.carriedIn.toLocaleString()}
+                                                    </div>
+                                                )}
+                                                {r.carriedOutCount > 0 && (
+                                                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600, whiteSpace: 'nowrap' }}
+                                                        title={`이 달 출고분 ${r.carriedOutCount}건이 다른 달로 이월되어 청구 합계에서 빠져 있습니다`}>
+                                                        ↩ 이월 유출 {r.carriedOutCount}건 ₩{r.carriedOut.toLocaleString()}
+                                                    </div>
+                                                )}
                                             </td>
                                             <td style={{ textAlign: 'right', color: 'var(--text-muted)' }}>{r.count}건</td>
                                             <td style={{ textAlign: 'right', fontWeight: 700 }}>₩{r.total.toLocaleString()}</td>
@@ -572,6 +665,17 @@ const PaymentTab = () => {
                             <button className="bulk-pay-btn" onClick={handleBulkPay} disabled={selectedVouchers.length === 0}>
                                 <CheckCircle2 size={15} /> 선택 일괄 결제
                             </button>
+                            <label className="bulk-date-label" title="거래처가 '이 건은 다음 달로 넘겨 달라'고 할 때. 출고일은 그대로 두고 청구월만 옮깁니다.">이월 청구월
+                                <input type="month" className="bulk-date"
+                                    value={carryTo || (selectedVouchers.length > 0 ? shiftMonth(billingMonth(selectedVouchers[0]), 1) : '')}
+                                    onChange={(e) => setCarryTo(e.target.value)} />
+                            </label>
+                            <button className="bulk-pay-btn" onClick={handleBulkCarryover}
+                                disabled={selectedVouchers.length === 0 || carryBusy}
+                                style={{ background: 'var(--warning-soft, #fef3c7)', color: 'var(--warning, #b45309)' }}
+                                title="선택한 전표의 청구월만 옮깁니다 (출고일·재고 영향 없음)">
+                                <Calendar size={15} /> {carryBusy ? '이월 중…' : '선택 이월'}
+                            </button>
                             {selectedVouchers.length > 0 && (
                                 <button className="bulk-clear" onClick={() => setSelectedIds(new Set())}>해제</button>
                             )}
@@ -611,7 +715,15 @@ const PaymentTab = () => {
                                                 <input type="checkbox" checked={selectedIds.has(v.id)} onChange={() => toggleOne(v.id)} />
                                             </td>
                                         )}
-                                        <td>{view === 'paid' ? (v.paid_date || v.voucher_date) : v.voucher_date}</td>
+                                        <td>
+                                            {view === 'paid' ? (v.paid_date || v.voucher_date) : v.voucher_date}
+                                            {isCarried(v) && (
+                                                <div style={{ fontSize: '0.68rem', color: 'var(--warning, #b45309)', fontWeight: 700, whiteSpace: 'nowrap' }}
+                                                    title={v.carryover_notes || ''}>
+                                                    ↪ {v.billing_month} 청구
+                                                </div>
+                                            )}
+                                        </td>
                                         <td className="client-cell">{v.client || '-'}</td>
                                         <td>
                                             <div className="item-name">{v.item_name}</div>
@@ -646,6 +758,13 @@ const PaymentTab = () => {
                                                     <button className="full-pay-btn" onClick={() => handleMarkFullyPaid(v)} title="전액 결제 처리">
                                                         <CheckCircle2 size={14} />
                                                     </button>
+                                                    {isCarried(v) && (
+                                                        <button className="full-pay-btn" onClick={() => handleUncarry(v)}
+                                                            style={{ background: 'var(--warning-soft, #fef3c7)', color: 'var(--warning, #b45309)' }}
+                                                            title={`이월 취소 → 청구월을 ${issueMonth(v)} 로 되돌림`}>
+                                                            <X size={14} />
+                                                        </button>
+                                                    )}
                                                 </>
                                             )}
                                         </td>

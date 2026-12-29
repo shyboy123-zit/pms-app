@@ -61,6 +61,13 @@ const CONDITION_GROUPS = [
 
 const HOT_RUNNER_ZONES = [1, 2, 3, 4, 5, 6, 7, 8];
 
+// A4 실치수 고정 — 미리보기 폭을 210mm(96dpi 기준 794px)로 박아두면
+// PDF로 옮길 때 축소가 일어나지 않아 글자 크기가 그대로 유지된다.
+const A4_W_MM = 210;
+const A4_H_MM = 297;
+const PAGE_W_PX = 794;
+const PAGE_MARGIN_MM = 10;
+
 const fmt = (v) => (v === null || v === undefined || v === '' ? '-' : v);
 
 const WorkStandardSheet = () => {
@@ -116,28 +123,71 @@ const WorkStandardSheet = () => {
         try {
             const element = sheetRef.current;
             if (!element) return;
+
+            // 표 중간이 아니라 블록 경계에서 페이지가 끊기도록 경계 좌표를 수집
+            const baseTop = element.getBoundingClientRect().top;
+            const boundaries = [];
+            element.querySelectorAll('[data-ws-block]').forEach((el) => {
+                boundaries.push(el.getBoundingClientRect().bottom - baseTop);
+            });
+
             const canvas = await html2canvas(element, {
                 scale: 2,
                 useCORS: true,
                 allowTaint: true,
                 backgroundColor: '#ffffff',
             });
-            const imgData = canvas.toDataURL('image/png');
-            const pdf = new jsPDF('p', 'mm', 'a4');
-            const pdfWidth = pdf.internal.pageSize.getWidth();
-            const pdfHeight = pdf.internal.pageSize.getHeight();
-            const imgHeight = (canvas.height * pdfWidth) / canvas.width;
 
-            let heightLeft = imgHeight;
-            let position = 0;
-            pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
-            heightLeft -= pdfHeight;
-            while (heightLeft > 0) {
-                position = heightLeft - imgHeight;
-                pdf.addPage();
-                pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
-                heightLeft -= pdfHeight;
+            const elWidth = element.offsetWidth || PAGE_W_PX;
+            const ratio = canvas.width / elWidth;          // 캔버스px / CSSpx
+            const mmPerPx = A4_W_MM / elWidth;             // CSSpx → mm
+            const totalH = canvas.height / ratio;          // 전체 높이(CSSpx)
+
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            let startY = 0;
+            let firstPage = true;
+
+            while (startY < totalH - 1) {
+                const availMm = firstPage
+                    ? A4_H_MM - PAGE_MARGIN_MM
+                    : A4_H_MM - PAGE_MARGIN_MM * 2;
+                const maxPx = Math.floor(availMm / mmPerPx);
+                let endY = startY + maxPx;
+
+                if (endY >= totalH) {
+                    endY = totalH;
+                } else {
+                    // 이 페이지 안에 들어가는 마지막 블록 경계에서 끊는다
+                    const fit = boundaries.filter((b) => b > startY + 40 && b <= endY);
+                    if (fit.length) endY = Math.max(...fit);
+                }
+
+                const sy = Math.round(startY * ratio);
+                const sh = Math.min(Math.round((endY - startY) * ratio), canvas.height - sy);
+                if (sh <= 0) break;
+
+                const pageCanvas = document.createElement('canvas');
+                pageCanvas.width = canvas.width;
+                pageCanvas.height = sh;
+                const ctx = pageCanvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+                ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+
+                if (!firstPage) pdf.addPage();
+                pdf.addImage(
+                    pageCanvas.toDataURL('image/png'),
+                    'PNG',
+                    0,
+                    firstPage ? 0 : PAGE_MARGIN_MM,
+                    A4_W_MM,
+                    (sh / ratio) * mmPerPx
+                );
+
+                firstPage = false;
+                startY = endY;
             }
+
             pdf.save(`작업표준서_${product.name}_${today.replace(/-/g, '')}.pdf`);
         } catch (err) {
             console.error('작업표준서 PDF 생성 오류:', err);
@@ -199,20 +249,30 @@ const WorkStandardSheet = () => {
 
                 {/* 미리보기 + PDF 캡처 영역 */}
                 {product && (
-                    <div
+                    <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
+                      <div
+                        style={{
+                            width: PAGE_W_PX,
+                            margin: '0 auto',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: 4,
+                        }}
+                      >
+                      <div
                         ref={sheetRef}
                         style={{
+                            width: PAGE_W_PX,
+                            boxSizing: 'border-box',
                             background: '#ffffff',
                             color: '#1e293b',
-                            padding: '28px 32px',
-                            borderRadius: 8,
-                            border: '1px solid #e2e8f0',
-                            fontSize: 13,
-                            lineHeight: 1.5,
+                            padding: '34px 38px',
+                            fontSize: 14,
+                            lineHeight: 1.55,
                         }}
                     >
                         {/* 문서 헤더 */}
                         <div
+                            data-ws-block
                             style={{
                                 display: 'flex',
                                 justifyContent: 'space-between',
@@ -223,14 +283,14 @@ const WorkStandardSheet = () => {
                             }}
                         >
                             <div>
-                                <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: 6 }}>
+                                <div style={{ fontSize: 32, fontWeight: 800, letterSpacing: 8 }}>
                                     작 업 표 준 서
                                 </div>
-                                <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>
+                                <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>
                                     Injection Work Standard Sheet
                                 </div>
                             </div>
-                            <div style={{ fontSize: 12, color: '#475569', textAlign: 'right' }}>
+                            <div style={{ fontSize: 13, color: '#475569', textAlign: 'right' }}>
                                 <div>문서번호: WS-{product.product_code || product.id.slice(0, 8)}</div>
                                 <div>작성일: {today}</div>
                             </div>
@@ -238,7 +298,7 @@ const WorkStandardSheet = () => {
 
                         {/* 1. 제품 정보 */}
                         <SectionTitle>1. 제품 정보</SectionTitle>
-                        <table style={tableStyle}>
+                        <table data-ws-block style={tableStyle}>
                             <tbody>
                                 <tr>
                                     <th style={thStyle}>제품명</th>
@@ -273,18 +333,18 @@ const WorkStandardSheet = () => {
                         {/* 2. 사출 조건 */}
                         <SectionTitle>2. 사출 조건표</SectionTitle>
                         {conditions.length === 0 ? (
-                            <div style={emptyStyle}>
+                            <div data-ws-block style={emptyStyle}>
                                 등록된 사출조건이 없습니다. (사출조건 메뉴에서 먼저 등록하세요)
                             </div>
                         ) : (
                             conditions.map((cond, idx) => (
-                                <div key={cond.id || idx} style={{ marginBottom: 16 }}>
+                                <div data-ws-block key={cond.id || idx} style={{ marginBottom: 18 }}>
                                     <div
                                         style={{
-                                            fontSize: 12,
+                                            fontSize: 14,
                                             fontWeight: 700,
                                             color: '#0369a1',
-                                            marginBottom: 6,
+                                            marginBottom: 8,
                                         }}
                                     >
                                         ▸ 적용 호기: {equipmentName(cond.equipment_id)}
@@ -296,7 +356,7 @@ const WorkStandardSheet = () => {
                                                     border: '1px solid #ea580c',
                                                     borderRadius: 3,
                                                     color: '#ea580c',
-                                                    fontSize: 11,
+                                                    fontSize: 12,
                                                 }}
                                             >
                                                 핫런너 금형
@@ -307,11 +367,11 @@ const WorkStandardSheet = () => {
                                         style={{
                                             display: 'grid',
                                             gridTemplateColumns: 'repeat(2, 1fr)',
-                                            gap: 10,
+                                            gap: 12,
                                         }}
                                     >
                                         {CONDITION_GROUPS.map((g) => (
-                                            <table key={g.title} style={tableStyle}>
+                                            <table key={g.title} data-ws-block style={tableStyle}>
                                                 <thead>
                                                     <tr>
                                                         <th
@@ -340,7 +400,7 @@ const WorkStandardSheet = () => {
                                             </table>
                                         ))}
                                         {cond.is_hot_runner && (
-                                            <table style={tableStyle}>
+                                            <table data-ws-block style={tableStyle}>
                                                 <thead>
                                                     <tr>
                                                         <th
@@ -372,7 +432,7 @@ const WorkStandardSheet = () => {
                                         )}
                                     </div>
                                     {cond.notes && (
-                                        <div style={{ fontSize: 12, marginTop: 6, color: '#475569' }}>
+                                        <div style={{ fontSize: 14, marginTop: 8, color: '#475569' }}>
                                             <b>비고:</b> {cond.notes}
                                         </div>
                                     )}
@@ -389,11 +449,11 @@ const WorkStandardSheet = () => {
                             3. 불량유형 및 작업 주의사항 (과거 이력 기반)
                         </SectionTitle>
                         {defectSummary.length === 0 ? (
-                            <div style={{ ...emptyStyle, color: '#16a34a' }}>
+                            <div data-ws-block style={{ ...emptyStyle, color: '#16a34a' }}>
                                 등록된 불량 이력이 없습니다. ✓ 표준조건 준수 시 양호.
                             </div>
                         ) : (
-                            <table style={tableStyle}>
+                            <table data-ws-block style={tableStyle}>
                                 <thead>
                                     <tr>
                                         <th style={{ ...thStyle, background: '#fef2f2' }}>불량유형</th>
@@ -433,12 +493,13 @@ const WorkStandardSheet = () => {
 
                         {/* 푸터 */}
                         <div
+                            data-ws-block
                             style={{
-                                marginTop: 24,
+                                marginTop: 28,
                                 display: 'flex',
                                 justifyContent: 'flex-end',
                                 gap: 8,
-                                fontSize: 12,
+                                fontSize: 13,
                                 color: '#475569',
                             }}
                         >
@@ -447,7 +508,7 @@ const WorkStandardSheet = () => {
                                     key={role}
                                     style={{
                                         border: '1px solid #cbd5e1',
-                                        width: 90,
+                                        width: 110,
                                         textAlign: 'center',
                                     }}
                                 >
@@ -460,10 +521,12 @@ const WorkStandardSheet = () => {
                                     >
                                         {role}
                                     </div>
-                                    <div style={{ height: 36 }} />
+                                    <div style={{ height: 46 }} />
                                 </div>
                             ))}
                         </div>
+                      </div>
+                      </div>
                     </div>
                 )}
             </div>
@@ -474,10 +537,10 @@ const WorkStandardSheet = () => {
 const SectionTitle = ({ children }) => (
     <div
         style={{
-            fontSize: 15,
+            fontSize: 18,
             fontWeight: 700,
             color: '#1e293b',
-            margin: '18px 0 8px',
+            margin: '20px 0 10px',
             paddingLeft: 8,
             borderLeft: '4px solid #6366f1',
         }}
@@ -489,27 +552,27 @@ const SectionTitle = ({ children }) => (
 const tableStyle = {
     width: '100%',
     borderCollapse: 'collapse',
-    fontSize: 12,
+    fontSize: 14,
 };
 const thStyle = {
     border: '1px solid #cbd5e1',
     background: '#f1f5f9',
-    padding: '5px 8px',
+    padding: '7px 10px',
     textAlign: 'left',
     fontWeight: 700,
     whiteSpace: 'nowrap',
 };
 const tdStyle = {
     border: '1px solid #cbd5e1',
-    padding: '5px 8px',
+    padding: '7px 10px',
 };
 const emptyStyle = {
-    padding: '14px',
+    padding: '16px',
     background: '#f8fafc',
     border: '1px dashed #cbd5e1',
     borderRadius: 6,
     color: '#64748b',
-    fontSize: 12,
+    fontSize: 14,
     textAlign: 'center',
 };
 

@@ -68,8 +68,8 @@ const DailyProduction = () => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <span>{equipment?.name || '-'}</span>
                         {isTodayMissing && (
-                            <span className="missing-badge">
-                                금일수량기입누락
+                            <span className="missing-badge" title="전일까지의 생산수량이 반영되지 않았습니다">
+                                생산수량 미반영
                             </span>
                         )}
                     </div>
@@ -162,17 +162,17 @@ const DailyProduction = () => {
 
     ];
 
-    // 오늘 업데이트 확인 함수
+    // 생산수량이 최신인지 확인.
+    // 입고 기반 자동 기입(api/production-sync)은 매일 8시에 '어제'치를 넣으므로
+    // '오늘 기준'으로 보면 배지가 영원히 안 꺼진다 → 전일까지 반영됐는지로 판정한다.
     const isUpdatedToday = (order) => {
         const updateDate = order.last_production_date || order.updated_at;
+        if (!updateDate) return false;
 
-        if (updateDate) {
-            const today = toLocalDate(new Date());
-            const lastUpdate = toLocalDate(updateDate);
-            return lastUpdate === today;
-        }
-
-        return false;
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        // 오늘치가 이미 들어왔어도(수기 입력) 당연히 최신이다
+        return toLocalDate(updateDate) >= toLocalDate(yesterday);
     };
 
     const handleOpenModal = (order) => {

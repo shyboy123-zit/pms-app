@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
 
-const Table = ({ columns, data, actions, pageSize }) => {
+// renderExpanded(row) 를 주면 행마다 펼치기 토글이 생기고, 펼친 내용이 아래 행에 렌더된다.
+// 주지 않으면 기존 동작 그대로 (다른 17개 화면에 영향 없음).
+const Table = ({ columns, data, actions, pageSize, renderExpanded }) => {
+    const [expanded, setExpanded] = useState(() => new Set());
+    const toggleRow = (key) => setExpanded(prev => {
+        const next = new Set(prev);
+        if (next.has(key)) next.delete(key); else next.add(key);
+        return next;
+    });
     // 페이지네이션 (opt-in): pageSize가 주어지면 그 행수만 DOM에 렌더 → 대용량 테이블 성능/메모리 개선.
     // pageSize 미지정 시 기존 동작(전 행 렌더) 유지.
     const [page, setPage] = useState(1);
@@ -19,6 +27,7 @@ const Table = ({ columns, data, actions, pageSize }) => {
             <table className="custom-table">
                 <thead>
                     <tr>
+                        {renderExpanded && <th style={{ width: '36px' }} aria-label="펼치기" />}
                         {columns.map((col, idx) => (
                             <th key={idx} style={{ width: col.width }} className={idx < 1 ? 'sticky-col' : ''} data-col-index={idx}>
                                 {col.header}
@@ -29,23 +38,44 @@ const Table = ({ columns, data, actions, pageSize }) => {
                 </thead>
                 <tbody>
                     {pageData.length > 0 ? (
-                        pageData.map((row, rowIdx) => (
-                            <tr key={row.id || rowIdx}>
-                                {columns.map((col, colIdx) => (
-                                    <td key={colIdx} className={colIdx < 1 ? 'sticky-col' : ''} data-col-index={colIdx}>
-                                        {col.render ? col.render(row) : row[col.accessor]}
-                                    </td>
-                                ))}
-                                {actions && (
-                                    <td>
-                                        {actions(row)}
-                                    </td>
-                                )}
-                            </tr>
-                        ))
+                        pageData.map((row, rowIdx) => {
+                            const key = row.id || rowIdx;
+                            const isOpen = expanded.has(key);
+                            return (
+                                <React.Fragment key={key}>
+                                    <tr>
+                                        {renderExpanded && (
+                                            <td className="row-toggle-cell">
+                                                <button type="button" className={`row-toggle ${isOpen ? 'open' : ''}`}
+                                                    onClick={() => toggleRow(key)}
+                                                    title={isOpen ? '접기' : '일자별 상세 보기'}
+                                                    aria-expanded={isOpen}>›</button>
+                                            </td>
+                                        )}
+                                        {columns.map((col, colIdx) => (
+                                            <td key={colIdx} className={colIdx < 1 ? 'sticky-col' : ''} data-col-index={colIdx}>
+                                                {col.render ? col.render(row) : row[col.accessor]}
+                                            </td>
+                                        ))}
+                                        {actions && (
+                                            <td>
+                                                {actions(row)}
+                                            </td>
+                                        )}
+                                    </tr>
+                                    {renderExpanded && isOpen && (
+                                        <tr className="row-expanded">
+                                            <td colSpan={columns.length + 1 + (actions ? 1 : 0)}>
+                                                {renderExpanded(row)}
+                                            </td>
+                                        </tr>
+                                    )}
+                                </React.Fragment>
+                            );
+                        })
                     ) : (
                         <tr>
-                            <td colSpan={columns.length + (actions ? 1 : 0)} className="no-data">
+                            <td colSpan={columns.length + (renderExpanded ? 1 : 0) + (actions ? 1 : 0)} className="no-data">
                                 데이터가 없습니다.
                             </td>
                         </tr>
@@ -69,6 +99,11 @@ const Table = ({ columns, data, actions, pageSize }) => {
             )}
 
             <style>{`
+        .row-toggle-cell { width: 36px; padding-right: 0 !important; }
+        .row-toggle { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border, #e2e8f0); border-radius: var(--radius-sm, 6px); background: var(--bg-card, #fff); color: var(--text-muted); cursor: pointer; font-size: 1rem; line-height: 1; transition: transform 0.15s, background 0.15s; }
+        .row-toggle:hover { background: var(--primary, #4f46e5); color: #fff; border-color: var(--primary, #4f46e5); }
+        .row-toggle.open { transform: rotate(90deg); }
+        .row-expanded > td { background: var(--bg-subtle, #f9fafb); padding: 0.75rem 1rem 1rem 2.5rem !important; }
         .table-pager { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 0.5rem 0.25rem; }
         .table-pager-info { font-size: 0.82rem; color: var(--text-muted); }
         .table-pager-btns { display: flex; align-items: center; gap: 0.35rem; }

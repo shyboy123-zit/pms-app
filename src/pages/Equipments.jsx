@@ -3,6 +3,7 @@ import Table from '../components/Table';
 import Modal from '../components/Modal';
 import { Plus, Settings, Activity, Power, History, Wrench, Image as ImageIcon, Trash2 } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { lastCleanDate, CLEAN_TYPE_MOLD, CLEAN_TYPE_SCREW } from '../lib/cleaning';
 import DonutKpi from '../components/viz/DonutKpi';
 import StatusTile from '../components/viz/StatusTile';
 
@@ -139,8 +140,12 @@ const Equipments = () => {
         if (error) alert('삭제 실패: ' + error.message);
     };
 
-    const openHistory = (eq) => {
+    // 렌더 중에 Date.now() 를 부르지 않도록, 이력 모달을 열 때 기준 시각을 잡아둔다
+    const [historyNow, setHistoryNow] = useState(0);
+
+    const openHistory = (eq, now = 0) => {
         setSelectedEq(eq);
+        setHistoryNow(now);
         setIsHistoryOpen(true);
     };
 
@@ -246,7 +251,7 @@ const Equipments = () => {
                                         title={eq.name}
                                         sub={eq.status === '가동중' ? (product?.name || '제품 미지정') : eq.status}
                                         badge={prog != null ? `${prog}%` : null}
-                                        onClick={() => openHistory(eq)}
+                                        onClick={() => openHistory(eq, Date.now())}
                                     />
                                 );
                             })}
@@ -264,7 +269,7 @@ const Equipments = () => {
                         <button className="icon-btn" onClick={() => openEditModal(row)} title="설비 정보 수정">
                             <Settings size={16} />
                         </button>
-                        <button className="icon-btn" onClick={() => openHistory(row)} title="수리/보수 이력">
+                        <button className="icon-btn" onClick={() => openHistory(row, Date.now())} title="수리/보수 이력">
                             <History size={16} />
                         </button>
                         <button
@@ -341,6 +346,28 @@ const Equipments = () => {
 
             {/* History List Modal */}
             <Modal title={`수리/보수 이력 - ${selectedEq?.name}`} isOpen={isHistoryOpen} onClose={() => setIsHistoryOpen(false)}>
+                {/* 마지막 청소일 — 금형과 스크류를 따로 본다. '이미 했는지' 가 한눈에 보여야
+                    같은 호기를 두 번 청소하는 일이 없다. */}
+                {selectedEq && (
+                    <div className="eq-clean-row">
+                        {[
+                            { label: '마지막 금형청소', type: CLEAN_TYPE_MOLD, icon: '🧽' },
+                            { label: '마지막 스크류청소', type: CLEAN_TYPE_SCREW, icon: '🌀' },
+                        ].map(({ label, type, icon }) => {
+                            const d = lastCleanDate(eqHistory, selectedEq.id, type);
+                            const days = d && historyNow ? Math.floor((historyNow - new Date(`${d}T00:00:00`).getTime()) / 86400000) : null;
+                            return (
+                                <div key={type} className={`eq-clean-box ${d ? '' : 'none'}`}>
+                                    <span className="eq-clean-label">{icon} {label}</span>
+                                    <span className="eq-clean-val">
+                                        {d ? d : '기록 없음'}
+                                        {days != null && <em> ({days}일 전)</em>}
+                                    </span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
                 <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'flex-end' }}>
                     <button className="btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }} onClick={() => setIsRepairOpen(true)}>
                         <Wrench size={16} /> 이력 추가
@@ -400,6 +427,8 @@ const Equipments = () => {
                         <option value="정기점검">정기점검</option>
                         <option value="수리">수리</option>
                         <option value="부품교체">부품교체</option>
+                        <option value={CLEAN_TYPE_MOLD}>{CLEAN_TYPE_MOLD}</option>
+                        <option value={CLEAN_TYPE_SCREW}>{CLEAN_TYPE_SCREW}</option>
                         <option value="기타">기타</option>
                     </select>
                 </div>
@@ -451,6 +480,14 @@ const Equipments = () => {
                     to { transform: rotate(360deg); }
                 }
                 .history-item { border: 1px solid var(--border); }
+
+                /* 마지막 청소일 2종 */
+                .eq-clean-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+                .eq-clean-box { display: flex; flex-direction: column; gap: 2px; padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--bg-subtle); border-left: 3px solid #ea580c; }
+                .eq-clean-box.none { border-left-color: var(--border); opacity: 0.75; }
+                .eq-clean-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+                .eq-clean-val { font-size: 0.92rem; font-weight: 700; color: var(--text-main); }
+                .eq-clean-val em { font-style: normal; font-weight: 400; font-size: 0.78rem; color: var(--text-muted); }
             `}</style>
         </div>
     );

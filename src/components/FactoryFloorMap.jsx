@@ -1,4 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import Modal from './Modal';
+import { useData } from '../context/DataContext';
+import { evaluateCleaning, MOLD_CLEAN_DAYS, CLEAN_TYPE_MOLD, CLEAN_TYPE_SCREW } from '../lib/cleaning';
 
 // 공장 호기 배치도 (모식도)
 // 실제 공장 레이아웃대로 호기를 사출성형기 모양으로 배치하고,
@@ -21,9 +24,6 @@ const LAYOUT = [
   { code: '70-2', row: 10, col: 4 },
   { code: '70-1', row: 10, col: 5 },
 ];
-
-// 금형 연속 작업이 이 일수(3주=21일) 이상이면 청소 요망 경고
-const MOLD_CLEAN_DAYS = 21;
 
 // 설비명을 배치도 코드와 비교하기 위해 정규화 — 공백/'호'/'호기'/톤수 'T' 제거
 // 예: "150T-1호" → "150-1", "100-2" → "100-2"
@@ -60,6 +60,39 @@ const compactNum = (n) => {
 const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], productionLogs = [], materials = [], onMachineClick }) => {
   // 폰에서 우측 패널을 버튼→팝업으로 띄울 때 선택된 패널
   const [mobilePanel, setMobilePanel] = useState(null);
+  const { eqHistory = [], addEqHistory, logAudit } = useData();
+
+  // 청소 완료 기록 모달 — 뱃지는 이 기록으로만 꺼진다
+  const [cleanTarget, setCleanTarget] = useState(null); // { eq, type, detail }
+  const [cleanForm, setCleanForm] = useState({ date: '', worker: '', note: '' });
+  const [cleanSaving, setCleanSaving] = useState(false);
+
+  const openCleanModal = (eq, type, detail) => {
+    setCleanTarget({ eq, type, detail });
+    setCleanForm({ date: new Date().toISOString().slice(0, 10), worker: '', note: detail || '' });
+  };
+
+  const saveClean = async () => {
+    if (!cleanTarget || !cleanForm.date) return;
+    setCleanSaving(true);
+    const row = {
+      eq_id: cleanTarget.eq.id,
+      date: cleanForm.date,
+      type: cleanTarget.type,
+      note: cleanForm.note || cleanTarget.type,
+      worker: cleanForm.worker || null,
+    };
+    await addEqHistory(row);
+    if (logAudit) {
+      await logAudit({
+        tableName: 'equipment_history', recordId: cleanTarget.eq.id, action: 'INSERT',
+        newData: row, context: 'cleaning',
+        reason: `${cleanTarget.eq.name} ${cleanTarget.type} 완료${cleanTarget.detail ? ` (${cleanTarget.detail})` : ''}`,
+      });
+    }
+    setCleanSaving(false);
+    setCleanTarget(null);
+  };
   // 배치도 각 칸의 상태/작업 계산 + 배치된 설비 id 집합
   const { cells, extras } = useMemo(() => {
     const matchedIds = new Set();
@@ -79,15 +112,15 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         else if (eq.status === '대기') state = 'idle';
         else state = 'fault';
       }
-      // 금형청소요망: 가동중인데 현재 작업지시 시작 후 3주(21일) 이상 경과
-      const moldDays = wo?.start_time ? Math.floor((now - new Date(wo.start_time).getTime()) / 86400000) : null;
-      const needsCleaning = state === 'running' && moldDays != null && moldDays >= MOLD_CLEAN_DAYS;
-      return { ...slot, eq, wo, product, target, produced, progress, state, moldDays, needsCleaning };
+      // 청소 요망 2종 — 기간(금형)과 사건(수지 교체)으로 조건이 다르고, 서로 독립이다
+      const clean = evaluateCleaning({ equipment: eq, workOrder: wo, workOrders, products, materials, eqHistory, now });
+      const needsCleaning = clean.mold.due || clean.screw.due;
+      return { ...slot, eq, wo, product, target, produced, progress, state, clean, moldDays: clean.mold.days, needsCleaning };
     });
     // 배치도에 없지만 가동 중인 설비 (숨기지 않고 별도 표시)
     const extras = equipments.filter((e) => e.status === '가동중' && !matchedIds.has(e.id));
     return { cells, extras };
-  }, [equipments, workOrders, products]);
+  }, [equipments, workOrders, products, materials, eqHistory]);
 
   // 우측 종합 현황 패널용 통계
   const stats = useMemo(() => {
@@ -151,16 +184,15 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
       }
     });
 
-    // 금형청소요망 — 가동중인데 현재 작업지시가 3주(21일) 이상 연속된 호기
+    // 청소요망 — 금형(기간)과 스크류(수지 교체)를 각각 따로 센다
     const cleaning = [];
     equipments.filter((e) => e.status === '가동중' && e.current_work_order_id).forEach((e) => {
       const wo = workOrders.find((w) => w.id === e.current_work_order_id);
-      if (!wo?.start_time) return;
-      const days = Math.floor((now - new Date(wo.start_time).getTime()) / 86400000);
-      if (days >= MOLD_CLEAN_DAYS) {
-        const product = products.find((p) => p.id === wo.product_id);
-        cleaning.push({ id: e.id, code: e.name, label: product?.name || wo.order_code || '작업', days, weeks: Math.floor(days / 7) });
-      }
+      const product = wo ? products.find((p) => p.id === wo.product_id) : null;
+      const label = product?.name || wo?.order_code || '작업';
+      const c = evaluateCleaning({ equipment: e, workOrder: wo, workOrders, products, materials, eqHistory, now });
+      if (c.mold.due) cleaning.push({ id: `${e.id}-m`, eq: e, kind: 'mold', code: e.name, label, days: c.mold.days, val: `${Math.floor(c.mold.days / 7)}주+`, detail: `금형 ${c.mold.days}일 경과` });
+      if (c.screw.due) cleaning.push({ id: `${e.id}-s`, eq: e, kind: 'screw', code: e.name, label, days: 0, val: '수지교체', detail: `${c.screw.from} → ${c.screw.to} 수지 교체` });
     });
     cleaning.sort((a, b) => b.days - a.days);
 
@@ -194,7 +226,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
     }).sort((a, b) => a.hours - b.hours);
 
     return { total, running, idle, stopped, util, runDeg, idleDeg, eta, todayQty, yQty, todayMax, trendPct, imminent, delayed, cleaning, materialForecast };
-  }, [equipments, workOrders, products, productionLogs, materials]);
+  }, [equipments, workOrders, products, productionLogs, materials, eqHistory]);
 
   const stateLabel = { running: '가동중', idle: '대기', fault: '점검/정지', missing: '미등록' };
 
@@ -243,10 +275,12 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
   const alertContent = (stats.cleaning.length > 0 || stats.imminent.length > 0 || stats.delayed.length > 0) ? (
     <div className="ffm-alert-list">
       {stats.cleaning.map((w) => (
-        <div key={`cl-${w.id}`} className="ffm-alert-row">
-          <span className="ffm-tag cl">🧽 청소</span>
+        <div key={`cl-${w.id}`} className="ffm-alert-row ffm-alert-click"
+          onClick={() => openCleanModal(w.eq, w.kind === 'mold' ? CLEAN_TYPE_MOLD : CLEAN_TYPE_SCREW, w.detail)}
+          title={`${w.detail} — 클릭하면 청소 완료로 기록합니다`}>
+          <span className={`ffm-tag ${w.kind === 'mold' ? 'cl' : 'sc'}`}>{w.kind === 'mold' ? '🧽 금형' : '🌀 스크류'}</span>
           <span className="ffm-alert-label" title={`${w.code} · ${w.label}`}>{w.code} · {w.label}</span>
-          <span className="ffm-alert-val">{w.weeks}주+</span>
+          <span className="ffm-alert-val">{w.val}</span>
         </div>
       ))}
       {stats.imminent.map((w) => (
@@ -295,11 +329,26 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
             className={`ffm-machine ${c.state} ${c.needsCleaning ? 'needs-cleaning' : ''}`}
             style={{ gridRow: c.row, gridColumn: c.col }}
             onClick={() => c.eq && onMachineClick && onMachineClick(c.eq, c.wo)}
-            title={c.needsCleaning ? `🧽 금형청소요망! 현재 작업 ${c.moldDays}일(약 ${Math.floor(c.moldDays / 7)}주) 연속 가동` : (c.state === 'running' ? '클릭하여 사출조건 보기' : c.code)}
+            title={c.state === 'running' ? '클릭하여 사출조건 보기' : c.code}
           >
             <div className="ffm-hopper" />
             {c.needsCleaning && (
-              <div className="ffm-clean-badge">🧽 금형청소요망</div>
+              <div className="ffm-clean-badges">
+                {c.clean.mold.due && (
+                  <button type="button" className="ffm-clean-badge mold"
+                    title={`🧽 금형청소요망 — ${c.clean.mold.days}일(약 ${Math.floor(c.clean.mold.days / 7)}주) 경과${c.clean.mold.cleanedAt ? `, 마지막 금형청소 ${c.clean.mold.cleanedAt}` : ''}. 클릭하면 청소 완료로 기록합니다`}
+                    onClick={(e) => { e.stopPropagation(); openCleanModal(c.eq, CLEAN_TYPE_MOLD, `금형 ${c.clean.mold.days}일 경과`); }}>
+                    🧽 {c.clean.screw.due ? '금형' : '금형청소요망'}
+                  </button>
+                )}
+                {c.clean.screw.due && (
+                  <button type="button" className="ffm-clean-badge screw"
+                    title={`🌀 스크류청소요망 — ${c.clean.screw.from} → ${c.clean.screw.to} 수지 교체${c.clean.screw.cleanedAt ? `, 마지막 스크류청소 ${c.clean.screw.cleanedAt}` : ''}. 클릭하면 청소 완료로 기록합니다`}
+                    onClick={(e) => { e.stopPropagation(); openCleanModal(c.eq, CLEAN_TYPE_SCREW, `${c.clean.screw.from} → ${c.clean.screw.to} 수지 교체`); }}>
+                    🌀 {c.clean.mold.due ? '스크류' : '스크류청소요망'}
+                  </button>
+                )}
+              </div>
             )}
             <div className="ffm-body">
               <div className="ffm-top">
@@ -412,15 +461,28 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           0%, 100% { box-shadow: 0 0 0 2px rgba(220,38,38,0.40), 0 0 10px rgba(220,38,38,0.35); }
           50% { box-shadow: 0 0 0 4px rgba(220,38,38,0.18), 0 0 20px rgba(220,38,38,0.60); }
         }
-        .ffm-clean-badge {
+        /* 뱃지 2종 — 한 호기에 둘 다 켜질 수 있어 가로로 나란히 둔다.
+           둘 다일 때는 라벨을 '금형'/'스크류'로 줄여서 칸을 넘지 않게 했다. */
+        .ffm-clean-badges {
           position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-          background: #dc2626; color: #fff;
-          font-size: 0.58rem; font-weight: 800; letter-spacing: -0.02em;
-          padding: 2px 7px; border-radius: 7px; white-space: nowrap;
-          box-shadow: 0 2px 6px rgba(220,38,38,0.55); z-index: 5;
+          display: flex; gap: 3px; z-index: 5;
           animation: ffmCleanBadge 1s ease-in-out infinite;
         }
-        @keyframes ffmCleanBadge { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.09); } }
+        .ffm-clean-badge {
+          color: #fff; border: none; cursor: pointer;
+          font-size: 0.58rem; font-weight: 800; letter-spacing: -0.02em;
+          padding: 2px 7px; border-radius: 7px; white-space: nowrap;
+          font-family: inherit; line-height: 1.5;
+        }
+        .ffm-clean-badge.mold { background: #dc2626; box-shadow: 0 2px 6px rgba(220,38,38,0.55); }
+        .ffm-clean-badge.screw { background: #ea580c; box-shadow: 0 2px 6px rgba(234,88,12,0.55); }
+        .ffm-clean-badge:hover { filter: brightness(1.15); }
+        @keyframes ffmCleanBadge { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.06); } }
+        .ffm-tag.sc { background: rgba(234,88,12,0.14); color: #ea580c; }
+        .ffm-alert-click { cursor: pointer; }
+        .ffm-clean-why { background: var(--bg-subtle, #f8fafc); border-left: 3px solid #ea580c; padding: 0.6rem 0.8rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.88rem; font-weight: 600; }
+        .ffm-clean-why-sub { font-weight: 400; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.45; }
+        .ffm-alert-click:hover { background: var(--bg-subtle, #f8fafc); }
 
         /* 사출기 호퍼(상단 돌출부) */
         .ffm-hopper {
@@ -571,6 +633,44 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           .ffm-mtab:active { background: var(--primary-soft); border-color: var(--primary); }
         }
       `}</style>
+
+      <Modal
+        title={cleanTarget ? `${cleanTarget.type} 완료 기록 - ${cleanTarget.eq?.name}` : ''}
+        isOpen={Boolean(cleanTarget)}
+        onClose={() => setCleanTarget(null)}
+      >
+        {cleanTarget && (
+          <>
+            <div className="ffm-clean-why">
+              {cleanTarget.type === CLEAN_TYPE_MOLD ? '🧽' : '🌀'} {cleanTarget.detail}
+              <div className="ffm-clean-why-sub">
+                기록을 남겨야 뱃지가 꺼집니다. 설비 이력에 그대로 남아 언제 청소했는지 다시 확인할 수 있습니다.
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">청소일</label>
+              <input type="date" className="form-input" value={cleanForm.date}
+                onChange={(e) => setCleanForm({ ...cleanForm, date: e.target.value })} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">작업자</label>
+              <input className="form-input" value={cleanForm.worker} placeholder="청소한 사람"
+                onChange={(e) => setCleanForm({ ...cleanForm, worker: e.target.value })} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">비고</label>
+              <textarea className="form-input" rows={2} value={cleanForm.note}
+                onChange={(e) => setCleanForm({ ...cleanForm, note: e.target.value })} />
+            </div>
+            <div className="modal-actions">
+              <button className="btn-cancel" onClick={() => setCleanTarget(null)}>취소</button>
+              <button className="btn-submit" onClick={saveClean} disabled={cleanSaving || !cleanForm.date}>
+                {cleanSaving ? '기록 중...' : '청소 완료로 기록'}
+              </button>
+            </div>
+          </>
+        )}
+      </Modal>
     </div>
   );
 };

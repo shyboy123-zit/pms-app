@@ -4,53 +4,62 @@ import { FileText, Download, AlertTriangle, Thermometer, Gauge, Clock, Settings2
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
-// 사출조건 필드 그룹 정의 (라벨 + 단위)
+// 사출조건 필드 그룹 정의 (라벨 + 단위) — 사출조건 입력폼과 같은 순서
 const CONDITION_GROUPS = [
     {
         title: '온도 설정 (°C)',
         icon: Thermometer,
         fields: [
             ['hopper_temp', '호퍼'],
+            ['tcu_temp', '온조기'],
             ['cylinder_temp_zone1', '실린더 Z1'],
             ['cylinder_temp_zone2', '실린더 Z2'],
             ['cylinder_temp_zone3', '실린더 Z3'],
             ['cylinder_temp_zone4', '실린더 Z4'],
-            ['nozzle_temp', '노즐'],
+            ['nozzle_temp', '노즘'],
             ['mold_temp_fixed', '금형(고정측)'],
             ['mold_temp_moving', '금형(가동측)'],
+            ['hydraulic_oil_temp', '작동유'],
         ],
     },
     {
-        title: '압력 / 속도',
+        title: '사출 1차 / 2차',
         icon: Gauge,
         fields: [
             ['injection_pressure', '1차 압력 (kgf/cm²)'],
-            ['injection_speed', '1차 속도'],
-            ['holding_pressure', '보압 (kgf/cm²)'],
-            ['holding_speed', '2차 속도'],
+            ['injection_speed', '1차 속도 (mm/s)'],
+            ['injection_time', '1차 시간 (초)'],
+            ['dosing_position_1', '1차 계량위치 (mm)'],
+            ['injection_pressure_2', '2차 압력 (kgf/cm²)'],
+            ['injection_speed_2', '2차 속도 (mm/s)'],
+            ['injection_time_2', '2차 시간 (초)'],
+            ['dosing_position_2', '2차 계량위치 (mm)'],
+        ],
+    },
+    {
+        title: '보압 / 배압',
+        icon: Settings2,
+        fields: [
+            ['holding_pressure', '보압 압력 (kgf/cm²)'],
+            ['holding_speed', '보압 속도 (mm/s)'],
+            ['holding_time', '보압 시간 (초)'],
             ['back_pressure', '배압 (kgf/cm²)'],
         ],
     },
     {
-        title: '시간 설정 (초)',
+        title: '시간 / 기타',
         icon: Clock,
         fields: [
-            ['injection_time', '사출 시간'],
-            ['holding_time', '보압 시간'],
-            ['cooling_time', '냉각 시간'],
-            ['cycle_time', '사이클 타임'],
-        ],
-    },
-    {
-        title: '기타',
-        icon: Settings2,
-        fields: [
-            ['shot_size', '계량 위치/Shot'],
+            ['cooling_time', '냉각 시간 (초)'],
+            ['cycle_time', '사이클 타임 (초)'],
+            ['shot_size', '계량 위치/Shot (mm/cc)'],
             ['screw_rpm', '스크류 RPM'],
             ['cushion', '쿠션량 (mm)'],
         ],
     },
 ];
+
+const HOT_RUNNER_ZONES = [1, 2, 3, 4, 5, 6, 7, 8];
 
 const fmt = (v) => (v === null || v === undefined || v === '' ? '-' : v);
 
@@ -279,6 +288,20 @@ const WorkStandardSheet = () => {
                                         }}
                                     >
                                         ▸ 적용 호기: {equipmentName(cond.equipment_id)}
+                                        {cond.is_hot_runner && (
+                                            <span
+                                                style={{
+                                                    marginLeft: 8,
+                                                    padding: '1px 6px',
+                                                    border: '1px solid #ea580c',
+                                                    borderRadius: 3,
+                                                    color: '#ea580c',
+                                                    fontSize: 11,
+                                                }}
+                                            >
+                                                핫런너 금형
+                                            </span>
+                                        )}
                                     </div>
                                     <div
                                         style={{
@@ -316,6 +339,37 @@ const WorkStandardSheet = () => {
                                                 </tbody>
                                             </table>
                                         ))}
+                                        {cond.is_hot_runner && (
+                                            <table style={tableStyle}>
+                                                <thead>
+                                                    <tr>
+                                                        <th
+                                                            colSpan={2}
+                                                            style={{
+                                                                ...thStyle,
+                                                                background: '#9a3412',
+                                                                color: '#fff',
+                                                                textAlign: 'left',
+                                                            }}
+                                                        >
+                                                            핫런너 온도 (°C)
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {HOT_RUNNER_ZONES.map((z) => (
+                                                        <tr key={z}>
+                                                            <th style={{ ...thStyle, width: '55%' }}>
+                                                                {z}번 존
+                                                            </th>
+                                                            <td style={tdStyle}>
+                                                                {fmt(cond[`hot_runner_temp_zone${z}`])}
+                                                            </td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        )}
                                     </div>
                                     {cond.notes && (
                                         <div style={{ fontSize: 12, marginTop: 6, color: '#475569' }}>

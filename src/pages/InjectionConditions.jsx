@@ -6,11 +6,18 @@ import { useData } from '../context/DataContext';
 import { supabase } from '../lib/supabase';
 
 // 변경 이력에서 보여줄 항목 이름 (DB 컬럼 → 한글)
+const HOT_RUNNER_ZONES = [1, 2, 3, 4, 5, 6, 7, 8];
+
 const FIELD_LABELS = {
     equipment_id: '호기', hopper_temp: '호퍼온도', tcu_temp: '온조기온도',
     cylinder_temp_zone1: '실린더1존', cylinder_temp_zone2: '실린더2존',
     cylinder_temp_zone3: '실린더3존', cylinder_temp_zone4: '실린더4존',
     nozzle_temp: '노즐온도', mold_temp_fixed: '금형온도(고정)', mold_temp_moving: '금형온도(가동)',
+    is_hot_runner: '핫런너금형',
+    hot_runner_temp_zone1: '핫런너1존', hot_runner_temp_zone2: '핫런너2존',
+    hot_runner_temp_zone3: '핫런너3존', hot_runner_temp_zone4: '핫런너4존',
+    hot_runner_temp_zone5: '핫런너5존', hot_runner_temp_zone6: '핫런너6존',
+    hot_runner_temp_zone7: '핫런너7존', hot_runner_temp_zone8: '핫런너8존',
     hydraulic_oil_temp: '작동유온도',
     injection_pressure: '사출압력', injection_speed: '사출속도', injection_time: '사출시간',
     dosing_position_1: '계량위치1',
@@ -91,6 +98,11 @@ const InjectionConditions = () => {
         hopper_temp: null, tcu_temp: null,
         cylinder_temp_zone1: null, cylinder_temp_zone2: null,
         cylinder_temp_zone3: null, cylinder_temp_zone4: null, nozzle_temp: null,
+        is_hot_runner: false,
+        hot_runner_temp_zone1: null, hot_runner_temp_zone2: null,
+        hot_runner_temp_zone3: null, hot_runner_temp_zone4: null,
+        hot_runner_temp_zone5: null, hot_runner_temp_zone6: null,
+        hot_runner_temp_zone7: null, hot_runner_temp_zone8: null,
         mold_temp_fixed: null, mold_temp_moving: null, hydraulic_oil_temp: null,
         injection_pressure: null, injection_speed: null, injection_time: null, dosing_position_1: null,
         injection_pressure_2: null, injection_speed_2: null, injection_time_2: null, dosing_position_2: null,
@@ -143,6 +155,22 @@ const InjectionConditions = () => {
             render: (row) => row.hydraulic_oil_temp != null ? `${row.hydraulic_oil_temp}°C` : '-'
         },
         {
+            header: '핫런너',
+            accessor: 'is_hot_runner',
+            render: (row) => {
+                if (!row.is_hot_runner) return <span style={{ color: 'var(--text-muted)' }}>-</span>;
+                const zones = HOT_RUNNER_ZONES.filter((z) => row[`hot_runner_temp_zone${z}`] != null);
+                return (
+                    <span style={{ color: '#ea580c', fontWeight: 700 }}
+                        title={zones.length
+                            ? zones.map((z) => `${z}번 ${row[`hot_runner_temp_zone${z}`]}°C`).join(' · ')
+                            : '핫런너 금형이지만 존 온도가 비어 있습니다'}>
+                        🔥 {zones.length ? `${zones.length}존` : '미입력'}
+                    </span>
+                );
+            }
+        },
+        {
             header: '등록일',
             accessor: 'created_at',
             render: (row) => new Date(row.created_at).toLocaleDateString('ko-KR')
@@ -167,6 +195,11 @@ const InjectionConditions = () => {
             hopper_temp: null, tcu_temp: null,
             cylinder_temp_zone1: null, cylinder_temp_zone2: null,
             cylinder_temp_zone3: null, cylinder_temp_zone4: null, nozzle_temp: null,
+            is_hot_runner: false,
+            hot_runner_temp_zone1: null, hot_runner_temp_zone2: null,
+            hot_runner_temp_zone3: null, hot_runner_temp_zone4: null,
+            hot_runner_temp_zone5: null, hot_runner_temp_zone6: null,
+            hot_runner_temp_zone7: null, hot_runner_temp_zone8: null,
             mold_temp_fixed: null, mold_temp_moving: null, hydraulic_oil_temp: null,
             injection_pressure: null, injection_speed: null, injection_time: null, dosing_position_1: null,
             injection_pressure_2: null, injection_speed_2: null, injection_time_2: null, dosing_position_2: null,
@@ -209,7 +242,8 @@ const InjectionConditions = () => {
                     // (비워둔 칸까지 null로 밀어버리면 멀쩡한 기존 값이 날아간다)
                     const typed = Object.fromEntries(
                         Object.entries(formData).filter(([k, v]) =>
-                            v !== null && v !== '' && k !== 'product_id' && k !== 'equipment_id'
+                            v !== null && v !== '' && v !== false
+                            && k !== 'product_id' && k !== 'equipment_id'
                         )
                     );
                     setEditingCondition(existingCondition);
@@ -261,6 +295,11 @@ const InjectionConditions = () => {
     const updateField = (field, value) => {
         setFormData(prev => {
             let newValue = value;
+
+            // 체크박스는 boolean 그대로 (숫자 변환을 타면 안 된다)
+            if (typeof value === 'boolean') {
+                return { ...prev, [field]: value };
+            }
 
             // 빈 문자열 처리를 null로 일관되게 함 (DB 호환성)
             if (value === '') {
@@ -451,6 +490,35 @@ const InjectionConditions = () => {
                                 />
                             </div>
                         </div>
+
+                        {/* 핫런너 금형일 때만 존별 온도를 받는다. 핫런너가 아닌 금형엔
+                            해당 없는 항목이라, 체크하기 전에는 칸을 열지 않는다. */}
+                        <label className="hr-check">
+                            <input type="checkbox"
+                                checked={Boolean(formData.is_hot_runner)}
+                                onChange={(e) => updateField('is_hot_runner', e.target.checked)}
+                            />
+                            <span>핫런너 금형</span>
+                            <small>체크하면 핫런너 존별 온도를 입력합니다</small>
+                        </label>
+
+                        {formData.is_hot_runner && (
+                            <div className="hr-zones">
+                                <div className="hr-zones-title">🔥 핫런너 온도 (°C) — 1~8번 존</div>
+                                <div className="form-grid">
+                                    {HOT_RUNNER_ZONES.map((z) => (
+                                        <div className="form-group" key={z}>
+                                            <label className="form-label">{z}번 존</label>
+                                            <input type="number" step="0.1" className="form-input"
+                                                value={formData[`hot_runner_temp_zone${z}`] ?? ''}
+                                                onChange={(e) => updateField(`hot_runner_temp_zone${z}`, e.target.value)}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="hr-note">쓰지 않는 존은 비워 두세요.</div>
+                            </div>
+                        )}
                     </div>
 
                     {/* 1차 사출 */}
@@ -726,6 +794,23 @@ const InjectionConditions = () => {
                 .form-group {
                     margin-bottom: 0;
                 }
+
+                /* 핫런너 금형 체크 + 존별 온도 */
+                .hr-check {
+                    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+                    margin-top: 1rem; padding: 0.6rem 0.8rem; border-radius: 8px;
+                    background: var(--bg-subtle); border: 1px dashed var(--border);
+                    cursor: pointer; user-select: none;
+                }
+                .hr-check input { width: 17px; height: 17px; cursor: pointer; accent-color: #ea580c; margin: 0; }
+                .hr-check span { font-weight: 700; font-size: 0.92rem; color: var(--text-main); }
+                .hr-check small { color: var(--text-muted); font-size: 0.76rem; }
+                .hr-zones {
+                    margin-top: 0.75rem; padding: 0.8rem; border-radius: 8px;
+                    background: rgba(234,88,12,0.05); border-left: 3px solid #ea580c;
+                }
+                .hr-zones-title { font-weight: 700; font-size: 0.86rem; color: #ea580c; margin-bottom: 0.7rem; }
+                .hr-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.5rem; }
             `}</style>
         </div>
     );

@@ -1261,13 +1261,13 @@ const Quality = () => {
                     color: '#1a1a1a'
                 }}>
                     {/* PDF 헤더 */}
-                    <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+                    <div data-ws-block style={{ textAlign: 'center', marginBottom: '30px' }}>
                         <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '8px', marginBottom: '8px', color: '#1e293b' }}>금 형 수 리 의 뢰 서</h1>
                         <div style={{ width: '60px', height: '3px', background: '#4f46e5', margin: '0 auto' }}></div>
                     </div>
 
                     {/* 기본 정보 */}
-                    <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
+                    <table data-ws-block style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                         <tbody>
                             <tr>
                                 <td style={{ ...cellStyle, ...headerCellStyle, width: '15%' }}>의뢰번호</td>
@@ -1293,7 +1293,7 @@ const Quality = () => {
 
                     {/* 금형/제품 정보 */}
                     <h3 style={sectionTitleStyle}>금형 및 제품 정보</h3>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
+                    <table data-ws-block style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                         <tbody>
                             <tr>
                                 <td style={{ ...cellStyle, ...headerCellStyle, width: '15%' }}>금형명</td>
@@ -1316,7 +1316,7 @@ const Quality = () => {
                             <h3 style={sectionTitleStyle}>내경 치수 측정 결과 (X / Y / Z)</h3>
                             <div style={{ marginBottom: '20px' }}>
                                 {dimImage && (
-                                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+                                    <div data-ws-block style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
                                         <DimensionOverlay
                                             imageUrl={dimImage} width={460} maxHeight={430} aspect={dim.aspect}
                                             cxF={dim.cxF} cyF={dim.cyF} rF={dim.rF} rot={dim.rot}
@@ -1324,7 +1324,7 @@ const Quality = () => {
                                         />
                                     </div>
                                 )}
-                                <div>
+                                <div data-ws-block>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                                         <thead>
                                             <tr>
@@ -1372,7 +1372,7 @@ const Quality = () => {
                     {extraImages.length > 0 && (
                         <>
                             <h3 style={sectionTitleStyle}>불량 사진 ({extraImages.length}장)</h3>
-                            <div style={{
+                            <div data-ws-block style={{
                                 border: '1px solid #e2e8f0',
                                 borderRadius: '8px',
                                 padding: '12px',
@@ -1403,13 +1403,13 @@ const Quality = () => {
 
                     {/* 수리 요청 내용 */}
                     <h3 style={sectionTitleStyle}>수리 요청 내용</h3>
-                    <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', minHeight: '80px', fontSize: '13px', lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>
+                    <div data-ws-block style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', minHeight: '80px', fontSize: '13px', lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>
                         {repairForm.repairContent || '-'}
                     </div>
 
                     {/* 수리업체 정보 */}
                     <h3 style={sectionTitleStyle}>수리업체 정보</h3>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '30px', fontSize: '13px' }}>
+                    <table data-ws-block style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '30px', fontSize: '13px' }}>
                         <tbody>
                             <tr>
                                 <td style={{ ...cellStyle, ...headerCellStyle, width: '15%' }}>업체명</td>
@@ -1425,7 +1425,7 @@ const Quality = () => {
                     </table>
 
                     {/* 서명란 */}
-                    <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '40px' }}>
+                    <div data-ws-block style={{ display: 'flex', justifyContent: 'space-around', marginTop: '40px' }}>
                         <div style={{ textAlign: 'center', width: '200px' }}>
                             <div style={{ borderBottom: '1px solid #94a3b8', height: '40px', marginBottom: '8px' }}></div>
                             <span style={{ fontSize: '12px', color: '#64748b' }}>요청자 서명</span>

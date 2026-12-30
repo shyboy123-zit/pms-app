@@ -599,6 +599,13 @@ const Quality = () => {
             const element = pdfRef.current;
             if (!element) return;
 
+            // 표/사진 중간이 아니라 블록 경계에서 페이지를 끊는다
+            const baseTop = element.getBoundingClientRect().top;
+            const boundaries = [];
+            element.querySelectorAll('[data-ws-block]').forEach((el) => {
+                boundaries.push(el.getBoundingClientRect().bottom - baseTop);
+            });
+
             const canvas = await html2canvas(element, {
                 scale: 2,
                 useCORS: true,
@@ -606,24 +613,47 @@ const Quality = () => {
                 backgroundColor: '#ffffff'
             });
 
-            const imgData = canvas.toDataURL('image/png');
+            const A4_W = 210, A4_H = 297, MARGIN = 10;
+            const elWidth = element.offsetWidth || 794;
+            const ratio = canvas.width / elWidth;
+            const mmPerPx = A4_W / elWidth;
+            const totalH = canvas.height / ratio;
+
             const pdf = new jsPDF('p', 'mm', 'a4');
-            const pdfWidth = pdf.internal.pageSize.getWidth();
-            const pdfHeight = pdf.internal.pageSize.getHeight();
-            const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+            let startY = 0;
+            let firstPage = true;
 
-            // 여러 페이지 지원
-            let heightLeft = imgHeight;
-            let position = 0;
+            while (startY < totalH - 1) {
+                const availMm = firstPage ? A4_H - MARGIN : A4_H - MARGIN * 2;
+                const maxPx = Math.floor(availMm / mmPerPx);
+                let endY = startY + maxPx;
+                if (endY >= totalH) {
+                    endY = totalH;
+                } else {
+                    const fit = boundaries.filter((b) => b > startY + 40 && b <= endY);
+                    if (fit.length) endY = Math.max(...fit);
+                }
 
-            pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
-            heightLeft -= pdfHeight;
+                const sy = Math.round(startY * ratio);
+                const sh = Math.min(Math.round((endY - startY) * ratio), canvas.height - sy);
+                if (sh <= 0) break;
 
-            while (heightLeft > 0) {
-                position = heightLeft - imgHeight;
-                pdf.addPage();
-                pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
-                heightLeft -= pdfHeight;
+                const pageCanvas = document.createElement('canvas');
+                pageCanvas.width = canvas.width;
+                pageCanvas.height = sh;
+                const ctx = pageCanvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+                ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+
+                if (!firstPage) pdf.addPage();
+                pdf.addImage(
+                    pageCanvas.toDataURL('image/png'), 'PNG',
+                    0, firstPage ? 0 : MARGIN,
+                    A4_W, (sh / ratio) * mmPerPx
+                );
+                firstPage = false;
+                startY = endY;
             }
 
             const moldName = molds.find(m => m.id === repairForm.moldId)?.name || '금형';
@@ -1115,12 +1145,18 @@ const Quality = () => {
                                 <div style={{ marginTop: '0.85rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                                     <div style={{ flex: '0 0 auto' }}>
                                         {dimImage ? (
-                                            <DimensionOverlay
-                                                imageUrl={dimImage} width={300} aspect={dim.aspect}
-                                                cxF={dim.cxF} cyF={dim.cyF} rF={dim.rF} rot={dim.rot}
-                                                axes={dimAxes} gateKey={dim.gate}
-                                                onImgLoad={(a) => { if (Math.abs(a - dim.aspect) > 0.001) setDim({ aspect: a }); }}
-                                            />
+                                            <>
+                                                <DimensionOverlay
+                                                    imageUrl={dimImage} width={300} aspect={dim.aspect}
+                                                    cxF={dim.cxF} cyF={dim.cyF} rF={dim.rF} rot={dim.rot}
+                                                    axes={dimAxes} gateKey={dim.gate}
+                                                    interactive onChange={setDim}
+                                                    onImgLoad={(a) => { if (Math.abs(a - dim.aspect) > 0.001) setDim({ aspect: a }); }}
+                                                />
+                                                <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', margin: '6px 0 0' }}>
+                                                    사진을 클릭·드래그하면 원 중심이 따라옵니다 · 마우스 휠로 크기 조절
+                                                </p>
+                                            </>
                                         ) : (
                                             <div style={{ width: 300, padding: '1rem', fontSize: '0.8rem', color: '#f59e0b', border: '1px dashed #e2e8f0', borderRadius: 6 }}>
                                                 이 검사에 등록된 사진이 없습니다. 사진 없이 치수표만 출력됩니다.
@@ -1218,7 +1254,8 @@ const Quality = () => {
             <div style={{ position: 'fixed', left: '-9999px', top: 0 }}>
                 <div ref={pdfRef} style={{
                     width: '794px',
-                    padding: '40px',
+                    boxSizing: 'border-box',
+                    padding: '38px',
                     background: '#ffffff',
                     fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
                     color: '#1a1a1a'
@@ -1281,7 +1318,7 @@ const Quality = () => {
                                 {dimImage && (
                                     <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
                                         <DimensionOverlay
-                                            imageUrl={dimImage} width={460} aspect={dim.aspect}
+                                            imageUrl={dimImage} width={460} maxHeight={430} aspect={dim.aspect}
                                             cxF={dim.cxF} cyF={dim.cyF} rF={dim.rF} rot={dim.rot}
                                             axes={dimAxes} gateKey={dim.gate}
                                         />

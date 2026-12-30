@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 
 // 내경 3방향(X/Y/Z) 측정 도식.
 // 불량 사진 위에 치수선을 겹쳐 그려서, 어느 방향이 얼마나 큰지 고객사가 바로 보게 한다.
@@ -58,9 +58,18 @@ const DimensionOverlay = ({
     axes = [],
     gateKey = 'X',
     onImgLoad,
+    interactive = false,
+    onChange,
+    maxHeight,
 }) => {
-    const W = width;
-    const H = Math.max(80, Math.round(W * (aspect || 0.75)));
+    // 사진 비율은 컴포넌트가 직접 읽는다. 휴대폰 사진은 EXIF 회전 때문에
+    // 세로/가로가 뒤집혀 들어오는 일이 잦아서, 부모가 넘긴 값만 믿으면 사진이 잘린다.
+    const [natAspect, setNatAspect] = useState(null);
+    const boxRef = useRef(null);
+    const dragRef = useRef(false);
+    const ar = natAspect || aspect || 0.75;
+    const W = maxHeight && ar > 0 ? Math.min(width, Math.round(maxHeight / ar)) : width;
+    const H = Math.max(80, Math.round(W * ar));
     const cx = cxF * W;
     const cy = cyF * H;
     const r = (rF * W) / 2;
@@ -84,15 +93,51 @@ const DimensionOverlay = ({
 
     const gate = items.find((it) => it.key === gateKey);
 
+    const pointTo = (e) => {
+        const r = boxRef.current?.getBoundingClientRect();
+        if (!r || !onChange) return;
+        onChange({
+            cxF: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)),
+            cyF: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)),
+        });
+    };
+
+    const handlers = interactive
+        ? {
+              onPointerDown: (e) => { dragRef.current = true; e.currentTarget.setPointerCapture?.(e.pointerId); pointTo(e); },
+              onPointerMove: (e) => { if (dragRef.current) pointTo(e); },
+              onPointerUp: (e) => { dragRef.current = false; e.currentTarget.releasePointerCapture?.(e.pointerId); },
+              onPointerLeave: () => { dragRef.current = false; },
+              onWheel: (e) => {
+                  if (!onChange) return;
+                  e.preventDefault();
+                  const next = rF + (e.deltaY > 0 ? -0.012 : 0.012);
+                  onChange({ rF: Math.min(1.2, Math.max(0.05, Number(next.toFixed(3)))) });
+              },
+          }
+        : {};
+
     return (
-        <div style={{ position: 'relative', width: W, height: H, flex: '0 0 auto' }}>
+        <div
+            ref={boxRef}
+            {...handlers}
+            style={{
+                position: 'relative', width: W, height: H, flex: '0 0 auto',
+                cursor: interactive ? 'crosshair' : 'default',
+                touchAction: interactive ? 'none' : undefined,
+            }}
+        >
             {imageUrl && (
                 <img
                     src={imageUrl}
                     alt="측정 부위"
                     crossOrigin="anonymous"
-                    onLoad={(e) => onImgLoad && onImgLoad(e.target.naturalHeight / e.target.naturalWidth)}
-                    style={{ width: W, height: H, objectFit: 'cover', display: 'block', borderRadius: 4 }}
+                    onLoad={(e) => {
+                        const a = e.target.naturalHeight / e.target.naturalWidth;
+                        if (a && Math.abs(a - ar) > 0.001) setNatAspect(a);
+                        if (onImgLoad) onImgLoad(a);
+                    }}
+                    style={{ width: W, height: H, objectFit: 'contain', display: 'block', borderRadius: 4, background: '#f1f5f9' }}
                 />
             )}
             <svg

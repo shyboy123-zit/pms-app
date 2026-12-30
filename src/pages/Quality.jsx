@@ -10,6 +10,24 @@ import jsPDF from 'jspdf';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import DonutKpi from '../components/viz/DonutKpi';
 import MiniBar from '../components/viz/MiniBar';
+import DimensionOverlay, { AXIS_LETTERS, calcAxis, devText, buildFinding } from '../components/DimensionOverlay';
+
+// 금형수리의뢰서에 붙는 내경 치수 도식의 기본값
+const emptyDim = () => ({
+    enabled: false,
+    imgIndex: 0,
+    aspect: 0.75,
+    cxF: 0.5,
+    cyF: 0.5,
+    rF: 0.3,
+    rot: 0,
+    tol: '0.1',
+    gate: 'X',
+    rows: { X: { base: '', actual: '' }, Y: { base: '', actual: '' }, Z: { base: '', actual: '' } },
+    allCavity: true,
+    cavityCount: '',
+    finding: '',
+});
 
 const Quality = () => {
     const { inspections, employees, products, workOrders, molds, suppliers, addInspection, updateInspection, deleteInspection, uploadImage, addNotification,
@@ -54,7 +72,8 @@ const Quality = () => {
         repairContent: '',
         supplierId: '',
         urgency: '일반',
-        inspectionData: null
+        inspectionData: null,
+        dim: emptyDim()
     });
 
     // 날짜 필터 상태
@@ -563,7 +582,8 @@ const Quality = () => {
             repairContent: '',
             supplierId: '',
             urgency: '일반',
-            inspectionData: inspection
+            inspectionData: inspection,
+            dim: { ...emptyDim(), enabled: /치수/.test(inspection?.check_item || '') }
         });
         setIsPdfPreview(false);
         setIsRepairModalOpen(true);
@@ -676,6 +696,26 @@ const Quality = () => {
 
     // 수리 의뢰서의 이미지들
     const repairImages = repairForm.inspectionData ? parseImageUrls(repairForm.inspectionData.image_url) : [];
+
+    // ---- 내경 치수 도식 ----
+    const dim = repairForm.dim || emptyDim();
+    const setDim = (patch) => setRepairForm((f) => ({ ...f, dim: { ...f.dim, ...patch } }));
+    const setDimRow = (k, patch) =>
+        setRepairForm((f) => ({ ...f, dim: { ...f.dim, rows: { ...f.dim.rows, [k]: { ...f.dim.rows[k], ...patch } } } }));
+    const dimImage = repairImages[dim.imgIndex] || repairImages[0] || null;
+    const dimAxes = AXIS_LETTERS.map((k) => ({
+        key: k,
+        base: dim.rows[k]?.base,
+        actual: dim.rows[k]?.actual,
+        tol: dim.tol,
+    }));
+    const cavityNote = dim.allCavity
+        ? `전 ${dim.cavityCount ? dim.cavityCount + ' ' : ''}C/V 동일 경향입니다.`
+        : '';
+    const autoFinding = buildFinding(dimAxes, dim.gate, cavityNote);
+    const finding = dim.finding?.trim() ? dim.finding : autoFinding;
+    // 도식에 쓴 사진은 아래 '불량 사진'에서 빼서 같은 장이 두 번 실리지 않게 한다
+    const extraImages = dim.enabled && dimImage ? repairImages.filter((_, i) => i !== dim.imgIndex) : repairImages;
 
     return (
         <div className="page-container">
@@ -1065,6 +1105,90 @@ const Quality = () => {
                                 ))}
                             </div>
                         </div>
+                        {/* 내경 치수 측정 도식 (치수 NG 건에서 고객사 설명용) */}
+                        <div style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: '0.9rem', marginBottom: '1rem' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 700 }}>
+                                <input type="checkbox" checked={dim.enabled} onChange={(e) => setDim({ enabled: e.target.checked })} />
+                                내경 치수 측정 도식 첨부 (X / Y / Z)
+                            </label>
+                            {dim.enabled && (
+                                <div style={{ marginTop: '0.85rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                                    <div style={{ flex: '0 0 auto' }}>
+                                        {dimImage ? (
+                                            <DimensionOverlay
+                                                imageUrl={dimImage} width={300} aspect={dim.aspect}
+                                                cxF={dim.cxF} cyF={dim.cyF} rF={dim.rF} rot={dim.rot}
+                                                axes={dimAxes} gateKey={dim.gate}
+                                                onImgLoad={(a) => { if (Math.abs(a - dim.aspect) > 0.001) setDim({ aspect: a }); }}
+                                            />
+                                        ) : (
+                                            <div style={{ width: 300, padding: '1rem', fontSize: '0.8rem', color: '#f59e0b', border: '1px dashed #e2e8f0', borderRadius: 6 }}>
+                                                이 검사에 등록된 사진이 없습니다. 사진 없이 치수표만 출력됩니다.
+                                            </div>
+                                        )}
+                                        {repairImages.length > 1 && (
+                                            <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+                                                {repairImages.map((u, i) => (
+                                                    <img key={i} src={u} alt={`사진 ${i + 1}`} onClick={() => setDim({ imgIndex: i })}
+                                                        style={{ width: 52, height: 42, objectFit: 'cover', borderRadius: 4, cursor: 'pointer', border: dim.imgIndex === i ? '2px solid #4f46e5' : '1px solid #e2e8f0' }} />
+                                                ))}
+                                            </div>
+                                        )}
+                                        {dimImage && [['중심 ←→', 'cxF', 0, 1, 0.005], ['중심 ↑↓', 'cyF', 0, 1, 0.005], ['지름', 'rF', 0.1, 1.2, 0.005], ['회전', 'rot', 0, 180, 1]].map(([lb, k, mn, mx, st]) => (
+                                            <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', marginTop: 4 }}>
+                                                <span style={{ width: 52, color: 'var(--text-muted)' }}>{lb}</span>
+                                                <input type="range" min={mn} max={mx} step={st} value={dim[k]} onChange={(e) => setDim({ [k]: Number(e.target.value) })} style={{ flex: 1 }} />
+                                                <span style={{ width: 38, textAlign: 'right', color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums' }}>
+                                                    {k === 'rot' ? `${dim[k]}°` : Number(dim[k]).toFixed(3)}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <div style={{ flex: 1, minWidth: 270 }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, fontSize: '0.8rem' }}>
+                                            <span style={{ color: 'var(--text-muted)' }}>공차 ±</span>
+                                            <input className="form-input" type="number" step="0.01" value={dim.tol}
+                                                onChange={(e) => setDim({ tol: e.target.value })} style={{ width: 80 }} />
+                                            <span style={{ color: 'var(--text-muted)' }}>mm</span>
+                                        </div>
+                                        <div style={{ display: 'grid', gridTemplateColumns: '28px 1fr 1fr 64px 48px', gap: 6, alignItems: 'center', fontSize: '0.75rem' }}>
+                                            <span />
+                                            <span style={{ color: 'var(--text-muted)' }}>기준 Ø</span>
+                                            <span style={{ color: 'var(--text-muted)' }}>실측 Ø</span>
+                                            <span style={{ color: 'var(--text-muted)' }}>편차</span>
+                                            <span style={{ color: 'var(--text-muted)' }}>게이트</span>
+                                            {AXIS_LETTERS.map((k) => {
+                                                const c = calcAxis({ ...dim.rows[k], tol: dim.tol });
+                                                return (
+                                                    <React.Fragment key={k}>
+                                                        <b>{k}</b>
+                                                        <input className="form-input" type="number" step="0.01" value={dim.rows[k].base}
+                                                            onChange={(e) => setDimRow(k, { base: e.target.value })} placeholder="-" />
+                                                        <input className="form-input" type="number" step="0.01" value={dim.rows[k].actual}
+                                                            onChange={(e) => setDimRow(k, { actual: e.target.value })} placeholder="-" />
+                                                        <span style={{ fontWeight: 700, color: c.dev == null ? 'var(--text-muted)' : c.over ? '#dc2626' : '#16a34a' }}>{devText(c.dev)}</span>
+                                                        <input type="radio" name="gateAxis" checked={dim.gate === k} onChange={() => setDim({ gate: k })} />
+                                                    </React.Fragment>
+                                                );
+                                            })}
+                                        </div>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 10, fontSize: '0.8rem', cursor: 'pointer' }}>
+                                            <input type="checkbox" checked={dim.allCavity} onChange={(e) => setDim({ allCavity: e.target.checked })} />
+                                            전 캐비티 동일
+                                            <input className="form-input" type="number" value={dim.cavityCount}
+                                                onChange={(e) => setDim({ cavityCount: e.target.value })} placeholder="C/V 수" style={{ width: 80, marginLeft: 4 }} />
+                                        </label>
+                                        <div className="form-group" style={{ marginTop: 10, marginBottom: 0 }}>
+                                            <label className="form-label" style={{ fontSize: '0.78rem' }}>소견 (비우면 자동 작성)</label>
+                                            <textarea className="form-input" rows="3" value={dim.finding}
+                                                onChange={(e) => setDim({ finding: e.target.value })} placeholder={autoFinding || '측정값을 입력하면 자동으로 작성됩니다.'} />
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
                         <div className="form-group">
                             <label className="form-label">수리 요청 내용</label>
                             <textarea className="form-input" rows="4" value={repairForm.repairContent} onChange={(e) => setRepairForm({ ...repairForm, repairContent: e.target.value })} placeholder="수리가 필요한 부분과 요청사항을 상세히 기입해주세요.&#10;&#10;예시:&#10;- 캐비티 #3 파팅라인 부위 찍힘 발생&#10;- 게이트 주변 가스 빼기 불량&#10;- 코어핀 마모로 인한 치수 미달" />
@@ -1149,10 +1273,68 @@ const Quality = () => {
                         </tbody>
                     </table>
 
-                    {/* 불량 사진들 (모든 이미지 포함) */}
-                    {repairImages.length > 0 && (
+                    {/* 내경 치수 측정 결과 */}
+                    {dim.enabled && (
                         <>
-                            <h3 style={sectionTitleStyle}>불량 사진 ({repairImages.length}장)</h3>
+                            <h3 style={sectionTitleStyle}>내경 치수 측정 결과 (X / Y / Z)</h3>
+                            <div style={{ marginBottom: '20px' }}>
+                                {dimImage && (
+                                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+                                        <DimensionOverlay
+                                            imageUrl={dimImage} width={460} aspect={dim.aspect}
+                                            cxF={dim.cxF} cyF={dim.cyF} rF={dim.rF} rot={dim.rot}
+                                            axes={dimAxes} gateKey={dim.gate}
+                                        />
+                                    </div>
+                                )}
+                                <div>
+                                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                                        <thead>
+                                            <tr>
+                                                <th style={{ ...cellStyle, ...headerCellStyle }}>측정방향</th>
+                                                <th style={{ ...cellStyle, ...headerCellStyle }}>기준</th>
+                                                <th style={{ ...cellStyle, ...headerCellStyle }}>실측</th>
+                                                <th style={{ ...cellStyle, ...headerCellStyle }}>편차</th>
+                                                <th style={{ ...cellStyle, ...headerCellStyle }}>판정</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {AXIS_LETTERS.map((k) => {
+                                                const c = calcAxis({ ...dim.rows[k], tol: dim.tol });
+                                                const col = c.dev == null ? '#64748b' : c.over ? '#dc2626' : '#16a34a';
+                                                return (
+                                                    <tr key={k}>
+                                                        <td style={{ ...cellStyle, fontWeight: 700 }}>
+                                                            {k}{dim.gate === k ? ' (게이트측)' : ''}
+                                                        </td>
+                                                        <td style={cellStyle}>{c.base != null ? `Ø${c.base.toFixed(2)}` : '-'}</td>
+                                                        <td style={cellStyle}>{c.actual != null ? `Ø${c.actual.toFixed(2)}` : '-'}</td>
+                                                        <td style={{ ...cellStyle, color: col, fontWeight: 700 }}>{devText(c.dev)}</td>
+                                                        <td style={{ ...cellStyle, color: col, fontWeight: 700 }}>
+                                                            {c.dev == null ? '-' : c.over ? 'NG' : 'OK'}
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+                                    <div style={{ fontSize: '11px', color: '#64748b', marginTop: '6px' }}>
+                                        ※ 단위 mm · 공차 ±{dim.tol} mm 기준 · 도식의 치수선은 측정 방향을 나타냅니다.
+                                    </div>
+                                    {finding && (
+                                        <div style={{ marginTop: '10px', padding: '10px 12px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', fontSize: '12px', lineHeight: 1.7, color: '#7f1d1d' }}>
+                                            <b>소견</b><br />{finding}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </>
+                    )}
+
+                    {/* 불량 사진들 (모든 이미지 포함) */}
+                    {extraImages.length > 0 && (
+                        <>
+                            <h3 style={sectionTitleStyle}>불량 사진 ({extraImages.length}장)</h3>
                             <div style={{
                                 border: '1px solid #e2e8f0',
                                 borderRadius: '8px',
@@ -1163,14 +1345,14 @@ const Quality = () => {
                                 gap: '10px',
                                 justifyContent: 'center'
                             }}>
-                                {repairImages.map((url, i) => (
+                                {extraImages.map((url, i) => (
                                     <img
                                         key={i}
                                         src={url}
                                         alt={`불량 사진 ${i + 1}`}
                                         crossOrigin="anonymous"
                                         style={{
-                                            maxWidth: repairImages.length === 1 ? '100%' : repairImages.length === 2 ? '48%' : '31%',
+                                            maxWidth: extraImages.length === 1 ? '100%' : extraImages.length === 2 ? '48%' : '31%',
                                             maxHeight: '220px',
                                             borderRadius: '4px',
                                             border: '1px solid #e2e8f0',

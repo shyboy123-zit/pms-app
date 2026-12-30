@@ -27,7 +27,15 @@ const emptyDim = () => ({
     allCavity: true,
     cavityCount: '',
     finding: '',
+    // 캐비티별 측정
+    perCavity: false,
+    baseAll: '',            // 공통 기준 Ø. 비우면 게이트측 평균을 기준으로 삼는다
+    cavityRows: [],         // [{ X: '', Y: '', Z: '' }, ...]
+    figureCv: 'avg',        // 도식에 어떤 값을 그릴지: avg | max | 캐비티 index
 });
+
+const makeCavityRows = (n, prev = []) =>
+    Array.from({ length: Math.max(1, n) }, (_, i) => prev[i] || { X: '', Y: '', Z: '' });
 
 const Quality = () => {
     const { inspections, employees, products, workOrders, molds, suppliers, addInspection, updateInspection, deleteInspection, uploadImage, addNotification,
@@ -583,7 +591,17 @@ const Quality = () => {
             supplierId: '',
             urgency: '일반',
             inspectionData: inspection,
-            dim: { ...emptyDim(), enabled: /치수/.test(inspection?.check_item || '') }
+            dim: (() => {
+                // 캐비티 수는 제품관리(products.cavity_count)에서 가져온다
+                const prod = products.find((x) => x.name === inspection?.product);
+                const n = cavityCountOf(prod);
+                return {
+                    ...emptyDim(),
+                    enabled: /치수/.test(inspection?.check_item || ''),
+                    cavityCount: String(n),
+                    cavityRows: makeCavityRows(n),
+                };
+            })()
         });
         setIsPdfPreview(false);
         setIsRepairModalOpen(true);
@@ -733,16 +751,91 @@ const Quality = () => {
     const setDimRow = (k, patch) =>
         setRepairForm((f) => ({ ...f, dim: { ...f.dim, rows: { ...f.dim.rows, [k]: { ...f.dim.rows[k], ...patch } } } }));
     const dimImage = repairImages[dim.imgIndex] || repairImages[0] || null;
-    const dimAxes = AXIS_LETTERS.map((k) => ({
+    const dimAxesSimple = AXIS_LETTERS.map((k) => ({
         key: k,
         base: dim.rows[k]?.base,
         actual: dim.rows[k]?.actual,
         tol: dim.tol,
     }));
+    // ---- 캐비티별 측정 ----
+    const cvCount = Math.max(1, parseInt(dim.cavityCount, 10) || 1);
+    const cvRows = (dim.cavityRows || []).slice(0, cvCount);
+    const setCavityCount = (v) => {
+        const n = Math.max(1, Math.min(64, parseInt(v, 10) || 1));
+        setDim({ cavityCount: String(n), cavityRows: makeCavityRows(n, dim.cavityRows || []) });
+    };
+    const setCavityVal = (i, k, v) =>
+        setRepairForm((f) => {
+            const rows = makeCavityRows(cvCount, f.dim.cavityRows || []);
+            rows[i] = { ...rows[i], [k]: v };
+            return { ...f, dim: { ...f.dim, cavityRows: rows } };
+        });
+    const colVals = (k) =>
+        cvRows.map((r) => r?.[k]).filter((v) => v !== '' && v != null).map(Number).filter((v) => !isNaN(v));
+    const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+    // 기준: 직접 입력한 값, 없으면 게이트측 평균 (도면치수를 모를 때 쓰는 방식)
+    const refBase = dim.baseAll !== '' && dim.baseAll != null && !isNaN(Number(dim.baseAll))
+        ? Number(dim.baseAll)
+        : avg(colVals(dim.gate));
+    const cvDev = (i, k) => {
+        const v = cvRows[i]?.[k];
+        if (v === '' || v == null || refBase == null || isNaN(Number(v))) return null;
+        return Number(v) - refBase;
+    };
+    const cvOver = (i, k) => {
+        const d2 = cvDev(i, k);
+        return d2 != null && Math.abs(d2) > (Number(dim.tol) || 0) + 1e-9;
+    };
+    const worstCv = (() => {
+        let bi = 0, bv = -1;
+        cvRows.forEach((_, i) => {
+            const m = Math.max(...AXIS_LETTERS.map((k) => Math.abs(cvDev(i, k) ?? 0)));
+            if (m > bv) { bv = m; bi = i; }
+        });
+        return bi;
+    })();
+    const figureVal = (k) => {
+        if (dim.figureCv === 'avg') { const v = avg(colVals(k)); return v == null ? '' : v.toFixed(2); }
+        const i = dim.figureCv === 'max' ? worstCv : parseInt(dim.figureCv, 10) || 0;
+        return cvRows[i]?.[k] ?? '';
+    };
+
     const cavityNote = dim.allCavity
         ? `전 ${dim.cavityCount ? dim.cavityCount + ' ' : ''}C/V 동일 경향입니다.`
         : '';
-    const autoFinding = buildFinding(dimAxes, dim.gate, cavityNote);
+
+    // 캐비티별 모드의 소견 자동 작성
+    const buildCavityFinding = () => {
+        const filled = cvRows.some((_, i) => AXIS_LETTERS.some((k) => cvDev(i, k) != null));
+        if (!filled || refBase == null) return '';
+        const badAxes = AXIS_LETTERS.filter((k) => cvRows.some((_, i) => cvOver(i, k)));
+        const badCvs = cvRows.map((_, i) => i).filter((i) => AXIS_LETTERS.some((k) => cvOver(i, k)));
+        if (badAxes.length === 0) return `전 ${cvCount} C/V 측정값 모두 공차 내입니다.`;
+        const devs = [];
+        cvRows.forEach((_, i) => badAxes.forEach((k) => { if (cvOver(i, k)) devs.push(cvDev(i, k)); }));
+        const lo = Math.min(...devs), hi = Math.max(...devs);
+        const range = Math.abs(hi - lo) < 0.005 ? devText(hi) : `${devText(lo)} ~ ${devText(hi)}`;
+        const gateOk = !cvRows.some((_, i) => cvOver(i, dim.gate));
+        const where = badCvs.length === cvCount
+            ? `전 ${cvCount} C/V`
+            : `${cvCount} C/V 중 ${badCvs.length}개 (C/V ${badCvs.map((i) => i + 1).join(', ')})`;
+        let t = '';
+        if (gateOk) {
+            t += `게이트측(${dim.gate}) 내경은 전 C/V 모두 기준 범위 내이나, `;
+            t += `${badAxes.join('·')} 방향은 ${where}에서 기준 대비 ${range}mm 확대되었습니다. `;
+        } else {
+            t += `${badAxes.join('·')} 방향 내경이 ${where}에서 기준 대비 ${range}mm 벗어났습니다. `;
+        }
+        t += badCvs.length === cvCount
+            ? '특정 캐비티가 아니라 전 C/V에서 동일하게 나타나므로, 캐비티 내경부 치수 문제로 판단됩니다.'
+            : '해당 캐비티 내경부 치수 점검이 필요합니다.';
+        return t;
+    };
+
+    const dimAxes = dim.perCavity
+        ? AXIS_LETTERS.map((k) => ({ key: k, base: refBase, actual: figureVal(k), tol: dim.tol }))
+        : dimAxesSimple;
+    const autoFinding = dim.perCavity ? buildCavityFinding() : buildFinding(dimAxesSimple, dim.gate, cavityNote);
     const finding = dim.finding?.trim() ? dim.finding : autoFinding;
     // 도식에 쓴 사진은 아래 '불량 사진'에서 빼서 같은 장이 두 번 실리지 않게 한다
     const extraImages = dim.enabled && dimImage ? repairImages.filter((_, i) => i !== dim.imgIndex) : repairImages;
@@ -1187,7 +1280,12 @@ const Quality = () => {
                                             <input className="form-input" type="number" step="0.01" value={dim.tol}
                                                 onChange={(e) => setDim({ tol: e.target.value })} style={{ width: 80 }} />
                                             <span style={{ color: 'var(--text-muted)' }}>mm</span>
+                                            <label style={{ display: 'flex', alignItems: 'center', gap: 5, marginLeft: 'auto', cursor: 'pointer' }}>
+                                                <input type="checkbox" checked={dim.perCavity} onChange={(e) => setDim({ perCavity: e.target.checked })} />
+                                                캐비티별 측정
+                                            </label>
                                         </div>
+                                        {!dim.perCavity && (
                                         <div style={{ display: 'grid', gridTemplateColumns: '28px 1fr 1fr 64px 48px', gap: 6, alignItems: 'center', fontSize: '0.75rem' }}>
                                             <span />
                                             <span style={{ color: 'var(--text-muted)' }}>기준 Ø</span>
@@ -1209,12 +1307,68 @@ const Quality = () => {
                                                 );
                                             })}
                                         </div>
+                                        )}
+                                        {!dim.perCavity && (
                                         <label style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 10, fontSize: '0.8rem', cursor: 'pointer' }}>
                                             <input type="checkbox" checked={dim.allCavity} onChange={(e) => setDim({ allCavity: e.target.checked })} />
                                             전 캐비티 동일
                                             <input className="form-input" type="number" value={dim.cavityCount}
                                                 onChange={(e) => setDim({ cavityCount: e.target.value })} placeholder="C/V 수" style={{ width: 80, marginLeft: 4 }} />
                                         </label>
+                                        )}
+
+                                        {dim.perCavity && (
+                                            <div style={{ fontSize: '0.75rem' }}>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+                                                    <span style={{ color: 'var(--text-muted)' }}>캐비티 수</span>
+                                                    <input className="form-input" type="number" min="1" max="64" value={dim.cavityCount}
+                                                        onChange={(e) => setCavityCount(e.target.value)} style={{ width: 70 }} />
+                                                    <span style={{ color: 'var(--text-muted)' }}>기준 Ø</span>
+                                                    <input className="form-input" type="number" step="0.01" value={dim.baseAll}
+                                                        onChange={(e) => setDim({ baseAll: e.target.value })} placeholder="자동" style={{ width: 90 }} />
+                                                </div>
+                                                <p style={{ color: 'var(--text-muted)', margin: '0 0 8px' }}>
+                                                    제품관리의 캐비티 수를 불러왔습니다. 기준 Ø를 비우면 게이트측({dim.gate}) 평균
+                                                    {refBase != null ? ` (Ø${refBase.toFixed(2)})` : ''}을 기준으로 비교합니다.
+                                                </p>
+                                                <div style={{ display: 'grid', gridTemplateColumns: '52px repeat(3, 1fr)', gap: 5, alignItems: 'center' }}>
+                                                    <span />
+                                                    {AXIS_LETTERS.map((k) => (
+                                                        <label key={k} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, cursor: 'pointer', color: 'var(--text-muted)' }}>
+                                                            <input type="radio" name="gateAxis" checked={dim.gate === k} onChange={() => setDim({ gate: k })} />
+                                                            <b style={{ color: 'var(--text-main, inherit)' }}>{k}</b>
+                                                            {dim.gate === k ? ' (게이트)' : ''}
+                                                        </label>
+                                                    ))}
+                                                    {cvRows.map((r, i) => (
+                                                        <React.Fragment key={i}>
+                                                            <b>C/V {i + 1}</b>
+                                                            {AXIS_LETTERS.map((k) => {
+                                                                const dv = cvDev(i, k);
+                                                                return (
+                                                                    <div key={k}>
+                                                                        <input className="form-input" type="number" step="0.01" value={r?.[k] ?? ''}
+                                                                            onChange={(e) => setCavityVal(i, k, e.target.value)} placeholder="-"
+                                                                            style={{ borderColor: cvOver(i, k) ? '#dc2626' : undefined }} />
+                                                                        <div style={{ textAlign: 'center', fontSize: '0.68rem', fontWeight: 700, minHeight: 14, color: dv == null ? 'transparent' : cvOver(i, k) ? '#dc2626' : '#16a34a' }}>
+                                                                            {devText(dv)}
+                                                                        </div>
+                                                                    </div>
+                                                                );
+                                                            })}
+                                                        </React.Fragment>
+                                                    ))}
+                                                </div>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+                                                    <span style={{ color: 'var(--text-muted)' }}>도식에 표시</span>
+                                                    <select className="form-input" value={dim.figureCv} onChange={(e) => setDim({ figureCv: e.target.value })} style={{ width: 150 }}>
+                                                        <option value="avg">전 C/V 평균</option>
+                                                        <option value="max">편차 최대 C/V</option>
+                                                        {cvRows.map((_, i) => <option key={i} value={String(i)}>C/V {i + 1}</option>)}
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        )}
                                         <div className="form-group" style={{ marginTop: 10, marginBottom: 0 }}>
                                             <label className="form-label" style={{ fontSize: '0.78rem' }}>소견 (비우면 자동 작성)</label>
                                             <textarea className="form-input" rows="3" value={dim.finding}
@@ -1325,6 +1479,47 @@ const Quality = () => {
                                     </div>
                                 )}
                                 <div data-ws-block>
+                                    {dim.perCavity && (
+                                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                                            <thead>
+                                                <tr>
+                                                    <th style={{ ...cellStyle, ...headerCellStyle, width: '16%' }}>캐비티</th>
+                                                    {AXIS_LETTERS.map((k) => (
+                                                        <th key={k} style={{ ...cellStyle, ...headerCellStyle }}>
+                                                            {k}{dim.gate === k ? ' (게이트측)' : ''}
+                                                        </th>
+                                                    ))}
+                                                    <th style={{ ...cellStyle, ...headerCellStyle, width: '14%' }}>판정</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {cvRows.map((r, i) => {
+                                                    const ng = AXIS_LETTERS.some((k) => cvOver(i, k));
+                                                    const any = AXIS_LETTERS.some((k) => cvDev(i, k) != null);
+                                                    return (
+                                                        <tr key={i}>
+                                                            <td style={{ ...cellStyle, fontWeight: 700 }}>C/V {i + 1}</td>
+                                                            {AXIS_LETTERS.map((k) => {
+                                                                const v = r?.[k];
+                                                                const dv = cvDev(i, k);
+                                                                const over = cvOver(i, k);
+                                                                return (
+                                                                    <td key={k} style={{ ...cellStyle, color: dv == null ? '#64748b' : over ? '#dc2626' : '#16a34a', fontWeight: over ? 700 : 400 }}>
+                                                                        {v === '' || v == null ? '-' : `Ø${Number(v).toFixed(2)}`}
+                                                                        {dv != null && <span style={{ marginLeft: 6, fontSize: '11px' }}>({devText(dv)})</span>}
+                                                                    </td>
+                                                                );
+                                                            })}
+                                                            <td style={{ ...cellStyle, fontWeight: 700, color: !any ? '#64748b' : ng ? '#dc2626' : '#16a34a' }}>
+                                                                {!any ? '-' : ng ? 'NG' : 'OK'}
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })}
+                                            </tbody>
+                                        </table>
+                                    )}
+                                    {!dim.perCavity && (
                                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                                         <thead>
                                             <tr>
@@ -1355,8 +1550,13 @@ const Quality = () => {
                                             })}
                                         </tbody>
                                     </table>
+                                    )}
                                     <div style={{ fontSize: '11px', color: '#64748b', marginTop: '6px' }}>
-                                        ※ 단위 mm · 공차 ±{dim.tol} mm 기준 · 도식의 치수선은 측정 방향을 나타냅니다.
+                                        ※ 단위 mm · 공차 ±{dim.tol} mm · 괄호 안은 기준 대비 편차
+                                        {dim.perCavity && refBase != null && (
+                                            <> · 기준 Ø{refBase.toFixed(2)}{dim.baseAll === '' || dim.baseAll == null ? ` (게이트측 ${dim.gate} 평균)` : ''}</>
+                                        )}
+                                        {dim.perCavity && ` · 도식은 ${dim.figureCv === 'avg' ? '전 C/V 평균' : dim.figureCv === 'max' ? `C/V ${worstCv + 1} (편차 최대)` : `C/V ${parseInt(dim.figureCv, 10) + 1}`} 기준`}
                                     </div>
                                     {finding && (
                                         <div style={{ marginTop: '10px', padding: '10px 12px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', fontSize: '12px', lineHeight: 1.7, color: '#7f1d1d' }}>

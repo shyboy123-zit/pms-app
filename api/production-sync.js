@@ -24,6 +24,12 @@ const SECRET = process.env.ALERT_DIGEST_SECRET;
 
 export const SOURCE_TAG = 'auto:inventory_in';
 
+// 기본 조회 범위: 최근 3일(어제까지). 하루만 보면 포장이 늦어 입고가 뒤늦게
+// 등록된 분이 영영 반영되지 않는다 — 다음 실행은 그날만 보기 때문.
+// 이미 기록이 있는 (작업지시, 생산일)은 건너뛰고 DB 부분 유니크 인덱스가
+// 최종 방어선이라, 같은 날을 다시 조회해도 이중계상되지 않는다.
+export const LOOKBACK_DAYS = 3;
+
 // Supabase(PostgREST)는 요청당 최대 1000행만 반환하고, 넘으면 에러 없이 조용히 잘린다.
 // production_logs 는 이미 1000행을 넘었다 → 전부 이 헬퍼로 조회할 것. (CLAUDE.md)
 const PAGE_SIZE = 1000;
@@ -153,6 +159,10 @@ export async function syncProduction({ supa, from, to, dryRun = false }) {
       order_code: r.order_code, in_rows: r.in_rows,
     })),
     unmatched_detail: unmatched,
+    // 어제치가 아닌 과거 날짜분 — 포장 지연 등으로 늦게 등록된 입고
+    backfilled: toInsert.filter((r) => r.production_date < to).length,
+    backfill_quantity: toInsert.filter((r) => r.production_date < to)
+      .reduce((s2, r) => s2 + r.daily_quantity, 0),
     work_orders: [],
   };
 
@@ -252,21 +262,25 @@ export async function syncProduction({ supa, from, to, dryRun = false }) {
 export function summaryLine(r) {
   // dry-run 에서는 아직 안 넣었으므로 '넣을 예정' 수치를 보여준다
   const n = r.dry_run ? r.to_insert : r.inserted;
+  const span = r.range.from === r.range.to ? r.range.from : `${r.range.from}~${r.range.to}`;
   if (r.to_insert === 0 && r.inserted === 0) {
     return r.in_transactions === 0
-      ? `🔄 생산수량 자동기입: ${r.range.from} 입고 없음 (휴무/미등록)`
+      ? `🔄 생산수량 자동기입: ${span} 입고 없음 (휴무/미등록)`
       : `🔄 생산수량 자동기입: 추가 없음 (이미 기록 ${r.skipped_existing}건, 작업지시 없음 ${r.unmatched_rows}건)`;
   }
   const un = r.unmatched_rows > 0 ? `, 작업지시 없어 건너뜀 ${r.unmatched_rows}건(${r.unmatched_quantity.toLocaleString()}개)` : '';
-  return `🔄 생산수량 자동기입: ${r.dry_run ? '[미리보기] ' : ''}${n}건 ${r.insert_quantity.toLocaleString()}개${un}`;
+  // 늦게 등록된 입고가 섞여 들어왔으면 눈에 띄게 알려준다
+  const bf = r.backfilled > 0 ? `, 소급 ${r.backfilled}건(${r.backfill_quantity.toLocaleString()}개)` : '';
+  return `🔄 생산수량 자동기입: ${r.dry_run ? '[미리보기] ' : ''}${n}건 ${r.insert_quantity.toLocaleString()}개${bf}${un}`;
 }
 
 export default async function handler(req, res) {
   if (!SUPA_URL || !SUPA_SERVICE) return res.status(500).json({ error: 'Supabase 환경변수 미설정' });
   if (!SECRET || req.query.secret !== SECRET) return res.status(401).json({ error: 'unauthorized' });
 
-  const from = req.query.from || kstDate(-1);
-  const to = req.query.to || from;
+  // from 만 주면 그 하루, 아무것도 안 주면 최근 LOOKBACK_DAYS 일(어제까지)
+  const from = req.query.from || kstDate(-LOOKBACK_DAYS);
+  const to = req.query.to || req.query.from || kstDate(-1);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to)) {
     return res.status(400).json({ error: 'from/to 는 YYYY-MM-DD 형식이어야 합니다' });
   }

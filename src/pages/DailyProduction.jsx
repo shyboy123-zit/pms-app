@@ -5,6 +5,11 @@ import { Plus, Calendar, TrendingUp, Edit, Trash2 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import HeatCalendar from '../components/viz/HeatCalendar';
 
+// 한국 시간 기준 오늘(YYYY-MM-DD).
+// new Date().toISOString() 은 UTC라 KST 09시 이전에는 '어제'가 나온다 —
+// 아침에 기록한 수량이 전날로 들어가던 원인이었다.
+const todayKst = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+
 const DailyProduction = () => {
     const { workOrders, equipments, products, materials, employees, updateWorkOrder, addNotification, addProductionLog, productionLogs, updateProductionLog, deleteProductionLog } = useData();
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -12,7 +17,7 @@ const DailyProduction = () => {
     const [selectedOrder, setSelectedOrder] = useState(null);
     const [dailyQuantity, setDailyQuantity] = useState(0);
     const [editQuantity, setEditQuantity] = useState(0);
-    const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+    const [selectedDate, setSelectedDate] = useState(todayKst());
 
     // 날짜 필터 상태
     const [filterStartDate, setFilterStartDate] = useState('');
@@ -178,6 +183,7 @@ const DailyProduction = () => {
     const handleOpenModal = (order) => {
         setSelectedOrder(order);
         setDailyQuantity(0);
+        setSelectedDate(todayKst());   // 직전에 소급 입력한 날짜가 남지 않게
         setIsModalOpen(true);
     };
 
@@ -186,13 +192,24 @@ const DailyProduction = () => {
             return alert('수량을 입력해주세요.');
         }
 
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(selectedDate)) {
+            return alert('생산일을 선택해주세요.');
+        }
+        if (selectedDate > todayKst()) {
+            return alert('생산일이 미래입니다. 날짜를 확인해주세요.');
+        }
+
         const currentLogSum = getLogSum(selectedOrder.id);
         const newProducedQuantity = currentLogSum + dailyQuantity;
+
+        // 소급 입력(포장 지연 등)이면 기존 최종 생산일을 뒤로 되돌리지 않는다
+        const prevLast = (selectedOrder.last_production_date || '').slice(0, 10);
+        const lastDate = selectedDate > prevLast ? selectedDate : prevLast;
 
         await updateWorkOrder(selectedOrder.id, {
             produced_quantity: newProducedQuantity,
             daily_quantity: dailyQuantity,
-            last_production_date: new Date().toISOString()
+            last_production_date: new Date(`${lastDate}T00:00:00+09:00`).toISOString()
         });
 
         // 일일 생산 로그 저장 (이력 조회용)
@@ -201,7 +218,7 @@ const DailyProduction = () => {
             product_id: selectedOrder.product_id,
             equipment_id: selectedOrder.equipment_id,
             daily_quantity: dailyQuantity,
-            production_date: new Date().toISOString().split('T')[0]
+            production_date: selectedDate   // 화면에서 고른 날짜 (소급 입력 가능)
         });
 
         // 관리자에게 알림 전송
@@ -651,22 +668,28 @@ const DailyProduction = () => {
                             />
                         </div>
                         <div className="form-group">
-                            <label className="form-label">날짜</label>
+                            <label className="form-label">생산일 *</label>
                             <input
                                 type="date"
                                 className="form-input"
                                 value={selectedDate}
+                                max={todayKst()}
                                 onChange={(e) => setSelectedDate(e.target.value)}
                             />
+                            {selectedDate !== todayKst() && (
+                                <p style={{ fontSize: '0.75rem', color: '#f59e0b', marginTop: '4px' }}>
+                                    소급 입력 — {selectedDate} 생산분으로 기록됩니다.
+                                </p>
+                            )}
                         </div>
                         <div className="form-group">
-                            <label className="form-label">금일 생산 수량 *</label>
+                            <label className="form-label">생산 수량 *</label>
                             <input
                                 type="number"
                                 className="form-input"
                                 value={dailyQuantity}
                                 onChange={(e) => setDailyQuantity(parseInt(e.target.value) || 0)}
-                                placeholder="오늘 생산한 수량 입력"
+                                placeholder="해당 생산일의 수량 입력"
                                 autoFocus
                             />
                         </div>

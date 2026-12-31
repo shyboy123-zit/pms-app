@@ -96,6 +96,7 @@ export const DataProvider = ({ children }) => {
     const [notifications, setNotifications] = useState([]);
     const [injectionConditions, setInjectionConditions] = useState([]);
     const [packagingStandards, setPackagingStandards] = useState([]);
+    const [schedules, setSchedules] = useState([]);
     const [taxInvoices, setTaxInvoices] = useState([]);   // 월별 세금계산서 금액 (마감 대조용)
     const [productionLogs, setProductionLogs] = useState([]);
     const [boardPosts, setBoardPosts] = useState([]);
@@ -217,6 +218,13 @@ export const DataProvider = ({ children }) => {
                 if (pkg) setPackagingStandards(pkg);
             } catch (e) {
                 console.warn('packaging_standards table not available:', e.message);
+            }
+
+            try {
+                const { data: sch } = await supabase.from('schedules').select('*').order('due_date', { ascending: true });
+                if (sch) setSchedules(sch);
+            } catch (e) {
+                console.warn('schedules table not available:', e.message);
             }
 
             try {
@@ -1223,6 +1231,51 @@ export const DataProvider = ({ children }) => {
     };
 
     // --- Packaging Standards (포장표준관리) ---
+    // --- 일정 (달력 + 대시보드 D-N 알림) ---
+    const addSchedule = async (payload) => {
+        try {
+            const { data, error } = await supabase.from('schedules').insert([payload]).select();
+            if (error) throw error;
+            if (data) setSchedules(prev => [...prev, data[0]].sort((a, b) => (a.due_date || '').localeCompare(b.due_date || '')));
+            return data?.[0];
+        } catch (error) {
+            console.error('Error adding schedule:', error);
+            alert(`일정 등록 실패: ${error.message || '일정을 등록하지 못했습니다.'}`
+                + '\n\n(schedules 테이블이 없으면 schedules_schema.sql 을 먼저 실행하세요)');
+            return { error };
+        }
+    };
+
+    const updateSchedule = async (id, updates) => {
+        try {
+            const { id: _, created_at: __, ...clean } = updates;
+            const next = { ...clean, updated_at: new Date().toISOString() };
+            const { error } = await supabase.from('schedules').update(next).eq('id', id);
+            if (error) throw error;
+            setSchedules(prev => prev
+                .map(x => (x.id === id ? { ...x, ...next } : x))
+                .sort((a, b) => (a.due_date || '').localeCompare(b.due_date || '')));
+            return { success: true };
+        } catch (error) {
+            console.error('Error updating schedule:', error);
+            alert(`일정 수정 실패: ${error.message || '일정을 수정하지 못했습니다.'}`);
+            return { error };
+        }
+    };
+
+    const deleteSchedule = async (id) => {
+        try {
+            const { error } = await supabase.from('schedules').delete().eq('id', id);
+            if (error) throw error;
+            setSchedules(prev => prev.filter(x => x.id !== id));
+            return { success: true };
+        } catch (error) {
+            console.error('Error deleting schedule:', error);
+            alert(`일정 삭제 실패: ${error.message || '일정을 삭제하지 못했습니다.'}`);
+            return { error };
+        }
+    };
+
     const addPackagingStandard = async (payload) => {
         try {
             const { data, error } = await supabase
@@ -1545,6 +1598,7 @@ export const DataProvider = ({ children }) => {
             notifications, addNotification, markNotificationAsRead, markAllNotificationsAsRead, deleteNotification,
             injectionConditions, addInjectionCondition, updateInjectionCondition, deleteInjectionCondition, getConditionByProduct,
             packagingStandards, addPackagingStandard, updatePackagingStandard, deletePackagingStandard,
+            schedules, addSchedule, updateSchedule, deleteSchedule,
             taxInvoices, saveTaxInvoice,
             suppliers, addSupplier, updateSupplier, deleteSupplier,
             purchaseRequests, addPurchaseRequest, updatePurchaseRequest, deletePurchaseRequest,

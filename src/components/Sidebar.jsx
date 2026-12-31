@@ -15,6 +15,7 @@ import {
   Package,
   ClipboardList,
   Calendar,
+  CalendarDays,
   ChevronDown,
   ChevronRight,
   X,
@@ -48,6 +49,14 @@ const Sidebar = ({ isMobileOpen, onClose }) => {
       icon: LayoutDashboard,
       path: '/',
       key: 'dashboard',
+      standalone: true
+    },
+    {
+      id: 'schedules',
+      label: '일정 관리',
+      icon: CalendarDays,
+      path: '/schedules',
+      key: 'schedules',
       standalone: true
     },
     {

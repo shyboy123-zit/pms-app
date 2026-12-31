@@ -5,6 +5,8 @@ import Modal from '../components/Modal';
 import AnalyticsSection from '../components/AnalyticsSection';
 import FactoryFloorMap from '../components/FactoryFloorMap';
 import WorkStandardSheet from '../components/WorkStandardSheet';
+import { useNavigate } from 'react-router-dom';
+import { catStyle, todayKst, daysLeft, ddayText, isDue } from '../lib/scheduleUtils';
 import EquipmentMaterialSheet from '../components/EquipmentMaterialSheet';
 import {
     Activity,
@@ -18,16 +20,26 @@ import {
     FileText,
     Image as ImageIcon,
     Calendar,
+    CalendarClock,
     Users
 } from 'lucide-react';
 
 const Dashboard = () => {
-    const { equipments, materials, inspections, products, workOrders, molds, moldMovement, injectionConditions, productionLogs, employees, inventoryTransactions } = useData();
+    const { equipments, materials, inspections, products, workOrders, molds, moldMovement, injectionConditions, productionLogs, employees, inventoryTransactions, schedules, updateSchedule } = useData();
     const { user } = useAuth();
+    const navigate = useNavigate();
     const isAdmin = user?.position === '관리자';
 
     // 상단 KPI 카드 클릭 시 상세 내역 모달 ('running' | 'lowstock' | 'defect')
     const [cardModal, setCardModal] = useState(null);
+
+    // 다가오는 일정 — 일정관리에서 등록한 D-N 알림. 지난 것도 완료 전이면 계속 뜬다.
+    const dueSchedules = React.useMemo(() => {
+        const t = todayKst();
+        return (schedules || [])
+            .filter(x => isDue(x, t))
+            .sort((a, b) => (a.due_date || '').localeCompare(b.due_date || ''));
+    }, [schedules]);
 
     // 작업 필요 원재료 위젯 — 기준(전체/일일) + 일일 가동시간
     const [reqMode, setReqMode] = useState('total'); // 'total' | 'daily'
@@ -287,6 +299,49 @@ const Dashboard = () => {
                         whiteSpace: 'nowrap', flexShrink: 0
                     }}>
                         {currentNewsIndex + 1}/{newsItems.length}
+                    </div>
+                </div>
+            )}
+
+            {/* 다가오는 일정 — 일정관리(달력)에서 등록한 D-N 알림 */}
+            {dueSchedules.length > 0 && (
+                <div className="due-sch">
+                    <div className="due-sch-head">
+                        <CalendarClock size={17} />
+                        <strong>챙겨야 할 일정 {dueSchedules.length}건</strong>
+                        <button className="due-sch-all" onClick={() => navigate('/schedules')}>달력 보기 →</button>
+                    </div>
+                    <div className="due-sch-list">
+                        {dueSchedules.slice(0, 6).map(s => {
+                            const d = daysLeft(s.due_date);
+                            const st = catStyle(s.category);
+                            const late = d < 0;
+                            return (
+                                <div key={s.id} className={`due-sch-row${late ? ' late' : ''}`}>
+                                    <span className="due-sch-dday" style={{ color: late ? '#b91c1c' : d === 0 ? '#dc2626' : '#d97706' }}>
+                                        {ddayText(d)}
+                                    </span>
+                                    <span className="due-sch-cat" style={{ background: st.bg, color: st.color }}>{s.category}</span>
+                                    <span className="due-sch-title" onClick={() => navigate('/schedules')}>
+                                        {s.title}
+                                        {(s.item || s.qty != null) && (
+                                            <span className="due-sch-item">
+                                                {s.item || ''}{s.qty != null && s.qty !== '' ? ` ${parseFloat(s.qty).toLocaleString()}` : ''}
+                                            </span>
+                                        )}
+                                    </span>
+                                    <span className="due-sch-date">{s.due_date}</span>
+                                    <button className="due-sch-done" onClick={() => updateSchedule(s.id, { status: '완료', completed_at: new Date().toISOString() })}>
+                                        완료
+                                    </button>
+                                </div>
+                            );
+                        })}
+                        {dueSchedules.length > 6 && (
+                            <div className="due-sch-more" onClick={() => navigate('/schedules')}>
+                                외 {dueSchedules.length - 6}건 더 보기
+                            </div>
+                        )}
                     </div>
                 </div>
             )}
@@ -1002,6 +1057,31 @@ const Dashboard = () => {
                 )}
             </Modal>
             <style>{`
+                /* 다가오는 일정 (일정관리 D-N 알림) */
+                .due-sch { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b;
+                    border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
+                .due-sch-head { display: flex; align-items: center; gap: 7px; color: #92400e; font-size: 0.92rem; margin-bottom: 0.6rem; }
+                .due-sch-all { margin-left: auto; border: none; background: none; color: #b45309; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+                .due-sch-all:hover { text-decoration: underline; }
+                .due-sch-list { display: flex; flex-direction: column; gap: 5px; }
+                .due-sch-row { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: white;
+                    border: 1px solid #fde68a; border-radius: 8px; font-size: 0.85rem; }
+                .due-sch-row.late { border-color: #fecaca; background: #fff5f5; }
+                .due-sch-dday { font-weight: 800; min-width: 58px; font-size: 0.82rem; }
+                .due-sch-cat { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
+                .due-sch-title { flex: 1; min-width: 0; font-weight: 600; color: #1f2937; cursor: pointer;
+                    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                .due-sch-title:hover { text-decoration: underline; }
+                .due-sch-date { color: #a8a29e; font-size: 0.76rem; white-space: nowrap; }
+                .due-sch-item { margin-left: 7px; font-weight: 600; font-size: 0.78rem; color: #7c3aed; }
+                .due-sch-done { border: 1px solid #e2e8f0; background: white; border-radius: 6px; padding: 3px 10px;
+                    font-size: 0.76rem; color: #475569; cursor: pointer; flex-shrink: 0; }
+                .due-sch-done:hover { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+                .due-sch-more { font-size: 0.8rem; color: #b45309; cursor: pointer; padding: 3px 11px; }
+                @media (max-width: 640px) {
+                    .due-sch-date { display: none; }
+                    .due-sch-cat { display: none; }
+                }
                 .dashboard-container {
                     padding: 0 1.5rem;
                     max-width: 1800px;

@@ -33,6 +33,7 @@ function lazyWithReload(importFn) {
 
 // 페이지를 코드 분리(lazy) — 접속 시 현재 페이지만 받아오고, PDF/엑셀/차트는 해당 페이지 들어갈 때만 로딩
 const Dashboard = lazyWithReload(() => import('./pages/Dashboard'));
+const Schedules = lazyWithReload(() => import('./pages/Schedules'));
 const Molds = lazyWithReload(() => import('./pages/Molds'));
 const Materials = lazyWithReload(() => import('./pages/Materials'));
 const InventoryInOut = lazyWithReload(() => import('./pages/InventoryInOut'));
@@ -116,6 +117,7 @@ function App() {
                 <Route path="government-support" element={<PermissionGate permissionKey="government_support"><GovernmentSupport /></PermissionGate>} />
                 <Route path="payroll" element={<PermissionGate permissionKey="payroll"><Payroll /></PermissionGate>} />
                 <Route path="expenses" element={<PermissionGate permissionKey="expenses"><Expenses /></PermissionGate>} />
+                <Route path="schedules" element={<PermissionGate permissionKey="schedules"><Schedules /></PermissionGate>} />
                 <Route path="audit-log" element={<PermissionGate permissionKey="audit_log"><AuditLog /></PermissionGate>} />
               </Route>
             </Route>

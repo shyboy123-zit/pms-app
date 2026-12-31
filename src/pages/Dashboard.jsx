@@ -7,6 +7,7 @@ import FactoryFloorMap from '../components/FactoryFloorMap';
 import WorkStandardSheet from '../components/WorkStandardSheet';
 import { useNavigate } from 'react-router-dom';
 import { catStyle, todayKst, daysLeft, ddayText, isDue } from '../lib/scheduleUtils';
+import { isPosted, scheduledSummary } from '../lib/stockUtils';
 import EquipmentMaterialSheet from '../components/EquipmentMaterialSheet';
 import {
     Activity,
@@ -41,15 +42,24 @@ const Dashboard = () => {
             .sort((a, b) => (a.due_date || '').localeCompare(b.due_date || ''));
     }, [schedules]);
 
+    // 예약 입출고 — 미래 날짜라 아직 재고에 안 잡힌 건. 날짜순.
+    const schedTx = React.useMemo(() => {
+        const s = scheduledSummary(inventoryTransactions);
+        s.rows.sort((a, b) => (a.transaction_date || '').localeCompare(b.transaction_date || ''));
+        return s;
+    }, [inventoryTransactions]);
+
     // 작업 필요 원재료 위젯 — 기준(전체/일일) + 일일 가동시간
     const [reqMode, setReqMode] = useState('total'); // 'total' | 'daily'
     const [dailyHours, setDailyHours] = useState(24);
 
     // 입출고 데이터로 제품 재고 계산
+    // 미래 날짜(예약) 거래는 그 날이 와야 센다 — isPosted() 참고
     const getProductStock = (product) => {
         const key = product.product_code || product.name;
         let stock = 0;
         (inventoryTransactions || []).forEach(t => {
+            if (!isPosted(t)) return;
             const tKey = t.item_code || t.item_name;
             if (tKey === key) {
                 if (t.transaction_type === 'IN' || t.transaction_type === 'ADJUST') {
@@ -320,6 +330,41 @@ const Dashboard = () => {
                         whiteSpace: 'nowrap', flexShrink: 0
                     }}>
                         {currentNewsIndex + 1}/{newsItems.length}
+                    </div>
+                </div>
+            )}
+
+            {/* 예약 입출고 — 미래 날짜로 등록돼 아직 재고에 반영되지 않은 건.
+                숨기되 안 보이게 숨기면 안 된다. 잊히면 그게 사고다. */}
+            {schedTx.count > 0 && (
+                <div className="sched-tx">
+                    <div className="sched-tx-head">
+                        <CalendarClock size={17} />
+                        <strong>예약된 입출고 {schedTx.count}건</strong>
+                        <span className="sched-tx-sub">
+                            {schedTx.firstDate}
+                            {schedTx.lastDate !== schedTx.firstDate ? ` ~ ${schedTx.lastDate}` : ''} 예정
+                            {' · '}아직 재고에 반영되지 않았습니다
+                        </span>
+                        <button className="due-sch-all" onClick={() => navigate('/inventory-inout')}>입출고 보기 →</button>
+                    </div>
+                    <div className="sched-tx-list">
+                        {schedTx.rows.slice(0, 6).map(t => (
+                            <div key={t.id} className="sched-tx-item">
+                                <span className="sched-tx-date">{t.transaction_date}</span>
+                                <span className={`sched-tx-type ${t.transaction_type === 'IN' ? 'is-in' : 'is-out'}`}>
+                                    {t.transaction_type === 'IN' ? '입고' : t.transaction_type === 'ADJUST' ? '조정' : '출고'}
+                                </span>
+                                <span className="sched-tx-name">{t.item_name}</span>
+                                <span className="sched-tx-qty">
+                                    {parseFloat(t.quantity || 0).toLocaleString()} {t.unit || 'EA'}
+                                </span>
+                                {t.client && <span className="sched-tx-client">{t.client}</span>}
+                            </div>
+                        ))}
+                        {schedTx.count > 6 && (
+                            <div className="sched-tx-more">외 {schedTx.count - 6}건</div>
+                        )}
                     </div>
                 </div>
             )}
@@ -1079,6 +1124,25 @@ const Dashboard = () => {
             </Modal>
             <style>{`
                 /* 다가오는 일정 (일정관리 D-N 알림) */
+                /* 예약 입출고 — 일정 알림(노랑)과 구별되게 파랑 계열 */
+                .sched-tx { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6;
+                    border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
+                .sched-tx-head { display: flex; align-items: center; gap: 7px; color: #1e40af;
+                    font-size: 0.92rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+                .sched-tx-sub { font-size: 0.78rem; color: #3b82f6; font-weight: 600; }
+                .sched-tx-list { display: flex; flex-direction: column; gap: 5px; }
+                .sched-tx-item { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: white;
+                    border: 1px solid #dbeafe; border-radius: 8px; font-size: 0.85rem; }
+                .sched-tx-date { font-weight: 800; font-size: 0.82rem; color: #1e40af; white-space: nowrap; }
+                .sched-tx-type { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
+                .sched-tx-type.is-in { background: #dcfce7; color: #15803d; }
+                .sched-tx-type.is-out { background: #fee2e2; color: #b91c1c; }
+                .sched-tx-name { flex: 1; min-width: 0; font-weight: 600; color: #1f2937;
+                    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                .sched-tx-qty { font-weight: 700; color: #334155; white-space: nowrap; }
+                .sched-tx-client { font-size: 0.78rem; color: #64748b; white-space: nowrap; }
+                .sched-tx-more { font-size: 0.8rem; color: #3b82f6; padding-left: 4px; }
+
                 .due-sch { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b;
                     border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
                 .due-sch-head { display: flex; align-items: center; gap: 7px; color: #92400e; font-size: 0.92rem; margin-bottom: 0.6rem; }

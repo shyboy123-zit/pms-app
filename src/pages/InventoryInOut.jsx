@@ -14,6 +14,8 @@ import {
     buildLotLedger, getLotsForItem, allocateFifo, lotAgeDays, getLotRemain,
     deliveryLotStatus
 } from '../lib/lotUtils';
+import { isScheduled, isPosted, scheduledSummary } from '../lib/stockUtils';
+import { todayKst } from '../lib/scheduleUtils';
 
 const InventoryInOut = () => {
     const {
@@ -415,9 +417,12 @@ const InventoryInOut = () => {
     }, [filteredTransactions, itemFilter]);
 
     // 시스템 재고 계산 함수 (item_code 또는 item_name 기준 매칭)
+    // 🔴 실사 대조에 쓰는 값이다. 미래 날짜(예약) 거래는 아직 창고에 영향이 없으므로
+    //    세지 않는다 — 세면 실물보다 적게 나와 없는 차이를 만든다.
     const getSystemStock = (itemCode, itemName) => {
         let stock = 0;
         (inventoryTransactions || []).forEach(t => {
+            if (!isPosted(t)) return;
             // item_code가 일치하거나, item_name이 일치하면 같은 제품
             const codeMatch = itemCode && t.item_code && t.item_code === itemCode;
             const nameMatch = itemName && t.item_name && t.item_name === itemName;
@@ -481,7 +486,18 @@ const InventoryInOut = () => {
     };
 
     const columns = [
-        { header: '일자', accessor: 'transaction_date', render: (row) => row.transaction_date },
+        {
+            header: '일자', accessor: 'transaction_date',
+            render: (row) => (
+                <span style={{ whiteSpace: 'nowrap' }}>
+                    {row.transaction_date}
+                    {isScheduled(row) && (
+                        <span className="sched-badge"
+                            title="아직 오지 않은 날짜입니다. 그 날이 되면 재고에 반영됩니다.">예약</span>
+                    )}
+                </span>
+            )
+        },
         {
             header: '구분',
             accessor: 'transaction_type',
@@ -626,8 +642,26 @@ const InventoryInOut = () => {
         );
 
     // 중복 제출 가드: 저장이 끝나기 전 재클릭/재실행을 차단. 실제 로직은 handleSaveInner.
+    // 미래 날짜면 '예약'이라는 걸 반드시 알린 뒤 저장한다.
+    // 날짜를 잘못 눌러 놓고 "재고가 왜 안 빠지지" 하는 일이 없어야 한다.
+    const confirmScheduled = (dateStr, typeLabel) => {
+        if (!dateStr || dateStr <= todayKst()) return true;
+        return window.confirm(
+            `${dateStr} 은 아직 오지 않은 날짜입니다.\n\n` +
+            `예약 ${typeLabel} 로 등록되어 재고는 지금 바뀌지 않고,\n` +
+            `${dateStr} 이 되면 자동으로 반영됩니다.\n\n` +
+            `(LOT 잔량에서는 지금부터 빠져 있어 같은 물량을 두 번 내보낼 수 없습니다)\n\n` +
+            `이대로 등록할까요?`
+        );
+    };
+
     const handleSave = async () => {
         if (isSaving) return;
+        // 수정 모드는 newItem, 신규 일괄 등록은 batchCommon 이 날짜를 들고 있다
+        const type = isEditMode ? newItem.transactionType : batchCommon.transactionType;
+        const date = isEditMode ? newItem.transactionDate : batchCommon.transactionDate;
+        const label = type === 'IN' ? '입고' : type === 'ADJUST' ? '재고조정' : '출고';
+        if (!confirmScheduled(date, label)) return;
         setIsSaving(true);
         try {
             await handleSaveInner();
@@ -1164,7 +1198,7 @@ const InventoryInOut = () => {
     const lotRows = React.useMemo(() => {
         const q = lotSearch.trim().toLowerCase();
         return lotLedger
-            .filter(r => (lotOnlyRemaining ? r.remain !== 0 : true))
+            .filter(r => (lotOnlyRemaining ? r.physicalRemain !== 0 : true))
             .filter(r => !q
                 || r.itemName.toLowerCase().includes(q)
                 || r.lotNo.toLowerCase().includes(q)
@@ -1200,12 +1234,15 @@ const InventoryInOut = () => {
             .filter(r => !known.has(countKey(r)))   // 등록돼 원장에 생기면 중복으로 남지 않게
             .map(r => ({
                 ...r, inQty: 0, outQty: 0, adjustQty: 0, remain: 0,
+                physicalRemain: 0, scheduledOutQty: 0, scheduledInQty: 0,
                 firstInDate: null, lastOutDate: null, lastPrice: r.lastPrice || 0,
                 txCount: 0, isNew: true
             }));
         return [...lotLedger, ...extras]
             // 신규 행은 장부수량이 0 이라 '잔량 있는 LOT만' 필터에 걸리면 안 된다
-            .filter(r => r.isNew || (countOnlyRemaining ? r.remain !== 0 : true))
+            // 🔴 실사의 장부수량은 physicalRemain(실물) 이다. remain 은 예약 출고까지 빠진
+            //    가용 잔량이라, 그걸로 대조하면 아직 나가지도 않은 물량만큼 '차이'가 생긴다.
+            .filter(r => r.isNew || (countOnlyRemaining ? r.physicalRemain !== 0 : true))
             .filter(r => !q
                 || r.itemName.toLowerCase().includes(q)
                 || r.lotNo.toLowerCase().includes(q)
@@ -1240,7 +1277,7 @@ const InventoryInOut = () => {
             out.push({
                 row: r,
                 counted,
-                diff: counted - r.remain,
+                diff: counted - r.physicalRemain,
                 note: inp.note || '',
                 invalid: counted < 0
             });
@@ -1295,7 +1332,7 @@ const InventoryInOut = () => {
             setCountOnlyRemaining(false);
             setCountInputs(prev => ({ ...prev, [key]: { counted, note: newLotForm.note } }));
             return alert(
-                `이미 장부에 있는 LOT 입니다 (장부수량 ${exists.remain.toLocaleString()} ${exists.unit}).\n` +
+                `이미 장부에 있는 LOT 입니다 (장부수량 ${exists.physicalRemain.toLocaleString()} ${exists.unit}).\n` +
                 `새로 만들지 않고 그 행에 실사수량을 채웠습니다.`
             );
         }
@@ -1407,7 +1444,7 @@ const InventoryInOut = () => {
         }
         const reasonLabel = ADJUST_REASONS.find(r => r.code === 'PHYSICAL_COUNT')?.label || '실사 오차';
         const lines = targets.slice(0, 15).map(d =>
-            `  - ${d.row.itemName} [${d.row.lotNo}] ${d.row.remain.toLocaleString()} → ${d.counted.toLocaleString()}` +
+            `  - ${d.row.itemName} [${d.row.lotNo}] ${d.row.physicalRemain.toLocaleString()} → ${d.counted.toLocaleString()}` +
             ` (${d.diff > 0 ? '+' : ''}${d.diff.toLocaleString()}${d.row.unit})`
         ).join('\n');
         const ok = window.confirm(
@@ -1444,7 +1481,7 @@ const InventoryInOut = () => {
                         client: '',
                         lot_no: toStoredLot(r.lotNo),
                         delivery_lot_no: null,
-                        notes: `[재고조정:PHYSICAL_COUNT] [LOT:${r.lotNo}]${r.isNew ? ' [실사중 발견한 신규 LOT]' : ''} 시스템재고: ${r.remain} → `
+                        notes: `[재고조정:PHYSICAL_COUNT] [LOT:${r.lotNo}]${r.isNew ? ' [실사중 발견한 신규 LOT]' : ''} 시스템재고: ${r.physicalRemain} → `
                             + `실제재고: ${d.counted} (차이: ${d.diff > 0 ? '+' : ''}${d.diff})`
                             + ` / 사유: ${reasonLabel} / 실사일 ${countDate}`
                             + `${d.note ? ' / ' + d.note : ''}`
@@ -1740,7 +1777,10 @@ const InventoryInOut = () => {
                                     { key: 'inQty', label: '입고', format: (v) => parseFloat(v || 0) },
                                     { key: 'outQty', label: '출고', format: (v) => parseFloat(v || 0) },
                                     { key: 'adjustQty', label: '조정', format: (v) => parseFloat(v || 0) },
-                                    { key: 'remain', label: '잔량', format: (v) => parseFloat(v || 0) },
+                                    { key: 'physicalRemain', label: '잔량(실물)', format: (v) => parseFloat(v || 0) },
+                                    { key: 'scheduledOutQty', label: '예약출고', format: (v) => parseFloat(v || 0) },
+                                    { key: 'scheduledInQty', label: '예약입고', format: (v) => parseFloat(v || 0) },
+                                    { key: 'remain', label: '가용잔량', format: (v) => parseFloat(v || 0) },
                                     { key: 'unit', label: '단위' },
                                     { key: 'firstInDate', label: '최초입고일' },
                                     { key: 'lastOutDate', label: '최근출고일' }
@@ -1754,12 +1794,12 @@ const InventoryInOut = () => {
                     {/* LOT 요약 */}
                     <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '0.9rem' }}>
                         <span><strong>{lotRows.length}</strong> LOT</span>
-                        <span style={{ color: '#059669' }}>잔량 보유 <strong>{lotRows.filter(r => r.remain > 0).length}</strong></span>
-                        <span style={{ color: '#64748b' }}>소진 <strong>{lotRows.filter(r => r.remain === 0).length}</strong></span>
-                        {lotRows.some(r => r.remain < 0) && (
-                            <span style={{ color: '#dc2626' }}>마이너스 <strong>{lotRows.filter(r => r.remain < 0).length}</strong></span>
+                        <span style={{ color: '#059669' }}>잔량 보유 <strong>{lotRows.filter(r => r.physicalRemain > 0).length}</strong></span>
+                        <span style={{ color: '#64748b' }}>소진 <strong>{lotRows.filter(r => r.physicalRemain === 0).length}</strong></span>
+                        {lotRows.some(r => r.physicalRemain < 0) && (
+                            <span style={{ color: '#dc2626' }}>마이너스 <strong>{lotRows.filter(r => r.physicalRemain < 0).length}</strong></span>
                         )}
-                        <span style={{ color: '#2563eb' }}>총 잔량 <strong>{lotRows.reduce((sum, r) => sum + r.remain, 0).toLocaleString()}</strong></span>
+                        <span style={{ color: '#2563eb' }}>총 잔량 <strong>{lotRows.reduce((sum, r) => sum + r.physicalRemain, 0).toLocaleString()}</strong></span>
                     </div>
 
                     <div style={{ overflowX: 'auto' }}>
@@ -1803,17 +1843,26 @@ const InventoryInOut = () => {
                                             <td style={{ padding: '0.7rem', textAlign: 'right', color: r.adjustQty ? '#d97706' : '#cbd5e1' }}>
                                                 {r.adjustQty ? `${r.adjustQty > 0 ? '+' : ''}${r.adjustQty.toLocaleString()}` : '-'}
                                             </td>
-                                            <td style={{ padding: '0.7rem', textAlign: 'right', fontWeight: 700, color: r.remain > 0 ? '#059669' : r.remain < 0 ? '#dc2626' : '#94a3b8' }}>
-                                                {r.remain.toLocaleString()} {r.unit}
+                                            <td style={{ padding: '0.7rem', textAlign: 'right', fontWeight: 700, color: r.physicalRemain > 0 ? '#059669' : r.physicalRemain < 0 ? '#dc2626' : '#94a3b8' }}>
+                                                {r.physicalRemain.toLocaleString()} {r.unit}
+                                                {(r.scheduledOutQty > 0 || r.scheduledInQty > 0) && (
+                                                    <div className="sched-note" style={{ fontSize: '0.7rem', fontWeight: 600, marginTop: 2 }}
+                                                        title="아직 날짜가 오지 않은 예약 건입니다. 실물 잔량에는 포함돼 있고, 추가 출고 가능량에서는 빠져 있습니다.">
+                                                        {r.scheduledOutQty > 0 && `예약출고 ${r.scheduledOutQty.toLocaleString()}`}
+                                                        {r.scheduledOutQty > 0 && r.scheduledInQty > 0 && ' · '}
+                                                        {r.scheduledInQty > 0 && `예약입고 ${r.scheduledInQty.toLocaleString()}`}
+                                                        <br />가용 {r.remain.toLocaleString()}
+                                                    </div>
+                                                )}
                                             </td>
                                             <td style={{ padding: '0.7rem', textAlign: 'center', color: '#64748b' }}>{r.firstInDate || '-'}</td>
                                             <td style={{ padding: '0.7rem', textAlign: 'center', color: age != null && age > 180 ? '#dc2626' : '#64748b' }}>
                                                 {age != null ? `${age}일` : '-'}
                                             </td>
                                             <td style={{ padding: '0.7rem', textAlign: 'center' }}>
-                                                {r.remain < 0
+                                                {r.physicalRemain < 0
                                                     ? <span className="lot-status neg">마이너스</span>
-                                                    : r.remain === 0
+                                                    : r.physicalRemain === 0
                                                         ? <span className="lot-status done">소진</span>
                                                         : <span className="lot-status live">잔량</span>}
                                             </td>
@@ -1866,7 +1915,7 @@ const InventoryInOut = () => {
                             <ExcelToolbar
                                 data={countRows.map(r => ({
                                     itemCode: r.itemCode, itemName: r.itemName, lotNo: r.lotNo, unit: r.unit,
-                                    bookQty: r.remain,
+                                    bookQty: r.physicalRemain,
                                     countedQty: (countInputs[countKey(r)] || {}).counted ?? '',
                                     note: (countInputs[countKey(r)] || {}).note ?? ''
                                 }))}
@@ -1936,7 +1985,7 @@ const InventoryInOut = () => {
                                     const has = !(raw === '' || raw === null || raw === undefined);
                                     const counted = has ? parseFloat(raw) : null;
                                     const bad = has && (!Number.isFinite(counted) || counted < 0);
-                                    const diff = (has && !bad) ? counted - r.remain : null;
+                                    const diff = (has && !bad) ? counted - r.physicalRemain : null;
                                     return (
                                         <tr key={countKey(r)} style={{ borderBottom: '1px solid #e2e8f0', background: diff ? '#fffbeb' : r.isNew ? '#faf5ff' : undefined }}>
                                             <td style={{ padding: '0.5rem 0.7rem', color: '#64748b' }}>{r.itemCode || '-'}</td>
@@ -1956,7 +2005,7 @@ const InventoryInOut = () => {
                                                     </>
                                                 )}
                                             </td>
-                                            <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right' }}>{r.remain.toLocaleString()} {r.unit}</td>
+                                            <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right' }}>{r.physicalRemain.toLocaleString()} {r.unit}</td>
                                             <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right' }}>
                                                 <input type="number" min="0" className="form-input"
                                                     value={raw ?? ''}
@@ -2971,6 +3020,10 @@ const InventoryInOut = () => {
                 .tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
 
                 .type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+                /* 미래 날짜 = 아직 재고에 반영 안 된 건 */
+                .sched-badge { margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 0.68rem;
+                    font-weight: 800; background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+                .sched-note { color: #1e40af; font-weight: 700; }
                 .type-in { background: #dcfce7; color: #059669; }
                 .type-out { background: #fee2e2; color: #dc2626; }
                 .type-adjust { background: #fef3c7; color: #d97706; }

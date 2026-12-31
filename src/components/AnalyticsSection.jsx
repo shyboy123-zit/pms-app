@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { TrendingUp, RefreshCw, AlertCircle } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { isPosted } from '../lib/stockUtils';
 
 /**
  * Dashboard 분석 섹션
@@ -71,7 +72,9 @@ const AnalyticsSection = () => {
         const productStock = {};
 
         // 누적 재고 계산 (item_code 우선, fallback item_name)
+        // 예약(미래 날짜) 거래는 아직 창고에 영향이 없으므로 제외 — 다른 재고 화면과 맞춘다
         (inventoryTransactions || []).forEach(t => {
+            if (!isPosted(t)) return;
             const key = t.item_code || t.item_name;
             if (!key) return;
             if (!productStock[key]) {

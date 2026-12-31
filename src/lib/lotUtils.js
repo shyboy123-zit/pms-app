@@ -9,6 +9,7 @@
 // 출고 시 "LOT 잔량보다 많이 못 나가게" 막고, 납품서 LOT와
 // 시스템 LOT가 일치하는지 대조하는 데 쓰인다.
 // ============================================================
+import { isScheduled } from './stockUtils';
 
 export const UNSPECIFIED_LOT = '(미지정)';
 
@@ -135,8 +136,17 @@ const itemKey = (itemName) => (itemName || '').trim();
 
 /**
  * 제품 × LOT 원장 집계
+ *
+ * 🔑 잔량이 두 가지다. 섞어 쓰면 이중 출고가 나거나 실사가 틀어진다.
+ *   - `remain`         = 가용 잔량. **예약(미래 날짜) 출고까지 빼 놓은** 값.
+ *                        여기서 더 꺼낼 수 있는 양이므로 FIFO 할당·출고 검증은 이걸 쓴다.
+ *   - `physicalRemain` = 지금 창고에 실제로 있는 양. 예약분은 아직 안 나갔으니 포함.
+ *                        실사 대조·재고 표시는 이걸 쓴다.
+ *   예약이 없으면 둘은 같다.
+ *
  * @param {Array} transactions inventory_transactions 행 배열
  * @returns {Array} [{ itemName, itemCode, lotNo, unit, inQty, outQty, adjustQty, remain,
+ *                     physicalRemain, scheduledOutQty, scheduledInQty,
  *                     firstInDate, lastOutDate, lastPrice, txCount }]
  */
 export const buildLotLedger = (transactions) => {
@@ -155,6 +165,7 @@ export const buildLotLedger = (transactions) => {
                 lotNo,
                 unit: t.unit || 'EA',
                 inQty: 0, outQty: 0, adjustQty: 0, remain: 0,
+                physicalRemain: 0, scheduledOutQty: 0, scheduledInQty: 0,
                 firstInDate: null, lastOutDate: null,
                 lastPrice: parseFloat(t.unit_price) || 0,
                 txCount: 0
@@ -167,18 +178,24 @@ export const buildLotLedger = (transactions) => {
         const qty = parseFloat(t.quantity) || 0;
         const date = t.transaction_date || '';
 
+        // 예약(미래 날짜)인가. remain 에는 반영하되 physicalRemain 에는 아직 반영하지 않는다.
+        const scheduled = isScheduled(t);
+
         if (t.transaction_type === 'IN') {
             row.inQty += qty;
             row.remain += qty;
+            if (scheduled) row.scheduledInQty += qty; else row.physicalRemain += qty;
             if (date && (!row.firstInDate || date < row.firstInDate)) row.firstInDate = date;
             if (parseFloat(t.unit_price)) row.lastPrice = parseFloat(t.unit_price);
         } else if (t.transaction_type === 'OUT') {
             row.outQty += qty;
             row.remain -= qty;
+            if (scheduled) row.scheduledOutQty += qty; else row.physicalRemain -= qty;
             if (date && (!row.lastOutDate || date > row.lastOutDate)) row.lastOutDate = date;
         } else if (t.transaction_type === 'ADJUST') {
             row.adjustQty += qty;
             row.remain += qty;
+            if (!scheduled) row.physicalRemain += qty;
         }
     });
 
@@ -241,8 +258,12 @@ export const lotAgeDays = (firstInDate, today = new Date()) => {
 };
 
 /**
- * 특정 LOT의 잔량 조회 (없는 LOT이면 0)
+ * 특정 LOT의 **가용** 잔량 조회 (없는 LOT이면 0)
  * excludeTxId: 수정 모드에서 자기 자신 거래의 영향을 되돌려 계산할 때 사용
+ *
+ * 🔴 예약(미래 날짜) 출고도 빼고 센다. 일부러 그렇게 둔 것이다 —
+ *    여기서 예약분을 되돌리면, 1월 4일에 나갈 물량을 오늘 또 출고로 잡을 수 있게 되어
+ *    같은 LOT이 두 번 나간다. 실물 잔량이 필요하면 buildLotLedger 의 physicalRemain 을 쓸 것.
  */
 export const getLotRemain = (transactions, itemName, lotNo, excludeTxId = null) => {
     const name = itemKey(itemName);

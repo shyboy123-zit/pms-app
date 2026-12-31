@@ -214,7 +214,7 @@ const GovernmentSupport = () => {
             </div>
 
             {/* 통계 카드 */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: '12px', marginBottom: '1.5rem' }}>
                 {[
                     { label: '전체', count: regionStats.total, icon: '📊', color: '#6366f1', bg: '#eef2ff' },
                     { label: '국가 (전국)', count: regionStats.national, icon: '🇰🇷', color: '#4f46e5', bg: '#e0e7ff' },

@@ -182,7 +182,7 @@ const InventoryValuation = () => {
             </div>
 
             {/* 총액 요약 카드 */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
                 <div style={{ background: 'linear-gradient(135deg,#4f46e5,#6366f1)', color: 'white', padding: '1.1rem 1.25rem', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', opacity: 0.9, marginBottom: '0.35rem' }}><Wallet size={16} /> 총 재고자산</div>
                     <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{won(grandTotal)}</div>

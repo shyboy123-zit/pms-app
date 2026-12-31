@@ -393,7 +393,7 @@ const PackagingStandards = () => {
                 .pkg-form { max-height: 70vh; overflow-y: auto; }
                 .pkg-form .form-grid {
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
                     gap: 1rem;
                 }
                 .pkg-form .form-group { margin-bottom: 0; }

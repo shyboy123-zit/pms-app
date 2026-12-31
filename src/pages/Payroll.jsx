@@ -794,7 +794,7 @@ const Payroll = () => {
 
             {/* 4대보험 요율 표시 */}
             <div style={{
-                display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
+                display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(140px, 100%), 1fr))',
                 gap: '8px', marginBottom: '1.5rem'
             }}>
                 {[
@@ -834,7 +834,7 @@ const Payroll = () => {
                 const deptEntries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const monthTotal = monthRecords.reduce((s, r) => s + (parseFloat(r.net_pay || 0) || 0), 0);
                 return (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                         <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 14, padding: '16px 18px' }}>
                             <div style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 12 }}>부서별 실수령액 ({yearMonth})</div>
                             {deptEntries.length > 0 ? (
@@ -868,7 +868,7 @@ const Payroll = () => {
                 background: 'var(--card)', borderRadius: '14px', padding: '18px 20px',
                 border: '1px solid var(--border)', marginBottom: '1rem'
             }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '14px' }}>
                     {/* 직원 선택 */}
                     <div>
                         <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px', display: 'block' }}>

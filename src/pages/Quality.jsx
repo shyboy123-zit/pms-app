@@ -972,7 +972,7 @@ const Quality = () => {
             )}
 
             <style>{`
-                .qa-viz { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+                .qa-viz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem; margin-bottom: 1rem; }
                 .qa-card { background: var(--bg-card, #fff); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; box-shadow: var(--shadow-sm); min-width: 0; }
                 .qa-card-title { font-size: 0.85rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; }
                 .qa-empty { color: var(--text-muted); font-size: 0.85rem; padding: 1.5rem 0; text-align: center; }
@@ -997,7 +997,7 @@ const Quality = () => {
 
             {/* 이미지 뷰어 모달 */}
             <Modal title="첨부 사진" isOpen={isViewerOpen} onClose={() => setIsViewerOpen(false)}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem' }}>
                     {viewerImages.map((url, i) => (
                         <a key={i} href={url} target="_blank" rel="noreferrer" style={{ display: 'block' }}>
                             <img src={url} alt={`사진 ${i + 1}`} style={{ width: '100%', borderRadius: '8px', border: '1px solid #e2e8f0' }} />
@@ -1851,7 +1851,7 @@ const Quality = () => {
                 .live-judge.ng { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
 
                 /* 캐비티별 입력 그리드 */
-                .cavity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; }
+                .cavity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr)); gap: 0.5rem; }
                 .cavity-input { display: flex; align-items: center; gap: 6px; border: 2px solid #e2e8f0; border-radius: 8px; padding: 0.3rem 0.5rem; background: var(--bg-elevated, #fff); }
                 .cavity-input.ok { border-color: #86efac; background: #f0fdf4; }
                 .cavity-input.ng { border-color: #fca5a5; background: #fef2f2; }

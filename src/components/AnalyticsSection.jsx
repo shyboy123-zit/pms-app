@@ -300,7 +300,7 @@ const AnalyticsSection = () => {
                 .section-header h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin: 0; letter-spacing: -0.01em; }
                 .period-label { font-size: 0.8rem; color: var(--text-subtle); }
 
-                .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+                .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
                 .summary-card { background: var(--bg-card); padding: 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border-left: 4px solid; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
                 .summary-card.sales-card { border-left-color: var(--success); }
                 .summary-card.purchase-card { border-left-color: var(--info); }
@@ -313,7 +313,7 @@ const AnalyticsSection = () => {
                 .chart-title { font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin: 0 0 0.25rem; }
                 .chart-subtitle { font-size: 0.75rem; color: var(--text-subtle); margin: 0 0 0.75rem; }
 
-                .turnover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; }
+                .turnover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1rem; }
                 .mini-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
                 .mini-table th { text-align: left; padding: 0.5rem; border-bottom: 2px solid var(--border); font-weight: 600; color: var(--text-muted); font-size: 0.78rem; }
                 .mini-table th:not(:first-child) { text-align: right; }

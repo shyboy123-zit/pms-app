@@ -132,7 +132,8 @@ const EquipmentMaterialSheet = () => {
                 {data.rows.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '1.5rem', color: '#94a3b8' }}>진행중인 작업지시가 없습니다.</div>
                 ) : (
-                    <div ref={sheetRef} style={{ background: '#fff', color: '#1e293b', padding: '24px 28px', border: '1px solid #e2e8f0', borderRadius: 8 }}>
+                    <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                    <div ref={sheetRef} style={{ background: '#fff', color: '#1e293b', padding: '24px 28px', border: '1px solid #e2e8f0', borderRadius: 8, minWidth: 'min-content' }}>
                         {/* 문서 헤더 */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '3px solid #1e293b', paddingBottom: 10, marginBottom: 16 }}>
                             <div>
@@ -202,6 +203,7 @@ const EquipmentMaterialSheet = () => {
                         <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 10 }}>
                             ※ 신재 = 제품중량분(런너 제외, 런너는 100% 분쇄 재사용) / 분쇄 = 자체 런너 발생분. 신재만 제품은 전량 신재.
                         </div>
+                    </div>
                     </div>
                 )}
             </div>

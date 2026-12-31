@@ -337,7 +337,7 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                 .row-summary { background: #fef3c7; }
                 .row-summary td { padding: 0.7rem 0.65rem; border-top: 2px solid #f59e0b; }
 
-                .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+                .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.75rem; }
                 .stat-box { background: #f8fafc; padding: 0.85rem 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid #4f46e5; }
                 .stat-box span { font-size: 0.75rem; color: #64748b; }
                 .stat-box strong { font-size: 1.1rem; color: #1e293b; }

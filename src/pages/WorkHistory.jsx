@@ -211,7 +211,7 @@ const WorkHistory = () => {
 
             {/* 필터 영역 */}
             <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '1rem' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem' }}>
                     <div className="form-group" style={{ marginBottom: 0 }}>
                         <label className="form-label">시작일</label>
                         <input

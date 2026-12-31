@@ -20,7 +20,7 @@ const MiniKpiCards = ({ cards }) => {
                 </div>
             ))}
             <style>{`
-                .mini-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+                .mini-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
                 .mini-kpi-card {
                     display: flex; gap: 0.75rem; align-items: center;
                     background: var(--bg-card); border: 1px solid var(--border);

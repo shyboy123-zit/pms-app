@@ -1198,7 +1198,7 @@ const Dashboard = () => {
                 /* 통계 카드 */
                 .stats-grid {
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
                     gap: 1.5rem;
                     margin-bottom: 2rem;
                 }
@@ -1296,7 +1296,7 @@ const Dashboard = () => {
                 /* 위젯 그리드 */
                 .widgets-grid {
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+                    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
                     gap: 1.5rem;
                     margin-bottom: 2rem;
                 }
@@ -1315,6 +1315,8 @@ const Dashboard = () => {
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
+                    flex-wrap: wrap;   /* 폰: 제목+버튼이 한 줄에 안 들어가면 내려온다 */
+                    gap: 0.5rem;
                     margin-bottom: 1.5rem;
                     padding-bottom: 1rem;
                     border-bottom: 2px solid var(--border);
@@ -1848,6 +1850,7 @@ const Dashboard = () => {
                 .mc-date-picker {
                     display: flex;
                     align-items: center;
+                    flex-wrap: wrap;
                     gap: 4px;
                 }
                 .mc-date-input {
@@ -1950,7 +1953,7 @@ const Dashboard = () => {
                         ) : (
                             <>
                                 {/* 원재료별 합계 카드 */}
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
                                     {materialRequirement.mats.map(m => {
                                         const short = m.stock != null && m.virgin > m.stock; // 신재 부족 여부
                                         return (
@@ -2060,7 +2063,7 @@ const Dashboard = () => {
 
             {/* 불량 사진 뷰어 모달 */}
             <Modal title="불량 사진 보기" isOpen={isViewerOpen} onClose={() => setIsViewerOpen(false)}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem' }}>
                     {viewerImages.map((url, i) => (
                         <a key={i} href={url} target="_blank" rel="noreferrer">
                             <img src={url} alt={`불량 사진 ${i + 1}`} style={{ width: '100%', borderRadius: '8px', border: '1px solid #e2e8f0' }} />

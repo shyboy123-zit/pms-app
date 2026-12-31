@@ -422,7 +422,7 @@ const Expenses = () => {
             </div>
 
             {/* 분류별 + 월별 표 */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 1fr) 2fr', gap: '1.25rem', marginBottom: '1.25rem', alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(min(220px, 100%), 1fr) 2fr', gap: '1.25rem', marginBottom: '1.25rem', alignItems: 'start' }}>
                 <div className="glass-panel" style={{ padding: '1.25rem' }}>
                     <h3 style={{ margin: '0 0 0.75rem', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <CreditCard size={16} /> 분류별 지출

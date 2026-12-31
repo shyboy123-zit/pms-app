@@ -236,7 +236,7 @@ const Equipments = () => {
                                 <span style={{ opacity: 0.75 }}>전체 {eqList.length}대</span>
                             </div>
                         </div>
-                        <div style={{ flex: 1, minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
+                        <div style={{ flex: 1, minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(150px, 100%), 1fr))', gap: 10 }}>
                             {eqList.length === 0 ? (
                                 <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>등록된 설비가 없습니다.</div>
                             ) : eqList.map(eq => {
@@ -482,7 +482,7 @@ const Equipments = () => {
                 .history-item { border: 1px solid var(--border); }
 
                 /* 마지막 청소일 2종 */
-                .eq-clean-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+                .eq-clean-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
                 .eq-clean-box { display: flex; flex-direction: column; gap: 2px; padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--bg-subtle); border-left: 3px solid #ea580c; }
                 .eq-clean-box.none { border-left-color: var(--border); opacity: 0.75; }
                 .eq-clean-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }

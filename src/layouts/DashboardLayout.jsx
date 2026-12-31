@@ -45,12 +45,15 @@ const DashboardLayout = () => {
                 isMobileOpen={isMobileSidebarOpen}
                 onClose={closeMobileSidebar}
             />
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            {/* minWidth:0 — 이게 없으면 플렉스 자식이 내용 너비 밑으로 안 줄어서 화면이 옆으로 밀린다 */}
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
                 <Header onToggleSidebar={toggleMobileSidebar} />
-                <main style={{
+                {/* overflowY 만 auto 로 주면 CSS 규칙상 overflow-x 도 auto 가 되어 옆으로 밀린다.
+                    세로만 스크롤시키고, 가로로 넓은 표는 각자 자기 래퍼 안에서 넘기게 한다. */}
+                <main className="app-main" style={{
                     flex: 1,
+                    minWidth: 0,
                     margin: '1rem 1rem 1rem 0',
-                    overflowY: 'auto',
                     borderRadius: '1rem'
                 }}>
                     <Suspense fallback={<PageFallback />}>

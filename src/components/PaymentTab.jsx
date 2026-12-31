@@ -635,7 +635,7 @@ const PaymentTab = () => {
 
                 {/* 결제완료 보기 요약 */}
                 {view === 'paid' && (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.5rem', marginBottom: '0.75rem', padding: '0.75rem 1rem', background: 'var(--bg-subtle)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: '0.5rem', marginBottom: '0.75rem', padding: '0.75rem 1rem', background: 'var(--bg-subtle)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
                         <div>
                             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>매출 결제완료 합계</div>
                             <div style={{ fontWeight: 700, color: 'var(--success)' }}>₩{paidTotals.salesPaid.toLocaleString()} ({paidTotals.salesCount}건)</div>
@@ -835,7 +835,7 @@ const PaymentTab = () => {
 
             <style>{`
                 .payment-tab { padding: 1rem 0; color: var(--text-main); }
-                .balance-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+                .balance-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
                 .balance-card { background: var(--bg-card); padding: 1.25rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; gap: 1rem; align-items: center; border-left: 4px solid; }
                 .balance-card.receivable { border-left-color: var(--danger); }
                 .balance-card.payable { border-left-color: var(--info); }

@@ -1522,7 +1522,7 @@ const Materials = () => {
                 }
                 .usage-history-section { 
                     margin-top: 2.5rem; 
-                    background: white; 
+                    background: var(--bg-card); 
                     padding: 1.75rem; 
                     border-radius: 12px; 
                     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);

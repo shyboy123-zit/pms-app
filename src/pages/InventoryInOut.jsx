@@ -3001,7 +3001,7 @@ const InventoryInOut = () => {
                 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
 
                 .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1rem; margin-bottom: 2rem; }
-                .stat-card { background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; gap: 1rem; align-items: center; }
+                .stat-card { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; gap: 1rem; align-items: center; }
                 .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
                 .stat-in .stat-icon { background: #dcfce7; color: #059669; }
                 .stat-out .stat-icon { background: #fee2e2; color: #dc2626; }
@@ -3009,15 +3009,15 @@ const InventoryInOut = () => {
                 .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem; }
                 .stat-value { font-size: 1.5rem; font-weight: 700; }
 
-                .item-filter { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; background: white; border: 1px solid var(--border, #e2e8f0); border-radius: var(--radius-sm); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+                .item-filter { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; background: var(--bg-card); border: 1px solid var(--border, #e2e8f0); border-radius: var(--radius-sm); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
                 .item-filter select { border: none; background: transparent; outline: none; font-size: 0.9rem; color: var(--text-main); max-width: 260px; cursor: pointer; }
-                .item-filter-clear { border: none; background: #f1f5f9; color: #64748b; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; cursor: pointer; line-height: 1; }
+                .item-filter-clear { border: none; background: var(--bg-subtle); color: #64748b; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; cursor: pointer; line-height: 1; }
                 .item-filter-clear:hover { background: #e2e8f0; color: #ef4444; }
 
-                .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; background: white; padding: 0.5rem; border-radius: var(--radius-md); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+                .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; background: var(--bg-card); padding: 0.5rem; border-radius: var(--radius-md); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 @media (max-width: 768px) { .tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; } }
                 .tab { padding: 0.75rem 1.5rem; border-radius: var(--radius-sm); font-weight: 500; color: var(--text-muted); transition: all 0.2s; }
-                .tab:hover { background: #f1f5f9; color: var(--text-main); }
+                .tab:hover { background: var(--bg-subtle); color: var(--text-main); }
                 .tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
 
                 .type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
@@ -3044,22 +3044,22 @@ const InventoryInOut = () => {
                 .adjust-actual-input { border: 2px solid #f59e0b !important; border-radius: 8px; }
 
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
-                .icon-btn:hover { background: #f1f5f9; color: var(--primary); }
+                .icon-btn:hover { background: var(--bg-subtle); color: var(--primary); }
                 .delete-btn:hover { color: var(--danger); background: #fee2e2; }
 
                 .lot-chip { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; background: #eef2ff; color: #4338ca; font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.02em; }
-                .lot-chip.lot-none { background: #f1f5f9; color: #94a3b8; font-weight: 600; }
+                .lot-chip.lot-none { background: var(--bg-subtle); color: #94a3b8; font-weight: 600; }
                 .lot-match { display: inline-flex; align-items: center; gap: 3px; padding: 0.15rem 0.45rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
                 .lot-match.ok { background: #dcfce7; color: #047857; }
                 .lot-match.bad { background: #fee2e2; color: #b91c1c; }
                 .lot-match.wait { background: #fef3c7; color: #b45309; }
                 .lot-status { padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
                 .lot-status.live { background: #dcfce7; color: #047857; }
-                .lot-status.done { background: #f1f5f9; color: #94a3b8; }
+                .lot-status.done { background: var(--bg-subtle); color: #94a3b8; }
                 .lot-status.neg { background: #fee2e2; color: #b91c1c; }
                 .lot-warn-banner { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.85rem 1rem; margin-bottom: 1rem; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 8px; color: #b91c1c; }
 
-                .inventory-status-table { background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+                .inventory-status-table { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
             `}</style>
         </div>

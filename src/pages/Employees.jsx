@@ -492,7 +492,7 @@ const Employees = () => {
         if (!win) { alert('팝업이 차단되었습니다. 인쇄하려면 팝업을 허용해주세요.'); setIsPdfPreview(false); return; }
         win.document.write(
             `<!DOCTYPE html><html><head><meta charset="utf-8"><title>인쇄</title>` +
-            `<style>@page{size:A4;margin:14mm;}body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#1e293b;line-height:1.8;}` +
+            `<style>@page{size:A4;margin:14mm;}body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--text-main);line-height:1.8;}` +
             `table{border-collapse:collapse;}</style></head>` +
             `<body><div style="width:100%;">${el.innerHTML}</div>` +
             `<script>window.onload=function(){window.focus();window.print();};window.onafterprint=function(){window.close();};<\/script>` +

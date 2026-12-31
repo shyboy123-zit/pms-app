@@ -274,7 +274,7 @@ const Purchase = () => {
                 .page-description { color: var(--text-muted); font-size: 0.875rem; }
 
                 .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; }
-                .summary-card { background: white; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+                .summary-card { background: var(--bg-card); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
                 .summary-title { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
                 .summary-value { font-size: 1.5rem; font-weight: 700; }
                 .warning { color: var(--warning); }

@@ -319,28 +319,28 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
 
                 /* 보고서 본문은 PDF 인쇄용이므로 항상 흰 배경 + 검은 텍스트 (다크모드와 무관) */
                 .report-scroll { overflow-y: auto; flex: 1; background: var(--bg-subtle); padding: 1.5rem; }
-                .report-content { background: #ffffff; color: #0b1729; padding: 2rem; max-width: 800px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 6px; }
+                .report-content { background: var(--bg-card); color: #0b1729; padding: 2rem; max-width: 800px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 6px; }
                 .report-content * { color: inherit; }
                 .report-content strong { color: #0b1729; }
 
                 .report-title { text-align: center; padding-bottom: 1.25rem; border-bottom: 3px solid #4f46e5; margin-bottom: 1.5rem; }
-                .report-title h1 { margin: 0; font-size: 1.75rem; color: #1e293b; }
+                .report-title h1 { margin: 0; font-size: 1.75rem; color: var(--text-main); }
                 .report-period { font-size: 1.1rem; color: #4f46e5; font-weight: 700; margin-top: 0.5rem; }
                 .report-generated { font-size: 0.8rem; color: #94a3b8; margin-top: 0.25rem; }
 
                 .report-section { margin-bottom: 1.75rem; }
-                .report-section h2 { font-size: 1.05rem; color: #1e293b; border-left: 4px solid #4f46e5; padding-left: 0.75rem; margin-bottom: 0.75rem; }
+                .report-section h2 { font-size: 1.05rem; color: var(--text-main); border-left: 4px solid #4f46e5; padding-left: 0.75rem; margin-bottom: 0.75rem; }
 
                 .report-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-                .report-table th { background: #f8fafc; padding: 0.55rem 0.65rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 700; color: #475569; }
+                .report-table th { background: var(--bg-subtle); padding: 0.55rem 0.65rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 700; color: var(--text-muted); }
                 .report-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid #f1f5f9; }
                 .row-summary { background: #fef3c7; }
                 .row-summary td { padding: 0.7rem 0.65rem; border-top: 2px solid #f59e0b; }
 
                 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.75rem; }
-                .stat-box { background: #f8fafc; padding: 0.85rem 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid #4f46e5; }
+                .stat-box { background: var(--bg-subtle); padding: 0.85rem 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid #4f46e5; }
                 .stat-box span { font-size: 0.75rem; color: #64748b; }
-                .stat-box strong { font-size: 1.1rem; color: #1e293b; }
+                .stat-box strong { font-size: 1.1rem; color: var(--text-main); }
 
                 .empty { color: #94a3b8; padding: 0.75rem; }
                 .report-footer { text-align: center; padding-top: 1.5rem; border-top: 1px dashed #e2e8f0; margin-top: 2rem; font-size: 0.8rem; color: #94a3b8; }

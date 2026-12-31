@@ -1295,7 +1295,7 @@ const Sales = () => {
                 .page-subtitle { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
                 .page-description { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; }
 
-                .year-selector { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: white; border: 2px solid #e2e8f0; border-radius: 10px; }
+                .year-selector { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--bg-card); border: 2px solid #e2e8f0; border-radius: 10px; }
                 .year-selector select { border: none; outline: none; font-weight: 700; font-size: 0.95rem; background: transparent; cursor: pointer; }
 
                 .btn-primary-sales { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; }
@@ -1304,9 +1304,9 @@ const Sales = () => {
                 .btn-report:hover { background: #047857; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
 
                 /* 탭 네비게이션 */
-                .sales-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: white; padding: 0.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+                .sales-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: var(--bg-card); padding: 0.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 .sales-tab { padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; color: #64748b; transition: all 0.2s; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; border: none; cursor: pointer; background: transparent; position: relative; }
-                .sales-tab:hover { background: #f1f5f9; color: #1e293b; }
+                .sales-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
                 .sales-tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
                 .mismatch-badge { position: absolute; top: 4px; right: 4px; background: #ef4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 
@@ -1324,14 +1324,14 @@ const Sales = () => {
                 .count-icon { background: linear-gradient(135deg, #7c3aed, #6d28d9) !important; }
                 .card-body { display: flex; flex-direction: column; }
                 .card-label { font-size: 0.78rem; color: #64748b; font-weight: 600; }
-                .card-value { font-size: 1.2rem; font-weight: 800; color: #1e293b; margin-top: 2px; }
+                .card-value { font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
                 .card-change { font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 2px; margin-top: 4px; }
                 .card-change.positive { color: #10b981; }
                 .card-change.negative { color: #ef4444; }
 
                 /* 차트 */
                 .chart-section { padding: 1.5rem; margin-bottom: 1.5rem; }
-                .section-title { font-size: 1rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; }
+                .section-title { font-size: 1rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; }
                 .chart-container { display: flex; gap: 6px; height: 180px; align-items: flex-end; padding: 0 4px; }
                 .chart-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
                 .chart-bar-group.current .bar-label { color: #4f46e5; font-weight: 800; }
@@ -1351,12 +1351,12 @@ const Sales = () => {
                 .table-section { padding: 1.5rem; }
                 .closing-table-wrapper { overflow-x: auto; }
                 .closing-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-                .closing-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8rem; color: #64748b; background: #f8fafc; border-bottom: 2px solid #e2e8f0; text-transform: uppercase; letter-spacing: 0.5px; }
+                .closing-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8rem; color: #64748b; background: var(--bg-subtle); border-bottom: 2px solid #e2e8f0; text-transform: uppercase; letter-spacing: 0.5px; }
                 .closing-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
                 .closing-table tbody tr:hover { background: #fafbff; }
                 .current-row { background: #f5f3ff !important; }
                 .current-row:hover { background: #ede9fe !important; }
-                .month-cell { font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+                .month-cell { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
                 .current-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 700; background: #4f46e5; color: white; }
                 .amount-cell { font-weight: 600; font-variant-numeric: tabular-nums; }
                 .sales-text { color: #059669; }
@@ -1366,12 +1366,12 @@ const Sales = () => {
                 .rate-badge.positive { background: #ecfdf5; color: #059669; }
                 .rate-badge.negative { background: #fef2f2; color: #dc2626; }
                 .count-cell { text-align: center; color: #64748b; }
-                .total-row { background: #f8fafc; border-top: 2px solid #e2e8f0; }
+                .total-row { background: var(--bg-subtle); border-top: 2px solid #e2e8f0; }
                 .total-row td { padding: 14px; }
 
                 /* 전표 필터 */
                 .voucher-filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-                .v-filter-btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: #64748b; border: 1px solid #e2e8f0; background: white; cursor: pointer; transition: all 0.2s; }
+                .v-filter-btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: #64748b; border: 1px solid #e2e8f0; background: var(--bg-card); cursor: pointer; transition: all 0.2s; }
                 .v-filter-btn:hover { border-color: var(--primary); color: var(--primary); }
                 .v-filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
@@ -1399,17 +1399,17 @@ const Sales = () => {
 
                 /* 자동완성 드롭다운 */
                 .autocomplete-wrapper { position: relative; }
-                .autocomplete-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 220px; overflow-y: auto; z-index: 100; margin-top: 4px; }
+                .autocomplete-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-card); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 220px; overflow-y: auto; z-index: 100; margin-top: 4px; }
                 .autocomplete-item { padding: 0.6rem 0.75rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; transition: background 0.15s; font-size: 0.88rem; }
-                .autocomplete-item:hover { background: #f1f5f9; }
+                .autocomplete-item:hover { background: var(--bg-subtle); }
                 .ac-code { color: #6366f1; font-weight: 700; font-size: 0.78rem; min-width: 60px; }
-                .ac-name { flex: 1; color: #1e293b; font-weight: 500; }
+                .ac-name { flex: 1; color: var(--text-main); font-weight: 500; }
                 .ac-price { color: #10b981; font-weight: 600; font-size: 0.8rem; }
                 .autocomplete-empty { padding: 0.75rem; color: #94a3b8; text-align: center; font-size: 0.85rem; }
 
                 /* 아이콘 버튼 */
                 .icon-btn { padding: 0.5rem; border-radius: 6px; color: #64748b; transition: all 0.2s; border: none; cursor: pointer; background: transparent; }
-                .icon-btn:hover { background: #f1f5f9; color: var(--primary); }
+                .icon-btn:hover { background: var(--bg-subtle); color: var(--primary); }
                 .delete-btn:hover { color: #dc2626; background: #fee2e2; }
 
                 @media (max-width: 768px) {

@@ -901,7 +901,7 @@ const DailyProduction = () => {
                     padding: 0.6rem 1rem;
                     border: 1px solid var(--border);
                     border-radius: 6px;
-                    background: white;
+                    background: var(--bg-card);
                     font-size: 0.95rem;
                     min-width: 160px;
                     cursor: pointer;

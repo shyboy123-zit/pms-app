@@ -1131,15 +1131,15 @@ const Dashboard = () => {
                     font-size: 0.92rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
                 .sched-tx-sub { font-size: 0.78rem; color: #3b82f6; font-weight: 600; }
                 .sched-tx-list { display: flex; flex-direction: column; gap: 5px; }
-                .sched-tx-item { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: white;
+                .sched-tx-item { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
                     border: 1px solid #dbeafe; border-radius: 8px; font-size: 0.85rem; }
                 .sched-tx-date { font-weight: 800; font-size: 0.82rem; color: #1e40af; white-space: nowrap; }
                 .sched-tx-type { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
                 .sched-tx-type.is-in { background: #dcfce7; color: #15803d; }
                 .sched-tx-type.is-out { background: #fee2e2; color: #b91c1c; }
-                .sched-tx-name { flex: 1; min-width: 0; font-weight: 600; color: #1f2937;
+                .sched-tx-name { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted);
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-                .sched-tx-qty { font-weight: 700; color: #334155; white-space: nowrap; }
+                .sched-tx-qty { font-weight: 700; color: var(--text-muted); white-space: nowrap; }
                 .sched-tx-client { font-size: 0.78rem; color: #64748b; white-space: nowrap; }
                 .sched-tx-more { font-size: 0.8rem; color: #3b82f6; padding-left: 4px; }
 
@@ -1149,18 +1149,18 @@ const Dashboard = () => {
                 .due-sch-all { margin-left: auto; border: none; background: none; color: #b45309; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
                 .due-sch-all:hover { text-decoration: underline; }
                 .due-sch-list { display: flex; flex-direction: column; gap: 5px; }
-                .due-sch-row { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: white;
+                .due-sch-row { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
                     border: 1px solid #fde68a; border-radius: 8px; font-size: 0.85rem; }
                 .due-sch-row.late { border-color: #fecaca; background: #fff5f5; }
                 .due-sch-dday { font-weight: 800; min-width: 58px; font-size: 0.82rem; }
                 .due-sch-cat { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
-                .due-sch-title { flex: 1; min-width: 0; font-weight: 600; color: #1f2937; cursor: pointer;
+                .due-sch-title { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted); cursor: pointer;
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                 .due-sch-title:hover { text-decoration: underline; }
                 .due-sch-date { color: #a8a29e; font-size: 0.76rem; white-space: nowrap; }
                 .due-sch-item { margin-left: 7px; font-weight: 600; font-size: 0.78rem; color: #7c3aed; }
-                .due-sch-done { border: 1px solid #e2e8f0; background: white; border-radius: 6px; padding: 3px 10px;
-                    font-size: 0.76rem; color: #475569; cursor: pointer; flex-shrink: 0; }
+                .due-sch-done { border: 1px solid #e2e8f0; background: var(--bg-card); border-radius: 6px; padding: 3px 10px;
+                    font-size: 0.76rem; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
                 .due-sch-done:hover { background: #f0fdf4; border-color: #86efac; color: #15803d; }
                 .due-sch-more { font-size: 0.8rem; color: #b45309; cursor: pointer; padding: 3px 11px; }
                 @media (max-width: 640px) {
@@ -1209,7 +1209,7 @@ const Dashboard = () => {
                     gap: 1.25rem;
                     padding: 1.75rem;
                     border-radius: 12px;
-                    background: white;
+                    background: var(--bg-card);
                     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
                     border: 1px solid var(--border);
                     transition: all 0.2s;
@@ -1373,7 +1373,7 @@ const Dashboard = () => {
                 }
 
                 .equipment-item {
-                    background: #f8fafc;
+                    background: var(--bg-subtle);
                     padding: 1.25rem;
                     border-radius: 10px;
                     border: 1px solid #e2e8f0;
@@ -1381,7 +1381,7 @@ const Dashboard = () => {
                 }
 
                 .equipment-item:hover {
-                    background: white;
+                    background: var(--bg-card);
                     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
                     transform: translateX(4px);
                 }
@@ -1436,7 +1436,7 @@ const Dashboard = () => {
                     gap: 0.5rem;
                     margin-bottom: 0.75rem;
                     padding: 0.5rem;
-                    background: white;
+                    background: var(--bg-card);
                     border-radius: 6px;
                 }
 
@@ -1480,7 +1480,7 @@ const Dashboard = () => {
                 }
 
                 .stock-alert-item {
-                    background: white;
+                    background: var(--bg-card);
                     padding: 1rem;
                     border-radius: 10px;
                     border-left: 4px solid #f59e0b;
@@ -1589,7 +1589,7 @@ const Dashboard = () => {
                 }
 
                 .defect-stat {
-                    background: #f8fafc;
+                    background: var(--bg-subtle);
                     padding: 1rem;
                     border-radius: 8px;
                     text-align: center;
@@ -1645,7 +1645,7 @@ const Dashboard = () => {
                 }
 
                 .defect-item {
-                    background: white;
+                    background: var(--bg-card);
                     padding: 0.875rem;
                     border-radius: 8px;
                     border: 1px solid #e2e8f0;
@@ -1723,7 +1723,7 @@ const Dashboard = () => {
                 }
 
                 .outgoing-item {
-                    background: white;
+                    background: var(--bg-card);
                     padding: 1.25rem;
                     border-radius: 10px;
                     border: 1px solid #e2e8f0;
@@ -1805,7 +1805,7 @@ const Dashboard = () => {
                 .mc-list { display: flex; flex-direction: column; gap: 1rem; }
 
                 .mc-item {
-                    background: white;
+                    background: var(--bg-card);
                     padding: 1rem;
                     border-radius: 10px;
                     border: 1px solid #e2e8f0;
@@ -1817,7 +1817,7 @@ const Dashboard = () => {
                 .mc-item.safe { border-left: 4px solid #10b981; }
 
                 .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-                .mc-name { font-weight: 700; font-size: 1rem; color: #1e293b; }
+                .mc-name { font-weight: 700; font-size: 1rem; color: var(--text-main); }
                 .mc-severity-badge { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 12px; }
                 .mc-severity-badge.critical { background: #fee2e2; color: #991b1b; }
                 .mc-severity-badge.warning { background: #fef3c7; color: #92400e; }
@@ -1834,7 +1834,7 @@ const Dashboard = () => {
                 .mc-details { display: flex; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
                 .mc-detail { display: flex; flex-direction: column; }
                 .mc-detail-label { font-size: 0.7rem; color: #94a3b8; font-weight: 500; }
-                .mc-detail-value { font-size: 0.9rem; font-weight: 700; color: #1e293b; }
+                .mc-detail-value { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
                 .mc-detail-value.consumed { color: #dc2626; }
 
                 .mc-products { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -1859,15 +1859,15 @@ const Dashboard = () => {
                     border-radius: 6px;
                     font-size: 0.8rem;
                     font-weight: 600;
-                    color: #1e293b;
-                    background: #f8fafc;
+                    color: var(--text-main);
+                    background: var(--bg-subtle);
                     cursor: pointer;
                 }
                 .mc-date-btn {
                     padding: 4px 8px;
                     border: 1px solid #e2e8f0;
                     border-radius: 6px;
-                    background: #f8fafc;
+                    background: var(--bg-subtle);
                     cursor: pointer;
                     font-size: 0.75rem;
                     transition: all 0.15s;

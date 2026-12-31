@@ -77,7 +77,7 @@ const InventoryValuation = () => {
         const rowsHtml = (title, rows, subtotal) => `
             <h3 style="margin:18px 0 6px;font-size:14px;">${title} <span style="color:#4f46e5;">소계 ${won(subtotal)}</span></h3>
             <table style="width:100%;border-collapse:collapse;font-size:12px;">
-              <thead><tr style="background:#f1f5f9;">
+              <thead><tr style="background:var(--bg-subtle);">
                 <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:left;">품목코드</th>
                 <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:left;">품목명</th>
                 <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;">재고수량</th>
@@ -96,7 +96,7 @@ const InventoryValuation = () => {
               </tbody>
             </table>`;
         const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>재고 평가서</title>
-          <style>@page{size:A4;margin:14mm;}body{font-family:'Malgun Gothic',sans-serif;color:#1e293b;}</style></head>
+          <style>@page{size:A4;margin:14mm;}body{font-family:'Malgun Gothic',sans-serif;color:var(--text-main);}</style></head>
           <body>
             <h1 style="font-size:20px;text-align:center;margin-bottom:4px;">재 고 평 가 서</h1>
             <div style="text-align:center;color:#64748b;font-size:13px;margin-bottom:6px;">기준일: ${asOf}${isSnapshot ? ' (현재고 기준)' : ' (원재료는 추정치)'}</div>

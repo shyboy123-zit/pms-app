@@ -204,7 +204,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
                 padding: 1rem 1.25rem;
                 position: sticky;
                 top: 0;
-                background: white;
+                background: var(--bg-card);
                 z-index: 10;
             }
             .modal-content {
@@ -213,7 +213,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
             .modal-actions {
                 position: sticky;
                 bottom: 0;
-                background: white;
+                background: var(--bg-card);
                 padding-top: 0.75rem;
                 margin-top: 1rem;
                 border-top: 1px solid var(--border);

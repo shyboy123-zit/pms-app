@@ -528,7 +528,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         }
         .ffm-gauge-text {
           position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-          font-size: 0.6rem; font-weight: 700; color: #0f172a; white-space: nowrap;
+          font-size: 0.6rem; font-weight: 700; color: var(--text-main); white-space: nowrap;
           text-shadow: 0 0 2px rgba(255,255,255,0.7);
         }
 
@@ -574,7 +574,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-today-bars { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
         .ffm-today-bar { position: relative; height: 16px; background: var(--bg-subtle); border-radius: 8px; overflow: hidden; }
         .ffm-today-bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; min-width: 2px; transition: width 0.4s; }
-        .ffm-today-bar em { position: absolute; left: 8px; top: 0; bottom: 0; display: flex; align-items: center; font-style: normal; font-size: 0.62rem; font-weight: 700; color: #475569; }
+        .ffm-today-bar em { position: absolute; left: 8px; top: 0; bottom: 0; display: flex; align-items: center; font-style: normal; font-size: 0.62rem; font-weight: 700; color: var(--text-muted); }
 
         /* 임박·지연 */
         .ffm-alert-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }

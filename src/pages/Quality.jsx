@@ -1840,12 +1840,12 @@ const Quality = () => {
                 .qa-tab.active { color: var(--primary, #4f46e5); border-bottom-color: var(--primary, #4f46e5); }
 
                 /* 시간대 선택 */
-                .slot-pick { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0.6rem; border-radius: 8px; cursor: pointer; background: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.88rem; border: 2px solid #e2e8f0; }
+                .slot-pick { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0.6rem; border-radius: 8px; cursor: pointer; background: var(--bg-subtle); color: var(--text-muted); font-weight: 600; font-size: 0.88rem; border: 2px solid #e2e8f0; }
                 .slot-pick.active.am { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
                 .slot-pick.active.pm { background: #eef2ff; color: #4338ca; border-color: #a5b4fc; }
 
                 /* 스펙 안내 / 실시간 판정 */
-                .spec-hint { font-size: 0.82rem; color: var(--text-muted, #64748b); background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.75rem; margin-bottom: 1rem; }
+                .spec-hint { font-size: 0.82rem; color: var(--text-muted, #64748b); background: var(--bg-subtle); border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.75rem; margin-bottom: 1rem; }
                 .live-judge { margin-top: 0.5rem; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.88rem; padding: 0.5rem 0.75rem; border-radius: 8px; }
                 .live-judge.ok { background: #f0fdf4; color: #16a34a; border: 1px solid #86efac; }
                 .live-judge.ng { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
@@ -1935,7 +1935,7 @@ const Quality = () => {
                     padding: 0.35rem 0.9rem;
                     border-radius: 20px;
                     border: 1px solid #e2e8f0;
-                    background: white;
+                    background: var(--bg-card);
                     font-size: 0.8rem;
                     font-weight: 600;
                     cursor: pointer;
@@ -1969,7 +1969,7 @@ const Quality = () => {
                     text-align: center;
                     padding: 0.6rem;
                     border-radius: 8px;
-                    background: #f8fafc;
+                    background: var(--bg-subtle);
                     border: 1px solid #e2e8f0;
                 }
 
@@ -1990,7 +1990,7 @@ const Quality = () => {
                     display: block;
                     font-size: 1.1rem;
                     font-weight: 800;
-                    color: #1e293b;
+                    color: var(--text-main);
                 }
 
                 .quality-stat.ok .quality-stat-value { color: #16a34a; }

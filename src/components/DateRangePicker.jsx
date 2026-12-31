@@ -87,7 +87,7 @@ const DateRangePicker = ({ onApply, initialStart = '', initialEnd = '' }) => {
 
             <style>{`
                 .date-range-picker {
-                    background: white;
+                    background: var(--bg-card);
                     padding: 1rem;
                     border-radius: var(--radius-md);
                     border: 1px solid #e2e8f0;
@@ -147,7 +147,7 @@ const DateRangePicker = ({ onApply, initialStart = '', initialEnd = '' }) => {
 
                 .quick-select button {
                     padding: 0.5rem 1rem;
-                    background: #f1f5f9;
+                    background: var(--bg-subtle);
                     color: var(--text-main);
                     border-radius: var(--radius-sm);
                     font-size: 0.85rem;

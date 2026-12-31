@@ -40,7 +40,7 @@ const DashboardLayout = () => {
     };
 
     return (
-        <div style={{ display: 'flex', minHeight: '100vh', background: '#f1f5f9' }}>
+        <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-main)' }}>
             <Sidebar
                 isMobileOpen={isMobileSidebarOpen}
                 onClose={closeMobileSidebar}

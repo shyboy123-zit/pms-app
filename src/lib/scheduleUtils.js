@@ -32,3 +32,55 @@ export const isDue = (s, from = todayKst()) => {
     if (!s || s.status === '완료' || !s.due_date) return false;
     return daysLeft(s.due_date, from) <= (s.remind_days ?? 3);
 };
+
+// ─────────────────────────────────────────────────────────────────────
+// 반복 등록 — 발주서가 주차별로 오면 날짜마다 한 줄씩 넣는 수고를 던다.
+// 만들어지는 건 '독립된 일정 여러 건'이다. 하나를 완료·삭제해도 나머지는 그대로다.
+// (반복 자체를 DB에 저장하지 않으므로 나중에 "이 반복 전체를 수정"은 안 된다.
+//  일정 수가 적고, 한 건씩 날짜·수량이 달라지는 일이 흔해서 이 편이 낫다.)
+// ─────────────────────────────────────────────────────────────────────
+
+export const REPEAT_MODES = [
+    { key: 'none', label: '반복 없음' },
+    { key: 'weekly', label: '매주' },
+    { key: 'biweekly', label: '2주마다' },
+    { key: 'monthly', label: '매월 같은 날' },
+];
+
+const pad2 = (n) => String(n).padStart(2, '0');
+const fmt = (dt) =>
+    `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+
+/** n일 뒤. UTC로 계산해 서머타임·시간대 영향을 받지 않는다. */
+export const addDays = (ymd, n) => {
+    const [y, m, d] = ymd.split('-').map(Number);
+    return fmt(new Date(Date.UTC(y, m - 1, d + n)));
+};
+
+/**
+ * n개월 뒤, 같은 '일(日)'. 그 달에 없는 날이면 그 달 마지막 날로 당긴다.
+ * 1/31 + 1개월 = 2/28 (그냥 setMonth 하면 3/3 으로 튀어 다음 달을 건너뛴다).
+ */
+export const addMonthsClamped = (ymd, n) => {
+    const [y, m, d] = ymd.split('-').map(Number);
+    const first = new Date(Date.UTC(y, m - 1 + n, 1));
+    const lastDay = new Date(
+        Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)
+    ).getUTCDate();
+    return fmt(new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(d, lastDay))));
+};
+
+export const MAX_REPEAT = 52;
+
+/** 시작일부터 count 건의 날짜를 만든다. 첫 건은 항상 시작일 그대로. */
+export const repeatDates = (start, mode = 'none', count = 1) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start || '')) return [];
+    if (!mode || mode === 'none') return [start];
+    const n = Math.max(1, Math.min(MAX_REPEAT, parseInt(count, 10) || 1));
+    const step = { weekly: 7, biweekly: 14 }[mode];
+    const out = [];
+    for (let i = 0; i < n; i++) {
+        out.push(step ? addDays(start, step * i) : addMonthsClamped(start, i));
+    }
+    return out;
+};

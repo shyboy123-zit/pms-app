@@ -3,7 +3,10 @@ import Modal from '../components/Modal';
 import ExcelToolbar from '../components/ExcelToolbar';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
-import { CATEGORIES, catStyle, todayKst, daysLeft, ddayText, isDue } from '../lib/scheduleUtils';
+import {
+    CATEGORIES, catStyle, todayKst, daysLeft, ddayText, isDue,
+    REPEAT_MODES, repeatDates, MAX_REPEAT
+} from '../lib/scheduleUtils';
 import {
     CalendarDays, ChevronLeft, ChevronRight, Plus, Trash2, Check, RotateCcw, AlertTriangle, List, Search
 } from 'lucide-react';
@@ -32,7 +35,8 @@ const Schedules = () => {
     const [editing, setEditing] = useState(null);
     const emptyForm = () => ({
         title: '', category: '박스발주', due_date: today, remind_days: 3,
-        item: '', qty: '', client: '', notes: ''
+        item: '', qty: '', client: '', notes: '',
+        repeat_mode: 'none', repeat_count: 3   // 신규 등록에서만 쓴다
     });
     const [form, setForm] = useState(emptyForm);
 
@@ -126,10 +130,12 @@ const Schedules = () => {
     const openEdit = (s) => {
         setEditing(s);
         setForm({
+            ...emptyForm(),
             title: s.title || '', category: s.category || '기타', due_date: s.due_date,
             remind_days: s.remind_days ?? 3,
             item: s.item || '', qty: s.qty ?? '', client: s.client || '',
             notes: s.notes || ''
+            // repeat_* 는 emptyForm 의 기본값('none') 그대로 — 수정은 항상 1건만 건드린다
         });
         setIsOpen(true);
     };
@@ -155,10 +161,36 @@ const Schedules = () => {
             client: form.client.trim() || null,
             notes: form.notes.trim() || null
         };
-        const res = editing
-            ? await updateSchedule(editing.id, payload)
-            : await addSchedule({ ...payload, status: '예정', created_by: user?.name || null });
-        if (res && res.error) return;
+        if (editing) {
+            const res = await updateSchedule(editing.id, payload);
+            if (res && res.error) return;
+            setIsOpen(false);
+            return;
+        }
+
+        // 신규 — 반복이면 날짜만 바꿔 여러 건을 만든다 (각자 독립된 일정)
+        const dates = repeatDates(form.due_date, form.repeat_mode, form.repeat_count);
+        if (!dates.length) return alert('날짜를 선택해주세요.');
+        if (dates.length > 1 &&
+            !window.confirm(`${dates.length}건을 등록합니다.\n\n${dates.join('\n')}\n\n진행할까요?`)) {
+            return;
+        }
+
+        let ok = 0;
+        for (const d of dates) {
+            const res = await addSchedule({
+                ...payload, due_date: d, status: '예정', created_by: user?.name || null
+            });
+            if (res && res.error) {
+                // 중간에 끊겼으면 몇 건이 들어갔는지 반드시 알린다 (조용히 닫으면 중복 등록을 부른다)
+                alert(ok > 0
+                    ? `${dates.length}건 중 ${ok}건만 등록됐습니다. 목록을 확인하고 나머지만 추가해주세요.`
+                    : '등록에 실패했습니다.');
+                setIsOpen(false);
+                return;
+            }
+            ok++;
+        }
         setIsOpen(false);
     };
 
@@ -416,9 +448,46 @@ const Schedules = () => {
                         ))}
                     </div>
                 </div>
+
+                {/* 반복 — 수정할 때는 숨긴다. 수정은 언제나 그 한 건만 바꾼다. */}
+                {!editing && (
+                    <div className="form-group">
+                        <label className="form-label">반복</label>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                            <select className="form-input" style={{ width: 150 }} value={form.repeat_mode}
+                                onChange={(e) => setForm({ ...form, repeat_mode: e.target.value })}>
+                                {REPEAT_MODES.map(r => <option key={r.key} value={r.key}>{r.label}</option>)}
+                            </select>
+                            {form.repeat_mode !== 'none' && (
+                                <>
+                                    <input type="number" min="2" max={MAX_REPEAT} className="form-input"
+                                        style={{ width: 90 }} value={form.repeat_count}
+                                        onChange={(e) => setForm({ ...form, repeat_count: e.target.value })} />
+                                    <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>회</span>
+                                </>
+                            )}
+                        </div>
+                        {form.repeat_mode !== 'none' && (() => {
+                            const ds = repeatDates(form.due_date, form.repeat_mode, form.repeat_count);
+                            if (!ds.length) return null;
+                            return (
+                                <div className="sch-repeat-preview">
+                                    <strong>{ds.length}건</strong>이 만들어집니다 —{' '}
+                                    {ds.slice(0, 6).join(', ')}{ds.length > 6 ? ` … ${ds[ds.length - 1]}` : ''}
+                                    <div style={{ marginTop: 4, color: 'var(--text-muted)' }}>
+                                        각각 따로 등록되므로 날짜·수량은 나중에 한 건씩 고칠 수 있습니다.
+                                        {form.repeat_mode === 'monthly' && ' (그 달에 없는 날이면 말일로 당겨집니다)'}
+                                    </div>
+                                </div>
+                            );
+                        })()}
+                    </div>
+                )}
+
                 <div className="sch-detail">
                     <div className="sch-detail-head">
                         발주 이력용 (선택) — 적어두면 <strong>목록·이력</strong> 탭에서 품목별로 모아 보고 엑셀로 뽑을 수 있습니다.
+                        {!editing && form.repeat_mode !== 'none' && ' 반복으로 만든 일정에는 같은 값이 들어갑니다.'}
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: '0.6rem' }}>
                         <div className="form-group" style={{ marginBottom: 0 }}>
@@ -547,6 +616,9 @@ const Schedules = () => {
 
                 .sch-preset { border: 1px solid #e2e8f0; background: white; border-radius: 7px; padding: 4px 12px; cursor: pointer; font-size: 0.82rem; color: #475569; }
                 .sch-preset:hover { background: #f8fafc; }
+                .sch-repeat-preview { margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+                    background: #f3e8ff; border: 1px solid #e9d5ff; color: #6b21a8;
+                    font-size: 0.82rem; line-height: 1.6; word-break: keep-all; }
                 .sch-editinfo { font-size: 0.82rem; color: var(--text-muted); padding: 0.6rem 0.8rem; background: var(--bg-subtle); border-radius: 8px; margin-bottom: 0.5rem; }
 
                 @media (max-width: 768px) {

@@ -340,8 +340,8 @@ const Delivery = () => {
                 .simple-stat .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 4px; }
                 .simple-stat .value { font-size: 1.3rem; font-weight: 700; color: var(--text-main); }
                 .type-badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8125rem; font-weight: 600; }
-                .type-in { background: #dbeafe; color: #1e40af; }
-                .type-out { background: #d1fae5; color: #065f46; }
+                .type-in { background: var(--info-soft); color: var(--info); }
+                .type-out { background: var(--success-soft); color: var(--success); }
                 @media (max-width: 768px) {
                     .stats-row { flex-direction: column; }
                     .simple-stat .value { font-size: 1.1rem; }

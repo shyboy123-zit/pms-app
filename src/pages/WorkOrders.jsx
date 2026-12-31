@@ -408,8 +408,8 @@ const WorkOrders = () => {
                 .wo-eq { font-size: 0.74rem; color: var(--text-muted); }
                 .wo-card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
                 .wo-btn { display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; padding: 4px 9px; border-radius: 7px; cursor: pointer; border: none; }
-                .wo-btn.start { background: #fef3c7; color: #b45309; }
-                .wo-btn.done { background: #dcfce7; color: #15803d; }
+                .wo-btn.start { background: var(--warning-soft); color: var(--warning); }
+                .wo-btn.done { background: var(--success-soft); color: var(--success); }
                 .wo-btn.qty { background: var(--primary-soft); color: var(--primary); }
                 @media (max-width: 768px) {
                     .wo-kanban { grid-template-columns: 1fr; }
@@ -476,7 +476,7 @@ const WorkOrders = () => {
                     const totalMaterial = (shotWeight * formData.target_quantity) / 1000; // g to kg
 
                     return (
-                        <div style={{ padding: '1rem', background: '#f0fdf4', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #86efac' }}>
+                        <div style={{ padding: '1rem', background: 'var(--success-soft)', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #86efac' }}>
                             <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
                                 필요 원재료
                             </div>
@@ -519,7 +519,7 @@ const WorkOrders = () => {
             <Modal title="생산 수량 업데이트" isOpen={isUpdateModalOpen} onClose={() => setIsUpdateModalOpen(false)}>
                 {currentOrder && (
                     <>
-                        <div style={{ marginBottom: '1rem', padding: '1rem', background: '#eff6ff', borderRadius: '8px' }}>
+                        <div style={{ marginBottom: '1rem', padding: '1rem', background: 'var(--info-soft)', borderRadius: '8px' }}>
                             <div style={{ marginBottom: '0.5rem' }}>
                                 <strong>제품:</strong> {getProductName(currentOrder.product_id)}
                             </div>
@@ -556,9 +556,9 @@ const WorkOrders = () => {
                     <div>
                         {/* 요약 헤더 */}
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '1rem' }}>
-                            <div style={{ padding: '10px 14px', background: '#eff6ff', borderRadius: '8px', fontSize: '0.85rem' }}>
+                            <div style={{ padding: '10px 14px', background: 'var(--info-soft)', borderRadius: '8px', fontSize: '0.85rem' }}>
                                 <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: '2px' }}>설비</div>
-                                <div style={{ fontWeight: 700, color: '#1e40af' }}>{historyData.equipmentName}</div>
+                                <div style={{ fontWeight: 700, color: 'var(--info)' }}>{historyData.equipmentName}</div>
                             </div>
                             <div style={{ padding: '10px 14px', background: '#faf5ff', borderRadius: '8px', fontSize: '0.85rem' }}>
                                 <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: '2px' }}>금형</div>
@@ -647,7 +647,7 @@ const WorkOrders = () => {
                                 ) : historyData.moldDefects.map((d, i) => (
                                     <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#fef2f2' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem', borderLeft: '3px solid #ef4444' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                            <span style={{ padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: '#fee2e2', color: '#dc2626' }}>
+                                            <span style={{ padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: 'var(--danger-soft)', color: '#dc2626' }}>
                                                 {d.ng_type || '불량'}
                                             </span>
                                             <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{d.date || d.created_at?.split('T')[0]}</span>
@@ -736,7 +736,7 @@ const WorkOrders = () => {
                 .filter-btn { padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); transition: all 0.2s; border: 1px solid var(--border); }
                 .filter-btn:hover { background: var(--bg-main); }
                 .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-                .status-success { background: #dcfce7; color: #166534; }
+                .status-success { background: var(--success-soft); color: var(--success); }
             `}</style>
         </div>
     );

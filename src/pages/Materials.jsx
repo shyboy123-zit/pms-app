@@ -1066,7 +1066,7 @@ const Materials = () => {
                         </div>
                         <div className="modal-actions" style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', marginTop: '1rem' }}>
                             <button className="btn-cancel" onClick={deleteIncoming}
-                                style={{ background: '#fee2e2', color: '#dc2626', border: 'none', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>
+                                style={{ background: 'var(--danger-soft)', color: '#dc2626', border: 'none', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>
                                 🗑 입고 삭제
                             </button>
                             <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -1130,11 +1130,11 @@ const Materials = () => {
                             {/* 요약 카드 */}
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
                                 <div style={{ background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)', padding: '1rem', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
-                                    <div style={{ fontSize: '0.78rem', color: '#065f46', fontWeight: 600, marginBottom: '4px' }}>📥 입고</div>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--success)', fontWeight: 600, marginBottom: '4px' }}>📥 입고</div>
                                     <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#059669' }}>{totalIn}건</div>
                                 </div>
                                 <div style={{ background: 'linear-gradient(135deg, #eff6ff, #dbeafe)', padding: '1rem', borderRadius: '10px', border: '1px solid #93c5fd' }}>
-                                    <div style={{ fontSize: '0.78rem', color: '#1e40af', fontWeight: 600, marginBottom: '4px' }}>📤 출고 (사용)</div>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--info)', fontWeight: 600, marginBottom: '4px' }}>📤 출고 (사용)</div>
                                     <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#2563eb' }}>{totalOut}건</div>
                                 </div>
                             </div>
@@ -1159,7 +1159,7 @@ const Materials = () => {
                                             {dayIncoming.map((t) => (
                                                 <tr key={`in-${t.id}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
                                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
-                                                        <span style={{ background: '#dcfce7', color: '#166534', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>입고</span>
+                                                        <span style={{ background: 'var(--success-soft)', color: 'var(--success)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>입고</span>
                                                     </td>
                                                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{t.item_name}</td>
                                                     <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: '#059669' }}>
@@ -1168,7 +1168,7 @@ const Materials = () => {
                                                     <td style={{ padding: '0.75rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t.client || '-'}</td>
                                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
                                                         <button onClick={() => openIncomingEdit(t)} title="입고 수정"
-                                                            style={{ background: '#eef2ff', color: '#4f46e5', border: 'none', borderRadius: 6, padding: '4px 8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
+                                                            style={{ background: 'var(--primary-soft)', color: '#4f46e5', border: 'none', borderRadius: 6, padding: '4px 8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
                                                             ✏️ 수정
                                                         </button>
                                                     </td>
@@ -1177,7 +1177,7 @@ const Materials = () => {
                                             {dayOutgoing.map((u) => (
                                                 <tr key={`out-${u.id}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
                                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
-                                                        <span style={{ background: '#dbeafe', color: '#1e40af', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>출고</span>
+                                                        <span style={{ background: 'var(--info-soft)', color: 'var(--info)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>출고</span>
                                                     </td>
                                                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{u.material_name}</td>
                                                     <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: '#2563eb' }}>
@@ -1347,11 +1347,11 @@ const Materials = () => {
                             {/* 요약 카드 */}
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
                                 <div style={{ background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)', padding: '1rem', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
-                                    <div style={{ fontSize: '0.78rem', color: '#065f46', fontWeight: 600, marginBottom: '4px' }}>📥 입고 건수</div>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--success)', fontWeight: 600, marginBottom: '4px' }}>📥 입고 건수</div>
                                     <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#059669' }}>{totalIncoming}건</div>
                                 </div>
                                 <div style={{ background: 'linear-gradient(135deg, #eff6ff, #dbeafe)', padding: '1rem', borderRadius: '10px', border: '1px solid #93c5fd' }}>
-                                    <div style={{ fontSize: '0.78rem', color: '#1e40af', fontWeight: 600, marginBottom: '4px' }}>📤 사용 건수</div>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--info)', fontWeight: 600, marginBottom: '4px' }}>📤 사용 건수</div>
                                     <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#2563eb' }}>{totalUsage}건</div>
                                 </div>
                                 <div style={{ background: totalMismatch > 0 ? 'linear-gradient(135deg, #fef3c7, #fde68a)' : 'linear-gradient(135deg, #f0fdf4, #dcfce7)', padding: '1rem', borderRadius: '10px', border: `1px solid ${totalMismatch > 0 ? '#fbbf24' : '#86efac'}` }}>
@@ -1471,7 +1471,7 @@ const Materials = () => {
                 }
                 .alert-btn { 
                     background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-                    color: #991b1b; 
+                    color: var(--danger); 
                     border: 1px solid #fca5a5; 
                     padding: 0.5rem 1rem; 
                     border-radius: 8px; 
@@ -1490,7 +1490,7 @@ const Materials = () => {
                 }
                 .usage-btn { 
                     background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-                    color: #1e40af; 
+                    color: var(--info); 
                     border: 1px solid #93c5fd; 
                     padding: 0.5rem 1rem; 
                     border-radius: 8px; 
@@ -1572,12 +1572,12 @@ const Materials = () => {
                     background: transparent;
                 }
                 .icon-btn-small:hover { 
-                    background: #e0e7ff; 
+                    background: var(--primary-soft); 
                     color: var(--primary);
                     transform: translateY(-1px);
                 }
                 .delete-btn-small:hover { 
-                    background: #fee2e2; 
+                    background: var(--danger-soft); 
                     color: var(--danger);
                 }
                 

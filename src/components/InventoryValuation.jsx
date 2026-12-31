@@ -116,7 +116,7 @@ const InventoryValuation = () => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                 <h3 style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '1rem', fontWeight: 700 }}>
                     {icon} {title} <span style={{ color: '#94a3b8', fontWeight: 500, fontSize: '0.85rem' }}>({rows.length}개 품목)</span>
-                    {estimated && <span style={{ fontSize: '0.7rem', background: '#fef3c7', color: '#b45309', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>추정</span>}
+                    {estimated && <span style={{ fontSize: '0.7rem', background: 'var(--warning-soft)', color: 'var(--warning)', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>추정</span>}
                 </h3>
                 <span style={{ fontWeight: 800, color: '#4f46e5' }}>{won(subtotal)}</span>
             </div>

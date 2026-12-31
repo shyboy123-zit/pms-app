@@ -787,7 +787,7 @@ const Payroll = () => {
                         월급제/시급제 급여 계산 · 4대보험 공제 · 급여명세서 PDF
                     </p>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#6366f1', fontWeight: 600, background: '#eef2ff', padding: '6px 14px', borderRadius: '8px', border: '1px solid #c7d2fe' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#6366f1', fontWeight: 600, background: 'var(--primary-soft)', padding: '6px 14px', borderRadius: '8px', border: '1px solid #c7d2fe' }}>
                     📋 {rates.label || year + '년'} 보험요율 적용
                 </div>
             </div>
@@ -999,7 +999,7 @@ const Payroll = () => {
 
                                     {/* 입력이 덜 됐을 때 안내 */}
                                     {!bonusCalc && (
-                                        <div style={{ marginTop: '10px', padding: '8px 10px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', fontSize: '0.7rem', color: '#92400e', lineHeight: 1.5 }}>
+                                        <div style={{ marginTop: '10px', padding: '8px 10px', background: 'var(--warning-soft)', border: '1px solid #fde68a', borderRadius: '8px', fontSize: '0.7rem', color: 'var(--warning)', lineHeight: 1.5 }}>
                                             {!(parseFloat(payData.baseSalary) > 0)
                                                 ? '👉 기본급을 입력하세요.'
                                                 : !(parseFloat(payData.targetTotal) > 0)
@@ -1032,12 +1032,12 @@ const Payroll = () => {
                                             </div>
 
                                             {bonusCalc.negativeBonus && (
-                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', color: '#dc2626', fontWeight: 600, fontSize: '0.68rem' }}>
+                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: 'var(--danger-soft)', border: '1px solid #fecaca', borderRadius: '6px', color: '#dc2626', fontWeight: 600, fontSize: '0.68rem' }}>
                                                     ⚠️ 기본급+연장수당이 목표 총액을 초과합니다. 기본급을 낮추거나 총액을 높이세요.
                                                 </div>
                                             )}
                                             {bonusCalc.belowMinWage && (
-                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', color: '#dc2626', fontWeight: 600, fontSize: '0.68rem' }}>
+                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: 'var(--danger-soft)', border: '1px solid #fecaca', borderRadius: '6px', color: '#dc2626', fontWeight: 600, fontSize: '0.68rem' }}>
                                                     ⚠️ 기본급 환산 통상시급이 {year}년 최저임금({minWage.toLocaleString()}원) 미만입니다. 상여는 최저임금 보전에 한계가 있으니 기본급을 높이세요.
                                                 </div>
                                             )}
@@ -1046,7 +1046,7 @@ const Payroll = () => {
                                                 style={{ width: '100%', marginTop: '8px', padding: '8px', borderRadius: '7px', border: 'none', cursor: bonusCalc.negativeBonus ? 'not-allowed' : 'pointer', background: bonusCalc.negativeBonus ? '#cbd5e1' : '#ea580c', color: 'white', fontWeight: 700, fontSize: '0.76rem' }}>
                                                 ↓ 상여금 {fmt(Math.max(0, bonusCalc.bonus))}원 자동 입력
                                             </button>
-                                            <div style={{ marginTop: '8px', padding: '6px 8px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '6px', color: '#92400e', fontSize: '0.66rem', lineHeight: 1.5 }}>
+                                            <div style={{ marginTop: '8px', padding: '6px 8px', background: 'var(--warning-soft)', border: '1px solid #fde68a', borderRadius: '6px', color: 'var(--warning)', fontSize: '0.66rem', lineHeight: 1.5 }}>
                                                 ⚖️ 상여를 줄이거나 늘리려면 근로계약서·취업규칙에 상여가 <strong>“경영성과·회사사정에 따른 변동 상여”</strong>로 규정돼야 합니다. 매월 정기·고정 지급 시 통상임금에 포함되어 조정이 어려워집니다.
                                             </div>
                                         </div>
@@ -1055,7 +1055,7 @@ const Payroll = () => {
                             )}
 
                             {monthlyMode === 'reverse' && (
-                                <div style={{ background: '#eef2ff', border: '1px solid #c7d2fe', borderRadius: '10px', padding: '12px' }}>
+                                <div style={{ background: 'var(--primary-soft)', border: '1px solid #c7d2fe', borderRadius: '10px', padding: '12px' }}>
                                     <div style={{ fontSize: '0.72rem', color: '#4338ca', lineHeight: 1.5, marginBottom: '10px' }}>
                                         월급 총액과 <strong>주간 소정근로 + 약정 연장시간</strong>(매월 고정)을 기준으로 통상시급을 역산해
                                         기본급·연장수당으로 자동 분해합니다. <strong>주말 특근비·야간수당은 역산에 포함하지 않고</strong> 실제 근무한 만큼 별도로 가산됩니다.
@@ -1103,12 +1103,12 @@ const Payroll = () => {
                                             </div>
 
                                             {reverseCalc.belowMinWage && (
-                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', color: '#dc2626', fontWeight: 600, fontSize: '0.68rem' }}>
+                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: 'var(--danger-soft)', border: '1px solid #fecaca', borderRadius: '6px', color: '#dc2626', fontWeight: 600, fontSize: '0.68rem' }}>
                                                     ⚠️ 통상시급이 {year}년 최저임금({minWage.toLocaleString()}원) 미만입니다.
                                                 </div>
                                             )}
                                             {reverseCalc.otOverLimit && (
-                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: '#fffbeb', border: '1px solid #fbbf24', borderRadius: '6px', color: '#92400e', fontWeight: 600, fontSize: '0.68rem' }}>
+                                                <div style={{ marginTop: '6px', padding: '6px 8px', background: 'var(--warning-soft)', border: '1px solid #fbbf24', borderRadius: '6px', color: 'var(--warning)', fontWeight: 600, fontSize: '0.68rem' }}>
                                                     ⚠️ 연장근로 약 주 {reverseCalc.weeklyOt.toFixed(1)}h — 법정 한도(주 12h)를 초과합니다.
                                                 </div>
                                             )}
@@ -1265,7 +1265,7 @@ const Payroll = () => {
                         <div style={{
                             display: 'flex', alignItems: 'center', gap: '8px',
                             padding: '10px 14px', borderRadius: '10px', marginBottom: '10px',
-                            background: '#fef2f2', color: '#dc2626', fontSize: '0.78rem',
+                            background: 'var(--danger-soft)', color: '#dc2626', fontSize: '0.78rem',
                             border: '1px solid #fecaca', fontWeight: 600
                         }}>
                             ⚠️ {minWageWarning}
@@ -1317,7 +1317,7 @@ const Payroll = () => {
                             {serviceInfo && (
                                 <div style={{
                                     fontSize: '0.65rem', marginTop: '4px', padding: '5px 7px', borderRadius: '6px',
-                                    background: '#eef2ff', border: '1px solid #c7d2fe', color: '#4338ca', lineHeight: 1.5
+                                    background: 'var(--primary-soft)', border: '1px solid #c7d2fe', color: '#4338ca', lineHeight: 1.5
                                 }}>
                                     <div style={{ fontWeight: 700 }}>
                                         🗓️ 근속 {serviceInfo.years}년 {serviceInfo.months}개월
@@ -1401,7 +1401,7 @@ const Payroll = () => {
 
                     {/* 연말정산 (2월 급여 반영) */}
                     <div style={{ marginTop: '12px', padding: '10px 12px', background: month === 2 ? '#eff6ff' : 'var(--card)', border: `1px solid ${month === 2 ? '#bfdbfe' : 'var(--border)'}`, borderRadius: '10px' }}>
-                        <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1d4ed8', display: 'block', marginBottom: '6px' }}>
+                        <label style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--info)', display: 'block', marginBottom: '6px' }}>
                             🧾 연말정산 정산세액 {month === 2 ? '(2월 — 해당월)' : '(보통 2월 급여 반영)'}
                         </label>
                         {/* minmax(0,..) — 그냥 fr 만 쓰면 칸이 내용 너비 밑으로 안 줄어서 폰에서 넘친다 */}
@@ -1479,7 +1479,7 @@ const Payroll = () => {
                         {/* 주별 주휴수당 상세 */}
                         {calculation.weeklyBreakdown?.length > 0 && (
                             <div style={{
-                                background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px',
+                                background: 'var(--success-soft)', border: '1px solid #bbf7d0', borderRadius: '8px',
                                 padding: '8px 10px', marginTop: '6px', fontSize: '0.72rem'
                             }}>
                                 <div style={{ fontWeight: 700, color: '#059669', marginBottom: '4px' }}>📊 주별 주휴수당 상세</div>
@@ -1504,8 +1504,8 @@ const Payroll = () => {
 
                     {calculation.is209Pattern && (
                         <div style={{
-                            background: '#fffbeb', border: '1px solid #fbbf24', borderRadius: '8px',
-                            padding: '0.6rem 0.8rem', marginBottom: '14px', fontSize: '0.78rem', color: '#92400e'
+                            background: 'var(--warning-soft)', border: '1px solid #fbbf24', borderRadius: '8px',
+                            padding: '0.6rem 0.8rem', marginBottom: '14px', fontSize: '0.78rem', color: 'var(--warning)'
                         }}>
                             ⚠️ <strong>근무시간 {payData.workedHours}h</strong>는 주휴시간이 포함된 시간입니다 (주{payData.weeklyHours || 40}h × 52주 ÷ 12개월).
                             주휴수당이 이중 계산되지 않도록 별도 주휴수당을 ₩0으로 처리했습니다.
@@ -1573,7 +1573,7 @@ const Payroll = () => {
                                     style={{
                                         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
                                         padding: '10px', borderRadius: '10px', border: '1px solid #059669',
-                                        cursor: 'pointer', background: '#f0fdf4', color: '#059669',
+                                        cursor: 'pointer', background: 'var(--success-soft)', color: '#059669',
                                         fontWeight: 700, fontSize: '0.85rem', opacity: isSaving ? 0.7 : 1
                                     }}>
                                     <Save size={14} />
@@ -1628,8 +1628,8 @@ const Payroll = () => {
                 </div>
 
                 <div style={{
-                    background: '#fef2f2', padding: '10px 14px', borderRadius: '8px',
-                    border: '1px solid #fecaca', color: '#991b1b'
+                    background: 'var(--danger-soft)', padding: '10px 14px', borderRadius: '8px',
+                    border: '1px solid #fecaca', color: 'var(--danger)'
                 }}>
                     <span style={{ fontWeight: 700 }}>⚠️ 위반 시 제재</span>: 주휴수당 미지급 시 <strong>근로기준법 제109조</strong>에 따라 <strong>3년 이하의 징역</strong> 또는 <strong>3천만원 이하의 벌금</strong>에 처할 수 있습니다.
                 </div>
@@ -1721,7 +1721,7 @@ const Payroll = () => {
                             }] : [])
                         ];
 
-                        const th = { padding: '7px 8px', background: '#ecfdf5', border: '1px solid #e2e8f0', fontWeight: 600 };
+                        const th = { padding: '7px 8px', background: 'var(--success-soft)', border: '1px solid #e2e8f0', fontWeight: 600 };
                         const td = { padding: '6px 8px', border: '1px solid #e2e8f0' };
                         return (
                             <div style={{ marginBottom: '20px' }}>
@@ -1746,8 +1746,8 @@ const Payroll = () => {
                                             </tr>
                                         ))}
                                         <tr style={{ fontWeight: 700 }}>
-                                            <td style={{ ...td, background: '#f0fdf4' }} colSpan="2">지급 합계</td>
-                                            <td style={{ ...td, background: '#f0fdf4', textAlign: 'right', color: '#059669' }}>{fmt(calculation.totalPay)}</td>
+                                            <td style={{ ...td, background: 'var(--success-soft)' }} colSpan="2">지급 합계</td>
+                                            <td style={{ ...td, background: 'var(--success-soft)', textAlign: 'right', color: '#059669' }}>{fmt(calculation.totalPay)}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1759,9 +1759,9 @@ const Payroll = () => {
                                             <th colSpan="3" style={{ padding: '9px', background: '#dc2626', color: 'white', border: '1px solid #e2e8f0', textAlign: 'center', fontSize: '13px' }}>공제 항목</th>
                                         </tr>
                                         <tr>
-                                            <th style={{ ...th, background: '#fef2f2', textAlign: 'left', width: '26%' }}>항목</th>
-                                            <th style={{ ...th, background: '#fef2f2', textAlign: 'left', width: '48%' }}>계산방법</th>
-                                            <th style={{ ...th, background: '#fef2f2', textAlign: 'right', width: '26%' }}>금액</th>
+                                            <th style={{ ...th, background: 'var(--danger-soft)', textAlign: 'left', width: '26%' }}>항목</th>
+                                            <th style={{ ...th, background: 'var(--danger-soft)', textAlign: 'left', width: '48%' }}>계산방법</th>
+                                            <th style={{ ...th, background: 'var(--danger-soft)', textAlign: 'right', width: '26%' }}>금액</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1773,8 +1773,8 @@ const Payroll = () => {
                                             </tr>
                                         ))}
                                         <tr style={{ fontWeight: 700 }}>
-                                            <td style={{ ...td, background: '#fef2f2' }} colSpan="2">공제 합계</td>
-                                            <td style={{ ...td, background: '#fef2f2', textAlign: 'right', color: '#dc2626' }}>{fmt(calculation.totalDeduction)}</td>
+                                            <td style={{ ...td, background: 'var(--danger-soft)' }} colSpan="2">공제 합계</td>
+                                            <td style={{ ...td, background: 'var(--danger-soft)', textAlign: 'right', color: '#dc2626' }}>{fmt(calculation.totalDeduction)}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1784,7 +1784,7 @@ const Payroll = () => {
 
                     {/* 실수령액 */}
                     <div style={{
-                        background: '#eef2ff', border: '2px solid #4f46e5', borderRadius: '10px',
+                        background: 'var(--primary-soft)', border: '2px solid #4f46e5', borderRadius: '10px',
                         padding: '18px', textAlign: 'center', marginBottom: '24px'
                     }}>
                         <div style={{ fontSize: '12px', color: '#64748b', marginBottom: '4px' }}>실수령액 (지급총액 - 공제총액)</div>
@@ -1874,7 +1874,7 @@ const Payroll = () => {
                                                     </tr>
                                                 );
                                             })}
-                                            <tr style={{ background: '#eef2ff', fontWeight: 700 }}>
+                                            <tr style={{ background: 'var(--primary-soft)', fontWeight: 700 }}>
                                                 <td style={{ padding: '8px 10px' }} colSpan={3}>합계 ({ledgerRows.length}명)</td>
                                                 <td style={{ padding: '8px 10px', textAlign: 'right', color: '#059669' }}>{fmt(ledgerTotals.totalPay)}</td>
                                                 <td style={{ padding: '8px 10px', textAlign: 'right', color: '#dc2626' }}>{fmt(ledgerTotals.nationalPension + ledgerTotals.healthInsurance + ledgerTotals.longTermCare + ledgerTotals.employmentInsurance)}</td>
@@ -1940,11 +1940,11 @@ const Payroll = () => {
                                                 </div>
                                             </div>
                                             <button onClick={() => loadPayroll(record)}
-                                                style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #4f46e5', background: '#eef2ff', color: '#4f46e5', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}>
+                                                style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #4f46e5', background: 'var(--primary-soft)', color: '#4f46e5', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}>
                                                 불러오기
                                             </button>
                                             <button onClick={() => { if (confirm('삭제하시겠습니까?')) deletePayrollRecord(record.id); }}
-                                                style={{ padding: '4px 6px', borderRadius: '6px', border: '1px solid #fca5a5', background: '#fef2f2', color: '#dc2626', cursor: 'pointer' }}>
+                                                style={{ padding: '4px 6px', borderRadius: '6px', border: '1px solid #fca5a5', background: 'var(--danger-soft)', color: '#dc2626', cursor: 'pointer' }}>
                                                 <Trash2 size={12} />
                                             </button>
                                         </div>

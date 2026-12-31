@@ -104,7 +104,7 @@ const Products = () => {
             header: '신재:분쇄 (자체분쇄율)', accessor: 'virgin_ratio', render: (row) => {
                 const isVirginOnly = (row.virgin_ratio ?? 50) >= 100;
                 if (isVirginOnly) {
-                    return <span style={{ padding: '2px 8px', borderRadius: '10px', fontSize: '0.78rem', fontWeight: 700, background: '#dbeafe', color: '#1e40af' }}>신재 100%</span>;
+                    return <span style={{ padding: '2px 8px', borderRadius: '10px', fontSize: '0.78rem', fontWeight: 700, background: 'var(--info-soft)', color: 'var(--info)' }}>신재 100%</span>;
                 }
                 const pw = row.product_weight || 0, rw = row.runner_weight || 0, cv = row.cavity_count || 1;
                 const shot = pw * cv + rw;
@@ -132,12 +132,12 @@ const Products = () => {
                                 {currentStock.toLocaleString()} {row.unit}
                             </span>
                             {isLow && (
-                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: '#fee2e2', color: '#dc2626' }}>
+                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: 'var(--danger-soft)', color: '#dc2626' }}>
                                     부족
                                 </span>
                             )}
                             {isOver && (
-                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: '#fef3c7', color: '#d97706' }}>
+                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: 'var(--warning-soft)', color: '#d97706' }}>
                                     초과
                                 </span>
                             )}
@@ -497,7 +497,7 @@ const Products = () => {
                     />
                 </div>
                 {(formData.product_weight > 0 || formData.runner_weight > 0 || formData.cavity_count > 1) && (
-                    <div style={{ padding: '0.75rem', background: '#eff6ff', borderRadius: '6px', marginBottom: '1rem' }}>
+                    <div style={{ padding: '0.75rem', background: 'var(--info-soft)', borderRadius: '6px', marginBottom: '1rem' }}>
                         <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>1 Shot 중량</div>
                         <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>
                             {((formData.product_weight * formData.cavity_count) + formData.runner_weight).toFixed(1)}g

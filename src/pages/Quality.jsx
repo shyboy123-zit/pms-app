@@ -521,12 +521,12 @@ const Quality = () => {
             header: '관리', accessor: 'actions', render: (row) => (
                 <div style={{ display: 'flex', gap: '4px' }}>
                     <button onClick={() => openEditModal(row)} style={{
-                        background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe',
+                        background: 'var(--info-soft)', color: '#2563eb', border: '1px solid #bfdbfe',
                         padding: '4px 8px', borderRadius: '6px', cursor: 'pointer',
                         display: 'flex', alignItems: 'center', gap: '3px', fontSize: '0.75rem', fontWeight: 600
                     }}><Pencil size={12} /> 수정</button>
                     <button onClick={() => handleDelete(row.id)} style={{
-                        background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca',
+                        background: 'var(--danger-soft)', color: '#dc2626', border: '1px solid #fecaca',
                         padding: '4px 8px', borderRadius: '6px', cursor: 'pointer',
                         display: 'flex', alignItems: 'center', gap: '3px', fontSize: '0.75rem', fontWeight: 600
                     }}><Trash2 size={12} /> 삭제</button>
@@ -1099,13 +1099,13 @@ const Quality = () => {
                 </div>
 
                 {newItem.result === 'NG' && (
-                    <div className="ng-section" style={{ background: '#fef2f2', padding: '1rem', borderRadius: '8px', border: '1px solid #fee2e2' }}>
+                    <div className="ng-section" style={{ background: 'var(--danger-soft)', padding: '1rem', borderRadius: '8px', border: '1px solid #fee2e2' }}>
                         <div className="form-group">
-                            <label className="form-label" style={{ color: '#991b1b' }}>불량 유형 (NG Type)</label>
+                            <label className="form-label" style={{ color: 'var(--danger)' }}>불량 유형 (NG Type)</label>
                             <input className="form-input" value={newItem.ngType} onChange={(e) => setNewItem({ ...newItem, ngType: e.target.value })} placeholder="예: 외관 찍힘, 길이 미달 (-0.2)" style={{ borderColor: '#fca5a5' }} />
                         </div>
                         <div className="form-group">
-                            <label className="form-label" style={{ color: '#991b1b' }}>조치 및 조건 수정 내용</label>
+                            <label className="form-label" style={{ color: 'var(--danger)' }}>조치 및 조건 수정 내용</label>
                             <textarea className="form-input" rows="2" value={newItem.action} onChange={(e) => setNewItem({ ...newItem, action: e.target.value })} placeholder="조치 사항이 있으면 입력하세요." style={{ borderColor: '#fca5a5' }} />
                         </div>
                     </div>
@@ -1153,13 +1153,13 @@ const Quality = () => {
                             </div>
                         </div>
                         {editItem.result === 'NG' && (
-                            <div style={{ background: '#fef2f2', padding: '1rem', borderRadius: '8px', border: '1px solid #fee2e2' }}>
+                            <div style={{ background: 'var(--danger-soft)', padding: '1rem', borderRadius: '8px', border: '1px solid #fee2e2' }}>
                                 <div className="form-group">
-                                    <label className="form-label" style={{ color: '#991b1b' }}>불량 유형 (NG Type)</label>
+                                    <label className="form-label" style={{ color: 'var(--danger)' }}>불량 유형 (NG Type)</label>
                                     <input className="form-input" value={editItem.ngType} onChange={(e) => setEditItem({ ...editItem, ngType: e.target.value })} style={{ borderColor: '#fca5a5' }} />
                                 </div>
                                 <div className="form-group">
-                                    <label className="form-label" style={{ color: '#991b1b' }}>조치 내용</label>
+                                    <label className="form-label" style={{ color: 'var(--danger)' }}>조치 내용</label>
                                     <textarea className="form-input" rows="2" value={editItem.action} onChange={(e) => setEditItem({ ...editItem, action: e.target.value })} style={{ borderColor: '#fca5a5' }} />
                                 </div>
                             </div>
@@ -1177,8 +1177,8 @@ const Quality = () => {
                 {!isPdfPreview ? (
                     <>
                         {repairForm.inspectionData && (
-                            <div style={{ background: '#fef2f2', padding: '1rem', borderRadius: '8px', border: '1px solid #fee2e2', marginBottom: '1rem' }}>
-                                <h4 style={{ fontSize: '0.85rem', color: '#991b1b', marginBottom: '0.5rem', fontWeight: 700 }}>📋 불량 검사 정보</h4>
+                            <div style={{ background: 'var(--danger-soft)', padding: '1rem', borderRadius: '8px', border: '1px solid #fee2e2', marginBottom: '1rem' }}>
+                                <h4 style={{ fontSize: '0.85rem', color: 'var(--danger)', marginBottom: '0.5rem', fontWeight: 700 }}>📋 불량 검사 정보</h4>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', fontSize: '0.85rem' }}>
                                     <div><span style={{ color: '#94a3b8' }}>검사코드:</span> <strong>{repairForm.inspectionData.qc_code}</strong></div>
                                     <div><span style={{ color: '#94a3b8' }}>검사일:</span> <strong>{repairForm.inspectionData.date}</strong></div>
@@ -1559,7 +1559,7 @@ const Quality = () => {
                                         {dim.perCavity && ` · 도식은 ${dim.figureCv === 'avg' ? '전 C/V 평균' : dim.figureCv === 'max' ? `C/V ${worstCv + 1} (편차 최대)` : `C/V ${parseInt(dim.figureCv, 10) + 1}`} 기준`}
                                     </div>
                                     {finding && (
-                                        <div style={{ marginTop: '10px', padding: '10px 12px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', fontSize: '12px', lineHeight: 1.7, color: '#7f1d1d' }}>
+                                        <div style={{ marginTop: '10px', padding: '10px 12px', background: 'var(--danger-soft)', border: '1px solid #fecaca', borderRadius: '6px', fontSize: '12px', lineHeight: 1.7, color: 'var(--danger)' }}>
                                             <b>소견</b><br />{finding}
                                         </div>
                                     )}
@@ -1842,19 +1842,19 @@ const Quality = () => {
                 /* 시간대 선택 */
                 .slot-pick { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0.6rem; border-radius: 8px; cursor: pointer; background: var(--bg-subtle); color: var(--text-muted); font-weight: 600; font-size: 0.88rem; border: 2px solid #e2e8f0; }
                 .slot-pick.active.am { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
-                .slot-pick.active.pm { background: #eef2ff; color: #4338ca; border-color: #a5b4fc; }
+                .slot-pick.active.pm { background: var(--primary-soft); color: #4338ca; border-color: #a5b4fc; }
 
                 /* 스펙 안내 / 실시간 판정 */
                 .spec-hint { font-size: 0.82rem; color: var(--text-muted, #64748b); background: var(--bg-subtle); border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.75rem; margin-bottom: 1rem; }
                 .live-judge { margin-top: 0.5rem; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.88rem; padding: 0.5rem 0.75rem; border-radius: 8px; }
-                .live-judge.ok { background: #f0fdf4; color: #16a34a; border: 1px solid #86efac; }
-                .live-judge.ng { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+                .live-judge.ok { background: var(--success-soft); color: #16a34a; border: 1px solid #86efac; }
+                .live-judge.ng { background: var(--danger-soft); color: #dc2626; border: 1px solid #fca5a5; }
 
                 /* 캐비티별 입력 그리드 */
                 .cavity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr)); gap: 0.5rem; }
                 .cavity-input { display: flex; align-items: center; gap: 6px; border: 2px solid #e2e8f0; border-radius: 8px; padding: 0.3rem 0.5rem; background: var(--bg-elevated, #fff); }
-                .cavity-input.ok { border-color: #86efac; background: #f0fdf4; }
-                .cavity-input.ng { border-color: #fca5a5; background: #fef2f2; }
+                .cavity-input.ok { border-color: #86efac; background: var(--success-soft); }
+                .cavity-input.ng { border-color: #fca5a5; background: var(--danger-soft); }
                 .cavity-input .cavity-label { font-size: 0.72rem; font-weight: 700; color: #64748b; white-space: nowrap; }
                 .cavity-input.ng .cavity-label { color: #dc2626; }
                 .cavity-input input { width: 100%; border: none; background: transparent; font-size: 0.9rem; color: var(--text-main, #1e293b); outline: none; padding: 0.25rem 0; text-align: right; -moz-appearance: textfield; }
@@ -1865,16 +1865,16 @@ const Quality = () => {
                 .wc-stat { text-align: center; padding: 0.75rem; border-radius: 10px; background: var(--bg-card, #fff); border: 1px solid var(--border, #e2e8f0); }
                 .wc-stat-label { display: block; font-size: 0.72rem; font-weight: 500; color: var(--text-muted, #94a3b8); margin-bottom: 3px; }
                 .wc-stat-value { display: block; font-size: 1.15rem; font-weight: 800; color: var(--text-main, #1e293b); }
-                .wc-stat.warn { background: #fffbeb; border-color: #fcd34d; }
+                .wc-stat.warn { background: var(--warning-soft); border-color: #fcd34d; }
                 .wc-stat.warn .wc-stat-value { color: #d97706; }
-                .wc-stat.danger { background: #fef2f2; border-color: #fca5a5; }
+                .wc-stat.danger { background: var(--danger-soft); border-color: #fca5a5; }
                 .wc-stat.danger .wc-stat-value { color: #dc2626; }
-                .wc-stat.safe { background: #f0fdf4; border-color: #86efac; }
+                .wc-stat.safe { background: var(--success-soft); border-color: #86efac; }
                 .wc-stat.safe .wc-stat-value { color: #16a34a; }
                 .wc-spec-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
                 .wc-spec-chip { font-size: 0.8rem; background: var(--bg-card, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 20px; padding: 0.35rem 0.8rem; color: var(--text-main, #334155); }
                 .wc-spec-chip b { color: var(--primary, #4f46e5); }
-                .wc-spec-chip.nospec { color: #f59e0b; border-color: #fcd34d; background: #fffbeb; }
+                .wc-spec-chip.nospec { color: #f59e0b; border-color: #fcd34d; background: var(--warning-soft); }
                 .wc-cell-ng { color: #dc2626; font-weight: 700; }
                 .wc-cell-ok { color: #16a34a; font-weight: 600; }
                 .wc-cell-empty { color: #cbd5e1; }
@@ -1973,10 +1973,10 @@ const Quality = () => {
                     border: 1px solid #e2e8f0;
                 }
 
-                .quality-stat.ok { background: #f0fdf4; border-color: #bbf7d0; }
-                .quality-stat.ng { background: #fef2f2; border-color: #fecaca; }
-                .quality-stat.rate.danger { background: #fef2f2; border-color: #fca5a5; }
-                .quality-stat.rate.safe { background: #f0fdf4; border-color: #86efac; }
+                .quality-stat.ok { background: var(--success-soft); border-color: #bbf7d0; }
+                .quality-stat.ng { background: var(--danger-soft); border-color: #fecaca; }
+                .quality-stat.rate.danger { background: var(--danger-soft); border-color: #fca5a5; }
+                .quality-stat.rate.safe { background: var(--success-soft); border-color: #86efac; }
 
                 .quality-stat-label {
                     display: block;
@@ -2067,8 +2067,8 @@ const WeightSection = ({
                 {recs.map(rec => (
                     <div key={rec.id} style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
                         <span style={{ fontSize: '0.7rem', color: '#94a3b8', width: '30px' }}>{rec.time_slot === 'PM' ? '오후' : '오전'}</span>
-                        <button onClick={() => onEdit(rec)} style={{ background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', padding: '2px 7px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px', fontSize: '0.72rem', fontWeight: 600 }}><Pencil size={11} /></button>
-                        <button onClick={() => onDelete(rec.id)} style={{ background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', padding: '2px 7px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px', fontSize: '0.72rem', fontWeight: 600 }}><Trash2 size={11} /></button>
+                        <button onClick={() => onEdit(rec)} style={{ background: 'var(--info-soft)', color: '#2563eb', border: '1px solid #bfdbfe', padding: '2px 7px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px', fontSize: '0.72rem', fontWeight: 600 }}><Pencil size={11} /></button>
+                        <button onClick={() => onDelete(rec.id)} style={{ background: 'var(--danger-soft)', color: '#dc2626', border: '1px solid #fecaca', padding: '2px 7px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px', fontSize: '0.72rem', fontWeight: 600 }}><Trash2 size={11} /></button>
                     </div>
                 ))}
             </div>

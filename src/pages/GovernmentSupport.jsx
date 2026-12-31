@@ -322,14 +322,14 @@ const GovernmentSupport = () => {
                 <div style={{
                     display: 'flex', alignItems: 'flex-start', gap: '10px',
                     padding: '12px 16px', borderRadius: '10px', marginBottom: '1rem',
-                    background: '#eef2ff', color: '#4338ca', fontSize: '0.8rem',
+                    background: 'var(--primary-soft)', color: '#4338ca', fontSize: '0.8rem',
                     border: '1px solid #c7d2fe', lineHeight: 1.5
                 }}>
                     <AlertCircle size={16} style={{ marginTop: '2px', flexShrink: 0 }} />
                     <div>
                         <strong>📋 참고용 샘플 데이터</strong>를 표시하고 있습니다. 실시간 연동을 원하시면{' '}
                         <a href="https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do" target="_blank" rel="noopener noreferrer"
-                            style={{ color: '#4f46e5', fontWeight: 600, textDecoration: 'underline' }}>기업마당</a>에서 API 인증키를 발급받아 Vercel 환경변수에 <code style={{ background: '#e0e7ff', padding: '1px 5px', borderRadius: '4px', fontSize: '0.75rem' }}>BIZINFO_API_KEY</code>로 등록해주세요.
+                            style={{ color: '#4f46e5', fontWeight: 600, textDecoration: 'underline' }}>기업마당</a>에서 API 인증키를 발급받아 Vercel 환경변수에 <code style={{ background: 'var(--primary-soft)', padding: '1px 5px', borderRadius: '4px', fontSize: '0.75rem' }}>BIZINFO_API_KEY</code>로 등록해주세요.
                         <span style={{ display: 'block', marginTop: '4px', color: '#6366f1' }}>바로가기 링크를 통해 최신 지원사업을 직접 확인하실 수도 있습니다.</span>
                     </div>
                 </div>

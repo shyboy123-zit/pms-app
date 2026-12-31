@@ -330,7 +330,7 @@ const Molds = () => {
                         <div>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: '1rem' }}>
                                 {typeEntries.map(([t, c]) => (
-                                    <span key={t} style={{ background: '#fee2e2', color: '#dc2626', fontWeight: 700, fontSize: '0.78rem', padding: '4px 10px', borderRadius: 8 }}>
+                                    <span key={t} style={{ background: 'var(--danger-soft)', color: '#dc2626', fontWeight: 700, fontSize: '0.78rem', padding: '4px 10px', borderRadius: 8 }}>
                                         {t} {c}건
                                     </span>
                                 ))}

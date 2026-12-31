@@ -705,7 +705,7 @@ const InjectionConditions = () => {
                     {historyLoading && <p style={{ color: '#64748b' }}>불러오는 중...</p>}
 
                     {!historyLoading && historyLogs.length === 0 && (
-                        <div style={{ padding: '1rem', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', color: '#92400e', fontSize: '0.9rem' }}>
+                        <div style={{ padding: '1rem', background: 'var(--warning-soft)', border: '1px solid #fde68a', borderRadius: '8px', color: 'var(--warning)', fontSize: '0.9rem' }}>
                             기록된 변경 이력이 없습니다.<br />
                             이력은 <strong>2026-12-11부터</strong> 쌓이기 시작합니다. 그 전에 수정된 내용은 남아 있지 않습니다.
                         </div>

@@ -550,8 +550,8 @@ const Dashboard = () => {
                     .cd-val.danger { color: var(--danger); }
                     .cd-val.warn { color: #d97706; }
                     .cd-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
-                    .cd-tag.mat { background: #fef3c7; color: #b45309; }
-                    .cd-tag.prod { background: #dbeafe; color: #1d4ed8; }
+                    .cd-tag.mat { background: var(--warning-soft); color: var(--warning); }
+                    .cd-tag.prod { background: var(--info-soft); color: var(--info); }
                     .cd-empty { padding: 2rem; text-align: center; color: var(--text-muted); }
                 `}</style>
             </Modal>
@@ -1082,8 +1082,8 @@ const Dashboard = () => {
                         </div>
 
                         {/* 사출 조건 */}
-                        <div style={{ background: '#f0fdf4', padding: '1rem', borderRadius: '8px' }}>
-                            <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: '#166534' }}>💉 사출 조건</h4>
+                        <div style={{ background: 'var(--success-soft)', padding: '1rem', borderRadius: '8px' }}>
+                            <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: 'var(--success)' }}>💉 사출 조건</h4>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem', fontSize: '0.9rem' }}>
                                 {selectedCondition.injection_pressure && <div><span style={{ color: '#64748b' }}>사출압력:</span> <strong>{selectedCondition.injection_pressure} kgf/cm²</strong></div>}
                                 {selectedCondition.injection_speed && <div><span style={{ color: '#64748b' }}>사출속도:</span> <strong>{selectedCondition.injection_speed} mm/s</strong></div>}
@@ -1097,8 +1097,8 @@ const Dashboard = () => {
                         </div>
 
                         {/* 보압 및 기타 */}
-                        <div style={{ background: '#eff6ff', padding: '1rem', borderRadius: '8px' }}>
-                            <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: '#1e40af' }}>⚙️ 보압 및 기타</h4>
+                        <div style={{ background: 'var(--info-soft)', padding: '1rem', borderRadius: '8px' }}>
+                            <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: 'var(--info)' }}>⚙️ 보압 및 기타</h4>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem', fontSize: '0.9rem' }}>
                                 {selectedCondition.holding_pressure && <div><span style={{ color: '#64748b' }}>보압:</span> <strong>{selectedCondition.holding_pressure} kgf/cm²</strong></div>}
                                 {selectedCondition.holding_speed && <div><span style={{ color: '#64748b' }}>보압속도:</span> <strong>{selectedCondition.holding_speed} mm/s</strong></div>}
@@ -1125,28 +1125,28 @@ const Dashboard = () => {
             <style>{`
                 /* 다가오는 일정 (일정관리 D-N 알림) */
                 /* 예약 입출고 — 일정 알림(노랑)과 구별되게 파랑 계열 */
-                .sched-tx { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6;
+                .sched-tx { background: var(--info-soft); border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6;
                     border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
-                .sched-tx-head { display: flex; align-items: center; gap: 7px; color: #1e40af;
+                .sched-tx-head { display: flex; align-items: center; gap: 7px; color: var(--info);
                     font-size: 0.92rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
                 .sched-tx-sub { font-size: 0.78rem; color: #3b82f6; font-weight: 600; }
                 .sched-tx-list { display: flex; flex-direction: column; gap: 5px; }
                 .sched-tx-item { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
                     border: 1px solid #dbeafe; border-radius: 8px; font-size: 0.85rem; }
-                .sched-tx-date { font-weight: 800; font-size: 0.82rem; color: #1e40af; white-space: nowrap; }
+                .sched-tx-date { font-weight: 800; font-size: 0.82rem; color: var(--info); white-space: nowrap; }
                 .sched-tx-type { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
-                .sched-tx-type.is-in { background: #dcfce7; color: #15803d; }
-                .sched-tx-type.is-out { background: #fee2e2; color: #b91c1c; }
+                .sched-tx-type.is-in { background: var(--success-soft); color: var(--success); }
+                .sched-tx-type.is-out { background: var(--danger-soft); color: var(--danger); }
                 .sched-tx-name { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted);
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                 .sched-tx-qty { font-weight: 700; color: var(--text-muted); white-space: nowrap; }
                 .sched-tx-client { font-size: 0.78rem; color: #64748b; white-space: nowrap; }
                 .sched-tx-more { font-size: 0.8rem; color: #3b82f6; padding-left: 4px; }
 
-                .due-sch { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b;
+                .due-sch { background: var(--warning-soft); border: 1px solid #fcd34d; border-left: 4px solid #f59e0b;
                     border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
-                .due-sch-head { display: flex; align-items: center; gap: 7px; color: #92400e; font-size: 0.92rem; margin-bottom: 0.6rem; }
-                .due-sch-all { margin-left: auto; border: none; background: none; color: #b45309; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+                .due-sch-head { display: flex; align-items: center; gap: 7px; color: var(--warning); font-size: 0.92rem; margin-bottom: 0.6rem; }
+                .due-sch-all { margin-left: auto; border: none; background: none; color: var(--warning); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
                 .due-sch-all:hover { text-decoration: underline; }
                 .due-sch-list { display: flex; flex-direction: column; gap: 5px; }
                 .due-sch-row { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
@@ -1161,8 +1161,8 @@ const Dashboard = () => {
                 .due-sch-item { margin-left: 7px; font-weight: 600; font-size: 0.78rem; color: #7c3aed; }
                 .due-sch-done { border: 1px solid #e2e8f0; background: var(--bg-card); border-radius: 6px; padding: 3px 10px;
                     font-size: 0.76rem; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
-                .due-sch-done:hover { background: #f0fdf4; border-color: #86efac; color: #15803d; }
-                .due-sch-more { font-size: 0.8rem; color: #b45309; cursor: pointer; padding: 3px 11px; }
+                .due-sch-done:hover { background: var(--success-soft); border-color: #86efac; color: var(--success); }
+                .due-sch-more { font-size: 0.8rem; color: var(--warning); cursor: pointer; padding: 3px 11px; }
                 @media (max-width: 640px) {
                     .due-sch-date { display: none; }
                     .due-sch-cat { display: none; }
@@ -1222,27 +1222,27 @@ const Dashboard = () => {
 
                 .stat-card.running .stat-icon {
                     background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-                    color: #1e40af;
+                    color: var(--info);
                 }
 
                 .stat-card.stock .stat-icon {
                     background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-                    color: #92400e;
+                    color: var(--warning);
                 }
 
                 .stat-card.stock.alert .stat-icon {
                     background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-                    color: #991b1b;
+                    color: var(--danger);
                 }
 
                 .stat-card.overstock .stat-icon {
                     background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-                    color: #1e40af;
+                    color: var(--info);
                 }
 
                 .stat-card.overstock.warning .stat-icon {
                     background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-                    color: #92400e;
+                    color: var(--warning);
                 }
 
                 .stat-card.defect .stat-icon {
@@ -1252,12 +1252,12 @@ const Dashboard = () => {
 
                 .stat-card.defect.warning .stat-icon {
                     background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-                    color: #991b1b;
+                    color: var(--danger);
                 }
 
                 .stat-card.defect.good .stat-icon {
                     background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-                    color: #065f46;
+                    color: var(--success);
                 }
 
                 .stat-icon {
@@ -1493,7 +1493,7 @@ const Dashboard = () => {
 
                 .stock-alert-item.critical {
                     border-left-color: #dc2626;
-                    background: #fef2f2;
+                    background: var(--danger-soft);
                 }
 
                 .alert-header {
@@ -1517,8 +1517,8 @@ const Dashboard = () => {
                 }
 
                 .severity-badge.medium {
-                    background: #fef3c7;
-                    color: #92400e;
+                    background: var(--warning-soft);
+                    color: var(--warning);
                 }
 
                 .severity-badge.high {
@@ -1527,8 +1527,8 @@ const Dashboard = () => {
                 }
 
                 .severity-badge.critical {
-                    background: #fee2e2;
-                    color: #991b1b;
+                    background: var(--danger-soft);
+                    color: var(--danger);
                 }
 
                 .stock-info {
@@ -1597,12 +1597,12 @@ const Dashboard = () => {
                 }
 
                 .defect-stat.danger {
-                    background: #fef2f2;
+                    background: var(--danger-soft);
                     border-color: #fecaca;
                 }
 
                 .defect-stat.success {
-                    background: #f0fdf4;
+                    background: var(--success-soft);
                     border-color: #bbf7d0;
                 }
 
@@ -1673,8 +1673,8 @@ const Dashboard = () => {
                 }
 
                 .action-done {
-                    background: #d1fae5;
-                    color: #065f46;
+                    background: var(--success-soft);
+                    color: var(--success);
                     padding: 0.25rem 0.75rem;
                     border-radius: 12px;
                     font-size: 0.75rem;
@@ -1682,8 +1682,8 @@ const Dashboard = () => {
                 }
 
                 .action-pending {
-                    background: #fee2e2;
-                    color: #991b1b;
+                    background: var(--danger-soft);
+                    color: var(--danger);
                     padding: 0.25rem 0.75rem;
                     border-radius: 12px;
                     font-size: 0.75rem;
@@ -1737,7 +1737,7 @@ const Dashboard = () => {
 
                 .outgoing-item.overdue {
                     border-left: 4px solid #dc2626;
-                    background: #fef2f2;
+                    background: var(--danger-soft);
                 }
 
                 .outgoing-header {
@@ -1766,8 +1766,8 @@ const Dashboard = () => {
                 }
 
                 .overdue-badge {
-                    background: #fee2e2;
-                    color: #991b1b;
+                    background: var(--danger-soft);
+                    color: var(--danger);
                     padding: 0.25rem 0.75rem;
                     border-radius: 12px;
                     font-size: 0.75rem;
@@ -1819,9 +1819,9 @@ const Dashboard = () => {
                 .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
                 .mc-name { font-weight: 700; font-size: 1rem; color: var(--text-main); }
                 .mc-severity-badge { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 12px; }
-                .mc-severity-badge.critical { background: #fee2e2; color: #991b1b; }
-                .mc-severity-badge.warning { background: #fef3c7; color: #92400e; }
-                .mc-severity-badge.safe { background: #d1fae5; color: #065f46; }
+                .mc-severity-badge.critical { background: var(--danger-soft); color: var(--danger); }
+                .mc-severity-badge.warning { background: var(--warning-soft); color: var(--warning); }
+                .mc-severity-badge.safe { background: var(--success-soft); color: var(--success); }
 
                 .mc-bar-wrapper { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
                 .mc-bar { flex: 1; height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
@@ -1841,8 +1841,8 @@ const Dashboard = () => {
                 .mc-product-tag {
                     font-size: 0.7rem;
                     padding: 2px 8px;
-                    background: #eff6ff;
-                    color: #1d4ed8;
+                    background: var(--info-soft);
+                    color: var(--info);
                     border-radius: 10px;
                     font-weight: 600;
                 }
@@ -1963,10 +1963,10 @@ const Dashboard = () => {
                                                     <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>총 {m.needed.toFixed(1)}kg</span>
                                                 </div>
                                                 <div style={{ display: 'flex', gap: 8, fontSize: '0.85rem' }}>
-                                                    <span style={{ flex: 1, background: '#dbeafe', color: '#1e40af', borderRadius: 6, padding: '4px 8px', fontWeight: 700 }}>
+                                                    <span style={{ flex: 1, background: 'var(--info-soft)', color: 'var(--info)', borderRadius: 6, padding: '4px 8px', fontWeight: 700 }}>
                                                         신재 {m.virgin.toFixed(1)}kg
                                                     </span>
-                                                    <span style={{ flex: 1, background: '#dcfce7', color: '#166534', borderRadius: 6, padding: '4px 8px', fontWeight: 700 }}>
+                                                    <span style={{ flex: 1, background: 'var(--success-soft)', color: 'var(--success)', borderRadius: 6, padding: '4px 8px', fontWeight: 700 }}>
                                                         분쇄 {m.regrind.toFixed(1)}kg
                                                     </span>
                                                 </div>
@@ -1991,8 +1991,8 @@ const Dashboard = () => {
                                                 <th style={{ padding: '0.5rem 0.6rem', textAlign: 'right' }}>{reqMode === 'daily' ? '일일생산량' : '남은수량'}</th>
                                                 <th style={{ padding: '0.5rem 0.6rem', textAlign: 'center' }}>신재:분쇄</th>
                                                 <th style={{ padding: '0.5rem 0.6rem', textAlign: 'right' }}>필요(kg)</th>
-                                                <th style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: '#1e40af' }}>신재(kg)</th>
-                                                <th style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: '#166534' }}>분쇄(kg)</th>
+                                                <th style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: 'var(--info)' }}>신재(kg)</th>
+                                                <th style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: 'var(--success)' }}>분쇄(kg)</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -2001,25 +2001,25 @@ const Dashboard = () => {
                                                     <td style={{ padding: '0.5rem 0.6rem', whiteSpace: 'nowrap', color: 'var(--text-muted)' }}>{r.equipment}</td>
                                                     <td style={{ padding: '0.5rem 0.6rem', fontWeight: 600 }}>
                                                         {r.product}
-                                                        {r.basis && <span style={{ marginLeft: 6, fontSize: '0.7rem', fontWeight: 700, color: '#b45309', background: '#fef3c7', padding: '1px 6px', borderRadius: 999 }}>{r.basis}</span>}
+                                                        {r.basis && <span style={{ marginLeft: 6, fontSize: '0.7rem', fontWeight: 700, color: 'var(--warning)', background: 'var(--warning-soft)', padding: '1px 6px', borderRadius: 999 }}>{r.basis}</span>}
                                                     </td>
                                                     <td style={{ padding: '0.5rem 0.6rem', color: 'var(--text-muted)' }}>{r.material}</td>
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right' }}>{Math.round(r.qty).toLocaleString()}</td>
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                                                         {r.noRunner
-                                                            ? <span title="런너중량이 제품관리에 없어 분쇄분이 계산되지 않습니다" style={{ color: '#b91c1c', fontWeight: 700 }}>런너 미입력</span>
+                                                            ? <span title="런너중량이 제품관리에 없어 분쇄분이 계산되지 않습니다" style={{ color: 'var(--danger)', fontWeight: 700 }}>런너 미입력</span>
                                                             : (r.virginOnly ? '신재100%' : `${100 - r.regPct}:${r.regPct}`)}
                                                     </td>
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', fontWeight: 600 }}>{r.neededKg.toFixed(1)}</td>
-                                                    <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: '#1e40af', fontWeight: 700 }}>{r.virginKg.toFixed(1)}</td>
-                                                    <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: '#166534', fontWeight: 700 }}>{r.regrindKg.toFixed(1)}</td>
+                                                    <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: 'var(--info)', fontWeight: 700 }}>{r.virginKg.toFixed(1)}</td>
+                                                    <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: 'var(--success)', fontWeight: 700 }}>{r.regrindKg.toFixed(1)}</td>
                                                 </tr>
                                             ))}
                                             <tr style={{ borderTop: '2px solid #94a3b8', fontWeight: 800, background: 'var(--bg-subtle)' }}>
                                                 <td style={{ padding: '0.6rem' }} colSpan={5}>합계</td>
                                                 <td style={{ padding: '0.6rem', textAlign: 'right' }}>{materialRequirement.totalNeeded.toFixed(1)}</td>
-                                                <td style={{ padding: '0.6rem', textAlign: 'right', color: '#1e40af' }}>{materialRequirement.totalVirgin.toFixed(1)}</td>
-                                                <td style={{ padding: '0.6rem', textAlign: 'right', color: '#166534' }}>{materialRequirement.totalRegrind.toFixed(1)}</td>
+                                                <td style={{ padding: '0.6rem', textAlign: 'right', color: 'var(--info)' }}>{materialRequirement.totalVirgin.toFixed(1)}</td>
+                                                <td style={{ padding: '0.6rem', textAlign: 'right', color: 'var(--success)' }}>{materialRequirement.totalRegrind.toFixed(1)}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -2028,16 +2028,16 @@ const Dashboard = () => {
                                     💡 분쇄는 자체 재생분이라 신재만 구매하면 됩니다. "신재(kg)" 합계만큼만 발주하세요.
                                 </div>
                                 {materialRequirement.rows.some(r => r.noRunner) && (
-                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '0.6rem 0.8rem', lineHeight: 1.7 }}>
+                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: 'var(--danger)', background: 'var(--danger-soft)', border: '1px solid #fecaca', borderRadius: 8, padding: '0.6rem 0.8rem', lineHeight: 1.7 }}>
                                         ⚠️ <strong>런너중량이 없어 분쇄분이 빠진 품목</strong> — 아래는 신재량이 실제보다 적게 나옵니다.
                                         제품관리에서 런너중량을 넣으면 자동으로 신재:분쇄가 갈립니다.
-                                        <div style={{ marginTop: 4, color: '#7f1d1d' }}>
+                                        <div style={{ marginTop: 4, color: 'var(--danger)' }}>
                                             {materialRequirement.rows.filter(r => r.noRunner).map(r => r.product).join(', ')}
                                         </div>
                                     </div>
                                 )}
                                 {materialRequirement.rows.some(r => r.basis) && (
-                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: '#b45309', lineHeight: 1.7 }}>
+                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: 'var(--warning)', lineHeight: 1.7 }}>
                                         🟡 <strong>목표달성</strong> 표시는 목표수량을 채웠지만 호기에 금형이 올라가 있는 작업입니다.
                                         더 찍을 수 있으므로 목록에 남기고, 필요량은 <strong>하루치</strong>로 잡았습니다.
                                     </div>

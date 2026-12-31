@@ -536,7 +536,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-legend span { display: inline-flex; align-items: center; gap: 5px; }
         .ffm-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-        .ffm-extras { margin-top: 10px; font-size: 0.78rem; color: #b45309; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; }
+        .ffm-extras { margin-top: 10px; font-size: 0.78rem; color: var(--warning); background: var(--warning-soft); border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; }
 
         /* === 우측 종합 현황 패널 === */
         .ffm-side { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 12px; min-height: 0; }
@@ -580,8 +580,8 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-alert-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
         .ffm-alert-row { display: flex; align-items: center; gap: 7px; font-size: 0.76rem; }
         .ffm-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
-        .ffm-tag.im { background: #dcfce7; color: #15803d; }
-        .ffm-tag.dl { background: #fee2e2; color: #b91c1c; }
+        .ffm-tag.im { background: var(--success-soft); color: var(--success); }
+        .ffm-tag.dl { background: var(--danger-soft); color: var(--danger); }
         .ffm-tag.cl { background: #dc2626; color: #fff; }
         .ffm-alert-label { flex: 1; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .ffm-alert-val { font-weight: 700; color: var(--text-muted); white-space: nowrap; }

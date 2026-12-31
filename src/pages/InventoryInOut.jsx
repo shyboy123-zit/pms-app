@@ -575,7 +575,7 @@ const InventoryInOut = () => {
                             ? <strong style={{ color: FREE_BOX_TYPES.includes(bt) ? '#64748b' : '#0f172a' }}>
                                 {bt}{FREE_BOX_TYPES.includes(bt) ? '(무상)' : ''}
                               </strong>
-                            : <span style={{ color: '#b45309' }}>박스 미기재</span>}
+                            : <span style={{ color: 'var(--warning)' }}>박스 미기재</span>}
                         {bc != null ? ` ${bc.toLocaleString()}박스` : ''}
                         {bg != null ? ` · ${bg.toLocaleString()}봉` : ''}
                     </span>
@@ -1616,7 +1616,7 @@ const InventoryInOut = () => {
                             {lotMismatches.length > 3 && <div>… 외 {lotMismatches.length - 3}건</div>}
                         </div>
                     </div>
-                    <button className="adjust-btn" style={{ background: 'white', color: '#b91c1c', borderColor: '#fecaca' }}
+                    <button className="adjust-btn" style={{ background: 'white', color: 'var(--danger)', borderColor: '#fecaca' }}
                         onClick={() => { setActiveTab('out'); setItemFilter('all'); }}>
                         출고 내역 보기
                     </button>
@@ -1867,7 +1867,7 @@ const InventoryInOut = () => {
                                                         : <span className="lot-status live">잔량</span>}
                                             </td>
                                             <td style={{ padding: '0.7rem', textAlign: 'center' }}>
-                                                <button className="adjust-btn" style={{ background: '#eef2ff', color: '#4338ca', borderColor: '#c7d2fe' }}
+                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: '#4338ca', borderColor: '#c7d2fe' }}
                                                     onClick={() => setLotDetail({ itemName: r.itemName, lotNo: r.lotNo })} title="이 LOT의 입출고 이력">
                                                     <Layers size={13} /> 이력
                                                 </button>
@@ -1927,7 +1927,7 @@ const InventoryInOut = () => {
                         </div>
                     </div>
 
-                    <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 8, fontSize: '0.85rem', color: '#1e40af', lineHeight: 1.7 }}>
+                    <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: 'var(--info-soft)', border: '1px solid #bfdbfe', borderRadius: 8, fontSize: '0.85rem', color: 'var(--info)', lineHeight: 1.7 }}>
                         <strong>진행 방법</strong> — ① 엑셀 내보내기로 실사 시트를 뽑아 현장에서 LOT별로 센다
                         (시트의 <strong>실사수량</strong> 열에 적는다) → ② 엑셀 가져오기로 올리거나 아래 표에 직접 입력
                         → ③ 차이 있는 LOT만 한 번에 등록. <strong>LOT를 지정해 조정</strong>하므로 LOT 잔량과 총 재고가 함께 맞습니다.
@@ -1936,7 +1936,7 @@ const InventoryInOut = () => {
                     </div>
 
                     {txAfterCountDate > 0 && (
-                        <div style={{ padding: '0.6rem 1rem', marginBottom: '1rem', background: '#fef3c7', border: '1px solid #fcd34d', borderRadius: 8, fontSize: '0.85rem', color: '#92400e' }}>
+                        <div style={{ padding: '0.6rem 1rem', marginBottom: '1rem', background: 'var(--warning-soft)', border: '1px solid #fcd34d', borderRadius: 8, fontSize: '0.85rem', color: 'var(--warning)' }}>
                             ⚠️ 실사일({countDate}) <strong>이후</strong> 거래가 {txAfterCountDate}건 있습니다.
                             아래 장부수량에는 그 거래가 포함돼 있으니, 실사 시점으로 맞추려면 실사일을 확인하세요.
                         </div>
@@ -2067,7 +2067,7 @@ const InventoryInOut = () => {
                                             const lots = getLotsForItem(lotLedger, item.itemName, { onlyRemaining: true });
                                             const named = lots.filter(l => l.lotNo !== UNSPECIFIED_LOT);
                                             return (
-                                                <button className="adjust-btn" style={{ background: '#eef2ff', color: '#4338ca', borderColor: '#c7d2fe' }}
+                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: '#4338ca', borderColor: '#c7d2fe' }}
                                                     onClick={() => { setActiveTab('lot'); setLotSearch(item.itemName); setLotOnlyRemaining(true); }}
                                                     title="이 품목의 LOT별 잔량 보기">
                                                     <Layers size={13} /> {named.length ? `${named.length}개` : '미지정'}
@@ -2590,12 +2590,12 @@ const InventoryInOut = () => {
                                         );
                                     })()}
                                     {batchItems.some(it => it.productId && parseFloat(it.quantity) > 0 && !findPackaging(it.productId, rowBoxType(it))) && (
-                                        <div style={{ marginTop: '0.35rem', color: '#b45309' }}>
+                                        <div style={{ marginTop: '0.35rem', color: 'var(--warning)' }}>
                                             ⚠ 포장표준이 없는 품목이 있어 일부는 계산되지 않았습니다. (포장표준관리에서 등록)
                                         </div>
                                     )}
                                     {rowsWithPkg.some(x => !x.boxMatched) && (
-                                        <div style={{ marginTop: '0.35rem', color: '#b45309' }}>
+                                        <div style={{ marginTop: '0.35rem', color: 'var(--warning)' }}>
                                             ⚠ 고른 박스의 포장표준이 없는 품목({rowsWithPkg.filter(x => !x.boxMatched).map(x => x.it.itemName).join(', ')})은 박스 수가 비어 있습니다.
                                         </div>
                                     )}
@@ -2684,7 +2684,7 @@ const InventoryInOut = () => {
                                     <label className="form-label" style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                                         📦 제품 목록 ({batchItems.filter(i => i.itemName).length}건)
                                         {missingBoxRows.length > 0 && (
-                                            <span style={{ background: '#fef3c7', color: '#b45309', borderRadius: '999px', padding: '0.1rem 0.5rem', fontSize: '0.72rem', fontWeight: 700 }}
+                                            <span style={{ background: 'var(--warning-soft)', color: 'var(--warning)', borderRadius: '999px', padding: '0.1rem 0.5rem', fontSize: '0.72rem', fontWeight: 700 }}
                                                 title={`박스 종류를 골라야 등록됩니다: ${missingBoxRows.map(m => m.itemName).join(', ')}`}>
                                                 박스 미지정 {missingBoxRows.length}건 — 등록 불가
                                             </span>
@@ -2796,7 +2796,7 @@ const InventoryInOut = () => {
                                                         </div>
                                                     )}
                                                     {item.lotNo === UNSPECIFIED_LOT && (
-                                                        <div style={{ fontSize: '0.72rem', color: '#b45309', marginTop: '3px' }}>
+                                                        <div style={{ fontSize: '0.72rem', color: 'var(--warning)', marginTop: '3px' }}>
                                                             LOT 적용 전 재고라 시스템 LOT가 없습니다 — 납품서 LOT는 「대조대기」로만 기록됩니다.
                                                         </div>
                                                     )}
@@ -2879,14 +2879,14 @@ const InventoryInOut = () => {
                                                             ))}
                                                         </select>
                                                         {boxMissing && (
-                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#b45309' }}>
+                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: 'var(--warning)' }}>
                                                                 {opts.length > 1
                                                                     ? `포장표준에 박스가 ${opts.length}종(${opts.join(', ')}) 등록돼 있습니다 — 어느 박스인지 골라주세요.`
                                                                     : `포장표준 박스: ${opts.join(', ')} — 골라야 등록됩니다.`}
                                                             </div>
                                                         )}
                                                         {item.productId && effective && !pk.boxMatched && pk.pkg && (
-                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#b45309' }}>
+                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: 'var(--warning)' }}>
                                                                 '{effective}'의 포장표준이 없어 박스 수는 계산되지 않습니다 (비닐만 계산).
                                                             </div>
                                                         )}
@@ -3003,9 +3003,9 @@ const InventoryInOut = () => {
                 .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1rem; margin-bottom: 2rem; }
                 .stat-card { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; gap: 1rem; align-items: center; }
                 .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-                .stat-in .stat-icon { background: #dcfce7; color: #059669; }
-                .stat-out .stat-icon { background: #fee2e2; color: #dc2626; }
-                .stat-net .stat-icon { background: #dbeafe; color: #2563eb; }
+                .stat-in .stat-icon { background: var(--success-soft); color: #059669; }
+                .stat-out .stat-icon { background: var(--danger-soft); color: #dc2626; }
+                .stat-net .stat-icon { background: var(--info-soft); color: #2563eb; }
                 .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem; }
                 .stat-value { font-size: 1.5rem; font-weight: 700; }
 
@@ -3023,19 +3023,19 @@ const InventoryInOut = () => {
                 .type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
                 /* 미래 날짜 = 아직 재고에 반영 안 된 건 */
                 .sched-badge { margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 0.68rem;
-                    font-weight: 800; background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-                .sched-note { color: #1e40af; font-weight: 700; }
-                .type-in { background: #dcfce7; color: #059669; }
-                .type-out { background: #fee2e2; color: #dc2626; }
-                .type-adjust { background: #fef3c7; color: #d97706; }
+                    font-weight: 800; background: var(--info-soft); color: var(--info); border: 1px solid #bfdbfe; }
+                .sched-note { color: var(--info); font-weight: 700; }
+                .type-in { background: var(--success-soft); color: #059669; }
+                .type-out { background: var(--danger-soft); color: #dc2626; }
+                .type-adjust { background: var(--warning-soft); color: #d97706; }
 
-                .adjust-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; background: #fef3c7; color: #d97706; border: 1px solid #fde68a; transition: all 0.2s; cursor: pointer; }
-                .adjust-btn:hover { background: #fde68a; color: #b45309; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(217,119,6,0.2); }
+                .adjust-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; background: var(--warning-soft); color: #d97706; border: 1px solid #fde68a; transition: all 0.2s; cursor: pointer; }
+                .adjust-btn:hover { background: #fde68a; color: var(--warning); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(217,119,6,0.2); }
 
                 .adjust-info-card { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1px solid #fde68a; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
                 .adjust-info-row { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; }
                 .adjust-info-row + .adjust-info-row { border-top: 1px dashed #fde68a; }
-                .adjust-label { font-size: 0.9rem; font-weight: 600; color: #92400e; }
+                .adjust-label { font-size: 0.9rem; font-weight: 600; color: var(--warning); }
                 .adjust-system-value { font-size: 1.1rem; font-weight: 700; color: #64748b; }
                 .adjust-diff-row { margin-top: 0.25rem; padding-top: 0.75rem !important; border-top: 2px solid #f59e0b !important; }
                 .adjust-diff-value { font-size: 1.2rem; font-weight: 800; color: #64748b; }
@@ -3045,19 +3045,19 @@ const InventoryInOut = () => {
 
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-subtle); color: var(--primary); }
-                .delete-btn:hover { color: var(--danger); background: #fee2e2; }
+                .delete-btn:hover { color: var(--danger); background: var(--danger-soft); }
 
-                .lot-chip { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; background: #eef2ff; color: #4338ca; font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.02em; }
+                .lot-chip { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--primary-soft); color: #4338ca; font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.02em; }
                 .lot-chip.lot-none { background: var(--bg-subtle); color: #94a3b8; font-weight: 600; }
                 .lot-match { display: inline-flex; align-items: center; gap: 3px; padding: 0.15rem 0.45rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-                .lot-match.ok { background: #dcfce7; color: #047857; }
-                .lot-match.bad { background: #fee2e2; color: #b91c1c; }
-                .lot-match.wait { background: #fef3c7; color: #b45309; }
+                .lot-match.ok { background: var(--success-soft); color: var(--success); }
+                .lot-match.bad { background: var(--danger-soft); color: var(--danger); }
+                .lot-match.wait { background: var(--warning-soft); color: var(--warning); }
                 .lot-status { padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-                .lot-status.live { background: #dcfce7; color: #047857; }
+                .lot-status.live { background: var(--success-soft); color: var(--success); }
                 .lot-status.done { background: var(--bg-subtle); color: #94a3b8; }
-                .lot-status.neg { background: #fee2e2; color: #b91c1c; }
-                .lot-warn-banner { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.85rem 1rem; margin-bottom: 1rem; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 8px; color: #b91c1c; }
+                .lot-status.neg { background: var(--danger-soft); color: var(--danger); }
+                .lot-warn-banner { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.85rem 1rem; margin-bottom: 1rem; background: var(--danger-soft); border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 8px; color: var(--danger); }
 
                 .inventory-status-table { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }

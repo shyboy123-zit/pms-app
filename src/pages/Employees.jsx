@@ -998,7 +998,7 @@ const Employees = () => {
                     const remaining = emp ? emp.total_leave - emp.used_leave : 0;
                     return (
                         <>
-                            <div style={{ background: '#eff6ff', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
+                            <div style={{ background: 'var(--info-soft)', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                                     <span style={{ color: 'var(--text-muted)' }}>부여 연차</span>
                                     <span style={{ fontWeight: 'bold' }}>{emp?.total_leave}일</span>
@@ -1088,8 +1088,8 @@ const Employees = () => {
                         </div>
 
                         {pdfType === 'employment' && (
-                            <div style={{ background: '#eff6ff', padding: '14px', borderRadius: '10px', marginBottom: '1rem' }}>
-                                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1e40af', marginBottom: '10px' }}>🪪 재직증명서 정보 입력</div>
+                            <div style={{ background: 'var(--info-soft)', padding: '14px', borderRadius: '10px', marginBottom: '1rem' }}>
+                                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--info)', marginBottom: '10px' }}>🪪 재직증명서 정보 입력</div>
                                 <div style={{ fontSize: '0.74rem', color: '#3b82f6', marginBottom: '10px', lineHeight: 1.5 }}>
                                     성명·부서·직위·입사일은 직원 정보에서 자동으로 들어갑니다. 아래는 추가 입력 항목입니다.<br />빈칸은 인쇄 후 손으로 적거나 직인을 찍으셔도 됩니다.
                                 </div>
@@ -1167,8 +1167,8 @@ const Employees = () => {
 
                         {pdfType === 'retirement' && (
                             <>
-                                <div style={{ background: '#fef3c7', padding: '14px', borderRadius: '10px', marginBottom: '1rem' }}>
-                                    <div style={{ fontSize: '0.78rem', color: '#92400e', marginBottom: '10px', fontWeight: 600 }}>💡 퇴직금 산정을 위한 급여 정보를 입력해주세요</div>
+                                <div style={{ background: 'var(--warning-soft)', padding: '14px', borderRadius: '10px', marginBottom: '1rem' }}>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--warning)', marginBottom: '10px', fontWeight: 600 }}>💡 퇴직금 산정을 위한 급여 정보를 입력해주세요</div>
                                     <div className="form-group" style={{ marginBottom: '8px' }}>
                                         <label className="form-label" style={{ fontSize: '0.8rem' }}>퇴직일</label>
                                         <input type="date" className="form-input" value={retireData.resignDate}
@@ -1238,8 +1238,8 @@ const Employees = () => {
                                     </div>
 
                                     <div style={{
-                                        background: '#fef2f2', padding: '8px 12px', borderRadius: '8px',
-                                        border: '1px solid #fecaca', color: '#991b1b', fontSize: '0.7rem'
+                                        background: 'var(--danger-soft)', padding: '8px 12px', borderRadius: '8px',
+                                        border: '1px solid #fecaca', color: 'var(--danger)', fontSize: '0.7rem'
                                     }}>
                                         <span style={{ fontWeight: 700 }}>⚠️ 위반 시 제재</span>: 퇴직금 미지급 시 <strong>근로자퇴직급여 보장법 제44조</strong>에 따라 <strong>3년 이하의 징역</strong> 또는 <strong>3천만원 이하의 벌금</strong>. 14일 이내 미지급 시 <strong>연 20% 지연이자</strong> 발생.
                                     </div>
@@ -1345,7 +1345,7 @@ const Employees = () => {
                                         onClick={() => trainingPhotoRef.current?.click()}
                                         style={{
                                             padding: '8px 16px', borderRadius: '8px', border: '1px dashed #d97706',
-                                            background: 'white', color: '#92400e', fontSize: '0.78rem', fontWeight: 600,
+                                            background: 'white', color: 'var(--warning)', fontSize: '0.78rem', fontWeight: 600,
                                             cursor: 'pointer', width: '100%', marginBottom: '8px'
                                         }}>
                                         📎 사진 추가 (클릭하여 선택)
@@ -1398,8 +1398,8 @@ const Employees = () => {
                                     const hasAnyRecord = Object.keys(records).length > 0;
                                     if (!hasAnyRecord) return null;
                                     return (
-                                        <div style={{ background: '#f0fdf4', padding: '14px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #bbf7d0' }}>
-                                            <div style={{ fontSize: '0.82rem', color: '#166534', marginBottom: '10px', fontWeight: 700 }}>
+                                        <div style={{ background: 'var(--success-soft)', padding: '14px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #bbf7d0' }}>
+                                            <div style={{ fontSize: '0.82rem', color: 'var(--success)', marginBottom: '10px', fontWeight: 700 }}>
                                                 📋 교육 이력 조회
                                             </div>
                                             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1462,8 +1462,8 @@ const Employees = () => {
                         {/* ===== 근로계약서 입력 ===== */}
                         {pdfType === 'contract' && (
                             <div style={{ marginBottom: '1rem' }}>
-                                <div style={{ background: '#fffbeb', padding: '14px', borderRadius: '10px', marginBottom: '12px', border: '1px solid #fde68a' }}>
-                                    <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#92400e', marginBottom: '10px' }}>📄 근로계약서 정보 입력</div>
+                                <div style={{ background: 'var(--warning-soft)', padding: '14px', borderRadius: '10px', marginBottom: '12px', border: '1px solid #fde68a' }}>
+                                    <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '10px' }}>📄 근로계약서 정보 입력</div>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                                         <div className="form-group" style={{ marginBottom: 0 }}>
                                             <label className="form-label" style={{ fontSize: '0.75rem' }}>임금형태</label>
@@ -1550,7 +1550,7 @@ const Employees = () => {
                                     {/* 포괄임금(고정 연장수당) 설정 */}
                                     {contractData.payType === 'monthly' && (
                                         <div style={{ marginTop: '10px', padding: '10px', background: 'white', borderRadius: '8px', border: '1px solid #fde68a' }}>
-                                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#92400e', marginBottom: '8px', cursor: 'pointer' }}>
+                                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '8px', cursor: 'pointer' }}>
                                                 <input type="checkbox" checked={contractData.comprehensive}
                                                     onChange={(e) => setContractData({ ...contractData, comprehensive: e.target.checked })} />
                                                 포괄임금제 (기본급 + 고정 연장근로수당) 적용
@@ -1575,7 +1575,7 @@ const Employees = () => {
                                                         <div style={{ marginTop: '8px', fontSize: '0.7rem', color: '#475569', lineHeight: 1.6 }}>
                                                             통상시급 <b>{contractWageBreakdown.hourly.toLocaleString()}원</b> (기본급÷{contractWageBreakdown.mch}h) ·
                                                             고정연장수당 <b>{contractWageBreakdown.fixedOtPay.toLocaleString()}원</b> ({contractWageBreakdown.otH}h×1.5) ·
-                                                            월 고정급 합계 <b style={{ color: '#92400e' }}>{contractWageBreakdown.total.toLocaleString()}원</b>
+                                                            월 고정급 합계 <b style={{ color: 'var(--warning)' }}>{contractWageBreakdown.total.toLocaleString()}원</b>
                                                         </div>
                                                     )}
                                                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', color: '#475569', marginTop: '8px', cursor: 'pointer' }}>
@@ -1865,7 +1865,7 @@ const Employees = () => {
                                                     <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>최근 3개월 상여금</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right' }}>{fmt(b3 || bonusProportion)}원</td>
                                                 </tr>
-                                                <tr style={{ background: '#eff6ff' }}>
+                                                <tr style={{ background: 'var(--info-soft)' }}>
                                                     <td style={{ ...cellStyle, fontWeight: 700 }}>3개월간 임금 총액</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 700, color: '#4f46e5' }}>{fmt(totalThreeMonth)}원</td>
                                                 </tr>
@@ -1899,7 +1899,7 @@ const Employees = () => {
                                             </tbody>
                                         </table>
 
-                                        <div style={{ background: '#eef2ff', border: '2px solid #4f46e5', borderRadius: '10px', padding: '20px', marginBottom: '24px', textAlign: 'center' }}>
+                                        <div style={{ background: 'var(--primary-soft)', border: '2px solid #4f46e5', borderRadius: '10px', padding: '20px', marginBottom: '24px', textAlign: 'center' }}>
                                             <div style={{ fontSize: '12px', color: '#64748b', marginBottom: '6px' }}>퇴직금 = ④ × ⑤</div>
                                             <div style={{ fontSize: '24px', fontWeight: 800, color: '#4f46e5' }}>{fmt(retirePay)}원</div>
                                             <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>({Math.floor(retirePay / 10000).toLocaleString()}만원)</div>
@@ -2152,8 +2152,8 @@ const Employees = () => {
                                                         </tr>
                                                     )}
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#eef2ff', fontWeight: 700, textAlign: 'center' }}>월 고정급 합계</td>
-                                                        <td style={{ ...cellStyle, background: '#eef2ff', fontWeight: 700 }}>{fmtWon(contractWageBreakdown.total)}원</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--primary-soft)', fontWeight: 700, textAlign: 'center' }}>월 고정급 합계</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--primary-soft)', fontWeight: 700 }}>{fmtWon(contractWageBreakdown.total)}원</td>
                                                     </tr>
                                                     <tr>
                                                         <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>④ 상여금</td>
@@ -2354,8 +2354,8 @@ const Employees = () => {
                 .btn-primary { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-main); color: var(--primary); }
-                .leave-btn:hover { background: #dcfce7; color: #16a34a; }
-                .delete-btn:hover { background: #fee2e2; color: var(--danger); }
+                .leave-btn:hover { background: var(--success-soft); color: #16a34a; }
+                .delete-btn:hover { background: var(--danger-soft); color: var(--danger); }
                 
                 .perm-grid {
                     display: grid;

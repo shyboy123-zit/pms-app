@@ -541,7 +541,7 @@ const DailyProduction = () => {
                                                             className="icon-btn"
                                                             onClick={() => handleDeleteLog(log)}
                                                             title="삭제"
-                                                            style={{ padding: '0.35rem', borderRadius: '6px', border: '1px solid #fecaca', background: '#fef2f2', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                                                            style={{ padding: '0.35rem', borderRadius: '6px', border: '1px solid #fecaca', background: 'var(--danger-soft)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                                         >
                                                             <Trash2 size={15} color="#dc2626" />
                                                         </button>
@@ -840,10 +840,10 @@ const DailyProduction = () => {
                         {editLogQuantity !== (editingLog.daily_quantity || 0) && (
                             <div style={{
                                 padding: '0.75rem',
-                                background: '#eff6ff',
+                                background: 'var(--info-soft)',
                                 borderRadius: '8px',
                                 fontSize: '0.85rem',
-                                color: '#1e40af',
+                                color: 'var(--info)',
                                 marginBottom: '1rem'
                             }}>
                                 ℹ️ 작업지시 누적 생산량이 {editLogQuantity - (editingLog.daily_quantity || 0) > 0 ? '+' : ''}{(editLogQuantity - (editingLog.daily_quantity || 0)).toLocaleString()}개 조정됩니다.
@@ -862,8 +862,8 @@ const DailyProduction = () => {
 
             <style>{`
                 .missing-badge {
-                    background: #fee2e2;
-                    color: #991b1b;
+                    background: var(--danger-soft);
+                    color: var(--danger);
                     padding: 0.25rem 0.5rem;
                     border-radius: 4px;
                     font-size: 0.75rem;

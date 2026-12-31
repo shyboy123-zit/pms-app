@@ -283,20 +283,20 @@ const Purchase = () => {
 
                 .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
                 .status-pending { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
-                .status-approved { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+                .status-approved { background: var(--info-soft); color: #2563eb; border: 1px solid #bfdbfe; }
                 .status-ordered { background: #f3e8ff; color: #9333ea; border: 1px solid #d8b4fe; }
-                .status-received { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
-                .status-rejected { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+                .status-received { background: var(--success-soft); color: #059669; border: 1px solid #a7f3d0; }
+                .status-rejected { background: var(--danger-soft); color: #dc2626; border: 1px solid #fecaca; }
 
                 .action-btn { padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
-                .btn-approve { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
-                .btn-approve:hover { background: #dbeafe; }
-                .btn-reject { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-                .btn-reject:hover { background: #fee2e2; }
+                .btn-approve { background: var(--info-soft); color: #2563eb; border: 1px solid #bfdbfe; }
+                .btn-approve:hover { background: var(--info-soft); }
+                .btn-reject { background: var(--danger-soft); color: #dc2626; border: 1px solid #fecaca; }
+                .btn-reject:hover { background: var(--danger-soft); }
                 .btn-order { background: #f3e8ff; color: #9333ea; border: 1px solid #d8b4fe; }
                 .btn-order:hover { background: #e9d5ff; }
-                .btn-receive { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
-                .btn-receive:hover { background: #d1fae5; }
+                .btn-receive { background: var(--success-soft); color: #059669; border: 1px solid #a7f3d0; }
+                .btn-receive:hover { background: var(--success-soft); }
             `}</style>
         </div>
     );

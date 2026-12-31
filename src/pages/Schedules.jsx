@@ -558,10 +558,10 @@ const Schedules = () => {
                 .sch-help { font-size: 0.86rem; color: var(--text-muted); line-height: 1.7; margin: 0 0 1rem; }
 
                 .sch-alert { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.85rem 1rem; margin-bottom: 1rem;
-                    background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; border-radius: 10px; color: #92400e; }
+                    background: var(--warning-soft); border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; border-radius: 10px; color: var(--warning); }
                 .sch-alert-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
                 .sch-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; background: var(--bg-card);
-                    border: 1px solid #fde68a; border-radius: 999px; font-size: 0.82rem; color: #78350f; cursor: pointer; }
+                    border: 1px solid #fde68a; border-radius: 999px; font-size: 0.82rem; color: var(--warning); cursor: pointer; }
                 .sch-chip:hover { border-color: #f59e0b; }
                 .sch-dday { font-weight: 800; }
                 .sch-date { color: #a8a29e; font-size: 0.76rem; }
@@ -592,7 +592,7 @@ const Schedules = () => {
                 .sch-tabs { display: flex; border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; background: var(--bg-card); }
                 .sch-tabs button { display: flex; align-items: center; gap: 5px; border: none; background: var(--bg-card); padding: 7px 14px;
                     font-size: 0.85rem; color: #64748b; cursor: pointer; }
-                .sch-tabs button.on { background: #eef2ff; color: #4338ca; font-weight: 700; }
+                .sch-tabs button.on { background: var(--primary-soft); color: #4338ca; font-weight: 700; }
 
                 .sch-filters { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
                 .sch-f { padding: 0.35rem 0.5rem; font-size: 0.85rem; width: auto; }
@@ -606,8 +606,8 @@ const Schedules = () => {
                 .sch-trow:hover { background: var(--bg-subtle); }
                 .sch-tdday { margin-left: 7px; font-size: 0.74rem; font-weight: 800; }
                 .sch-st { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-                .sch-st.plan { background: #fef3c7; color: #b45309; }
-                .sch-st.done { background: #dcfce7; color: #047857; }
+                .sch-st.plan { background: var(--warning-soft); color: var(--warning); }
+                .sch-st.done { background: var(--success-soft); color: var(--success); }
                 .sch-cdate { margin-left: 6px; font-size: 0.72rem; color: #94a3b8; }
                 .sch-empty { padding: 2rem; text-align: center; color: #94a3b8; }
 

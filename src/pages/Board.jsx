@@ -529,10 +529,10 @@ const Board = () => {
 
                 .post-actions { display: flex; gap: 8px; margin-bottom: 1.25rem; justify-content: flex-end; }
                 .post-action-btn { display: flex; align-items: center; gap: 4px; padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
-                .post-action-btn.edit { background: #eff6ff; color: #2563eb; }
-                .post-action-btn.edit:hover { background: #dbeafe; }
-                .post-action-btn.delete { background: #fef2f2; color: #dc2626; }
-                .post-action-btn.delete:hover { background: #fee2e2; }
+                .post-action-btn.edit { background: var(--info-soft); color: #2563eb; }
+                .post-action-btn.edit:hover { background: var(--info-soft); }
+                .post-action-btn.delete { background: var(--danger-soft); color: #dc2626; }
+                .post-action-btn.delete:hover { background: var(--danger-soft); }
 
                 .comments-section { border-top: 2px solid #e2e8f0; padding-top: 1.25rem; }
                 .comments-title { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 1rem; }
@@ -544,7 +544,7 @@ const Board = () => {
                 .comment-time { font-size: 0.72rem; color: #94a3b8; }
                 .comment-content { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; padding-left: 30px; }
                 .comment-delete { color: #94a3b8; padding: 2px; border-radius: 4px; cursor: pointer; transition: all 0.15s; background: none; border: none; }
-                .comment-delete:hover { color: #dc2626; background: #fef2f2; }
+                .comment-delete:hover { color: #dc2626; background: var(--danger-soft); }
                 .comment-input-area { display: flex; gap: 8px; align-items: center; }
                 .comment-input { flex: 1; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.88rem; transition: border-color 0.15s; outline: none; }
                 .comment-input:focus { border-color: #4f46e5; }

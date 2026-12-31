@@ -170,9 +170,9 @@ const Table = ({ columns, data, actions, pageSize, renderExpanded }) => {
             font-weight: 500;
         }
         
-        .status-active { background: #d1fae5; color: #065f46; }
-        .status-warning { background: #fef3c7; color: #92400e; }
-        .status-danger { background: #fee2e2; color: #991b1b; }
+        .status-active { background: var(--success-soft); color: var(--success); }
+        .status-warning { background: var(--warning-soft); color: var(--warning); }
+        .status-danger { background: var(--danger-soft); color: var(--danger); }
 
         /* 모바일: 1열만 고정 */
         @media (max-width: 768px) {

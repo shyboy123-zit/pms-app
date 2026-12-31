@@ -299,11 +299,11 @@ const Suppliers = () => {
                     font-weight: 600;
                 }
                 .status-good {
-                    background-color: #d1fae5;
+                    background-color: var(--success-soft);
                     color: #059669;
                 }
                 .status-bad {
-                    background-color: #fee2e2;
+                    background-color: var(--danger-soft);
                     color: #dc2626;
                 }
             `}</style>

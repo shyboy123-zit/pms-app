@@ -481,7 +481,7 @@ const Sales = () => {
             render: (row) => (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                     {((row.notes || '').includes('[자동-입출고]') || (row.notes || '').includes('[자동-원재료]')) && (
-                        <span style={{ background: '#dbeafe', color: '#1d4ed8', padding: '1px 6px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap' }}>자동</span>
+                        <span style={{ background: 'var(--info-soft)', color: 'var(--info)', padding: '1px 6px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap' }}>자동</span>
                     )}
                     <span style={{ fontSize: '0.8rem', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '120px' }}>
                         {(row.notes || '').replace('[\uc790\ub3d9-\uc785\ucd9c\uace0] ', '') || '-'}
@@ -1363,8 +1363,8 @@ const Sales = () => {
                 .purchase-text { color: #2563eb; }
                 .rate-cell { text-align: center; }
                 .rate-badge { padding: 2px 8px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; }
-                .rate-badge.positive { background: #ecfdf5; color: #059669; }
-                .rate-badge.negative { background: #fef2f2; color: #dc2626; }
+                .rate-badge.positive { background: var(--success-soft); color: #059669; }
+                .rate-badge.negative { background: var(--danger-soft); color: #dc2626; }
                 .count-cell { text-align: center; color: #64748b; }
                 .total-row { background: var(--bg-subtle); border-top: 2px solid #e2e8f0; }
                 .total-row td { padding: 14px; }
@@ -1377,8 +1377,8 @@ const Sales = () => {
 
                 /* 전표 배지 */
                 .v-type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
-                .v-type-sales { background: #dcfce7; color: #059669; }
-                .v-type-purchase { background: #dbeafe; color: #2563eb; }
+                .v-type-sales { background: var(--success-soft); color: #059669; }
+                .v-type-purchase { background: var(--info-soft); color: #2563eb; }
 
                 /* 대사 테이블 */
                 .recon-table th { text-align: center; }
@@ -1394,8 +1394,8 @@ const Sales = () => {
                 .match-check { color: #10b981; font-weight: 700; font-size: 1rem; }
                 .status-cell { text-align: center !important; }
                 .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-                .status-match { background: #dcfce7; color: #059669; }
-                .status-mismatch { background: #fef2f2; color: #dc2626; }
+                .status-match { background: var(--success-soft); color: #059669; }
+                .status-mismatch { background: var(--danger-soft); color: #dc2626; }
 
                 /* 자동완성 드롭다운 */
                 .autocomplete-wrapper { position: relative; }
@@ -1410,7 +1410,7 @@ const Sales = () => {
                 /* 아이콘 버튼 */
                 .icon-btn { padding: 0.5rem; border-radius: 6px; color: #64748b; transition: all 0.2s; border: none; cursor: pointer; background: transparent; }
                 .icon-btn:hover { background: var(--bg-subtle); color: var(--primary); }
-                .delete-btn:hover { color: #dc2626; background: #fee2e2; }
+                .delete-btn:hover { color: #dc2626; background: var(--danger-soft); }
 
                 @media (max-width: 768px) {
                     .summary-cards { grid-template-columns: repeat(2, 1fr); }

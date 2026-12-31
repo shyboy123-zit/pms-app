@@ -30,8 +30,8 @@ class ErrorBoundary extends React.Component {
                     <h2>앱에 오류가 발생했습니다.</h2>
                     <p>아래 내용을 개발자에게 캡쳐해서 보내주세요.</p>
                     <div style={{
-                        background: '#fee2e2',
-                        color: '#991b1b',
+                        background: 'var(--danger-soft)',
+                        color: 'var(--danger)',
                         padding: '1rem',
                         borderRadius: '8px',
                         textAlign: 'left',

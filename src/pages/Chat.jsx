@@ -361,7 +361,7 @@ const Chat = () => {
         .chat-tool-btn { display: flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 18px; background: var(--bg-subtle); color: var(--text-muted); font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); }
         .chat-tool-btn:hover { color: var(--primary); }
         .chat-tool-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
-        .chat-tool-btn.active.warn { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+        .chat-tool-btn.active.warn { background: var(--warning-soft); color: var(--warning); border-color: #fcd34d; }
         .push-enable-btn { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; background: var(--gradient-primary); color: #fff; font-weight: 600; font-size: 0.82rem; box-shadow: var(--shadow-md); }
         .push-on { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; color: #16a34a; font-weight: 600; }
 
@@ -379,14 +379,14 @@ const Chat = () => {
 
         /* 중요 이슈 카드 */
         .chat-issue-card { align-self: stretch; background: linear-gradient(135deg,#fffbeb,#fff7ed); border: 1px solid #fcd34d; border-left: 5px solid #f59e0b; border-radius: 12px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(245,158,11,0.12); }
-        .issue-head { display: flex; align-items: center; gap: 6px; color: #b45309; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px; }
+        .issue-head { display: flex; align-items: center; gap: 6px; color: var(--warning); font-weight: 800; font-size: 0.85rem; margin-bottom: 6px; }
         .issue-label { letter-spacing: -0.01em; }
-        .issue-by { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: #92400e; background: rgba(245,158,11,0.15); padding: 2px 8px; border-radius: 10px; }
-        .issue-del { color: #b45309; display: flex; padding: 2px; }
+        .issue-by { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: var(--warning); background: rgba(245,158,11,0.15); padding: 2px 8px; border-radius: 10px; }
+        .issue-del { color: var(--warning); display: flex; padding: 2px; }
         .issue-body { font-size: 0.95rem; color: #422006; line-height: 1.55; white-space: pre-wrap; word-break: break-word; margin-bottom: 8px; }
-        .issue-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.76rem; color: #92400e; border-top: 1px dashed #fcd34d; padding-top: 6px; }
+        .issue-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.76rem; color: var(--warning); border-top: 1px dashed #fcd34d; padding-top: 6px; }
         .issue-meta b { font-weight: 700; }
-        .issue-reg { color: #b45309; opacity: 0.8; }
+        .issue-reg { color: var(--warning); opacity: 0.8; }
 
         .chat-row { display: flex; gap: 8px; max-width: 78%; }
         .chat-row.mine { align-self: flex-end; flex-direction: row-reverse; }
@@ -409,7 +409,7 @@ const Chat = () => {
         .chat-preview button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: rgba(0,0,0,0.7); color: #fff; display: flex; align-items: center; justify-content: center; }
 
         .chat-input-bar { display: flex; align-items: flex-end; gap: 8px; padding: 0.75rem 0.25rem 0.25rem; border-top: 1px solid var(--border); }
-        .chat-issue-btn { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #b45309; background: #fef3c7; flex-shrink: 0; }
+        .chat-issue-btn { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--warning); background: var(--warning-soft); flex-shrink: 0; }
         .chat-issue-btn:hover { background: #fde68a; }
         .chat-attach { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); background: var(--bg-subtle); flex-shrink: 0; }
         .chat-attach:hover { color: var(--primary); }

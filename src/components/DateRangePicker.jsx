@@ -122,7 +122,7 @@ const DateRangePicker = ({ onApply, initialStart = '', initialEnd = '' }) => {
 
                 .btn-apply {
                     background: var(--primary);
-                    color: white;
+                    color: var(--primary-text);
                     padding: 0.6rem 1.2rem;
                     border-radius: var(--radius-md);
                     font-weight: 500;

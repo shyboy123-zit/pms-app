@@ -17,7 +17,7 @@ const LoadingScreen = () => {
             zIndex: 9999
         }}>
             <Activity className="spin" size={48} color="#2563eb" />
-            <h3 style={{ marginTop: '1rem', color: '#475569' }}>앱 로딩 중...</h3>
+            <h3 style={{ marginTop: '1rem', color: 'var(--text-muted)' }}>앱 로딩 중...</h3>
             <p style={{ fontSize: '0.8rem', color: '#94a3b8' }}>잠시만 기다려주세요</p>
             <style>{`
                 .spin { animation: spin 1s linear infinite; }

@@ -143,7 +143,7 @@ const InventoryValuation = () => {
                             <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', color: r.price === 0 ? '#dc2626' : '#64748b' }}>
                                 {r.price === 0 ? '단가없음' : won(r.price)}
                             </td>
-                            <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#1e293b' }}>{won(r.value)}</td>
+                            <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--text-main)' }}>{won(r.value)}</td>
                         </tr>
                     ))}
                 </tbody>
@@ -157,7 +157,7 @@ const InventoryValuation = () => {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <div>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.85rem', fontWeight: 600, color: '#475569', marginBottom: '0.35rem' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
                             <Calendar size={15} /> 조회 기준일
                         </label>
                         <input type="date" value={asOf} max={today} onChange={(e) => setAsOf(e.target.value || today)}
@@ -175,7 +175,7 @@ const InventoryValuation = () => {
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                     <ExcelToolbar data={exportData} columns={exportColumns} fileName={`재고평가_${asOf}`} />
                     <button onClick={handlePrint}
-                        style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '0.5rem 0.9rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f8fafc', color: '#475569', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '0.5rem 0.9rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f8fafc', color: 'var(--text-muted)', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}>
                         <Printer size={15} /> 인쇄
                     </button>
                 </div>
@@ -190,12 +190,12 @@ const InventoryValuation = () => {
                 </div>
                 <div style={{ background: '#f8fafc', padding: '1.1rem 1.25rem', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#64748b', marginBottom: '0.35rem' }}><Boxes size={16} /> 원재료 재고</div>
-                    <div style={{ fontSize: '1.35rem', fontWeight: 700, color: '#1e293b' }}>{won(matTotal)}</div>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-main)' }}>{won(matTotal)}</div>
                     <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.25rem' }}>{materialRows.length}개 품목</div>
                 </div>
                 <div style={{ background: '#f8fafc', padding: '1.1rem 1.25rem', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#64748b', marginBottom: '0.35rem' }}><Package size={16} /> 제품 재고</div>
-                    <div style={{ fontSize: '1.35rem', fontWeight: 700, color: '#1e293b' }}>{won(prodTotal)}</div>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-main)' }}>{won(prodTotal)}</div>
                     <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.25rem' }}>{productRows.length}개 품목</div>
                 </div>
             </div>

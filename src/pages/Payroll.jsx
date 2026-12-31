@@ -603,7 +603,7 @@ const Payroll = () => {
     // 1일근무→약정연장 자동환산 입력 행 (역산·기본급+상여 패널 공용)
     const dailyOtRow = (accent) => {
         const lbl = { fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' };
-        const inp = { width: '100%', padding: '7px 9px', borderRadius: '8px', border: `1px solid ${accent}`, background: 'white', color: '#1e293b', fontSize: '0.82rem' };
+        const inp = { width: '100%', padding: '7px 9px', borderRadius: '8px', border: `1px solid ${accent}`, background: 'white', color: 'var(--text-main)', fontSize: '0.82rem' };
         return (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px', marginTop: '8px' }}>
                 <div>
@@ -985,13 +985,13 @@ const Payroll = () => {
                                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>기본급 (고정)</label>
                                             <input type="number" placeholder="예: 2200000" value={payData.baseSalary}
                                                 onChange={(e) => setPayData({ ...payData, baseSalary: e.target.value })}
-                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fdba74', background: 'white', color: '#1e293b', fontSize: '0.85rem', fontWeight: 700 }} />
+                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fdba74', background: 'white', color: 'var(--text-main)', fontSize: '0.85rem', fontWeight: 700 }} />
                                         </div>
                                         <div>
                                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>월급 총액 (목표)</label>
                                             <input type="number" placeholder="예: 4400000" value={payData.targetTotal}
                                                 onChange={(e) => setPayData({ ...payData, targetTotal: e.target.value })}
-                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fdba74', background: 'white', color: '#1e293b', fontSize: '0.85rem', fontWeight: 700 }} />
+                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fdba74', background: 'white', color: 'var(--text-main)', fontSize: '0.85rem', fontWeight: 700 }} />
                                         </div>
                                     </div>
                                     {/* 1일 근무시간 → 월 약정연장 자동환산 */}
@@ -1010,7 +1010,7 @@ const Payroll = () => {
                                     )}
 
                                     {bonusCalc && (
-                                        <div style={{ marginTop: '10px', background: 'white', borderRadius: '8px', padding: '10px 12px', fontSize: '0.74rem', color: '#1e293b' }}>
+                                        <div style={{ marginTop: '10px', background: 'white', borderRadius: '8px', padding: '10px 12px', fontSize: '0.74rem', color: 'var(--text-main)' }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: '#9a3412', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px', marginBottom: '5px' }}>
                                                 <span>통상시급</span>
                                                 <span>{fmt(bonusCalc.hourly)}원 <span style={{ fontWeight: 500, color: '#94a3b8' }}>(기본급÷{bonusCalc.monthlyContractHours}h)</span></span>
@@ -1056,7 +1056,7 @@ const Payroll = () => {
 
                             {monthlyMode === 'reverse' && (
                                 <div style={{ background: 'var(--primary-soft)', border: '1px solid #c7d2fe', borderRadius: '10px', padding: '12px' }}>
-                                    <div style={{ fontSize: '0.72rem', color: '#4338ca', lineHeight: 1.5, marginBottom: '10px' }}>
+                                    <div style={{ fontSize: '0.72rem', color: 'var(--primary)', lineHeight: 1.5, marginBottom: '10px' }}>
                                         월급 총액과 <strong>주간 소정근로 + 약정 연장시간</strong>(매월 고정)을 기준으로 통상시급을 역산해
                                         기본급·연장수당으로 자동 분해합니다. <strong>주말 특근비·야간수당은 역산에 포함하지 않고</strong> 실제 근무한 만큼 별도로 가산됩니다.
                                     </div>
@@ -1065,13 +1065,13 @@ const Payroll = () => {
                                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>월급 총액 (목표)</label>
                                             <input type="number" placeholder="예: 4400000" value={payData.targetTotal}
                                                 onChange={(e) => setPayData({ ...payData, targetTotal: e.target.value })}
-                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #c7d2fe', background: 'white', color: '#1e293b', fontSize: '0.85rem', fontWeight: 700 }} />
+                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #c7d2fe', background: 'white', color: 'var(--text-main)', fontSize: '0.85rem', fontWeight: 700 }} />
                                         </div>
                                         <div>
                                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>주간 소정근로 (h)</label>
                                             <input type="number" placeholder="40" value={payData.weeklyHours}
                                                 onChange={(e) => setPayData({ ...payData, weeklyHours: e.target.value })}
-                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #c7d2fe', background: 'white', color: '#1e293b', fontSize: '0.85rem' }} />
+                                                style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #c7d2fe', background: 'white', color: 'var(--text-main)', fontSize: '0.85rem' }} />
                                         </div>
                                     </div>
                                     {/* 1일 근무시간 → 월 약정연장 자동환산 */}
@@ -1079,8 +1079,8 @@ const Payroll = () => {
 
                                     {/* 역산 결과 미리보기 */}
                                     {reverseCalc && (
-                                        <div style={{ marginTop: '10px', background: 'white', borderRadius: '8px', padding: '10px 12px', fontSize: '0.74rem', color: '#1e293b' }}>
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: '#4338ca', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px', marginBottom: '5px' }}>
+                                        <div style={{ marginTop: '10px', background: 'white', borderRadius: '8px', padding: '10px 12px', fontSize: '0.74rem', color: 'var(--text-main)' }}>
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: 'var(--primary)', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px', marginBottom: '5px' }}>
                                                 <span>통상시급</span>
                                                 <span>{fmt(reverseCalc.hourly)}원 <span style={{ fontWeight: 500, color: '#94a3b8' }}>(÷{reverseCalc.monthlyContractHours}h)</span></span>
                                             </div>
@@ -1317,7 +1317,7 @@ const Payroll = () => {
                             {serviceInfo && (
                                 <div style={{
                                     fontSize: '0.65rem', marginTop: '4px', padding: '5px 7px', borderRadius: '6px',
-                                    background: 'var(--primary-soft)', border: '1px solid #c7d2fe', color: '#4338ca', lineHeight: 1.5
+                                    background: 'var(--primary-soft)', border: '1px solid #c7d2fe', color: 'var(--primary)', lineHeight: 1.5
                                 }}>
                                     <div style={{ fontWeight: 700 }}>
                                         🗓️ 근속 {serviceInfo.years}년 {serviceInfo.months}개월
@@ -1639,11 +1639,11 @@ const Payroll = () => {
             <div style={{ position: 'absolute', left: '-9999px', top: 0 }}>
                 <div ref={paystubRef} style={{
                     width: '800px', padding: '40px', fontFamily: "'Malgun Gothic', '맑은 고딕', sans-serif",
-                    background: 'white', color: '#1e293b'
+                    background: 'white', color: 'var(--text-main)'
                 }}>
                     {/* PDF 헤더 */}
                     <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-                        <div style={{ fontSize: '24px', fontWeight: 800, color: '#1e293b', marginBottom: '6px' }}>급 여 명 세 서</div>
+                        <div style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>급 여 명 세 서</div>
                         <div style={{ fontSize: '12px', color: '#64748b' }}>{year}년 {month}월분</div>
                     </div>
 

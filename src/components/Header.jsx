@@ -300,7 +300,7 @@ const Header = ({ onToggleSidebar }) => {
                     align-items: center;
                     justify-content: center;
                     background: var(--primary);
-                    color: white;
+                    color: var(--primary-text);
                     width: 40px;
                     height: 40px;
                     border-radius: 8px;

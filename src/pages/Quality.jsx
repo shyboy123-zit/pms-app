@@ -1416,7 +1416,7 @@ const Quality = () => {
                 }}>
                     {/* PDF 헤더 */}
                     <div data-ws-block style={{ textAlign: 'center', marginBottom: '30px' }}>
-                        <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '8px', marginBottom: '8px', color: '#1e293b' }}>금 형 수 리 의 뢰 서</h1>
+                        <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '8px', marginBottom: '8px', color: 'var(--text-main)' }}>금 형 수 리 의 뢰 서</h1>
                         <div style={{ width: '60px', height: '3px', background: '#4f46e5', margin: '0 auto' }}></div>
                     </div>
 
@@ -1842,7 +1842,7 @@ const Quality = () => {
                 /* 시간대 선택 */
                 .slot-pick { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0.6rem; border-radius: 8px; cursor: pointer; background: var(--bg-subtle); color: var(--text-muted); font-weight: 600; font-size: 0.88rem; border: 2px solid #e2e8f0; }
                 .slot-pick.active.am { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
-                .slot-pick.active.pm { background: var(--primary-soft); color: #4338ca; border-color: #a5b4fc; }
+                .slot-pick.active.pm { background: var(--primary-soft); color: var(--primary); border-color: #a5b4fc; }
 
                 /* 스펙 안내 / 실시간 판정 */
                 .spec-hint { font-size: 0.82rem; color: var(--text-muted, #64748b); background: var(--bg-subtle); border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.75rem; margin-bottom: 1rem; }
@@ -1885,7 +1885,7 @@ const Quality = () => {
 
                 .page-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
                 .page-description { color: var(--text-muted); font-size: 0.9rem; }
-                .btn-primary { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+                .btn-primary { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 
                 @keyframes blink { 50% { opacity: 0.5; } }
                 .blink-red { animation: blink 1.5s infinite; }
@@ -2018,14 +2018,14 @@ const cellStyle = {
 const headerCellStyle = {
     background: '#f8fafc',
     fontWeight: 700,
-    color: '#475569',
+    color: 'var(--text-muted)',
     fontSize: '12px'
 };
 
 const sectionTitleStyle = {
     fontSize: '14px',
     fontWeight: 700,
-    color: '#334155',
+    color: 'var(--text-muted)',
     marginBottom: '8px',
     paddingBottom: '6px',
     borderBottom: '2px solid #e2e8f0'

@@ -934,7 +934,7 @@ const Sales = () => {
                         <div className="glass-panel table-section" style={{ marginBottom: '1.5rem' }}>
                             <h3 className="section-title"><TrendingUp size={18} /> 거래처별 월별 매입/매출 (마감용)</h3>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
-                                <label style={{ fontWeight: 600, color: '#475569' }}>거래처 선택</label>
+                                <label style={{ fontWeight: 600, color: 'var(--text-muted)' }}>거래처 선택</label>
                                 <select
                                     className="form-input"
                                     style={{ maxWidth: 280 }}
@@ -1023,7 +1023,7 @@ const Sales = () => {
                                                 const hasMismatch = !c.salesMatch || !c.purchasesMatch;
                                                 return (
                                                     <tr key={c.client} className={hasMismatch ? 'mismatch-row' : ''}>
-                                                        <td style={{ fontWeight: 600, color: '#1e293b', textAlign: 'left' }}>{c.client}</td>
+                                                        <td style={{ fontWeight: 600, color: 'var(--text-main)', textAlign: 'left' }}>{c.client}</td>
                                                         <td className="amount-cell">{c.txSales > 0 ? `₩${c.txSales.toLocaleString()}` : '-'}</td>
                                                         <td className="amount-cell">{c.vSales > 0 ? `₩${c.vSales.toLocaleString()}` : '-'}</td>
                                                         <td className={`amount-cell ${!c.salesMatch ? 'diff-cell' : ''}`}>
@@ -1264,7 +1264,7 @@ const Sales = () => {
                         {/* 합계 */}
                         {voucherItems.some(i => i.item_name) && (
                             <div style={{ marginTop: '0.75rem', padding: '0.75rem 1rem', background: voucherCommon.voucher_type === '매출' ? '#ecfdf5' : '#eff6ff', borderRadius: '10px', border: `1px solid ${voucherCommon.voucher_type === '매출' ? '#a7f3d0' : '#93c5fd'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#1e293b' }}>
+                                <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
                                     총 {voucherItems.filter(i => i.item_name).length}건
                                 </span>
                                 <span style={{ fontWeight: 800, fontSize: '1.15rem', color: voucherCommon.voucher_type === '매출' ? '#059669' : '#2563eb' }}>
@@ -1298,7 +1298,7 @@ const Sales = () => {
                 .year-selector { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--bg-card); border: 2px solid #e2e8f0; border-radius: 10px; }
                 .year-selector select { border: none; outline: none; font-weight: 700; font-size: 0.95rem; background: transparent; cursor: pointer; }
 
-                .btn-primary-sales { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; }
+                .btn-primary-sales { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; }
                 .btn-primary-sales:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
                 .btn-report { background: #059669; color: white; padding: 0.6rem 1.1rem; border-radius: 10px; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; font-size: 0.9rem; }
                 .btn-report:hover { background: #047857; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
@@ -1307,7 +1307,7 @@ const Sales = () => {
                 .sales-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: var(--bg-card); padding: 0.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 .sales-tab { padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; color: #64748b; transition: all 0.2s; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; border: none; cursor: pointer; background: transparent; position: relative; }
                 .sales-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
-                .sales-tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
+                .sales-tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
                 .mismatch-badge { position: absolute; top: 4px; right: 4px; background: #ef4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 
                 /* 요약 카드 */
@@ -1373,7 +1373,7 @@ const Sales = () => {
                 .voucher-filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
                 .v-filter-btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: #64748b; border: 1px solid #e2e8f0; background: var(--bg-card); cursor: pointer; transition: all 0.2s; }
                 .v-filter-btn:hover { border-color: var(--primary); color: var(--primary); }
-                .v-filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+                .v-filter-btn.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
 
                 /* 전표 배지 */
                 .v-type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }

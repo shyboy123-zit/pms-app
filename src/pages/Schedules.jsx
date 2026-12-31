@@ -592,7 +592,7 @@ const Schedules = () => {
                 .sch-tabs { display: flex; border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; background: var(--bg-card); }
                 .sch-tabs button { display: flex; align-items: center; gap: 5px; border: none; background: var(--bg-card); padding: 7px 14px;
                     font-size: 0.85rem; color: #64748b; cursor: pointer; }
-                .sch-tabs button.on { background: var(--primary-soft); color: #4338ca; font-weight: 700; }
+                .sch-tabs button.on { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
 
                 .sch-filters { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
                 .sch-f { padding: 0.35rem 0.5rem; font-size: 0.85rem; width: auto; }

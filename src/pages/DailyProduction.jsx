@@ -496,13 +496,13 @@ const DailyProduction = () => {
                             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                                 <thead>
                                     <tr style={{ borderBottom: '2px solid #e2e8f0' }}>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: '#475569', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>생산일</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: '#475569', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>설비명</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: '#475569', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>제품명</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: '#475569', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>원재료명</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: '#475569', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>당일 생산수량</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: '#475569', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>원재료 소모량</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'center', fontWeight: 700, fontSize: '0.85rem', color: '#475569', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)', minWidth: '100px' }}>관리</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>생산일</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>설비명</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>제품명</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>원재료명</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>당일 생산수량</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>원재료 소모량</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'center', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)', minWidth: '100px' }}>관리</th>
                                     </tr>
                                 </thead>
                                 <tbody>

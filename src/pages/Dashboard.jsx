@@ -644,7 +644,7 @@ const Dashboard = () => {
                                     }}>
                                         {emp.level === 'urgent' ? '🚨 긴급' : '⚠️ 주의'}
                                     </span>
-                                    <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#1e293b' }}>
+                                    <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}>
                                         {emp.name}
                                     </span>
                                     <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
@@ -771,7 +771,7 @@ const Dashboard = () => {
                                         flexWrap: 'wrap'
                                     }}>
                                         <span style={{ fontSize: '1rem' }}>{t.icon}</span>
-                                        <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#1e293b', minWidth: '140px' }}>
+                                        <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-main)', minWidth: '140px' }}>
                                             {t.name}
                                         </span>
                                         <span style={{
@@ -1068,7 +1068,7 @@ const Dashboard = () => {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         {/* 온도 설정 */}
                         <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '8px' }}>
-                            <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: '#1e293b' }}>🌡️ 온도 설정</h4>
+                            <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: 'var(--text-main)' }}>🌡️ 온도 설정</h4>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem', fontSize: '0.9rem' }}>
                                 {selectedCondition.hopper_temp && <div><span style={{ color: '#64748b' }}>호퍼:</span> <strong>{selectedCondition.hopper_temp}°C</strong></div>}
                                 {selectedCondition.cylinder_temp_zone1 && <div><span style={{ color: '#64748b' }}>실린더1:</span> <strong>{selectedCondition.cylinder_temp_zone1}°C</strong></div>}
@@ -1247,7 +1247,7 @@ const Dashboard = () => {
 
                 .stat-card.defect .stat-icon {
                     background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
-                    color: #3730a3;
+                    color: var(--primary);
                 }
 
                 .stat-card.defect.warning .stat-icon {
@@ -1358,7 +1358,7 @@ const Dashboard = () => {
 
                 .defect-rate-badge {
                     background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
-                    color: #3730a3;
+                    color: var(--primary);
                     font-size: 1rem;
                     padding: 0.5rem 1rem;
                     border-radius: 12px;

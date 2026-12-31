@@ -1153,7 +1153,7 @@ const Employees = () => {
                                     <div style={{ maxHeight: '170px', overflowY: 'auto', background: 'white', borderRadius: '8px', padding: '4px 6px' }}>
                                         {leaveHistory.rows.map((r, i) => (
                                             <div key={r.id || i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', padding: '5px 8px', borderBottom: '1px solid #f1f5f9' }}>
-                                                <span style={{ color: '#475569' }}>{i + 1}. {r.date}</span>
+                                                <span style={{ color: 'var(--text-muted)' }}>{i + 1}. {r.date}</span>
                                                 <span style={{ fontWeight: 600 }}>{r.status} ({r.days}일)</span>
                                             </div>
                                         ))}
@@ -1206,7 +1206,7 @@ const Employees = () => {
                                     border: '1px solid #e2e8f0', fontSize: '0.72rem',
                                     lineHeight: 1.7, color: '#64748b'
                                 }}>
-                                    <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '10px', color: '#1e293b', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                         📜 퇴직금 계산 방식 및 법적 근거
                                     </div>
 
@@ -1413,7 +1413,7 @@ const Employees = () => {
                                                             display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px'
                                                         }}>
                                                             <div style={{ flex: 1, minWidth: 0 }}>
-                                                                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1e293b', marginBottom: '3px' }}>
+                                                                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '3px' }}>
                                                                     {t.icon} {t.name}
                                                                 </div>
                                                                 <div style={{ fontSize: '0.7rem', color: '#64748b' }}>
@@ -1572,13 +1572,13 @@ const Employees = () => {
                                                         </div>
                                                     </div>
                                                     {contractWageBreakdown.base > 0 && (
-                                                        <div style={{ marginTop: '8px', fontSize: '0.7rem', color: '#475569', lineHeight: 1.6 }}>
+                                                        <div style={{ marginTop: '8px', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
                                                             통상시급 <b>{contractWageBreakdown.hourly.toLocaleString()}원</b> (기본급÷{contractWageBreakdown.mch}h) ·
                                                             고정연장수당 <b>{contractWageBreakdown.fixedOtPay.toLocaleString()}원</b> ({contractWageBreakdown.otH}h×1.5) ·
                                                             월 고정급 합계 <b style={{ color: 'var(--warning)' }}>{contractWageBreakdown.total.toLocaleString()}원</b>
                                                         </div>
                                                     )}
-                                                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', color: '#475569', marginTop: '8px', cursor: 'pointer' }}>
+                                                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '8px', cursor: 'pointer' }}>
                                                         <input type="checkbox" checked={contractData.bonusFlexible}
                                                             onChange={(e) => setContractData({ ...contractData, bonusFlexible: e.target.checked })} />
                                                         상여금을 경영성과·회사사정에 따른 <b>변동 상여</b>로 규정 (통상임금 불산입)
@@ -1612,7 +1612,7 @@ const Employees = () => {
                     <div ref={pdfRef} style={{
                         width: '800px', padding: '60px', background: 'white',
                         fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
-                        color: '#1e293b', lineHeight: 1.8
+                        color: 'var(--text-main)', lineHeight: 1.8
                     }}>
                         {pdfType === 'promotion' ? (
                             /* === 연차사용촉진 서식 === */
@@ -1731,7 +1731,7 @@ const Employees = () => {
                                     </tbody>
                                 </table>
 
-                                <div style={{ fontSize: '13px', fontWeight: 700, marginBottom: '8px', color: '#1e293b' }}>■ {leaveAppYear}년 휴가 사용 내역</div>
+                                <div style={{ fontSize: '13px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)' }}>■ {leaveAppYear}년 휴가 사용 내역</div>
                                 <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '24px', fontSize: '13px' }}>
                                     <thead>
                                         <tr>
@@ -1850,7 +1850,7 @@ const Employees = () => {
                                         </table>
 
                                         {/* 급여 정보 */}
-                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: '#1e293b' }}>■ 급여 정보 (퇴직 전 3개월 기준)</div>
+                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)' }}>■ 급여 정보 (퇴직 전 3개월 기준)</div>
                                         <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                             <tbody>
                                                 <tr>
@@ -1873,7 +1873,7 @@ const Employees = () => {
                                         </table>
 
                                         {/* 퇴직금 계산 */}
-                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: '#1e293b' }}>■ 퇴직금 산정</div>
+                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)' }}>■ 퇴직금 산정</div>
                                         <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                             <tbody>
                                                 <tr>
@@ -1906,8 +1906,8 @@ const Employees = () => {
                                         </div>
 
                                         {/* 계산 공식 설명 */}
-                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: '#1e293b' }}>■ 퇴직금 산정 공식</div>
-                                        <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '12px', lineHeight: 1.9, color: '#475569' }}>
+                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)' }}>■ 퇴직금 산정 공식</div>
+                                        <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '12px', lineHeight: 1.9, color: 'var(--text-muted)' }}>
                                             <div style={{ background: '#f1f5f9', padding: '10px', borderRadius: '6px', textAlign: 'center', marginBottom: '12px', fontSize: '13px', fontWeight: 700 }}>
                                                 퇴직금 = 1일 평균임금 × 30일 × (총 재직일수 ÷ 365)
                                             </div>
@@ -1917,8 +1917,8 @@ const Employees = () => {
                                         </div>
 
                                         {/* 법적 설명 */}
-                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: '#1e293b' }}>■ 법적 근거 및 안내</div>
-                                        <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '11.5px', lineHeight: 2, color: '#475569' }}>
+                                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)' }}>■ 법적 근거 및 안내</div>
+                                        <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '11.5px', lineHeight: 2, color: 'var(--text-muted)' }}>
                                             <p style={{ marginBottom: '8px' }}><strong>1. 퇴직급여 지급 대상 (근로자퇴직급여 보장법 제4조)</strong></p>
                                             <p style={{ marginBottom: '8px', paddingLeft: '12px' }}>사용자는 계속근로기간이 <strong>1년 이상</strong>이고, <strong>4주간 평균하여 1주간의 소정근로시간이 15시간 이상</strong>인 근로자에게 퇴직급여를 지급하여야 합니다.</p>
 
@@ -2011,7 +2011,7 @@ const Employees = () => {
                                     </table>
 
                                     {/* 출석부 */}
-                                    <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: '#1e293b' }}>■ 교육 참석자 명단</div>
+                                    <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>■ 교육 참석자 명단</div>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px', fontSize: '11px' }}>
                                         <thead>
                                             <tr>
@@ -2038,8 +2038,8 @@ const Employees = () => {
                                     </table>
 
                                     {/* 교육 내용 요약 */}
-                                    <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: '#1e293b' }}>■ 법적 안내</div>
-                                    <div style={{ border: '1px solid #e2e8f0', borderRadius: '6px', padding: '10px 14px', marginBottom: '16px', fontSize: '10.5px', lineHeight: 1.8, color: '#475569' }}>
+                                    <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>■ 법적 안내</div>
+                                    <div style={{ border: '1px solid #e2e8f0', borderRadius: '6px', padding: '10px 14px', marginBottom: '16px', fontSize: '10.5px', lineHeight: 1.8, color: 'var(--text-muted)' }}>
                                         <p style={{ marginBottom: '6px' }}>• <strong>{selTraining?.name}</strong>은 <strong>{selTraining?.law}</strong>에 의거하여 {selTraining?.period === 'quarterly' ? '매 분기(3개월)마다' : '연 1회 이상'} 실시하여야 합니다.</p>
                                         <p style={{ marginBottom: '6px' }}>• 교육시간: <strong>{selTraining?.hours}</strong> (법정 최소 교육시간)</p>
                                         <p style={{ marginBottom: '6px' }}>• 교육 미실시 시 <strong>과태료 또는 벌금</strong>이 부과될 수 있습니다.</p>
@@ -2088,7 +2088,7 @@ const Employees = () => {
                                         다음과 같이 근로계약을 체결하고 이를 성실히 이행할 것을 약정한다.
                                     </div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: '#1e293b', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제1조 (근로조건)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제1조 (근로조건)</div>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                         <tbody>
                                             <tr>
@@ -2123,7 +2123,7 @@ const Employees = () => {
                                         </tbody>
                                     </table>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: '#1e293b', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제2조 (임금)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제2조 (임금)</div>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '12px', fontSize: '13px' }}>
                                         <tbody>
                                             <tr>
@@ -2187,23 +2187,23 @@ const Employees = () => {
                                         </tbody>
                                     </table>
                                     {contractData.payType === 'monthly' && contractData.comprehensive && (
-                                        <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '12px', color: '#475569', lineHeight: 1.7 }}>
+                                        <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.7 }}>
                                             ※ 본 임금은 <strong>월 {contractWageBreakdown.otH}시간의 연장근로</strong>를 예정하여 그에 대한 고정 연장근로수당을 포함한 포괄임금이다.
                                             <strong> 약정 연장근로시간을 초과하는 연장·야간·휴일근로</strong>에 대하여는 근로기준법 제56조에 따라 그 초과분을 별도 가산하여 지급한다.
                                             본 포괄임금 약정에 대하여 근로자는 충분히 설명을 듣고 동의한다.
                                         </div>
                                     )}
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: '#1e293b', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제3조 (연차유급휴가)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제3조 (연차유급휴가)</div>
                                     <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '13px' }}>근로기준법에서 정하는 바에 따라 연차유급휴가를 부여한다.</div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: '#1e293b', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제4조 (사회보험)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제4조 (사회보험)</div>
                                     <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '13px' }}>사용자는 관계법령에 따라 국민연금, 건강보험, 고용보험, 산재보험에 가입한다.</div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: '#1e293b', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제5조 (근로계약 해지)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제5조 (근로계약 해지)</div>
                                     <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '13px' }}>"갑"과 "을"은 근로기준법 등 관계 법령에서 정한 절차에 따라 본 계약을 해지할 수 있다.</div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: '#1e293b', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제6조 (기타)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제6조 (기타)</div>
                                     <div style={{ marginBottom: '30px', paddingLeft: '10px', fontSize: '13px' }}>본 계약에 정하지 아니한 사항은 근로기준법 등 관계법령에 따른다.</div>
 
                                     <div style={{ textAlign: 'center', marginBottom: '30px', fontSize: '12px', color: '#64748b' }}>본 계약의 성립을 증명하기 위하여 계약서 2부를 작성하여 당사자가 각각 1부씩 보관한다.</div>
@@ -2333,7 +2333,7 @@ const Employees = () => {
                         width: '210mm', minHeight: '297mm', padding: '20mm',
                         background: 'white', fontFamily: 'Malgun Gothic, sans-serif'
                     }}>
-                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '16px', color: '#1e293b', textAlign: 'center' }}>
+                        <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', textAlign: 'center' }}>
                             ■ 교육 현장 사진
                         </div>
                         {trainingPhotos.slice(0, 4).map((photo, idx) => (
@@ -2351,7 +2351,7 @@ const Employees = () => {
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
                 .page-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
                 .page-description { color: var(--text-muted); font-size: 0.9rem; }
-                .btn-primary { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+                .btn-primary { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-main); color: var(--primary); }
                 .leave-btn:hover { background: var(--success-soft); color: #16a34a; }

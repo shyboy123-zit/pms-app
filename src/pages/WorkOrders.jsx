@@ -608,7 +608,7 @@ const WorkOrders = () => {
                                             }}>{h.type}</span>
                                             <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{h.date || h.created_at?.split('T')[0]}</span>
                                         </div>
-                                        <div style={{ color: '#334155' }}>{h.note || h.notes || '-'}</div>
+                                        <div style={{ color: 'var(--text-muted)' }}>{h.note || h.notes || '-'}</div>
                                         {h.worker && <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>작업자: {h.worker}</div>}
                                     </div>
                                 ))}
@@ -632,7 +632,7 @@ const WorkOrders = () => {
                                             }}>{h.type}</span>
                                             <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{h.date || h.created_at?.split('T')[0]}</span>
                                         </div>
-                                        <div style={{ color: '#334155' }}>{h.note || '-'}</div>
+                                        <div style={{ color: 'var(--text-muted)' }}>{h.note || '-'}</div>
                                         {h.cost > 0 && <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>비용: {Number(h.cost).toLocaleString()}원</div>}
                                     </div>
                                 ))}
@@ -652,7 +652,7 @@ const WorkOrders = () => {
                                             </span>
                                             <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{d.date || d.created_at?.split('T')[0]}</span>
                                         </div>
-                                        {d.check_item && <div style={{ color: '#334155' }}>검사항목: {d.check_item}</div>}
+                                        {d.check_item && <div style={{ color: 'var(--text-muted)' }}>검사항목: {d.check_item}</div>}
                                         {d.action && <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '2px' }}>조치: {d.action}</div>}
                                     </div>
                                 ))}
@@ -678,7 +678,7 @@ const WorkOrders = () => {
                                                 {m.outgoing_date} {m.incoming_date ? `→ ${m.incoming_date}` : ''}
                                             </span>
                                         </div>
-                                        <div style={{ color: '#334155' }}>
+                                        <div style={{ color: 'var(--text-muted)' }}>
                                             {m.destination && <span>행선지: {m.destination}</span>}
                                             {m.repair_vendor && <span> | 업체: {m.repair_vendor}</span>}
                                         </div>
@@ -698,7 +698,7 @@ const WorkOrders = () => {
                                 ) : historyData.pastOrders.map((wo, i) => (
                                     <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#f0fdf4' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                            <span style={{ fontWeight: 700, color: '#1e293b' }}>{getProductName(wo.product_id)}</span>
+                                            <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{getProductName(wo.product_id)}</span>
                                             <span style={{
                                                 padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700,
                                                 background: wo.status === '완료' ? '#dcfce7' : '#dbeafe',
@@ -725,7 +725,7 @@ const WorkOrders = () => {
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
                 .page-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
                 .page-description { color: var(--text-muted); font-size: 0.9rem; }
-                .btn-primary { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+                .btn-primary { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 .stats-row { display: flex; gap: 1rem; margin-bottom: 2rem; }
                 .simple-stat { padding: 1rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
                 .simple-stat .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
@@ -735,7 +735,7 @@ const WorkOrders = () => {
                 .delete-btn:hover { color: var(--danger); }
                 .filter-btn { padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); transition: all 0.2s; border: 1px solid var(--border); }
                 .filter-btn:hover { background: var(--bg-main); }
-                .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+                .filter-btn.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
                 .status-success { background: var(--success-soft); color: var(--success); }
             `}</style>
         </div>

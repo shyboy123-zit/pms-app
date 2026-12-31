@@ -322,7 +322,7 @@ const GovernmentSupport = () => {
                 <div style={{
                     display: 'flex', alignItems: 'flex-start', gap: '10px',
                     padding: '12px 16px', borderRadius: '10px', marginBottom: '1rem',
-                    background: 'var(--primary-soft)', color: '#4338ca', fontSize: '0.8rem',
+                    background: 'var(--primary-soft)', color: 'var(--primary)', fontSize: '0.8rem',
                     border: '1px solid #c7d2fe', lineHeight: 1.5
                 }}>
                     <AlertCircle size={16} style={{ marginTop: '2px', flexShrink: 0 }} />

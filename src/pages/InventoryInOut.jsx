@@ -1764,7 +1764,7 @@ const InventoryInOut = () => {
                                     <button className="item-filter-clear" onClick={() => setLotSearch('')} title="검색 해제">✕</button>
                                 )}
                             </div>
-                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: '#475569', cursor: 'pointer' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: 'var(--text-muted)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={lotOnlyRemaining} onChange={(e) => setLotOnlyRemaining(e.target.checked)} />
                                 잔량 있는 LOT만
                             </label>
@@ -1867,7 +1867,7 @@ const InventoryInOut = () => {
                                                         : <span className="lot-status live">잔량</span>}
                                             </td>
                                             <td style={{ padding: '0.7rem', textAlign: 'center' }}>
-                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: '#4338ca', borderColor: '#c7d2fe' }}
+                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: 'var(--primary)', borderColor: '#c7d2fe' }}
                                                     onClick={() => setLotDetail({ itemName: r.itemName, lotNo: r.lotNo })} title="이 LOT의 입출고 이력">
                                                     <Layers size={13} /> 이력
                                                 </button>
@@ -1887,7 +1887,7 @@ const InventoryInOut = () => {
                             재고 실사 (LOT 단위)
                         </h3>
                         <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: '#475569' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                                 실사일
                                 <input type="date" className="form-input" value={countDate}
                                     onChange={(e) => setCountDate(e.target.value)}
@@ -1901,7 +1901,7 @@ const InventoryInOut = () => {
                                     <button className="item-filter-clear" onClick={() => setCountSearch('')} title="검색 해제">✕</button>
                                 )}
                             </div>
-                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: '#475569', cursor: 'pointer' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: 'var(--text-muted)', cursor: 'pointer' }}>
                                 <input type="checkbox" checked={countOnlyRemaining}
                                     onChange={(e) => setCountOnlyRemaining(e.target.checked)} />
                                 잔량 있는 LOT만
@@ -1945,7 +1945,7 @@ const InventoryInOut = () => {
                     <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8, fontSize: '0.9rem' }}>
                         <span><strong>{countRows.length}</strong> LOT</span>
                         {newLots.length > 0 && <span style={{ color: '#7c3aed' }}>신규 <strong>{newLots.length}</strong></span>}
-                        <span style={{ color: '#475569' }}>입력 <strong>{countStats.entered}</strong></span>
+                        <span style={{ color: 'var(--text-muted)' }}>입력 <strong>{countStats.entered}</strong></span>
                         <span style={{ color: countStats.changed ? '#d97706' : '#94a3b8' }}>차이 <strong>{countStats.changed}</strong></span>
                         {countStats.plus > 0 && <span style={{ color: '#059669' }}>증가 <strong>+{countStats.plus.toLocaleString()}</strong></span>}
                         {countStats.minus < 0 && <span style={{ color: '#dc2626' }}>감소 <strong>{countStats.minus.toLocaleString()}</strong></span>}
@@ -2067,7 +2067,7 @@ const InventoryInOut = () => {
                                             const lots = getLotsForItem(lotLedger, item.itemName, { onlyRemaining: true });
                                             const named = lots.filter(l => l.lotNo !== UNSPECIFIED_LOT);
                                             return (
-                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: '#4338ca', borderColor: '#c7d2fe' }}
+                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: 'var(--primary)', borderColor: '#c7d2fe' }}
                                                     onClick={() => { setActiveTab('lot'); setLotSearch(item.itemName); setLotOnlyRemaining(true); }}
                                                     title="이 품목의 LOT별 잔량 보기">
                                                     <Layers size={13} /> {named.length ? `${named.length}개` : '미지정'}
@@ -2539,7 +2539,7 @@ const InventoryInOut = () => {
                                             if (!batchCommon.boxType) return alert('먼저 기본 박스 종류를 선택하세요.');
                                             setBatchItems(prev => prev.map(it => ({ ...it, boxType: batchCommon.boxType })));
                                         }}
-                                        style={{ background: '#f1f5f9', color: '#475569', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0 0.7rem', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}
+                                        style={{ background: '#f1f5f9', color: 'var(--text-muted)', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0 0.7rem', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}
                                         title="아래 모든 품목의 박스 종류를 이 값으로 덮어씁니다">
                                         전체 적용
                                     </button>
@@ -2564,14 +2564,14 @@ const InventoryInOut = () => {
                                     <strong>포장 소요량(자동)</strong>
                                     <div style={{ marginTop: '0.35rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                                         {rowsWithPkg.map((x, i) => (
-                                            <span key={i} style={{ color: '#475569' }}>
+                                            <span key={i} style={{ color: 'var(--text-muted)' }}>
                                                 {x.it.itemName}: {x.pkg.vinyl_spec ? `${x.pkg.vinyl_spec} ` : ''}
                                                 {x.bagCount != null ? `${x.bagCount.toLocaleString()}봉` : '봉지?'}
                                                 {x.boxCount != null ? ` / ${x.boxCount.toLocaleString()}박스${x.box ? `(${x.box})` : ''}` : ''}
                                             </span>
                                         ))}
                                     </div>
-                                    <div style={{ marginTop: '0.35rem', color: '#0f172a' }}>
+                                    <div style={{ marginTop: '0.35rem', color: 'var(--text-main)' }}>
                                         합계 : 비닐 {totalBags.toLocaleString()}봉 · 박스 {totalBoxes.toLocaleString()}개
                                     </div>
                                     {(() => {
@@ -2584,7 +2584,7 @@ const InventoryInOut = () => {
                                         const keys = Object.keys(byBox);
                                         if (keys.length === 0) return null;
                                         return (
-                                            <div style={{ marginTop: '0.25rem', color: '#475569' }}>
+                                            <div style={{ marginTop: '0.25rem', color: 'var(--text-muted)' }}>
                                                 박스 종류별 : {keys.map(k => `${k} ${byBox[k].toLocaleString()}개`).join(' · ')}
                                             </div>
                                         );
@@ -2833,7 +2833,7 @@ const InventoryInOut = () => {
                                                             onChange={(e) => updateBatchItem(idx, 'lotNo', e.target.value)} />
                                                         <button type="button"
                                                             onClick={() => updateBatchItem(idx, 'lotNo', suggestLotNo(batchCommon.transactionDate))}
-                                                            style={{ background: '#f1f5f9', color: '#475569', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0 0.55rem', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700 }}
+                                                            style={{ background: '#f1f5f9', color: 'var(--text-muted)', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0 0.55rem', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700 }}
                                                             title="거래일자로 LOT 채우기 (년월일 코드)">
                                                             일자
                                                         </button>
@@ -2908,7 +2908,7 @@ const InventoryInOut = () => {
                                 {/* 합계 */}
                                 {batchItems.some(i => i.itemName) && (
                                     <div style={{ marginTop: '0.75rem', padding: '0.75rem 1rem', background: batchCommon.transactionType === 'OUT' ? '#ecfdf5' : '#eff6ff', borderRadius: '10px', border: `1px solid ${batchCommon.transactionType === 'OUT' ? '#a7f3d0' : '#93c5fd'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                        <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#1e293b' }}>
+                                        <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
                                             총 {batchItems.filter(i => i.itemName).length}건
                                         </span>
                                         <span style={{ fontWeight: 800, fontSize: '1.15rem', color: batchCommon.transactionType === 'OUT' ? '#059669' : '#2563eb' }}>
@@ -2997,7 +2997,7 @@ const InventoryInOut = () => {
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
                 .page-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
                 .page-description { color: var(--text-muted); font-size: 0.9rem; }
-                .btn-primary { background: var(--primary); color: white; padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; transition: all 0.2s; }
+                .btn-primary { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; transition: all 0.2s; }
                 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
 
                 .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1rem; margin-bottom: 2rem; }
@@ -3018,7 +3018,7 @@ const InventoryInOut = () => {
                 @media (max-width: 768px) { .tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; } }
                 .tab { padding: 0.75rem 1.5rem; border-radius: var(--radius-sm); font-weight: 500; color: var(--text-muted); transition: all 0.2s; }
                 .tab:hover { background: var(--bg-subtle); color: var(--text-main); }
-                .tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
+                .tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
 
                 .type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
                 /* 미래 날짜 = 아직 재고에 반영 안 된 건 */
@@ -3047,7 +3047,7 @@ const InventoryInOut = () => {
                 .icon-btn:hover { background: var(--bg-subtle); color: var(--primary); }
                 .delete-btn:hover { color: var(--danger); background: var(--danger-soft); }
 
-                .lot-chip { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--primary-soft); color: #4338ca; font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.02em; }
+                .lot-chip { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--primary-soft); color: var(--primary); font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.02em; }
                 .lot-chip.lot-none { background: var(--bg-subtle); color: #94a3b8; font-weight: 600; }
                 .lot-match { display: inline-flex; align-items: center; gap: 3px; padding: 0.15rem 0.45rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
                 .lot-match.ok { background: var(--success-soft); color: var(--success); }

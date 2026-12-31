@@ -199,6 +199,10 @@ const Dashboard = () => {
 
     // 진행중 작업지시 남은수량 기준 필요 원재료
     // 모델: 런너 100% 재사용 → 신재=제품중량분, 분쇄=런너발생분. 신재만 제품은 전량 신재.
+    //
+    // 목표수량을 채워도 호기에 금형이 올라가 있으면 계속 더 찍을 수 있으므로
+    // '진행중'이면 목록에서 빼지 않는다. 남은량이 0인 건은 '1일분'을 기준으로 잡고
+    // 행에 그렇게 표시한다 (0을 보여주면 준비할 수지량을 알 수 없다).
     const materialRequirement = (() => {
         const byMaterial = {};
         const rows = [];
@@ -206,18 +210,35 @@ const Dashboard = () => {
             const product = products.find(p => p.id === wo.product_id);
             if (!product) return;
             const remaining = Math.max(0, (wo.target_quantity || 0) - (wo.produced_quantity || 0));
-            if (remaining <= 0) return;
+            const metTarget = remaining <= 0;
             const pw = product.product_weight || 0;
             const rw = product.runner_weight || 0;
             const cv = product.cavity_count || 1;
-            // 기준 수량: 전체 남은량 vs 일일 생산능력(가동시간×3600/사이클×C/V), 남은량 초과 금지
-            let qty = remaining;
-            if (reqMode === 'daily') {
-                const cycle = parseFloat(product.standard_cycle_time) || 0;
-                const dailyCap = cycle > 0 ? Math.floor((dailyHours * 3600 / cycle) * cv) : remaining;
-                qty = Math.min(remaining, dailyCap);
+            const eqName = (equipments || []).find(e => e.id === wo.equipment_id)?.name || '-';
+            // 일일 생산능력 = 가동시간×3600/사이클×C/V
+            const cycle = parseFloat(product.standard_cycle_time) || 0;
+            const dailyCap = cycle > 0 ? Math.floor((dailyHours * 3600 / cycle) * cv) : 0;
+            // 기준 수량
+            let qty, basis;
+            if (metTarget) {
+                qty = dailyCap;                       // 목표 달성 — 더 찍는다면 하루치
+                basis = dailyCap > 0 ? '목표달성·1일분' : '목표달성·사이클 미등록';
+            } else if (reqMode === 'daily') {
+                qty = dailyCap > 0 ? Math.min(remaining, dailyCap) : remaining;
+                basis = '';
+            } else {
+                qty = remaining;
+                basis = '';
             }
-            if (qty <= 0) return;
+            const noRunner = rw <= 0;                 // 런너중량 미입력 → 분쇄분이 통째로 빠진다
+            if (qty <= 0) {
+                // 수량을 못 구해도 호기에 올라가 있으면 보여준다
+                rows.push({ product: product.name, equipment: eqName,
+                    material: (materials.find(m => m.id === product.material_id)?.name) || '(원재료 미지정)',
+                    qty: 0, neededKg: 0, virginKg: 0, regrindKg: 0,
+                    virginOnly: (product.virgin_ratio ?? 50) >= 100, regPct: 0, basis, noRunner });
+                return;
+            }
             const remainingForCalc = qty;
             const shots = remainingForCalc / cv;
             const virginOnly = (product.virgin_ratio ?? 50) >= 100;
@@ -230,12 +251,12 @@ const Dashboard = () => {
                 regrindKg = rw * shots / 1000;             // 런너 발생분 = 자체 분쇄
             }
             const neededKg = virginKg + regrindKg;
-            if (neededKg <= 0) return;
             const shot = pw * cv + rw;
             const regPct = shot > 0 ? Math.round(rw / shot * 100) : 0;
             const material = materials.find(m => m.id === product.material_id);
             const matName = material?.name || '(원재료 미지정)';
-            rows.push({ product: product.name, material: matName, qty: remainingForCalc, neededKg, virginKg, regrindKg, virginOnly, regPct });
+            rows.push({ product: product.name, equipment: eqName, material: matName, qty: remainingForCalc,
+                neededKg, virginKg, regrindKg, virginOnly, regPct, basis, noRunner });
             if (!byMaterial[matName]) byMaterial[matName] = { material: matName, needed: 0, virgin: 0, regrind: 0, stock: material ? parseFloat(material.stock) || 0 : null };
             byMaterial[matName].needed += neededKg;
             byMaterial[matName].virgin += virginKg;
@@ -1897,6 +1918,7 @@ const Dashboard = () => {
                                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                                         <thead>
                                             <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
+                                                <th style={{ padding: '0.5rem 0.6rem', textAlign: 'left' }}>호기</th>
                                                 <th style={{ padding: '0.5rem 0.6rem', textAlign: 'left' }}>제품</th>
                                                 <th style={{ padding: '0.5rem 0.6rem', textAlign: 'left' }}>원재료</th>
                                                 <th style={{ padding: '0.5rem 0.6rem', textAlign: 'right' }}>{reqMode === 'daily' ? '일일생산량' : '남은수량'}</th>
@@ -1908,18 +1930,26 @@ const Dashboard = () => {
                                         </thead>
                                         <tbody>
                                             {materialRequirement.rows.map((r, i) => (
-                                                <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
-                                                    <td style={{ padding: '0.5rem 0.6rem', fontWeight: 600 }}>{r.product}</td>
+                                                <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: r.basis ? '#fffdf5' : 'transparent' }}>
+                                                    <td style={{ padding: '0.5rem 0.6rem', whiteSpace: 'nowrap', color: 'var(--text-muted)' }}>{r.equipment}</td>
+                                                    <td style={{ padding: '0.5rem 0.6rem', fontWeight: 600 }}>
+                                                        {r.product}
+                                                        {r.basis && <span style={{ marginLeft: 6, fontSize: '0.7rem', fontWeight: 700, color: '#b45309', background: '#fef3c7', padding: '1px 6px', borderRadius: 999 }}>{r.basis}</span>}
+                                                    </td>
                                                     <td style={{ padding: '0.5rem 0.6rem', color: 'var(--text-muted)' }}>{r.material}</td>
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right' }}>{Math.round(r.qty).toLocaleString()}</td>
-                                                    <td style={{ padding: '0.5rem 0.6rem', textAlign: 'center', color: 'var(--text-muted)' }}>{r.virginOnly ? '신재100%' : `${100 - r.regPct}:${r.regPct}`}</td>
+                                                    <td style={{ padding: '0.5rem 0.6rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                                                        {r.noRunner
+                                                            ? <span title="런너중량이 제품관리에 없어 분쇄분이 계산되지 않습니다" style={{ color: '#b91c1c', fontWeight: 700 }}>런너 미입력</span>
+                                                            : (r.virginOnly ? '신재100%' : `${100 - r.regPct}:${r.regPct}`)}
+                                                    </td>
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', fontWeight: 600 }}>{r.neededKg.toFixed(1)}</td>
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: '#1e40af', fontWeight: 700 }}>{r.virginKg.toFixed(1)}</td>
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: '#166534', fontWeight: 700 }}>{r.regrindKg.toFixed(1)}</td>
                                                 </tr>
                                             ))}
                                             <tr style={{ borderTop: '2px solid #94a3b8', fontWeight: 800, background: 'var(--bg-subtle)' }}>
-                                                <td style={{ padding: '0.6rem' }} colSpan={4}>합계</td>
+                                                <td style={{ padding: '0.6rem' }} colSpan={5}>합계</td>
                                                 <td style={{ padding: '0.6rem', textAlign: 'right' }}>{materialRequirement.totalNeeded.toFixed(1)}</td>
                                                 <td style={{ padding: '0.6rem', textAlign: 'right', color: '#1e40af' }}>{materialRequirement.totalVirgin.toFixed(1)}</td>
                                                 <td style={{ padding: '0.6rem', textAlign: 'right', color: '#166534' }}>{materialRequirement.totalRegrind.toFixed(1)}</td>
@@ -1930,6 +1960,21 @@ const Dashboard = () => {
                                 <div style={{ marginTop: 8, fontSize: '0.78rem', color: '#94a3b8' }}>
                                     💡 분쇄는 자체 재생분이라 신재만 구매하면 됩니다. "신재(kg)" 합계만큼만 발주하세요.
                                 </div>
+                                {materialRequirement.rows.some(r => r.noRunner) && (
+                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '0.6rem 0.8rem', lineHeight: 1.7 }}>
+                                        ⚠️ <strong>런너중량이 없어 분쇄분이 빠진 품목</strong> — 아래는 신재량이 실제보다 적게 나옵니다.
+                                        제품관리에서 런너중량을 넣으면 자동으로 신재:분쇄가 갈립니다.
+                                        <div style={{ marginTop: 4, color: '#7f1d1d' }}>
+                                            {materialRequirement.rows.filter(r => r.noRunner).map(r => r.product).join(', ')}
+                                        </div>
+                                    </div>
+                                )}
+                                {materialRequirement.rows.some(r => r.basis) && (
+                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: '#b45309', lineHeight: 1.7 }}>
+                                        🟡 <strong>목표달성</strong> 표시는 목표수량을 채웠지만 호기에 금형이 올라가 있는 작업입니다.
+                                        더 찍을 수 있으므로 목록에 남기고, 필요량은 <strong>하루치</strong>로 잡았습니다.
+                                    </div>
+                                )}
                             </>
                         )}
                     </div>

@@ -97,6 +97,7 @@ const DateRangePicker = ({ onApply, initialStart = '', initialEnd = '' }) => {
                 .date-inputs {
                     display: flex;
                     align-items: flex-end;
+                    flex-wrap: wrap;   /* 폰: 조회 버튼이 한 줄에 안 들어가면 내려온다 */
                     gap: 1rem;
                     margin-bottom: 1rem;
                 }

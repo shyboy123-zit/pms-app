@@ -605,7 +605,7 @@ const Payroll = () => {
         const lbl = { fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' };
         const inp = { width: '100%', padding: '7px 9px', borderRadius: '8px', border: `1px solid ${accent}`, background: 'white', color: '#1e293b', fontSize: '0.82rem' };
         return (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginTop: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px', marginTop: '8px' }}>
                 <div>
                     <label style={lbl}>1일 근무(휴게제외)</label>
                     <input type="number" placeholder="예: 9" value={payData.dailyWorkHours}
@@ -931,7 +931,7 @@ const Payroll = () => {
 
             {/* 급여 입력 */}
             <div style={{
-                display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem'
+                display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', marginBottom: '1.5rem'
             }}>
                 {/* 지급 항목 */}
                 <div style={{
@@ -980,7 +980,7 @@ const Payroll = () => {
                                         <strong>기본급은 직접 고정</strong>하고, 월급 총액에서 기본급·약정연장·비과세를 뺀 <strong>나머지를 상여(변동)</strong>로 배정합니다.
                                         상여는 경영성과에 따라 조정 가능해 인건비 유연성을 확보합니다.
                                     </div>
-                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
                                         <div>
                                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>기본급 (고정)</label>
                                             <input type="number" placeholder="예: 2200000" value={payData.baseSalary}
@@ -1060,7 +1060,7 @@ const Payroll = () => {
                                         월급 총액과 <strong>주간 소정근로 + 약정 연장시간</strong>(매월 고정)을 기준으로 통상시급을 역산해
                                         기본급·연장수당으로 자동 분해합니다. <strong>주말 특근비·야간수당은 역산에 포함하지 않고</strong> 실제 근무한 만큼 별도로 가산됩니다.
                                     </div>
-                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
                                         <div>
                                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>월급 총액 (목표)</label>
                                             <input type="number" placeholder="예: 4400000" value={payData.targetTotal}
@@ -1124,7 +1124,7 @@ const Payroll = () => {
                         </div>
                     ) : (
                         <>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '10px' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px', marginBottom: '10px' }}>
                                 <div>
                                     <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>시급</label>
                                     <input type="number" placeholder="0" value={payData.hourlyWage}
@@ -1175,7 +1175,7 @@ const Payroll = () => {
                                         )}
                                     </div>
                                 )}
-                                <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(payData.weeklyWorkedHours.length, 1)}, 1fr)`, gap: '6px' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(payData.weeklyWorkedHours.length, 1)}, minmax(0, 1fr))`, gap: '6px' }}>
                                     {payData.weeklyWorkedHours.map((wh, idx) => {
                                         const auto = Array.isArray(payData.weeklyFullHours);
                                         const monthHours = parseFloat(wh) || 0;
@@ -1272,7 +1272,7 @@ const Payroll = () => {
                         </div>
                     )}
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px', marginBottom: '10px' }}>
                         <div>
                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
                                 {payType === 'monthly' && monthlyMode !== 'manual' ? '약정 연장근로 (시간/월·고정)' : '연장근로 (시간)'}
@@ -1300,7 +1300,7 @@ const Payroll = () => {
                         </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px', marginBottom: '10px' }}>
                         <div>
                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>상여금</label>
                             <input type="number" placeholder="0" value={payData.bonus}
@@ -1363,7 +1363,7 @@ const Payroll = () => {
                         </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px' }}>
                         <div>
                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>명절수당</label>
                             <input type="number" placeholder="0" value={payData.holidayBonus}
@@ -1384,7 +1384,7 @@ const Payroll = () => {
                         </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px', marginTop: '10px' }}>
                         <div>
                             <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>부양가족 수</label>
                             <input type="number" min="1" placeholder="1" value={payData.dependents}

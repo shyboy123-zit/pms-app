@@ -422,7 +422,7 @@ const Expenses = () => {
             </div>
 
             {/* 분류별 + 월별 표 */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(min(220px, 100%), 1fr) 2fr', gap: '1.25rem', marginBottom: '1.25rem', alignItems: 'start' }}>
+            <div className="exp-split">
                 <div className="glass-panel" style={{ padding: '1.25rem' }}>
                     <h3 style={{ margin: '0 0 0.75rem', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <CreditCard size={16} /> 분류별 지출
@@ -570,6 +570,8 @@ const Expenses = () => {
                 @keyframes expspin { to { transform: rotate(360deg); } }
                 .exp-badge { padding: 2px 8px; border-radius: 999px; background: rgba(239,68,68,0.1); color: #ef4444; font-size: 0.78rem; font-weight: 600; }
                 .exp-src { font-size: 0.8rem; color: var(--text-muted); }
+                .exp-split { display: grid; grid-template-columns: minmax(min(220px, 100%), 1fr) 2fr; gap: 1.25rem; margin-bottom: 1.25rem; align-items: start; }
+                @media (max-width: 768px) { .exp-split { grid-template-columns: 1fr; } }
                 .month-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
                 @media (max-width: 768px) { .month-grid { grid-template-columns: repeat(3, 1fr); } }
                 .month-cell { display: flex; flex-direction: column; gap: 2px; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s; text-align: left; }

@@ -571,6 +571,7 @@ const Expenses = () => {
                 .exp-badge { padding: 2px 8px; border-radius: 999px; background: rgba(239,68,68,0.1); color: #ef4444; font-size: 0.78rem; font-weight: 600; }
                 .exp-src { font-size: 0.8rem; color: var(--text-muted); }
                 .month-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+                @media (max-width: 768px) { .month-grid { grid-template-columns: repeat(3, 1fr); } }
                 .month-cell { display: flex; flex-direction: column; gap: 2px; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s; text-align: left; }
                 .month-cell:hover { border-color: #ef4444; }
                 .month-cell.active { border-color: #ef4444; background: rgba(239,68,68,0.08); }

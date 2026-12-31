@@ -3014,7 +3014,8 @@ const InventoryInOut = () => {
                 .item-filter-clear { border: none; background: #f1f5f9; color: #64748b; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; cursor: pointer; line-height: 1; }
                 .item-filter-clear:hover { background: #e2e8f0; color: #ef4444; }
 
-                .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: white; padding: 0.5rem; border-radius: var(--radius-md); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+                .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; background: white; padding: 0.5rem; border-radius: var(--radius-md); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+                @media (max-width: 768px) { .tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; } }
                 .tab { padding: 0.75rem 1.5rem; border-radius: var(--radius-sm); font-weight: 500; color: var(--text-muted); transition: all 0.2s; }
                 .tab:hover { background: #f1f5f9; color: var(--text-main); }
                 .tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }

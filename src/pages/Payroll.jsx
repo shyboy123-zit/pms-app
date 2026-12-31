@@ -1404,7 +1404,8 @@ const Payroll = () => {
                         <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1d4ed8', display: 'block', marginBottom: '6px' }}>
                             🧾 연말정산 정산세액 {month === 2 ? '(2월 — 해당월)' : '(보통 2월 급여 반영)'}
                         </label>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '8px' }}>
+                        {/* minmax(0,..) — 그냥 fr 만 쓰면 칸이 내용 너비 밑으로 안 줄어서 폰에서 넘친다 */}
+                        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: '8px' }}>
                             <div>
                                 <select value={payData.yearEndType}
                                     onChange={(e) => setPayData({ ...payData, yearEndType: e.target.value })}

@@ -1189,10 +1189,23 @@ const InventoryInOut = () => {
 
     const countKey = (r) => `${r.itemName}\u0000${canonicalLot(r.lotNo)}`;
 
+    // 실사하다 장부에 없는 LOT를 발견하면 여기에 담아 표에 끼워 넣는다.
+    // 장부수량 0 으로 두면 기존 '차이분 일괄 조정' 경로가 그대로 +수량 ADJUST 를 만든다.
+    const [newLots, setNewLots] = useState([]);   // [{ itemName, itemCode, unit, lotNo }]
+
     const countRows = React.useMemo(() => {
         const q = countSearch.trim().toLowerCase();
-        return lotLedger
-            .filter(r => (countOnlyRemaining ? r.remain !== 0 : true))
+        const known = new Set(lotLedger.map(r => countKey(r)));
+        const extras = newLots
+            .filter(r => !known.has(countKey(r)))   // 등록돼 원장에 생기면 중복으로 남지 않게
+            .map(r => ({
+                ...r, inQty: 0, outQty: 0, adjustQty: 0, remain: 0,
+                firstInDate: null, lastOutDate: null, lastPrice: r.lastPrice || 0,
+                txCount: 0, isNew: true
+            }));
+        return [...lotLedger, ...extras]
+            // 신규 행은 장부수량이 0 이라 '잔량 있는 LOT만' 필터에 걸리면 안 된다
+            .filter(r => r.isNew || (countOnlyRemaining ? r.remain !== 0 : true))
             .filter(r => !q
                 || r.itemName.toLowerCase().includes(q)
                 || r.lotNo.toLowerCase().includes(q)
@@ -1257,33 +1270,128 @@ const InventoryInOut = () => {
         setCountInputs(prev => ({ ...prev, [k]: { ...(prev[k] || {}), [field]: value } }));
     };
 
-    // 실사 시트(엑셀) 가져오기 → 품목명+LOT으로 맞춰 실사수량을 채운다
+    // ── 장부에 없는 LOT 추가 ──
+    const [isNewLotOpen, setIsNewLotOpen] = useState(false);
+    const [newLotForm, setNewLotForm] = useState({ productId: '', lotNo: '', counted: '', note: '' });
+
+    const openNewLot = () => {
+        setNewLotForm({ productId: '', lotNo: suggestLotNo(countDate) || '', counted: '', note: '' });
+        setIsNewLotOpen(true);
+    };
+
+    const addNewLot = () => {
+        const product = (products || []).find(pp => pp.id === newLotForm.productId);
+        if (!product) return alert('품목을 선택해주세요.');
+        const lotNo = normalizeLot(newLotForm.lotNo);
+        const counted = parseFloat(newLotForm.counted);
+        if (!Number.isFinite(counted) || counted < 0) return alert('실사수량을 0 이상으로 입력해주세요.');
+
+        const key = `${product.name}\u0000${canonicalLot(lotNo)}`;
+        // 이미 장부에 있으면 새로 만들 게 아니라 그 행에 세야 한다
+        const exists = lotLedger.find(r => countKey(r) === key);
+        if (exists) {
+            setIsNewLotOpen(false);
+            setCountSearch(product.name);
+            setCountOnlyRemaining(false);
+            setCountInputs(prev => ({ ...prev, [key]: { counted, note: newLotForm.note } }));
+            return alert(
+                `이미 장부에 있는 LOT 입니다 (장부수량 ${exists.remain.toLocaleString()} ${exists.unit}).\n` +
+                `새로 만들지 않고 그 행에 실사수량을 채웠습니다.`
+            );
+        }
+        if (newLots.some(r => `${r.itemName}\u0000${canonicalLot(r.lotNo)}` === key)) {
+            return alert('이미 추가한 LOT 입니다.');
+        }
+
+        setNewLots(prev => [...prev, {
+            itemName: product.name,
+            itemCode: product.product_code || '',
+            unit: product.unit || 'EA',
+            lotNo,
+            lastPrice: parseFloat(product.unit_price) || 0
+        }]);
+        setCountInputs(prev => ({ ...prev, [key]: { counted, note: newLotForm.note } }));
+        setIsNewLotOpen(false);
+    };
+
+    const removeNewLot = (r) => {
+        const k = countKey(r);
+        setNewLots(prev => prev.filter(x => `${x.itemName}\u0000${canonicalLot(x.lotNo)}` !== k));
+        setCountInputs(prev => { const next = { ...prev }; delete next[k]; return next; });
+    };
+
+    // 실사 시트(엑셀) 가져오기 → 품목명+LOT으로 맞춰 실사수량을 채운다.
+    // 시트에 직접 적어 온 '장부에 없는 LOT'은 신규 LOT 로 추가할지 물어본다.
     const handleCountImport = (rows) => {
         const byKey = {};
         countRows.forEach(r => { byKey[countKey(r)] = r; });
         let hit = 0;
-        const missed = [];
+        const missed = [];     // 품목을 못 찾았거나 실사수량이 없는 행
+        const addable = [];    // 품목은 있는데 장부에 없는 LOT → 신규로 만들 수 있다
         const next = { ...countInputs };
         rows.forEach(row => {
             const name = (row.itemName || '').toString().trim();
+            const code = (row.itemCode || '').toString().trim();
             const lot = normalizeLot(row.lotNo);
             const k = `${name}\u0000${canonicalLot(lot)}`;
+            const c = row.countedQty;
+            const hasQty = !(c === '' || c === null || c === undefined) && Number.isFinite(parseFloat(c));
             if (!byKey[k]) {
-                if (name) missed.push(`${name} [${lot}]`);
+                if (!name) return;
+                const prod = (products || []).find(pp => pp.name === name || (code && pp.product_code === code));
+                if (prod && hasQty && parseFloat(c) >= 0) {
+                    addable.push({ prod, lot, key: k, counted: parseFloat(c), note: (row.note || '').toString() });
+                } else {
+                    missed.push(`${name} [${lot}]${!hasQty ? ' — 실사수량 없음' : !prod ? ' — 등록되지 않은 품목' : ''}`);
+                }
                 return;
             }
-            const c = row.countedQty;
-            if (c === '' || c === null || c === undefined || !Number.isFinite(parseFloat(c))) return;
+            if (!hasQty) return;
             next[k] = { ...(next[k] || {}), counted: parseFloat(c), note: (row.note || '').toString() };
             hit += 1;
         });
+
+        // 중복 제거 — 같은 LOT가 시트에 두 번 있거나 이미 추가해 둔 경우
+        const seen = new Set(newLots.map(r => `${r.itemName}\u0000${canonicalLot(r.lotNo)}`));
+        const fresh = [];
+        addable.forEach(a => {
+            if (seen.has(a.key)) return;
+            seen.add(a.key);
+            fresh.push(a);
+        });
+
+        let added = 0;
+        if (fresh.length > 0) {
+            const ok = window.confirm(
+                `장부에 없는 LOT ${fresh.length}건이 시트에 있습니다. 신규 LOT 로 추가할까요?\n\n` +
+                fresh.slice(0, 12).map(a => `  · ${a.prod.name} [${a.lot}]  ${a.counted.toLocaleString()}`).join('\n') +
+                (fresh.length > 12 ? `\n  … 외 ${fresh.length - 12}건` : '') +
+                `\n\n추가하면 장부수량 0 인 행으로 들어가고, 일괄 조정 때 그 수량만큼 증가로 등록됩니다.\n` +
+                `LOT 번호 오타도 그대로 새 LOT가 되니 확인하세요.`
+            );
+            if (ok) {
+                setNewLots(prev => [...prev, ...fresh.map(a => ({
+                    itemName: a.prod.name,
+                    itemCode: a.prod.product_code || '',
+                    unit: a.prod.unit || 'EA',
+                    lotNo: a.lot,
+                    lastPrice: parseFloat(a.prod.unit_price) || 0
+                }))]);
+                fresh.forEach(a => { next[a.key] = { counted: a.counted, note: a.note }; });
+                added = fresh.length;
+            } else {
+                fresh.forEach(a => missed.push(`${a.prod.name} [${a.lot}] — 추가 안 함`));
+            }
+        }
+
         setCountInputs(next);
         alert(
             `실사 시트 ${rows.length}행 중 ${hit}건의 실사수량을 채웠습니다.` +
-            (missed.length ? `\n\n목록에 없는 품목·LOT ${missed.length}건은 건너뛰었습니다:\n` +
+            (added ? `\n신규 LOT ${added}건을 표에 추가했습니다.` : '') +
+            (missed.length ? `\n\n건너뛴 행 ${missed.length}건:\n` +
                 missed.slice(0, 10).map(m => `  - ${m}`).join('\n') +
                 (missed.length > 10 ? `\n  … 외 ${missed.length - 10}건` : '') +
-                `\n(검색어·'잔량 있는 LOT만' 필터 때문일 수 있습니다)` : '')
+                `\n(검색어·'잔량 있는 LOT만' 필터 때문일 수도 있습니다)` : '')
         );
     };
 
@@ -1336,7 +1444,7 @@ const InventoryInOut = () => {
                         client: '',
                         lot_no: toStoredLot(r.lotNo),
                         delivery_lot_no: null,
-                        notes: `[재고조정:PHYSICAL_COUNT] [LOT:${r.lotNo}] 시스템재고: ${r.remain} → `
+                        notes: `[재고조정:PHYSICAL_COUNT] [LOT:${r.lotNo}]${r.isNew ? ' [실사중 발견한 신규 LOT]' : ''} 시스템재고: ${r.remain} → `
                             + `실제재고: ${d.counted} (차이: ${d.diff > 0 ? '+' : ''}${d.diff})`
                             + ` / 사유: ${reasonLabel} / 실사일 ${countDate}`
                             + `${d.note ? ' / ' + d.note : ''}`
@@ -1351,6 +1459,7 @@ const InventoryInOut = () => {
             setIsCountSaving(false);
         }
         setCountInputs({});
+        if (fails.length === 0) setNewLots([]);   // 전부 등록됐으면 원장에서 다시 올라온다
         alert(
             `실사 반영 완료 — ${done}건 등록${fails.length ? `, ${fails.length}건 실패` : ''}\n` +
             (fails.length ? fails.map(f => `  - ${f.item}: ${f.error}`).join('\n') + '\n' : '') +
@@ -1748,6 +1857,12 @@ const InventoryInOut = () => {
                                     onChange={(e) => setCountOnlyRemaining(e.target.checked)} />
                                 잔량 있는 LOT만
                             </label>
+                            {can('delivery', 'create') && (
+                                <button className="btn-secondary" onClick={openNewLot}
+                                    style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.85rem', padding: '0.4rem 0.7rem' }}>
+                                    <Plus size={15} /> LOT 추가
+                                </button>
+                            )}
                             <ExcelToolbar
                                 data={countRows.map(r => ({
                                     itemCode: r.itemCode, itemName: r.itemName, lotNo: r.lotNo, unit: r.unit,
@@ -1768,6 +1883,7 @@ const InventoryInOut = () => {
                         (시트의 <strong>실사수량</strong> 열에 적는다) → ② 엑셀 가져오기로 올리거나 아래 표에 직접 입력
                         → ③ 차이 있는 LOT만 한 번에 등록. <strong>LOT를 지정해 조정</strong>하므로 LOT 잔량과 총 재고가 함께 맞습니다.
                         <br />LOT 표식이 없는 옛 재고는 <strong>(미지정)</strong> 행에 세면 됩니다. 센 결과가 장부와 같으면 등록되지 않습니다.
+                        <br />현장에 <strong>장부에 없는 LOT</strong>가 있으면 <strong>[+ LOT 추가]</strong>로 만들어 세면 됩니다 (장부수량 0 → 실사수량만큼 증가 조정).
                     </div>
 
                     {txAfterCountDate > 0 && (
@@ -1779,6 +1895,7 @@ const InventoryInOut = () => {
 
                     <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8, fontSize: '0.9rem' }}>
                         <span><strong>{countRows.length}</strong> LOT</span>
+                        {newLots.length > 0 && <span style={{ color: '#7c3aed' }}>신규 <strong>{newLots.length}</strong></span>}
                         <span style={{ color: '#475569' }}>입력 <strong>{countStats.entered}</strong></span>
                         <span style={{ color: countStats.changed ? '#d97706' : '#94a3b8' }}>차이 <strong>{countStats.changed}</strong></span>
                         {countStats.plus > 0 && <span style={{ color: '#059669' }}>증가 <strong>+{countStats.plus.toLocaleString()}</strong></span>}
@@ -1821,7 +1938,7 @@ const InventoryInOut = () => {
                                     const bad = has && (!Number.isFinite(counted) || counted < 0);
                                     const diff = (has && !bad) ? counted - r.remain : null;
                                     return (
-                                        <tr key={countKey(r)} style={{ borderBottom: '1px solid #e2e8f0', background: diff ? '#fffbeb' : undefined }}>
+                                        <tr key={countKey(r)} style={{ borderBottom: '1px solid #e2e8f0', background: diff ? '#fffbeb' : r.isNew ? '#faf5ff' : undefined }}>
                                             <td style={{ padding: '0.5rem 0.7rem', color: '#64748b' }}>{r.itemCode || '-'}</td>
                                             <td style={{ padding: '0.5rem 0.7rem' }}>{r.itemName}</td>
                                             <td style={{ padding: '0.5rem 0.7rem' }}>
@@ -1830,6 +1947,13 @@ const InventoryInOut = () => {
                                                     : <strong>{r.lotNo}</strong>}
                                                 {lotDateLabel(r.lotNo) && (
                                                     <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}> ({lotDateLabel(r.lotNo)})</span>
+                                                )}
+                                                {r.isNew && (
+                                                    <>
+                                                        <span style={{ marginLeft: 6, fontSize: '0.7rem', fontWeight: 700, color: '#7c3aed', background: '#f3e8ff', border: '1px solid #ddd6fe', borderRadius: 4, padding: '1px 5px' }}>신규</span>
+                                                        <button onClick={() => removeNewLot(r)} title="추가한 LOT 빼기"
+                                                            style={{ marginLeft: 4, border: 'none', background: 'none', cursor: 'pointer', color: '#94a3b8', fontSize: '0.8rem' }}>✕</button>
+                                                    </>
                                                 )}
                                             </td>
                                             <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right' }}>{r.remain.toLocaleString()} {r.unit}</td>
@@ -2761,6 +2885,63 @@ const InventoryInOut = () => {
                     </button>
                 </div>
             </Modal>
+
+            {/* 장부에 없는 LOT 추가 — 실사 중 발견한 LOT */}
+            <Modal
+                title="LOT 추가 (장부에 없는 LOT)"
+                isOpen={isNewLotOpen}
+                onClose={() => setIsNewLotOpen(false)}
+            >
+                <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: '#faf5ff', border: '1px solid #e9d5ff', borderRadius: 8, fontSize: '0.85rem', color: '#6b21a8', lineHeight: 1.7 }}>
+                    실사하다 <strong>장부에 없는 LOT</strong>를 발견했을 때 씁니다. 장부수량 0 인 행으로 표에 들어가고,
+                    <strong> 차이 일괄 조정</strong>을 누르면 실사수량만큼 증가(ADJUST)로 등록됩니다.
+                    <br />이미 장부에 있는 LOT를 넣으면 새로 만들지 않고 그 행에 수량을 채웁니다.
+                </div>
+                <div className="form-group">
+                    <label className="form-label">품목 *</label>
+                    <select className="form-input" value={newLotForm.productId}
+                        onChange={(e) => setNewLotForm({ ...newLotForm, productId: e.target.value })}>
+                        <option value="">품목을 선택하세요</option>
+                        {(products || []).filter(Boolean).slice()
+                            .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko'))
+                            .map(pp => (
+                                <option key={pp.id} value={pp.id}>
+                                    {pp.name}{pp.product_code ? ` (${pp.product_code})` : ''}
+                                </option>
+                            ))}
+                    </select>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                    <div className="form-group">
+                        <label className="form-label">LOT 번호 *</label>
+                        <input className="form-input" value={newLotForm.lotNo}
+                            onChange={(e) => setNewLotForm({ ...newLotForm, lotNo: e.target.value })}
+                            placeholder="예: VLX" />
+                        <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                            실사일 기준 추천 <strong>{suggestLotNo(countDate) || '-'}</strong>
+                            {lotDateLabel(newLotForm.lotNo) && ` · 입력값 = ${lotDateLabel(newLotForm.lotNo)}`}
+                            <br />LOT를 모르면 비워두세요 — {UNSPECIFIED_LOT} 로 들어갑니다.
+                        </p>
+                    </div>
+                    <div className="form-group">
+                        <label className="form-label">실사수량 *</label>
+                        <input type="number" min="0" className="form-input" value={newLotForm.counted}
+                            onChange={(e) => setNewLotForm({ ...newLotForm, counted: e.target.value })}
+                            placeholder="현장에서 센 수량" />
+                    </div>
+                </div>
+                <div className="form-group">
+                    <label className="form-label">비고</label>
+                    <input className="form-input" value={newLotForm.note}
+                        onChange={(e) => setNewLotForm({ ...newLotForm, note: e.target.value })}
+                        placeholder="예: 창고 뒤편에서 발견" />
+                </div>
+                <div className="modal-actions">
+                    <button className="btn-cancel" onClick={() => setIsNewLotOpen(false)}>취소</button>
+                    <button className="btn-submit" onClick={addNewLot}>표에 추가</button>
+                </div>
+            </Modal>
+
 
             <style>{`
                 .page-container { padding: 0 1rem; }

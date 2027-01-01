@@ -176,7 +176,7 @@ const GovernmentSupport = () => {
         { label: '김해시', url: 'https://www.gimhae.go.kr', desc: '김해시 지원사업 공고', color: 'var(--success)' },
         { label: 'K-스타트업', url: 'https://www.k-startup.go.kr', desc: '창업진흥원 지원사업', color: 'var(--primary)' },
         { label: '중진공', url: 'https://www.kosmes.or.kr', desc: '정책자금 / 수출바우처', color: 'var(--danger)' },
-        { label: '소상공인마당', url: 'https://www.sbiz.or.kr', desc: '소상공인 지원정책', color: '#ca8a04' }
+        { label: '소상공인마당', url: 'https://www.sbiz.or.kr', desc: '소상공인 지원정책', color: 'var(--warning)' }
     ];
 
     const getRegionBadge = (region) => {

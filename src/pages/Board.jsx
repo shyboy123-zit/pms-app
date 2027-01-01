@@ -182,7 +182,7 @@ const Board = () => {
             case '공지사항': return { bg: 'var(--danger-soft)', color: 'var(--danger)', border: 'var(--danger-soft)' };
             case '자유게시판': return { bg: 'var(--primary-soft)', color: 'var(--success)', border: 'var(--primary-soft)' };
             case '건의사항': return { bg: 'var(--primary-soft)', color: 'var(--success)', border: 'var(--primary-soft)' };
-            case '정보공유': return { bg: 'var(--danger-soft)', color: '#ca8a04', border: 'var(--danger-soft)' };
+            case '정보공유': return { bg: 'var(--danger-soft)', color: 'var(--warning)', border: 'var(--danger-soft)' };
             default: return { bg: 'var(--bg-subtle)', color: 'var(--text-muted)', border: 'var(--border)' };
         }
     };

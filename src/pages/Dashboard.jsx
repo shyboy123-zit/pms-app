@@ -1158,7 +1158,7 @@ const Dashboard = () => {
                 .due-sch-title { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted); cursor: pointer;
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                 .due-sch-title:hover { text-decoration: underline; }
-                .due-sch-date { color: #a8a29e; font-size: 0.76rem; white-space: nowrap; }
+                .due-sch-date { color: var(--text-muted); font-size: 0.76rem; white-space: nowrap; }
                 .due-sch-item { margin-left: 7px; font-weight: 600; font-size: 0.78rem; color: var(--primary); }
                 .due-sch-done { border: 1px solid var(--border); background: var(--bg-card); border-radius: 6px; padding: 3px 10px;
                     font-size: 0.76rem; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
@@ -1524,7 +1524,7 @@ const Dashboard = () => {
 
                 .severity-badge.high {
                     background: var(--danger-soft);
-                    color: #7c2d12;
+                    color: var(--warning);
                 }
 
                 .severity-badge.critical {

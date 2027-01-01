@@ -564,7 +564,7 @@ const Schedules = () => {
                     border: 1px solid var(--danger-soft); border-radius: 999px; font-size: 0.82rem; color: var(--warning); cursor: pointer; }
                 .sch-chip:hover { border-color: var(--danger); }
                 .sch-dday { font-weight: 800; }
-                .sch-date { color: #a8a29e; font-size: 0.76rem; }
+                .sch-date { color: var(--text-muted); font-size: 0.76rem; }
 
                 .sch-card { background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1rem 1.2rem 1.2rem; }
                 .sch-nav { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap; }

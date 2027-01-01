@@ -319,9 +319,9 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
 
                 /* 보고서 본문은 PDF 인쇄용이므로 항상 흰 배경 + 검은 텍스트 (다크모드와 무관) */
                 .report-scroll { overflow-y: auto; flex: 1; background: var(--bg-subtle); padding: 1.5rem; }
-                .report-content { background: var(--bg-card); color: #0b1729; padding: 2rem; max-width: 800px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 6px; }
+                .report-content { background: var(--bg-card); color: var(--text-main); padding: 2rem; max-width: 800px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 6px; }
                 .report-content * { color: inherit; }
-                .report-content strong { color: #0b1729; }
+                .report-content strong { color: var(--text-main); }
 
                 .report-title { text-align: center; padding-bottom: 1.25rem; border-bottom: 3px solid var(--primary); margin-bottom: 1.5rem; }
                 .report-title h1 { margin: 0; font-size: 1.75rem; color: var(--text-main); }

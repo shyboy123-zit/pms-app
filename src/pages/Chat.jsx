@@ -386,7 +386,7 @@ const Chat = () => {
            칩은 흰 바탕으로 띄운다(6.65). */
         .issue-by { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: var(--warning); background: var(--bg-card); padding: 2px 8px; border-radius: 10px; }
         .issue-del { color: var(--warning); display: flex; padding: 2px; }
-        .issue-body { font-size: 0.95rem; color: #422006; line-height: 1.55; white-space: pre-wrap; word-break: break-word; margin-bottom: 8px; }
+        .issue-body { font-size: 0.95rem; color: var(--text-main); line-height: 1.55; white-space: pre-wrap; word-break: break-word; margin-bottom: 8px; }
         .issue-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.76rem; color: var(--warning); border-top: 1px dashed var(--accent-deep); padding-top: 6px; }
         .issue-meta b { font-weight: 700; }
         .issue-reg { color: var(--warning); opacity: 0.8; }

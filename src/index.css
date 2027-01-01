@@ -690,7 +690,7 @@ html:not([data-theme='dark']) .nav-item.active:hover {
    '아직 반영 안 됨'과 '기한 임박'이 구분되지 않는다. */
 html:not([data-theme='dark']) .due-sch {
   background: var(--accent-soft);
-  border-color: #f3b679;
+  border-color: var(--danger-soft);
   border-left-color: var(--accent);
 }
 html:not([data-theme='dark']) .due-sch-head,

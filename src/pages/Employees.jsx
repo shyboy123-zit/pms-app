@@ -621,7 +621,7 @@ const Employees = () => {
                     '반차': { color: 'var(--success)', bg: 'var(--primary-soft)', icon: '🌗' },
                     '여름휴가': { color: 'var(--primary)', bg: 'var(--primary-soft)', icon: '⛱️' },
                     '휴가': { color: 'var(--primary)', bg: 'var(--primary-soft)', icon: '🏝️' },
-                    '공휴일': { color: '#6b7280', bg: '#f3f4f6', icon: '🏖️' }
+                    '공휴일': { color: 'var(--text-muted)', bg: 'var(--bg-subtle)', icon: '🏖️' }
                 };
 
                 // Get days in month
@@ -1939,7 +1939,7 @@ const Employees = () => {
                                         </div>
 
                                         {/* 주의사항 */}
-                                        <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--accent-deep)', borderRadius: '8px', padding: '14px', marginBottom: '24px', fontSize: '11.5px', lineHeight: 1.8, color: '#854d0e' }}>
+                                        <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--accent-deep)', borderRadius: '8px', padding: '14px', marginBottom: '24px', fontSize: '11.5px', lineHeight: 1.8, color: 'var(--warning)' }}>
                                             <strong>※ 유의사항</strong>
                                             <p>• 본 산정서는 참고용이며, 정확한 퇴직금은 실제 급여대장 기준으로 산정하여야 합니다.</p>
                                             <p>• 퇴직소득세는 별도로 계산되어 원천징수되며, 실수령액은 상이할 수 있습니다.</p>

@@ -551,7 +551,7 @@ const Molds = () => {
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-main); color: var(--primary); }
                 .outgoing-btn:hover { background: var(--warning-soft); color: var(--danger); }
-                .incoming-btn:hover { background: var(--primary-soft); color: #0284c7; }
+                .incoming-btn:hover { background: var(--primary-soft); color: var(--primary); }
                 .history-item { border: 1px solid var(--border); }
             `}</style>
         </div>

@@ -1043,7 +1043,7 @@ const Payroll = () => {
                                             )}
 
                                             <button type="button" onClick={applyBonus} disabled={bonusCalc.negativeBonus}
-                                                style={{ width: '100%', marginTop: '8px', padding: '8px', borderRadius: '7px', border: 'none', cursor: bonusCalc.negativeBonus ? 'not-allowed' : 'pointer', background: bonusCalc.negativeBonus ? 'var(--border-strong)' : 'var(--accent-deep)', color: 'white', fontWeight: 700, fontSize: '0.76rem' }}>
+                                                style={{ width: '100%', marginTop: '8px', padding: '8px', borderRadius: '7px', border: 'none', cursor: bonusCalc.negativeBonus ? 'not-allowed' : 'pointer', background: bonusCalc.negativeBonus ? 'var(--border-strong)' : 'var(--accent-deep)', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.76rem' }}>
                                                 ↓ 상여금 {fmt(Math.max(0, bonusCalc.bonus))}원 자동 입력
                                             </button>
                                             <div style={{ marginTop: '8px', padding: '6px 8px', background: 'var(--warning-soft)', border: '1px solid var(--danger-soft)', borderRadius: '6px', color: 'var(--warning)', fontSize: '0.66rem', lineHeight: 1.5 }}>
@@ -1835,7 +1835,7 @@ const Payroll = () => {
                         {showLedger ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                     </div>
                     <button onClick={exportLedger} disabled={ledgerRows.length === 0}
-                        style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 14px', borderRadius: '9px', border: 'none', cursor: ledgerRows.length === 0 ? 'not-allowed' : 'pointer', background: ledgerRows.length === 0 ? 'var(--border-strong)' : 'var(--primary)', color: 'white', fontWeight: 700, fontSize: '0.82rem' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 14px', borderRadius: '9px', border: 'none', cursor: ledgerRows.length === 0 ? 'not-allowed' : 'pointer', background: ledgerRows.length === 0 ? 'var(--border-strong)' : 'var(--primary)', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.82rem' }}>
                         <Download size={15} /> 엑셀 다운로드 (전 항목)
                     </button>
                 </div>

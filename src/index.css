@@ -20,12 +20,12 @@
   /* 텍스트 */
   --text-main: #1f2937;       /* 팔레트 숯 — 본문 */
   --text-muted: #5b6779;
-  --text-subtle: #656e7c;    /* 흰 5.15 / 회색면 4.68 — 종전 var(--text-subtle) 은 2.56 으로 미달 */
+  --text-subtle: #656e7c;    /* 흰 5.15 / 회색면 4.68 — 종전 #94a3b8 은 2.56 으로 미달 */
   --text-inverse: #ffffff;
 
   /* 보더 */
   --border: #e3e6ec;
-  --border-strong: var(--border-strong);
+  --border-strong: #cbd5e1;
 
   /* 프라이머리 — 팔레트 남색. 🔴 글자색으로 80곳에 쓰이므로 반드시 어두운 색 */
   --primary: #0b1f3b;
@@ -43,15 +43,15 @@
   --accent-deep: #c2560c;     /* 흰 바탕에 글자로 올려도 되는 주황 (4.54) */
 
   /* 상태 컬러 — 낮 화면은 팔레트 5색만 쓴다.
-     빨강/초록/파랑을 빼는 대신 '따뜻하면 주의, 차가우면 정상' 2단으로 의미를 유지한다.
-     심각도는 색조가 아니라 채움 세기로 구분한다 (주황 채움 > 살구 채움 > 흰 바탕). */
-  --success: #0b1f3b;         /* 정상 = 남색 */
+     빨강/초록/파랑을 빼는 대신 '따뜻하면 주의, 차가우면 정상' 2단으로 의미를 유지하고,
+     심각도는 색조가 아니라 채움 세기로 구분한다. */
+  --success: #0b1f3b;
   --success-soft: #eef1f6;
-  --warning: #c2560c;         /* 주의 = 주황 (흰 위 4.54) */
-  --warning-soft: var(--danger-soft);
-  --danger: #c2560c;          /* 위험 = 진한 주황 + 채움으로 강조 */
-  --danger-soft: #ffcf9a;     /* 팔레트 살구 */
-  --info: #0b1f3b;            /* 정보 = 남색 */
+  --warning: #c2560c;
+  --warning-soft: #ffe3c4;
+  --danger: #c2560c;
+  --danger-soft: #ffcf9a;
+  --info: #0b1f3b;
   --info-soft: #eef1f6;
 
   /* 그라데이션 */
@@ -98,35 +98,35 @@
   --bg-overlay: rgba(0, 0, 0, 0.7);
 
   --text-main: #e8eef9;
-  --text-muted: var(--text-subtle);
-  --text-subtle: var(--text-muted);
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
   --text-inverse: #0a1020;
 
   --border: #243049;
   --border-strong: #2d3a55;
 
-  --primary: var(--primary);
-  --primary-hover: var(--primary);
-  --primary-active: var(--primary);
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  --primary-active: #2563eb;
   --primary-soft: rgba(96, 165, 250, 0.14);
   --primary-text: #0a1020;
 
-  --accent: var(--accent-deep);
+  --accent: #fbbf24;
   --accent-soft: rgba(251, 191, 36, 0.16);
   --accent-text: #0a1020;
-  --accent-deep: var(--accent-deep);
+  --accent-deep: #fbbf24;
 
-  --success: var(--primary);
+  --success: #34d399;
   --success-soft: rgba(52, 211, 153, 0.15);
-  --warning: var(--accent-deep);
+  --warning: #fbbf24;
   --warning-soft: rgba(251, 191, 36, 0.15);
-  --danger: var(--accent-deep);
+  --danger: #f87171;
   --danger-soft: rgba(248, 113, 113, 0.15);
-  --info: var(--primary);
+  --info: #60a5fa;
   --info-soft: rgba(96, 165, 250, 0.15);
 
-  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, var(--primary) 100%);
-  --gradient-luxe: linear-gradient(135deg, #0a1020 0%, #1e3a8a 50%, var(--primary) 100%);
+  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #60a5fa 100%);
+  --gradient-luxe: linear-gradient(135deg, #0a1020 0%, #1e3a8a 50%, #60a5fa 100%);
   --gradient-card: linear-gradient(135deg, rgba(26, 37, 65, 0.85) 0%, rgba(19, 29, 51, 0.85) 100%);
 
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);

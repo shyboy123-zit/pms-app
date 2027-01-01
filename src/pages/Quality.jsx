@@ -1416,8 +1416,8 @@ const Quality = () => {
                 }}>
                     {/* PDF 헤더 */}
                     <div data-ws-block style={{ textAlign: 'center', marginBottom: '30px' }}>
-                        <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '8px', marginBottom: '8px', color: 'var(--text-main)' }}>금 형 수 리 의 뢰 서</h1>
-                        <div style={{ width: '60px', height: '3px', background: 'var(--primary)', margin: '0 auto' }}></div>
+                        <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '8px', marginBottom: '8px', color: '#1a1a1a' }}>금 형 수 리 의 뢰 서</h1>
+                        <div style={{ width: '60px', height: '3px', background: '#0b1f3b', margin: '0 auto' }}></div>
                     </div>
 
                     {/* 기본 정보 */}
@@ -1436,9 +1436,9 @@ const Quality = () => {
                                 <td style={cellStyle}>
                                     <span style={{
                                         padding: '2px 12px', borderRadius: '4px', fontSize: '12px', fontWeight: 700,
-                                        background: repairForm.urgency === '초긴급' ? 'var(--danger-soft)' : repairForm.urgency === '긴급' ? 'var(--danger-soft)' : 'var(--primary-soft)',
-                                        color: repairForm.urgency === '초긴급' ? 'var(--accent-deep)' : repairForm.urgency === '긴급' ? 'var(--accent-deep)' : 'var(--primary)',
-                                        border: `1px solid ${repairForm.urgency === '초긴급' ? 'var(--danger-soft)' : repairForm.urgency === '긴급' ? 'var(--accent-deep)' : 'var(--primary-soft)'}`
+                                        background: repairForm.urgency === '초긴급' ? '#ffe3c4' : repairForm.urgency === '긴급' ? '#ffe3c4' : '#eef1f6',
+                                        color: repairForm.urgency === '초긴급' ? '#c2560c' : repairForm.urgency === '긴급' ? '#c2560c' : '#0b1f3b',
+                                        border: `1px solid ${repairForm.urgency === '초긴급' ? '#ffe3c4' : repairForm.urgency === '긴급' ? '#c2560c' : '#eef1f6'}`
                                     }}>{repairForm.urgency}</span>
                                 </td>
                             </tr>
@@ -1459,7 +1459,7 @@ const Quality = () => {
                                 <td style={{ ...cellStyle, ...headerCellStyle }}>검사코드</td>
                                 <td style={cellStyle}>{repairForm.inspectionData?.qc_code || '-'}</td>
                                 <td style={{ ...cellStyle, ...headerCellStyle }}>불량유형</td>
-                                <td style={{ ...cellStyle, color: 'var(--danger)', fontWeight: 600 }}>{repairForm.inspectionData?.ng_type || '-'}</td>
+                                <td style={{ ...cellStyle, color: '#c2560c', fontWeight: 600 }}>{repairForm.inspectionData?.ng_type || '-'}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1504,13 +1504,13 @@ const Quality = () => {
                                                                 const dv = cvDev(i, k);
                                                                 const over = cvOver(i, k);
                                                                 return (
-                                                                    <td key={k} style={{ ...cellStyle, color: dv == null ? 'var(--text-muted)' : over ? 'var(--accent-deep)' : 'var(--primary)', fontWeight: over ? 700 : 400 }}>
+                                                                    <td key={k} style={{ ...cellStyle, color: dv == null ? '#4b5563' : over ? '#c2560c' : '#0b1f3b', fontWeight: over ? 700 : 400 }}>
                                                                         {v === '' || v == null ? '-' : `Ø${Number(v).toFixed(2)}`}
                                                                         {dv != null && <span style={{ marginLeft: 6, fontSize: '11px' }}>({devText(dv)})</span>}
                                                                     </td>
                                                                 );
                                                             })}
-                                                            <td style={{ ...cellStyle, fontWeight: 700, color: !any ? 'var(--text-muted)' : ng ? 'var(--accent-deep)' : 'var(--primary)' }}>
+                                                            <td style={{ ...cellStyle, fontWeight: 700, color: !any ? '#4b5563' : ng ? '#c2560c' : '#0b1f3b' }}>
                                                                 {!any ? '-' : ng ? 'NG' : 'OK'}
                                                             </td>
                                                         </tr>
@@ -1533,7 +1533,7 @@ const Quality = () => {
                                         <tbody>
                                             {AXIS_LETTERS.map((k) => {
                                                 const c = calcAxis({ ...dim.rows[k], tol: dim.tol });
-                                                const col = c.dev == null ? 'var(--text-muted)' : c.over ? 'var(--accent-deep)' : 'var(--primary)';
+                                                const col = c.dev == null ? '#4b5563' : c.over ? '#c2560c' : '#0b1f3b';
                                                 return (
                                                     <tr key={k}>
                                                         <td style={{ ...cellStyle, fontWeight: 700 }}>
@@ -1551,7 +1551,7 @@ const Quality = () => {
                                         </tbody>
                                     </table>
                                     )}
-                                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '6px' }}>
+                                    <div style={{ fontSize: '11px', color: '#4b5563', marginTop: '6px' }}>
                                         ※ 단위 mm · 공차 ±{dim.tol} mm · 괄호 안은 기준 대비 편차
                                         {dim.perCavity && refBase != null && (
                                             <> · 기준 Ø{refBase.toFixed(2)}{dim.baseAll === '' || dim.baseAll == null ? ` (게이트측 ${dim.gate} 평균)` : ''}</>
@@ -1559,7 +1559,7 @@ const Quality = () => {
                                         {dim.perCavity && ` · 도식은 ${dim.figureCv === 'avg' ? '전 C/V 평균' : dim.figureCv === 'max' ? `C/V ${worstCv + 1} (편차 최대)` : `C/V ${parseInt(dim.figureCv, 10) + 1}`} 기준`}
                                     </div>
                                     {finding && (
-                                        <div style={{ marginTop: '10px', padding: '10px 12px', background: 'var(--danger-soft)', border: '1px solid var(--danger-soft)', borderRadius: '6px', fontSize: '12px', lineHeight: 1.7, color: 'var(--danger)' }}>
+                                        <div style={{ marginTop: '10px', padding: '10px 12px', background: '#ffe3c4', border: '1px solid #ffe3c4', borderRadius: '6px', fontSize: '12px', lineHeight: 1.7, color: '#c2560c' }}>
                                             <b>소견</b><br />{finding}
                                         </div>
                                     )}
@@ -1573,7 +1573,7 @@ const Quality = () => {
                         <>
                             <h3 style={sectionTitleStyle}>불량 사진 ({extraImages.length}장)</h3>
                             <div data-ws-block style={{
-                                border: '1px solid var(--border)',
+                                border: '1px solid #d8dce4',
                                 borderRadius: '8px',
                                 padding: '12px',
                                 marginBottom: '20px',
@@ -1592,7 +1592,7 @@ const Quality = () => {
                                             maxWidth: extraImages.length === 1 ? '100%' : extraImages.length === 2 ? '48%' : '31%',
                                             maxHeight: '220px',
                                             borderRadius: '4px',
-                                            border: '1px solid var(--border)',
+                                            border: '1px solid #d8dce4',
                                             objectFit: 'contain'
                                         }}
                                     />
@@ -1603,7 +1603,7 @@ const Quality = () => {
 
                     {/* 수리 요청 내용 */}
                     <h3 style={sectionTitleStyle}>수리 요청 내용</h3>
-                    <div data-ws-block style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '16px', marginBottom: '20px', minHeight: '80px', fontSize: '13px', lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>
+                    <div data-ws-block style={{ border: '1px solid #d8dce4', borderRadius: '8px', padding: '16px', marginBottom: '20px', minHeight: '80px', fontSize: '13px', lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>
                         {repairForm.repairContent || '-'}
                     </div>
 
@@ -1627,12 +1627,12 @@ const Quality = () => {
                     {/* 서명란 */}
                     <div data-ws-block style={{ display: 'flex', justifyContent: 'space-around', marginTop: '40px' }}>
                         <div style={{ textAlign: 'center', width: '200px' }}>
-                            <div style={{ borderBottom: '1px solid var(--text-subtle)', height: '40px', marginBottom: '8px' }}></div>
-                            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>요청자 서명</span>
+                            <div style={{ borderBottom: '1px solid #656e7c', height: '40px', marginBottom: '8px' }}></div>
+                            <span style={{ fontSize: '12px', color: '#4b5563' }}>요청자 서명</span>
                         </div>
                         <div style={{ textAlign: 'center', width: '200px' }}>
-                            <div style={{ borderBottom: '1px solid var(--text-subtle)', height: '40px', marginBottom: '8px' }}></div>
-                            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>승인자 서명</span>
+                            <div style={{ borderBottom: '1px solid #656e7c', height: '40px', marginBottom: '8px' }}></div>
+                            <span style={{ fontSize: '12px', color: '#4b5563' }}>승인자 서명</span>
                         </div>
                     </div>
                 </div>

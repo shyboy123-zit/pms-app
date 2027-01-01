@@ -8,8 +8,8 @@
 export const CATEGORIES = [
     { key: '납기', color: 'var(--on-accent-deep)', bg: 'var(--accent-deep)' },   // 제일 급함 — 꽉 채움
     { key: '박스발주', color: 'var(--primary-text)', bg: 'var(--primary)' },      // 남색 채움
-    { key: '회계', color: 'var(--accent-text)', bg: 'var(--accent-soft)' },       // 살구
-    { key: '점검', color: 'var(--primary)', bg: 'var(--primary-soft)' },          // 옅은 남색
+    { key: '회계', color: 'var(--warning)', bg: 'var(--warning-soft)' },         // 연살구
+    { key: '점검', color: 'var(--primary)', bg: 'var(--primary-soft)' },         // 옅은 남색
     { key: '기타', color: 'var(--text-muted)', bg: 'var(--bg-subtle)' },
 ];
 

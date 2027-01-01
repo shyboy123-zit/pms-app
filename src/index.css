@@ -48,9 +48,11 @@
      심각도는 색조가 아니라 채움 세기로 구분한다. */
   --success: #0b1f3b;
   --success-soft: #eef1f6;
-  --warning: #c2560c;
+  /* 글자로 쓰는 주황. 살구 바탕 위에도 올라가므로 #c2560c(살구 위 3.16) 로는 모자라
+     #9a4208 로 잡았다 — 흰 6.65 / 연살구 5.40 / 살구 4.64. 채움은 --accent-deep 을 쓴다. */
+  --warning: #9a4208;
   --warning-soft: #ffe3c4;
-  --danger: #c2560c;
+  --danger: #9a4208;
   --danger-soft: #ffcf9a;
   --info: #0b1f3b;
   --info-soft: #eef1f6;

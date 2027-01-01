@@ -1,0 +1,176 @@
+{
+  "saved_at": "2026-12-31T10:46:28.093113",
+  "note": "virgin_ratio 100(신재만) → 50(신재+분쇄). 사용자 확인: 전부 런너 갈아 씀",
+  "rows": [
+    {
+      "id": "664c87b4-d105-4800-8127-cabee19dea41",
+      "name": "1TON B/C BUSHING",
+      "product_code": "PRD-0077",
+      "product_weight": 3.84,
+      "runner_weight": 0.0,
+      "cavity_count": 1,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "9951898a-7492-4a9c-8299-85d05f8b14d5",
+      "name": "1TON B/C SEAT",
+      "product_code": "PRD-0078",
+      "product_weight": 3.58,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "21b25dfe-7410-4740-abb0-2bf40abb5077",
+      "name": "1TON I/A BUSH",
+      "product_code": "PRD-0076",
+      "product_weight": 6.81,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "a45c7e33-3ef3-4bb5-b199-87d0ceb10ea7",
+      "name": "3M T/E B/SEAT",
+      "product_code": "PRD-0070",
+      "product_weight": 1.85,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "94e4209f-ae89-4fb6-86ff-370c377c3de6",
+      "name": "5TON BALL STUD COVER",
+      "product_code": "PRD-0072",
+      "product_weight": 8.49,
+      "runner_weight": 0.0,
+      "cavity_count": 3,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "16472de2-16ca-41b3-baf9-1438594eaef0",
+      "name": "A150 BEARING",
+      "product_code": "PRD-0081",
+      "product_weight": 8.94,
+      "runner_weight": 0.0,
+      "cavity_count": 2,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "09f81447-6aeb-43db-8f7b-8883d678ce02",
+      "name": "BALL SEAT",
+      "product_code": "PRD-0073",
+      "product_weight": 5.93,
+      "runner_weight": 0.0,
+      "cavity_count": 2,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "ecdebde6-228d-4a0c-bdf3-1d831038973c",
+      "name": "BESTA LOWER BALL",
+      "product_code": "PRD-0084",
+      "product_weight": 0.0,
+      "runner_weight": 0.0,
+      "cavity_count": 1,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "e7a4cfdb-8fb1-4e7e-950b-35996b1b8064",
+      "name": "CHRYSLER DS OTR BALL SEAT",
+      "product_code": "PRD-0075",
+      "product_weight": 5.88,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "c2cf015b-5563-498f-abdf-6d387d5d6077",
+      "name": "GEX 승용(RSM)",
+      "product_code": "PRD-0083",
+      "product_weight": 7.45,
+      "runner_weight": 0.0,
+      "cavity_count": 1,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "2ecd7aab-9cb2-4104-99ef-abe1dc0eff84",
+      "name": "HD M/M TRUCK LWR B/SEAT",
+      "product_code": "PRD-0071",
+      "product_weight": 12.05,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "59723083-6be9-4f61-bb83-8d83015f3769",
+      "name": "HD TRUCK M/M UPR",
+      "product_code": "PRD-0068",
+      "product_weight": 4.14,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "ccf7e838-72bc-48be-b9b5-61f0aa24381a",
+      "name": "HM UPR(E-H)",
+      "product_code": "PRD-0080",
+      "product_weight": 5.9,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "ada79a04-52ef-44fe-895e-282885dfd84f",
+      "name": "LEGEND UPR BEARING",
+      "product_code": "PRD-0069",
+      "product_weight": 2.13,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "738b5971-9671-4639-b3e0-ebd26724db3c",
+      "name": "VISTEON U251 B/SEAT",
+      "product_code": "PRD-0074",
+      "product_weight": 6.35,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "bf7e22dc-a487-4f21-ae27-0a5ffb2b811a",
+      "name": "W-CAR BEARING(2호)",
+      "product_code": "PRD-0079",
+      "product_weight": 8.27,
+      "runner_weight": 0.0,
+      "cavity_count": 4,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    },
+    {
+      "id": "94e01f7c-4b55-4d66-87b8-6c98e984d48c",
+      "name": "X100 GUIDE OIL",
+      "product_code": "PRD-0082",
+      "product_weight": 10.18,
+      "runner_weight": 0.0,
+      "cavity_count": 2,
+      "virgin_ratio": 100,
+      "status": "생산중"
+    }
+  ]
+}

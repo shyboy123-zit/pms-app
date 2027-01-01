@@ -525,15 +525,28 @@ input, select, textarea {
    '줄어들 수 있어야 하는데 안 줄어드는' 흔한 요소들만 풀어준다.
    ───────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  /* 입력칸이 칸보다 넓어지는 것 방지 (select 의 기본 폭이 특히 넓다) */
+  /* 입력칸이 칸보다 넓어지는 것 방지 (select 의 기본 폭이 특히 넓다)
+     🔴 !important 가 필요하다 — 화면마다 style={{ maxWidth: 320 }} 처럼
+     인라인으로 적어둔 곳이 많고, 인라인은 이 규칙을 이긴다. 그래서
+     작업표준서의 제품 선택칸이 카드 밖으로 66px 삐져나와 있었다.
+     select 는 가장 긴 보기(option) 만큼이 '최소 폭'이라 특히 잘 넘친다. */
   .form-input,
   select.form-input,
   input.form-input,
-  textarea.form-input { max-width: 100%; }
+  textarea.form-input { max-width: 100% !important; }
 
   /* 그리드·플렉스 칸은 내용보다 좁아질 수 있어야 한다 */
   .widget,
   .glass-panel { min-width: 0; }
+
+  /* 🔴 차트(recharts)는 위의 `p, span, div { max-width: 100% }` 에서 빼야 한다.
+     recharts 3 은 속에 폭 0 짜리 div 를 하나 두고 그 위로 차트를 넘겨 그리는데,
+     max-width:100% 가 그 0 을 기준으로 잡혀 차트가 통째로 사라진다
+     (범례만 세로로 남는다). 데스크톱은 이 규칙이 없어서 멀쩡했다. */
+  .recharts-responsive-container,
+  .recharts-responsive-container div,
+  .recharts-wrapper,
+  .recharts-wrapper div { max-width: none; }
 
   /* 제목+버튼이 한 줄에 안 들어가면 내려온다 */
   .widget-header { flex-wrap: wrap; gap: 0.5rem; }

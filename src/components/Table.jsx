@@ -178,6 +178,11 @@ const Table = ({ columns, data, actions, pageSize, renderExpanded }) => {
         @media (max-width: 768px) {
             .table-container {
                 max-width: 100vw;
+                /* 🔴 좌우 여백을 없앤다. 고정열은 left:0 에 붙는데 그 0 은
+                   테두리·패딩(9px) 안쪽이라, 여백이 있으면 그 9px 틈으로
+                   옆으로 밀려간 칸들이 비쳐 글자가 겹쳐 보인다. */
+                padding-left: 0;
+                padding-right: 0;
             }
 
             .custom-table th.sticky-col,
@@ -186,6 +191,12 @@ const Table = ({ columns, data, actions, pageSize, renderExpanded }) => {
                 background: var(--bg-card);
                 z-index: 10;
                 box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+            }
+
+            /* 고정열도 행과 같이 반전돼야 한다 — 안 그러면 짚은 행만
+               이름칸이 흰 채로 남아 따로 노는 것처럼 보인다 */
+            .custom-table tr:hover td.sticky-col {
+                background: var(--bg-subtle);
             }
 
             .custom-table th.sticky-col[data-col-index="0"],

@@ -620,7 +620,15 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           /* 390px 에서 칸이 42px 밖에 안 되던 건 대부분 여백 탓이었다 —
              대시보드 24+24, 위젯 28+28 로 104px 이 사라진다.
              배치도만 위젯 좌우 여백을 되찾는다 (범례·경고줄은 그대로 둔다). */
-          .ffm-grid { gap: 5px; padding: 6px; margin-left: -22px; margin-right: -22px; }
+          .ffm-grid {
+            gap: 5px; padding: 6px;
+            margin-left: -22px; margin-right: -22px;
+            /* 🔴 가로 밀림 막으려고 넣은 전역 max-width:100% 가 이 음수 마진을
+               무효로 만든다. 여기서만 푼다 — 위젯 여백(28px) 안쪽으로만
+               넓히는 것이라 문서가 가로로 넘치지는 않는다. */
+            max-width: none;
+          }
+          .ffm-product { font-size: 0.54rem; }
           .ffm-code { font-size: 0.74rem; }
           .ffm-gauge-text { font-size: 0.52rem; }
           .ffm-machine { padding: 5px 6px; }

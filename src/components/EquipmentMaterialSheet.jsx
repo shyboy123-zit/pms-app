@@ -130,7 +130,7 @@ const EquipmentMaterialSheet = () => {
             </div>
             <div className="widget-content">
                 {data.rows.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '1.5rem', color: '#94a3b8' }}>진행중인 작업지시가 없습니다.</div>
+                    <div style={{ textAlign: 'center', padding: '1.5rem', color: '#656e7c' }}>진행중인 작업지시가 없습니다.</div>
                 ) : (
                     <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
                     <div ref={sheetRef} style={{ background: '#fff', color: '#1e293b', padding: '24px 28px', border: '1px solid #e2e8f0', borderRadius: 8, minWidth: 'min-content' }}>

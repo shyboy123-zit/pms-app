@@ -725,11 +725,13 @@ const Dashboard = () => {
                 const doneCount = trainingStatus.filter(t => t.urgency === 'done').length;
 
                 const urgencyColors = {
-                    overdue: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
-                    urgent: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
-                    warning: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
-                    normal: { bg: 'var(--bg-card)', border: 'var(--border)', badge: 'var(--primary)', text: 'var(--text-main)' },
-                    done: { bg: 'var(--primary-soft)', border: 'var(--primary-soft)', badge: 'var(--primary)', text: 'var(--primary)' }
+                    // 배지는 진주황/남색 두 가지만 쓰고, 단계는 행 배경 세기로 구분한다.
+                    // 배지 글자는 반드시 badgeFg — 흰색 고정이면 밤모드에서 1.67 로 죽는다.
+                    overdue: { bg: 'var(--danger-soft)', border: 'var(--accent-deep)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)' },
+                    urgent: { bg: 'var(--warning-soft)', border: 'var(--warning-soft)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)' },
+                    warning: { bg: 'var(--bg-subtle)', border: 'var(--border)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)' },
+                    normal: { bg: 'var(--bg-card)', border: 'var(--border)', badge: 'var(--primary)', badgeFg: 'var(--primary-text)', text: 'var(--text-main)' },
+                    done: { bg: 'var(--primary-soft)', border: 'var(--primary-soft)', badge: 'var(--primary)', badgeFg: 'var(--primary-text)', text: 'var(--text-main)' }
                 };
 
                 return (
@@ -775,7 +777,7 @@ const Dashboard = () => {
                                         </span>
                                         <span style={{
                                             padding: '2px 8px', borderRadius: '6px', fontSize: '0.68rem', fontWeight: 700,
-                                            background: c.badge, color: 'white', whiteSpace: 'nowrap'
+                                            background: c.badge, color: c.badgeFg, whiteSpace: 'nowrap'
                                         }}>
                                             {t.urgency === 'done' ? '✅ 완료' :
                                                 t.urgency === 'overdue' ? '🚨 기한초과' :

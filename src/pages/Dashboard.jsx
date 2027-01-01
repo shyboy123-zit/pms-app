@@ -293,7 +293,7 @@ const Dashboard = () => {
                         background: 'linear-gradient(135deg, var(--accent-deep), var(--accent-deep))',
                         padding: '0 14px', height: '100%',
                         display: 'flex', alignItems: 'center', gap: '5px',
-                        fontWeight: 800, fontSize: '0.78rem', color: 'white',
+                        fontWeight: 800, fontSize: '0.78rem', color: 'var(--on-accent-deep)',
                         whiteSpace: 'nowrap', zIndex: 2, flexShrink: 0,
                         boxShadow: '4px 0 8px rgba(0,0,0,0.3)'
                     }}>
@@ -306,7 +306,7 @@ const Dashboard = () => {
                         {newsItems[currentNewsIndex] && (
                             <a href={newsItems[currentNewsIndex].link} target="_blank" rel="noopener noreferrer"
                                 style={{
-                                    color: 'var(--border)', textDecoration: 'none', fontSize: '0.8rem',
+                                    color: '#e3e6ec', textDecoration: 'none', fontSize: '0.8rem',
                                     fontWeight: 500, display: 'flex', alignItems: 'center', gap: '8px',
                                     transition: 'opacity 0.4s ease, color 0.2s',
                                     opacity: newsFade ? 1 : 0,
@@ -634,7 +634,7 @@ const Dashboard = () => {
                                     display: 'flex', alignItems: 'center', gap: '10px',
                                     padding: '10px 14px', borderRadius: '10px',
                                     background: emp.level === 'urgent' ? 'var(--danger-soft)' : 'var(--danger-soft)',
-                                    border: `1px solid ${emp.level === 'urgent' ? '#ffcf9a' : 'var(--danger-soft)'}`,
+                                    border: `1px solid ${emp.level === 'urgent' ? 'var(--danger-soft)' : 'var(--danger-soft)'}`,
                                     flexWrap: 'wrap'
                                 }}>
                                     <span style={{
@@ -1152,7 +1152,7 @@ const Dashboard = () => {
                 .due-sch-list { display: flex; flex-direction: column; gap: 5px; }
                 .due-sch-row { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
                     border: 1px solid var(--danger-soft); border-radius: 8px; font-size: 0.85rem; }
-                .due-sch-row.late { border-color: var(--danger-soft); background: #fff4e8; }
+                .due-sch-row.late { border-color: var(--danger-soft); background: var(--warning-soft); }
                 .due-sch-dday { font-weight: 800; min-width: 58px; font-size: 0.82rem; }
                 .due-sch-cat { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
                 .due-sch-title { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted); cursor: pointer;
@@ -1334,7 +1334,7 @@ const Dashboard = () => {
 
                 .badge-live {
                     background: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent-deep) 100%);
-                    color: white;
+                    color: var(--on-accent-deep);
                     font-size: 0.7rem;
                     padding: 0.25rem 0.75rem;
                     border-radius: 12px;
@@ -1818,8 +1818,8 @@ const Dashboard = () => {
                     transition: all 0.2s;
                 }
                 .mc-item:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08); }
-                .mc-item.critical { border-left: 4px solid var(--accent-deep); background: #fff4e8; }
-                .mc-item.warning { border-left: 4px solid var(--accent-deep); background: #fff4e8; }
+                .mc-item.critical { border-left: 4px solid var(--accent-deep); background: var(--warning-soft); }
+                .mc-item.warning { border-left: 4px solid var(--accent-deep); background: var(--warning-soft); }
                 .mc-item.safe { border-left: 4px solid var(--primary); }
 
                 .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
@@ -1884,7 +1884,7 @@ const Dashboard = () => {
                     border: none;
                     border-radius: 6px;
                     background: linear-gradient(135deg, var(--primary), var(--primary));
-                    color: white;
+                    color: var(--primary-text);
                     font-size: 0.72rem;
                     font-weight: 700;
                     cursor: pointer;

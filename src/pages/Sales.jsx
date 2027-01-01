@@ -1189,7 +1189,7 @@ const Sales = () => {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0.75rem 0 0.5rem' }}>
                             <label className="form-label" style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem' }}>📦 품목 목록 ({voucherItems.filter(i => i.item_name).length}건)</label>
                             <button type="button" onClick={addVoucherItemRow}
-                                style={{ background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                style={{ background: 'var(--primary)', color: 'var(--primary-text)', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <Plus size={14} /> 품목 추가
                             </button>
                         </div>
@@ -1308,7 +1308,7 @@ const Sales = () => {
                 .sales-tab { padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; color: var(--text-muted); transition: all 0.2s; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; border: none; cursor: pointer; background: transparent; position: relative; }
                 .sales-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
                 .sales-tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(11, 31, 59, 0.3); }
-                .mismatch-badge { position: absolute; top: 4px; right: 4px; background: var(--accent-deep); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+                .mismatch-badge { position: absolute; top: 4px; right: 4px; background: var(--accent-deep); color: var(--on-accent-deep); border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 
                 /* 요약 카드 */
                 .summary-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
@@ -1316,12 +1316,12 @@ const Sales = () => {
                 .summary-card.sales { background: linear-gradient(135deg, var(--primary-soft), var(--primary-soft)); border: 1px solid var(--primary-soft); }
                 .summary-card.purchases { background: linear-gradient(135deg, var(--primary-soft), var(--primary-soft)); border: 1px solid var(--primary); }
                 .summary-card.profit { background: linear-gradient(135deg, var(--danger-soft), var(--danger-soft)); border: 1px solid var(--danger-soft); }
-                .summary-card.count { background: linear-gradient(135deg, #eef1f6, var(--primary-soft)); border: 1px solid #c6d0e0; }
+                .summary-card.count { background: linear-gradient(135deg, var(--primary-soft), var(--primary-soft)); border: 1px solid var(--primary-mid); }
                 .summary-card.recon-warn { background: linear-gradient(135deg, var(--danger-soft), var(--danger-soft)); border: 1px solid var(--danger-soft); }
-                .card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), var(--primary)); color: white; flex-shrink: 0; }
+                .card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), var(--primary)); color: var(--primary-text); flex-shrink: 0; }
                 .purchase-icon { background: linear-gradient(135deg, var(--primary), var(--primary)) !important; }
                 .profit-icon { background: linear-gradient(135deg, var(--accent-deep), var(--accent-deep)) !important; }
-                .count-icon { background: linear-gradient(135deg, var(--primary), #0b1f3b) !important; }
+                .count-icon { background: linear-gradient(135deg, var(--primary), var(--primary)) !important; }
                 .card-body { display: flex; flex-direction: column; }
                 .card-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
                 /* 살구 바탕 카드(순이익·대조경고)에서는 흐린 회색이 4.00 으로 모자란다 */
@@ -1357,7 +1357,7 @@ const Sales = () => {
                 .closing-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); background: var(--bg-subtle); border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; }
                 .closing-table td { padding: 12px 14px; border-bottom: 1px solid var(--bg-subtle); }
                 .closing-table tbody tr:hover { background: #fafbff; }
-                .current-row { background: #eef1f6 !important; }
+                .current-row { background: var(--primary-soft) !important; }
                 .current-row:hover { background: var(--primary-soft) !important; }
                 .month-cell { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
                 .current-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 700; background: var(--primary); color: var(--primary-text); }

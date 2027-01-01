@@ -585,7 +585,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
         .ffm-tag.im { background: var(--success-soft); color: var(--success); }
         .ffm-tag.dl { background: var(--danger-soft); color: var(--danger); }
-        .ffm-tag.cl { background: var(--accent-deep); color: #fff; }
+        .ffm-tag.cl { background: var(--accent-deep); color: var(--on-accent-deep); }
         .ffm-alert-label { flex: 1; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .ffm-alert-val { font-weight: 700; color: var(--text-muted); white-space: nowrap; }
 

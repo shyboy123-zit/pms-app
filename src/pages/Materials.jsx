@@ -93,7 +93,7 @@ const Materials = () => {
         const d = new Date(y, (m - 1) + delta, 1);
         setAnMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
     };
-    const MC_PALETTE = ['#0b1f3b', '#c2560c', '#5b7aa8', '#9a4208', '#7a8699'];
+    const MC_PALETTE = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-6)'];
 
     const [trackingDate, setTrackingDate] = useState(new Date().toISOString().split('T')[0]);
 
@@ -1510,7 +1510,7 @@ const Materials = () => {
                 }
                 .alert-box { 
                     background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
-                    border-left: 4px solid #c2560c; 
+                    border-left: 4px solid var(--accent-deep); 
                     color: var(--danger); 
                     padding: 0.875rem 1.25rem; 
                     border-radius: 10px; 

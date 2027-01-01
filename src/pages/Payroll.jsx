@@ -830,7 +830,7 @@ const Payroll = () => {
                 });
                 const months = Object.keys(byMonth).sort().slice(-6);
                 if (monthRecords.length === 0 && months.length === 0) return null;
-                const palette = ['#0b1f3b', '#c2560c', '#5b7aa8', '#9a4208', '#1f2937', '#7a8699', '#a8712e', '#2f4a73'];
+                const palette = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'];
                 const deptEntries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const monthTotal = monthRecords.reduce((s, r) => s + (parseFloat(r.net_pay || 0) || 0), 0);
                 return (
@@ -1116,7 +1116,7 @@ const Payroll = () => {
                                             )}
 
                                             <button type="button" onClick={applyReverse}
-                                                style={{ width: '100%', marginTop: '8px', padding: '8px', borderRadius: '7px', border: 'none', cursor: 'pointer', background: 'var(--primary)', color: 'white', fontWeight: 700, fontSize: '0.76rem' }}>
+                                                style={{ width: '100%', marginTop: '8px', padding: '8px', borderRadius: '7px', border: 'none', cursor: 'pointer', background: 'var(--primary)', color: 'var(--primary-text)', fontWeight: 700, fontSize: '0.76rem' }}>
                                                 ↓ 급여 항목에 기본급 {fmt(reverseCalc.baseSalary)}원 자동 입력
                                             </button>
                                         </div>
@@ -1165,7 +1165,7 @@ const Payroll = () => {
                                     <div style={{ marginBottom: '8px' }}>
                                         {attendanceWeekly?.hasHours ? (
                                             <button type="button" onClick={applyAttendance}
-                                                style={{ width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid #0b1f3b', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.76rem', cursor: 'pointer' }}>
+                                                style={{ width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid var(--primary)', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.76rem', cursor: 'pointer' }}>
                                                 📥 근태기록에서 자동 불러오기 ({yearMonth} · 총 {Math.round(attendanceWeekly.total * 10) / 10}h{attendanceWeekly.leaveTotal > 0 ? ` · 연차/반차/공휴일 유급 ${attendanceWeekly.leaveTotal}h 포함` : ''})
                                             </button>
                                         ) : (
@@ -1332,7 +1332,7 @@ const Payroll = () => {
                                         {!payData.leavePromotion && remainingLeave > 0 && String(remainingLeave) !== String(payData.annualLeaveDays) && (
                                             <button type="button"
                                                 onClick={() => setPayData({ ...payData, annualLeaveDays: String(remainingLeave), annualLeavePay: '' })}
-                                                style={{ padding: '2px 8px', borderRadius: '5px', border: '1px solid var(--primary)', background: 'var(--primary)', color: 'white', fontSize: '0.62rem', fontWeight: 700, cursor: 'pointer' }}>
+                                                style={{ padding: '2px 8px', borderRadius: '5px', border: '1px solid var(--primary)', background: 'var(--primary)', color: 'var(--primary-text)', fontSize: '0.62rem', fontWeight: 700, cursor: 'pointer' }}>
                                                 {remainingLeave}일 자동입력
                                             </button>
                                         )}
@@ -1486,7 +1486,7 @@ const Payroll = () => {
                             }}>
                                 <div style={{ fontWeight: 700, color: 'var(--success)', marginBottom: '4px' }}>📊 주별 주휴수당 상세</div>
                                 {calculation.weeklyBreakdown.map(w => (
-                                    <div key={w.week} style={{ display: 'flex', justifyContent: 'space-between', padding: '1px 0', color: w.qualifies ? '#0b1f3b' : 'var(--accent-deep)' }}>
+                                    <div key={w.week} style={{ display: 'flex', justifyContent: 'space-between', padding: '1px 0', color: w.qualifies ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                         <span>{w.label || `${w.week}주차`}: {w.hours}h / {w.days || 0}일{w.label ? ' (전체주)' : ''} {w.qualifies ? '✅' : `❌(${w.reason})`}</span>
                                         <span style={{ fontWeight: 600 }}>{w.qualifies ? `${fmt(w.pay)}원` : '미지급'}</span>
                                     </div>
@@ -1564,7 +1564,7 @@ const Payroll = () => {
                                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
                                     width: '100%', marginTop: '12px', padding: '12px',
                                     borderRadius: '10px', border: 'none', cursor: 'pointer',
-                                    background: 'var(--primary)', color: 'white', fontWeight: 700, fontSize: '0.9rem',
+                                    background: 'var(--primary)', color: 'var(--primary-text)', fontWeight: 700, fontSize: '0.9rem',
                                     opacity: isGeneratingPdf ? 0.7 : 1
                                 }}>
                                 <Download size={16} />
@@ -1731,7 +1731,7 @@ const Payroll = () => {
                                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px', marginBottom: '14px' }}>
                                     <thead>
                                         <tr>
-                                            <th colSpan="3" style={{ padding: '9px', background: 'var(--primary)', color: 'white', border: '1px solid var(--border)', textAlign: 'center', fontSize: '13px' }}>지급 항목</th>
+                                            <th colSpan="3" style={{ padding: '9px', background: 'var(--primary)', color: 'var(--primary-text)', border: '1px solid var(--border)', textAlign: 'center', fontSize: '13px' }}>지급 항목</th>
                                         </tr>
                                         <tr>
                                             <th style={{ ...th, textAlign: 'left', width: '26%' }}>항목</th>
@@ -1758,7 +1758,7 @@ const Payroll = () => {
                                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px' }}>
                                     <thead>
                                         <tr>
-                                            <th colSpan="3" style={{ padding: '9px', background: 'var(--accent-deep)', color: 'white', border: '1px solid var(--border)', textAlign: 'center', fontSize: '13px' }}>공제 항목</th>
+                                            <th colSpan="3" style={{ padding: '9px', background: 'var(--accent-deep)', color: 'var(--on-accent-deep)', border: '1px solid var(--border)', textAlign: 'center', fontSize: '13px' }}>공제 항목</th>
                                         </tr>
                                         <tr>
                                             <th style={{ ...th, background: 'var(--danger-soft)', textAlign: 'left', width: '26%' }}>항목</th>

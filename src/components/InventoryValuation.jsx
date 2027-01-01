@@ -183,7 +183,7 @@ const InventoryValuation = () => {
 
             {/* 총액 요약 카드 */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <div style={{ background: 'linear-gradient(135deg,var(--primary),var(--primary))', color: 'white', padding: '1.1rem 1.25rem', borderRadius: '14px' }}>
+                <div style={{ background: 'linear-gradient(135deg,var(--primary),var(--primary))', color: 'var(--primary-text)', padding: '1.1rem 1.25rem', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', opacity: 0.9, marginBottom: '0.35rem' }}><Wallet size={16} /> 총 재고자산</div>
                     <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{won(grandTotal)}</div>
                     <div style={{ fontSize: '0.72rem', opacity: 0.85, marginTop: '0.25rem' }}>{asOf} 기준</div>
@@ -210,7 +210,7 @@ const InventoryValuation = () => {
                 {noPriceCount > 0 && <> · 단가 미등록 재고 {noPriceCount}건은 평가액 0원으로 집계됩니다.</>}
             </div>
 
-            <Section title="원재료" icon={<Boxes size={18} color="#0b1f3b" />} rows={materialRows} subtotal={matTotal} estimated={!isSnapshot} />
+            <Section title="원재료" icon={<Boxes size={18} color="var(--primary)" />} rows={materialRows} subtotal={matTotal} estimated={!isSnapshot} />
             <Section title="제품" icon={<Package size={18} color="var(--primary)" />} rows={productRows} subtotal={prodTotal} estimated={false} />
         </div>
     );

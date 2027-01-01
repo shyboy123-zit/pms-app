@@ -101,14 +101,14 @@ const Table = ({ columns, data, actions, pageSize, renderExpanded }) => {
             <style>{`
         .row-toggle-cell { width: 36px; padding-right: 0 !important; }
         .row-toggle { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border, var(--border)); border-radius: var(--radius-sm, 6px); background: var(--bg-card, #fff); color: var(--text-muted); cursor: pointer; font-size: 1rem; line-height: 1; transition: transform 0.15s, background 0.15s; }
-        .row-toggle:hover { background: var(--primary, var(--primary)); color: #fff; border-color: var(--primary, var(--primary)); }
+        .row-toggle:hover { background: var(--primary, var(--primary)); color: var(--primary-text); border-color: var(--primary, var(--primary)); }
         .row-toggle.open { transform: rotate(90deg); }
         .row-expanded > td { background: var(--bg-subtle, #f9fafb); padding: 0.75rem 1rem 1rem 2.5rem !important; }
         .table-pager { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 0.5rem 0.25rem; }
         .table-pager-info { font-size: 0.82rem; color: var(--text-muted); }
         .table-pager-btns { display: flex; align-items: center; gap: 0.35rem; }
         .table-pager-btns button { padding: 0.35rem 0.7rem; border: 1px solid var(--border, var(--border)); border-radius: var(--radius-sm, 6px); background: var(--bg-card, #fff); color: var(--text-main); font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
-        .table-pager-btns button:hover:not(:disabled) { background: var(--primary, var(--primary)); color: #fff; border-color: var(--primary, var(--primary)); }
+        .table-pager-btns button:hover:not(:disabled) { background: var(--primary, var(--primary)); color: var(--primary-text); border-color: var(--primary, var(--primary)); }
         .table-pager-btns button:disabled { opacity: 0.4; cursor: default; }
         .table-pager-page { font-size: 0.82rem; font-weight: 600; padding: 0 0.4rem; min-width: 48px; text-align: center; }
 

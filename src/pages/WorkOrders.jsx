@@ -627,8 +627,8 @@ const WorkOrders = () => {
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                                             <span style={{
                                                 padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700,
-                                                background: h.type === '정기점검' ? 'var(--primary-soft)' : '#fff4e8',
-                                                color: h.type === '정기점검' ? 'var(--primary)' : '#c2560c'
+                                                background: h.type === '정기점검' ? 'var(--primary-soft)' : 'var(--warning-soft)',
+                                                color: h.type === '정기점검' ? 'var(--primary)' : 'var(--accent-deep)'
                                             }}>{h.type}</span>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>{h.date || h.created_at?.split('T')[0]}</span>
                                         </div>

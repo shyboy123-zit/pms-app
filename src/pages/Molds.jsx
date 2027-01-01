@@ -550,7 +550,7 @@ const Molds = () => {
                 .btn-primary { background: var(--accent); color: var(--accent-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-main); color: var(--primary); }
-                .outgoing-btn:hover { background: #fff4e8; color: var(--danger); }
+                .outgoing-btn:hover { background: var(--warning-soft); color: var(--danger); }
                 .incoming-btn:hover { background: var(--primary-soft); color: #0284c7; }
                 .history-item { border: 1px solid var(--border); }
             `}</style>

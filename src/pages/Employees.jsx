@@ -549,7 +549,7 @@ const Employees = () => {
                 if (active.length === 0) return null;
                 const byDept = {};
                 active.forEach(e => { const d = e.department || '미지정'; byDept[d] = (byDept[d] || 0) + 1; });
-                const palette = ['#0b1f3b', '#c2560c', '#5b7aa8', '#9a4208', '#1f2937', '#7a8699', '#a8712e', '#2f4a73'];
+                const palette = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'];
                 const entries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const segments = entries.map(([, v], i) => ({ value: v, color: palette[i % palette.length] }));
                 return (
@@ -619,8 +619,8 @@ const Employees = () => {
                     '결근': { color: 'var(--danger)', bg: 'var(--danger-soft)', icon: '❌' },
                     '연차': { color: 'var(--primary)', bg: 'var(--primary-soft)', icon: '🌴' },
                     '반차': { color: 'var(--success)', bg: 'var(--primary-soft)', icon: '🌗' },
-                    '여름휴가': { color: '#0b1f3b', bg: '#eef1f6', icon: '⛱️' },
-                    '휴가': { color: '#0b1f3b', bg: 'var(--primary-soft)', icon: '🏝️' },
+                    '여름휴가': { color: 'var(--primary)', bg: 'var(--primary-soft)', icon: '⛱️' },
+                    '휴가': { color: 'var(--primary)', bg: 'var(--primary-soft)', icon: '🏝️' },
                     '공휴일': { color: '#6b7280', bg: '#f3f4f6', icon: '🏖️' }
                 };
 
@@ -1012,7 +1012,7 @@ const Employees = () => {
                                     <span style={{ fontWeight: 'bold', color: 'var(--primary)', fontSize: '1.1rem' }}>{remaining}일</span>
                                 </div>
                                 <button type="button" onClick={() => recomputeLeaveFromAttendance(emp)}
-                                    style={{ width: '100%', marginTop: '0.75rem', padding: '8px', borderRadius: '8px', border: '1px solid #0b1f3b', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>
+                                    style={{ width: '100%', marginTop: '0.75rem', padding: '8px', borderRadius: '8px', border: '1px solid var(--primary)', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>
                                     🔄 근태 기록 기준으로 사용연차 재계산 (연차1·반차0.5)
                                 </button>
                             </div>
@@ -1142,7 +1142,7 @@ const Employees = () => {
                                         {leaveYears.map(y => <option key={y} value={y}>{y}년</option>)}
                                     </select>
                                 </div>
-                                <div style={{ fontSize: '0.76rem', color: '#0b1f3b', marginBottom: '10px', lineHeight: 1.5 }}>
+                                <div style={{ fontSize: '0.76rem', color: 'var(--primary)', marginBottom: '10px', lineHeight: 1.5 }}>
                                     근태에 기록된 <b>연차 · 여름휴가 · 반차</b> 사용 내역입니다.<br />아래 내역으로 신청서를 만들어 직원 서명을 받으세요.
                                 </div>
                                 {leaveHistory.rows.length === 0 ? (
@@ -1278,7 +1278,7 @@ const Employees = () => {
                                                     style={{
                                                         padding: '5px 8px', borderRadius: '6px', border: 'none',
                                                         cursor: isGeneratingPdf ? 'wait' : 'pointer',
-                                                        background: 'var(--primary)', color: 'white', fontSize: '0.68rem', fontWeight: 700,
+                                                        background: 'var(--primary)', color: 'var(--primary-text)', fontSize: '0.68rem', fontWeight: 700,
                                                         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px',
                                                         opacity: isGeneratingPdf ? 0.6 : 1
                                                     }}
@@ -1359,7 +1359,7 @@ const Employees = () => {
                                                         onClick={() => setTrainingPhotos(prev => prev.filter((_, i) => i !== idx))}
                                                         style={{
                                                             position: 'absolute', top: '2px', right: '2px',
-                                                            background: 'var(--accent-deep)', color: 'white', border: 'none',
+                                                            background: 'var(--accent-deep)', color: 'var(--on-accent-deep)', border: 'none',
                                                             borderRadius: '50%', width: '18px', height: '18px',
                                                             fontSize: '0.6rem', cursor: 'pointer', lineHeight: 1
                                                         }}>✕</button>
@@ -1386,7 +1386,7 @@ const Employees = () => {
                                     }}
                                     style={{
                                         width: '100%', padding: '10px', borderRadius: '10px', border: 'none',
-                                        background: 'linear-gradient(135deg, var(--primary), var(--primary))', color: 'white',
+                                        background: 'linear-gradient(135deg, var(--primary), var(--primary))', color: 'var(--primary-text)',
                                         fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', marginBottom: '10px'
                                     }}>
                                     💾 교육 실시 기록 저장 (대시보드 D-day 갱신)
@@ -1442,7 +1442,7 @@ const Employees = () => {
                                                                 }}
                                                                 style={{
                                                                     padding: '6px 12px', borderRadius: '6px', border: 'none',
-                                                                    background: 'var(--primary)', color: 'white', fontSize: '0.7rem',
+                                                                    background: 'var(--primary)', color: 'var(--primary-text)', fontSize: '0.7rem',
                                                                     fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
                                                                     flexShrink: 0
                                                                 }}

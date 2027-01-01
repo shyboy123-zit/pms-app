@@ -58,6 +58,21 @@
   --info-soft: #eef1f6;
 
   /* 그라데이션 */
+  /* 그래프 계열색 — 팔레트 5색의 농담만으로 8가지. 흰 바탕에서 전부 3:1 이상.
+     🔴 .jsx 에 hex 를 직접 적으면 밤모드에서 어두운 카드 위에 어두운 선이 그려져
+        통째로 안 보인다. 반드시 이 토큰을 쓸 것. */
+  --series-1: #0b1f3b;
+  --series-2: #c2560c;
+  --series-3: #5b7aa8;
+  --series-4: #9a4208;
+  --series-5: #1f2937;
+  --series-6: #7a8699;
+  --series-7: #a8712e;
+  --series-8: #2f4a73;
+
+  /* 옅은 남색 면/테두리 (--primary-soft 와 --border-strong 사이) */
+  --primary-mid: #c6d0e0;
+
   --gradient-primary: linear-gradient(135deg, #0b1f3b 0%, #c2560c 100%);
   --gradient-luxe: linear-gradient(135deg, #0b1f3b 0%, #1f2937 45%, #c2560c 100%);
   --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(243,244,246,0.92) 100%);
@@ -132,6 +147,18 @@
   --danger-soft: rgba(255, 154, 77, 0.15);   /* 0.22 는 겹쳐 쓰인 자리에서 2겹이 되어 너무 밝다 */
   --info: #9db4d6;
   --info-soft: rgba(157, 180, 214, 0.14);
+
+  /* 밤 계열색 — 어두운 카드(#131d33) 위에서 전부 5:1 이상 */
+  --series-1: #9db4d6;
+  --series-2: #ff9a4d;
+  --series-3: #6f8fc0;
+  --series-4: #d9762e;
+  --series-5: #c6d0e0;
+  --series-6: #8f9aab;
+  --series-7: #e0a567;
+  --series-8: #b9c9e2;
+
+  --primary-mid: rgba(157, 180, 214, 0.28);
 
   --gradient-primary: linear-gradient(135deg, #9db4d6 0%, #ff9a4d 100%);
   --gradient-luxe: linear-gradient(135deg, #7d93b5 0%, #9db4d6 45%, #ff9a4d 100%);

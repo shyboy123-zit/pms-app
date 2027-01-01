@@ -441,7 +441,7 @@ const Board = () => {
                 .board-categories { display: flex; gap: 6px; flex-wrap: wrap; }
                 .board-cat-btn { padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; border: 2px solid var(--border); background: var(--bg-card); color: var(--text-muted); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
                 .board-cat-btn:hover { border-color: var(--success); color: var(--success); }
-                .board-cat-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary)); color: white; border-color: var(--success); }
+                .board-cat-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary)); color: var(--primary-text); border-color: var(--success); }
                 .cat-count { font-size: 0.7rem; background: rgba(0,0,0,0.08); padding: 1px 6px; border-radius: 10px; }
                 .board-cat-btn.active .cat-count { background: rgba(255,255,255,0.25); }
                 .board-search { display: flex; align-items: center; gap: 8px; background: var(--bg-card); border: 2px solid var(--border); border-radius: 10px; padding: 6px 12px; min-width: 200px; }
@@ -468,7 +468,7 @@ const Board = () => {
                 .board-author { display: flex; align-items: center; gap: 8px; }
                 .board-author-name { font-weight: 700; font-size: 0.88rem; color: var(--text-main); }
                 .board-time-inline { font-size: 0.75rem; color: var(--text-subtle); margin-left: 6px; }
-                .board-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+                .board-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary)); color: var(--primary-text); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
                 .board-avatar.lg { width: 38px; height: 38px; font-size: 0.9rem; }
                 .board-avatar.small { width: 22px; height: 22px; font-size: 0.65rem; }
 
@@ -497,7 +497,7 @@ const Board = () => {
                 .photo-attach-btn {
                     display: flex; align-items: center; gap: 8px;
                     padding: 10px 18px; border-radius: 10px;
-                    border: 2px dashed var(--primary-soft); background: #eef1f6;
+                    border: 2px dashed var(--primary-soft); background: var(--primary-soft);
                     color: var(--success); font-weight: 600; font-size: 0.88rem;
                     cursor: pointer; transition: all 0.15s; width: 100%;
                     justify-content: center;
@@ -548,7 +548,7 @@ const Board = () => {
                 .comment-input-area { display: flex; gap: 8px; align-items: center; }
                 .comment-input { flex: 1; padding: 10px 14px; border: 2px solid var(--border); border-radius: 10px; font-size: 0.88rem; transition: border-color 0.15s; outline: none; }
                 .comment-input:focus { border-color: var(--success); }
-                .comment-send-btn { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary)); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; transition: all 0.15s; flex-shrink: 0; }
+                .comment-send-btn { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary)); color: var(--primary-text); display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; transition: all 0.15s; flex-shrink: 0; }
                 .comment-send-btn:hover { opacity: 0.85; }
                 .comment-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 

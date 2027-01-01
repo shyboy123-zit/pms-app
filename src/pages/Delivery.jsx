@@ -242,7 +242,7 @@ const Delivery = () => {
                         <span style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
                             📦 {products.find(p => p.id === formData.product_id)?.name}
                         </span>
-                        <span style={{ fontSize: '0.85rem', color: '#0b1f3b', fontWeight: 700 }}>
+                        <span style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 700 }}>
                             단가: ₩{Number(formData.unit_price).toLocaleString()}
                         </span>
                     </div>
@@ -331,9 +331,9 @@ const Delivery = () => {
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
                 .page-subtitle { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
                 .page-description { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; }
-                .btn-in { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.2); transition: all 0.2s; }
+                .btn-in { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: var(--primary-text); padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.2); transition: all 0.2s; }
                 .btn-in:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(11, 31, 59, 0.3); }
-                .btn-out { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.2); transition: all 0.2s; }
+                .btn-out { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: var(--primary-text); padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.2); transition: all 0.2s; }
                 .btn-out:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(11, 31, 59, 0.3); }
                 .stats-row { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
                 .simple-stat { padding: 1rem 1.5rem; display: flex; flex-direction: column; flex: 1; min-width: 150px; }

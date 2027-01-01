@@ -172,9 +172,9 @@ const GovernmentSupport = () => {
 
     const quickLinks = [
         { label: '기업마당', url: 'https://www.bizinfo.go.kr', desc: '국가 지원사업 통합 포털', color: 'var(--success)' },
-        { label: '경남 기업지원', url: 'https://www.gyeongnam.go.kr/economy/index.gyeong', desc: '경상남도 기업지원 정보', color: '#0b1f3b' },
+        { label: '경남 기업지원', url: 'https://www.gyeongnam.go.kr/economy/index.gyeong', desc: '경상남도 기업지원 정보', color: 'var(--primary)' },
         { label: '김해시', url: 'https://www.gimhae.go.kr', desc: '김해시 지원사업 공고', color: 'var(--success)' },
-        { label: 'K-스타트업', url: 'https://www.k-startup.go.kr', desc: '창업진흥원 지원사업', color: '#0b1f3b' },
+        { label: 'K-스타트업', url: 'https://www.k-startup.go.kr', desc: '창업진흥원 지원사업', color: 'var(--primary)' },
         { label: '중진공', url: 'https://www.kosmes.or.kr', desc: '정책자금 / 수출바우처', color: 'var(--danger)' },
         { label: '소상공인마당', url: 'https://www.sbiz.or.kr', desc: '소상공인 지원정책', color: '#ca8a04' }
     ];
@@ -184,7 +184,7 @@ const GovernmentSupport = () => {
             '전국': { bg: 'var(--primary-soft)', color: 'var(--success)', border: 'var(--primary-soft)' },
             '경남': { bg: 'var(--primary-soft)', color: 'var(--success)', border: 'var(--primary-soft)' },
             '김해': { bg: 'var(--danger-soft)', color: 'var(--danger)', border: 'var(--danger-soft)' },
-            '부산': { bg: '#fff4e8', color: '#c2560c', border: '#ffcf9a' }
+            '부산': { bg: 'var(--warning-soft)', color: 'var(--accent-deep)', border: 'var(--danger-soft)' }
         };
         const c = colors[region] || colors['전국'];
         return (
@@ -212,7 +212,7 @@ const GovernmentSupport = () => {
                     style={{
                         display: 'flex', alignItems: 'center', gap: '6px',
                         padding: '0.6rem 1.2rem', borderRadius: '10px', border: 'none',
-                        background: 'var(--primary)', color: 'white', fontWeight: 600,
+                        background: 'var(--primary)', color: 'var(--primary-text)', fontWeight: 600,
                         cursor: loading ? 'not-allowed' : 'pointer', fontSize: '0.85rem',
                         opacity: loading ? 0.7 : 1
                     }}>
@@ -454,7 +454,7 @@ const GovernmentSupport = () => {
                                         style={{
                                             display: 'inline-flex', alignItems: 'center', gap: '6px',
                                             padding: '8px 16px', borderRadius: '8px',
-                                            background: 'var(--primary)', color: 'white',
+                                            background: 'var(--primary)', color: 'var(--primary-text)',
                                             textDecoration: 'none', fontSize: '0.82rem', fontWeight: 600,
                                             transition: 'all 0.2s'
                                         }}>

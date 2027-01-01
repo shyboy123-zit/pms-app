@@ -617,7 +617,7 @@ const Schedules = () => {
                 .sch-preset { border: 1px solid var(--border); background: var(--bg-card); border-radius: 7px; padding: 4px 12px; cursor: pointer; font-size: 0.82rem; color: var(--text-muted); }
                 .sch-preset:hover { background: var(--bg-subtle); }
                 .sch-repeat-preview { margin-top: 8px; padding: 8px 10px; border-radius: 8px;
-                    background: var(--primary-soft); border: 1px solid #c6d0e0; color: #0b1f3b;
+                    background: var(--primary-soft); border: 1px solid var(--primary-mid); color: var(--primary);
                     font-size: 0.82rem; line-height: 1.6; word-break: keep-all; }
                 .sch-editinfo { font-size: 0.82rem; color: var(--text-muted); padding: 0.6rem 0.8rem; background: var(--bg-subtle); border-radius: 8px; margin-bottom: 0.5rem; }
 

@@ -312,7 +312,7 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                 .report-modal-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: var(--bg-card); }
                 .report-modal-header h2 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main); }
                 .month-input { padding: 0.45rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; background: var(--bg-elevated); color: var(--text-main); }
-                .download-btn { display: flex; align-items: center; gap: 6px; background: var(--success); color: white; padding: 0.5rem 1rem; border: none; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all var(--transition-base); }
+                .download-btn { display: flex; align-items: center; gap: 6px; background: var(--success); color: var(--primary-text); padding: 0.5rem 1rem; border: none; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all var(--transition-base); }
                 .download-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-md); }
                 .download-btn:disabled { opacity: 0.5; cursor: wait; }
                 .close-btn { background: transparent; border: none; cursor: pointer; padding: 0.25rem; color: var(--text-muted); }

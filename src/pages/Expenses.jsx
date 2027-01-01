@@ -554,9 +554,9 @@ const Expenses = () => {
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
                 .year-select, .flt { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); font-size: 0.9rem; }
                 .btn-primary-exp, .btn-sync, .btn-htx, .btn-cancel { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
-                .btn-primary-exp { background: var(--accent-deep); color: #fff; }
+                .btn-primary-exp { background: var(--accent-deep); color: var(--on-accent-deep); }
                 .btn-primary-exp:hover { background: var(--accent-deep); }
-                .btn-htx { background: var(--primary); color: #fff; }
+                .btn-htx { background: var(--primary); color: var(--primary-text); }
                 .btn-htx:hover { background: var(--primary); }
                 .btn-htx:disabled { opacity: 0.6; cursor: default; }
                 .btn-sync { background: var(--bg-card); color: var(--text-main); border-color: var(--border); }

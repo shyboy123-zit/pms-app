@@ -467,7 +467,7 @@ const Board = () => {
                 .board-cat-tag { padding: 2px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
                 .board-author { display: flex; align-items: center; gap: 8px; }
                 .board-author-name { font-weight: 700; font-size: 0.88rem; color: var(--text-main); }
-                .board-time-inline { font-size: 0.75rem; color: #94a3b8; margin-left: 6px; }
+                .board-time-inline { font-size: 0.75rem; color: var(--text-subtle); margin-left: 6px; }
                 .board-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
                 .board-avatar.lg { width: 38px; height: 38px; font-size: 0.9rem; }
                 .board-avatar.small { width: 22px; height: 22px; font-size: 0.65rem; }
@@ -475,9 +475,9 @@ const Board = () => {
                 .board-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; line-height: 1.4; }
                 .board-preview { font-size: 0.88rem; color: #64748b; margin-bottom: 10px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
                 .board-item-footer { display: flex; align-items: center; gap: 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
-                .board-comments, .board-img-count { display: flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #94a3b8; font-weight: 500; }
+                .board-comments, .board-img-count { display: flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--text-subtle); font-weight: 500; }
                 .board-comments { color: #4f46e5; font-weight: 600; }
-                .board-time { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: #94a3b8; font-weight: 500; }
+                .board-time { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--text-subtle); font-weight: 500; }
 
                 /* 이미지 그리드 */
                 .img-grid { display: grid; gap: 4px; border-radius: 12px; overflow: hidden; margin-top: 8px; max-width: 100%; }
@@ -516,7 +516,7 @@ const Board = () => {
                 }
                 .photo-remove-btn:hover { background: #dc2626; }
 
-                .board-empty { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 4rem; color: #94a3b8; }
+                .board-empty { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 4rem; color: var(--text-subtle); }
                 .board-empty p { font-size: 1rem; font-weight: 500; }
 
                 /* 상세 */
@@ -541,9 +541,9 @@ const Board = () => {
                 .comment-item:last-child { border-bottom: none; }
                 .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
                 .comment-author { font-weight: 600; font-size: 0.82rem; color: var(--text-main); }
-                .comment-time { font-size: 0.72rem; color: #94a3b8; }
+                .comment-time { font-size: 0.72rem; color: var(--text-subtle); }
                 .comment-content { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; padding-left: 30px; }
-                .comment-delete { color: #94a3b8; padding: 2px; border-radius: 4px; cursor: pointer; transition: all 0.15s; background: none; border: none; }
+                .comment-delete { color: var(--text-subtle); padding: 2px; border-radius: 4px; cursor: pointer; transition: all 0.15s; background: none; border: none; }
                 .comment-delete:hover { color: #dc2626; background: var(--danger-soft); }
                 .comment-input-area { display: flex; gap: 8px; align-items: center; }
                 .comment-input { flex: 1; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.88rem; transition: border-color 0.15s; outline: none; }

@@ -272,7 +272,7 @@ const Delivery = () => {
                 </div>
 
                 <div className="form-group">
-                    <label className="form-label">단가 (원) <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>- 제품 선택시 자동 적용</span></label>
+                    <label className="form-label">단가 (원) <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>- 제품 선택시 자동 적용</span></label>
                     <input
                         type="number"
                         className="form-input"

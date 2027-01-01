@@ -97,7 +97,7 @@ const Products = () => {
                 const mat = materials.find(m => m.id === row.material_id);
                 return mat ? (
                     <span style={{ fontWeight: 600, color: '#0369a1' }}>{mat.name}</span>
-                ) : <span style={{ color: '#94a3b8' }}>-</span>;
+                ) : <span style={{ color: 'var(--text-subtle)' }}>-</span>;
             }
         },
         {
@@ -533,7 +533,7 @@ const Products = () => {
                         min="0"
                         placeholder="예: 100"
                     />
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px', display: 'block' }}>현재 재고는 입출고관리 재고현황에서 자동 계산됩니다</span>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)', marginTop: '4px', display: 'block' }}>현재 재고는 입출고관리 재고현황에서 자동 계산됩니다</span>
                 </div>
                 <div className="form-group">
                     <label className="form-label">초과재고 수량 (상한선)</label>
@@ -546,7 +546,7 @@ const Products = () => {
                         min="0"
                         placeholder="예: 1000 (0이면 경고 없음)"
                     />
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px', display: 'block' }}>현재고가 이 수량을 넘으면 대시보드에 초과재고 경고가 표시됩니다</span>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)', marginTop: '4px', display: 'block' }}>현재고가 이 수량을 넘으면 대시보드에 초과재고 경고가 표시됩니다</span>
                 </div>
                 <div className="form-group">
                     <label className="form-label">원재료 구성</label>
@@ -566,7 +566,7 @@ const Products = () => {
                         const regPct = shot > 0 ? (rw / shot * 100) : 0;
                         const isVirgin = (formData.virgin_ratio ?? 50) >= 100;
                         if (isVirgin) {
-                            return <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px', display: 'block' }}>분쇄 미사용 — 신재 100% 투입 (런너는 스크랩)</span>;
+                            return <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)', marginTop: '4px', display: 'block' }}>분쇄 미사용 — 신재 100% 투입 (런너는 스크랩)</span>;
                         }
                         return (
                             <span style={{ fontSize: '0.75rem', color: regPct >= 50 ? '#16a34a' : '#d97706', marginTop: '4px', display: 'block' }}>

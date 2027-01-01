@@ -737,14 +737,14 @@ const InjectionConditions = () => {
 
                                 {log.action === 'UPDATE' && (
                                     changes.length === 0
-                                        ? <div style={{ fontSize: '0.84rem', color: '#94a3b8', marginTop: '0.4rem' }}>바뀐 항목 없음</div>
+                                        ? <div style={{ fontSize: '0.84rem', color: 'var(--text-subtle)', marginTop: '0.4rem' }}>바뀐 항목 없음</div>
                                         : <table style={{ width: '100%', marginTop: '0.55rem', fontSize: '0.85rem', borderCollapse: 'collapse' }}>
                                             <tbody>
                                                 {changes.map(c => (
                                                     <tr key={c.field} style={{ borderTop: '1px solid #f1f5f9' }}>
                                                         <td style={{ padding: '0.3rem 0.4rem', color: '#64748b', width: '35%' }}>{c.label}</td>
                                                         <td style={{ padding: '0.3rem 0.4rem', color: '#dc2626', textDecoration: 'line-through' }}>{fmtValue(c.field, c.from)}</td>
-                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#94a3b8', width: '24px' }}>→</td>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: 'var(--text-subtle)', width: '24px' }}>→</td>
                                                         <td style={{ padding: '0.3rem 0.4rem', color: '#059669', fontWeight: 600 }}>{fmtValue(c.field, c.to)}</td>
                                                     </tr>
                                                 ))}

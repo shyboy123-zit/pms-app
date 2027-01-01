@@ -946,12 +946,12 @@ const Sales = () => {
                                         <option key={c} value={c}>{c}</option>
                                     ))}
                                 </select>
-                                <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>{selectedYear}년 · 전표 기준</span>
+                                <span style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>{selectedYear}년 · 전표 기준</span>
                             </div>
                             {!reconClient ? (
-                                <p style={{ color: '#94a3b8', textAlign: 'center', padding: '1.5rem' }}>거래처를 선택하면 1~12월 매출/매입이 표시됩니다.</p>
+                                <p style={{ color: 'var(--text-subtle)', textAlign: 'center', padding: '1.5rem' }}>거래처를 선택하면 1~12월 매출/매입이 표시됩니다.</p>
                             ) : !clientMonthlyData || (clientMonthlyData.totals.sales === 0 && clientMonthlyData.totals.purchases === 0) ? (
-                                <p style={{ color: '#94a3b8', textAlign: 'center', padding: '1.5rem' }}>{selectedYear}년 해당 거래처의 전표가 없습니다.</p>
+                                <p style={{ color: 'var(--text-subtle)', textAlign: 'center', padding: '1.5rem' }}>{selectedYear}년 해당 거래처의 전표가 없습니다.</p>
                             ) : (
                                 <div className="closing-table-wrapper">
                                     <table className="closing-table recon-table">
@@ -998,7 +998,7 @@ const Sales = () => {
                         <div className="glass-panel table-section">
                             <h3 className="section-title"><Search size={18} /> 거래처별 입출고 vs 전표 비교 (연간)</h3>
                             {clientReconciliationData.length === 0 ? (
-                                <p style={{ color: '#94a3b8', textAlign: 'center', padding: '2rem' }}>거래처 데이터가 없습니다.</p>
+                                <p style={{ color: 'var(--text-subtle)', textAlign: 'center', padding: '2rem' }}>거래처 데이터가 없습니다.</p>
                             ) : (
                                 <div className="closing-table-wrapper">
                                     <table className="closing-table recon-table">
@@ -1201,12 +1201,12 @@ const Sales = () => {
                                     {/* 삭제 버튼 */}
                                     {voucherItems.length > 1 && (
                                         <button type="button" onClick={() => removeVoucherItemRow(idx)}
-                                            style={{ position: 'absolute', top: '4px', right: '4px', background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', padding: '2px' }}
+                                            style={{ position: 'absolute', top: '4px', right: '4px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-subtle)', padding: '2px' }}
                                             title="삭제">
                                             <X size={14} />
                                         </button>
                                     )}
-                                    <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 700, marginBottom: '0.35rem' }}>#{idx + 1}</div>
+                                    <div style={{ fontSize: '0.7rem', color: 'var(--text-subtle)', fontWeight: 700, marginBottom: '0.35rem' }}>#{idx + 1}</div>
                                     {/* 품목 선택 + 바코드 스캔 버튼 */}
                                     <div className="autocomplete-wrapper" style={{ marginBottom: '0.4rem', display: 'flex', gap: '4px' }}>
                                         <input className="form-input" value={item.searchText} placeholder="품목 검색..."
@@ -1237,21 +1237,21 @@ const Sales = () => {
                                     {/* 수량 / 단가 한 줄 */}
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.4rem', alignItems: 'center' }}>
                                         <div>
-                                            <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginBottom: '2px' }}>수량</div>
+                                            <div style={{ fontSize: '0.68rem', color: 'var(--text-subtle)', marginBottom: '2px' }}>수량</div>
                                             <input type="number" className="form-input" value={item.quantity}
                                                 style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem' }}
                                                 onFocus={(e) => e.target.select()}
                                                 onChange={(e) => updateVoucherItem(idx, 'quantity', parseFloat(e.target.value) || 0)} />
                                         </div>
                                         <div>
-                                            <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginBottom: '2px' }}>단가</div>
+                                            <div style={{ fontSize: '0.68rem', color: 'var(--text-subtle)', marginBottom: '2px' }}>단가</div>
                                             <input type="number" className="form-input" value={item.unit_price}
                                                 style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem' }}
                                                 onFocus={(e) => e.target.select()}
                                                 onChange={(e) => updateVoucherItem(idx, 'unit_price', parseFloat(e.target.value) || 0)} />
                                         </div>
                                         <div>
-                                            <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginBottom: '2px' }}>금액</div>
+                                            <div style={{ fontSize: '0.68rem', color: 'var(--text-subtle)', marginBottom: '2px' }}>금액</div>
                                             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#4f46e5', padding: '0.35rem 0' }}>
                                                 ₩{(item.quantity * item.unit_price).toLocaleString()}
                                             </div>
@@ -1340,7 +1340,7 @@ const Sales = () => {
                 .bar:hover { opacity: 0.8; }
                 .sales-bar { background: linear-gradient(to top, #10b981, #34d399); }
                 .purchase-bar { background: linear-gradient(to top, #3b82f6, #60a5fa); }
-                .bar-label { font-size: 0.72rem; color: #94a3b8; font-weight: 600; }
+                .bar-label { font-size: 0.72rem; color: var(--text-subtle); font-weight: 600; }
                 .chart-legend { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1rem; }
                 .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #64748b; font-weight: 600; }
                 .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
@@ -1405,7 +1405,7 @@ const Sales = () => {
                 .ac-code { color: #6366f1; font-weight: 700; font-size: 0.78rem; min-width: 60px; }
                 .ac-name { flex: 1; color: var(--text-main); font-weight: 500; }
                 .ac-price { color: #10b981; font-weight: 600; font-size: 0.8rem; }
-                .autocomplete-empty { padding: 0.75rem; color: #94a3b8; text-align: center; font-size: 0.85rem; }
+                .autocomplete-empty { padding: 0.75rem; color: var(--text-subtle); text-align: center; font-size: 0.85rem; }
 
                 /* 아이콘 버튼 */
                 .icon-btn { padding: 0.5rem; border-radius: 6px; color: #64748b; transition: all 0.2s; border: none; cursor: pointer; background: transparent; }

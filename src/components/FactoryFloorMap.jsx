@@ -515,7 +515,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-state { font-size: 0.7rem; font-weight: 700; }
         .ffm-state.idle { color: #64748b; }
         .ffm-state.fault { color: #ef4444; }
-        .ffm-state.missing { color: #94a3b8; }
+        .ffm-state.missing { color: var(--text-subtle); }
 
         .ffm-gauge {
           position: relative; height: 14px; border-radius: 7px;

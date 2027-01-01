@@ -18,7 +18,7 @@ const LoadingScreen = () => {
         }}>
             <Activity className="spin" size={48} color="#2563eb" />
             <h3 style={{ marginTop: '1rem', color: 'var(--text-muted)' }}>앱 로딩 중...</h3>
-            <p style={{ fontSize: '0.8rem', color: '#94a3b8' }}>잠시만 기다려주세요</p>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>잠시만 기다려주세요</p>
             <style>{`
                 .spin { animation: spin 1s linear infinite; }
                 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

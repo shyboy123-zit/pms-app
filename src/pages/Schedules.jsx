@@ -344,7 +344,7 @@ const Schedules = () => {
                         <option value="완료">완료</option>
                     </select>
                     <input type="date" className="form-input sch-f" value={histFrom} onChange={(e) => setHistFrom(e.target.value)} title="시작일" />
-                    <span style={{ color: '#94a3b8' }}>~</span>
+                    <span style={{ color: 'var(--text-subtle)' }}>~</span>
                     <input type="date" className="form-input sch-f" value={histTo} onChange={(e) => setHistTo(e.target.value)} title="종료일" />
                     {(histQ || histCat || histStatus || histFrom || histTo) && (
                         <button className="sch-today" onClick={() => { setHistQ(''); setHistCat(''); setHistStatus(''); setHistFrom(''); setHistTo(''); }}>
@@ -359,7 +359,7 @@ const Schedules = () => {
                 <div className="sch-sum">
                     <span><strong>{history.length}</strong>건</span>
                     {histTotalQty > 0 && <span>수량 합계 <strong>{histTotalQty.toLocaleString()}</strong></span>}
-                    <span style={{ color: '#94a3b8' }}>완료한 건도 지워지지 않고 여기 남습니다.</span>
+                    <span style={{ color: 'var(--text-subtle)' }}>완료한 건도 지워지지 않고 여기 남습니다.</span>
                 </div>
 
                 <div style={{ overflowX: 'auto' }}>
@@ -393,7 +393,7 @@ const Schedules = () => {
                                             <span className={`sch-st ${done ? 'done' : 'plan'}`}>{s.status}</span>
                                             {done && s.completed_at && <span className="sch-cdate">{String(s.completed_at).slice(0, 10)}</span>}
                                         </td>
-                                        <td style={{ color: '#94a3b8' }}>{s.created_by || '-'}</td>
+                                        <td style={{ color: 'var(--text-subtle)' }}>{s.created_by || '-'}</td>
                                         <td style={{ color: '#64748b', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.notes || ''}</td>
                                     </tr>
                                 );
@@ -587,7 +587,7 @@ const Schedules = () => {
                 .sch-item { font-size: 0.74rem; font-weight: 600; padding: 2px 6px; border-radius: 5px; margin-bottom: 2px;
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
                 .sch-item.done { text-decoration: line-through; }
-                .sch-more { font-size: 0.7rem; color: #94a3b8; padding-left: 4px; }
+                .sch-more { font-size: 0.7rem; color: var(--text-subtle); padding-left: 4px; }
 
                 .sch-tabs { display: flex; border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; background: var(--bg-card); }
                 .sch-tabs button { display: flex; align-items: center; gap: 5px; border: none; background: var(--bg-card); padding: 7px 14px;
@@ -608,8 +608,8 @@ const Schedules = () => {
                 .sch-st { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
                 .sch-st.plan { background: var(--warning-soft); color: var(--warning); }
                 .sch-st.done { background: var(--success-soft); color: var(--success); }
-                .sch-cdate { margin-left: 6px; font-size: 0.72rem; color: #94a3b8; }
-                .sch-empty { padding: 2rem; text-align: center; color: #94a3b8; }
+                .sch-cdate { margin-left: 6px; font-size: 0.72rem; color: var(--text-subtle); }
+                .sch-empty { padding: 2rem; text-align: center; color: var(--text-subtle); }
 
                 .sch-detail { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 0.8rem; margin-bottom: 1rem; background: #fbfdff; }
                 .sch-detail-head { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.6rem; }

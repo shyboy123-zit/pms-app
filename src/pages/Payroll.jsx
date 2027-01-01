@@ -1013,7 +1013,7 @@ const Payroll = () => {
                                         <div style={{ marginTop: '10px', background: 'white', borderRadius: '8px', padding: '10px 12px', fontSize: '0.74rem', color: 'var(--text-main)' }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: '#9a3412', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px', marginBottom: '5px' }}>
                                                 <span>통상시급</span>
-                                                <span>{fmt(bonusCalc.hourly)}원 <span style={{ fontWeight: 500, color: '#94a3b8' }}>(기본급÷{bonusCalc.monthlyContractHours}h)</span></span>
+                                                <span>{fmt(bonusCalc.hourly)}원 <span style={{ fontWeight: 500, color: 'var(--text-subtle)' }}>(기본급÷{bonusCalc.monthlyContractHours}h)</span></span>
                                             </div>
                                             {[
                                                 { label: `기본급 (고정)`, value: bonusCalc.base },
@@ -1082,7 +1082,7 @@ const Payroll = () => {
                                         <div style={{ marginTop: '10px', background: 'white', borderRadius: '8px', padding: '10px 12px', fontSize: '0.74rem', color: 'var(--text-main)' }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: 'var(--primary)', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px', marginBottom: '5px' }}>
                                                 <span>통상시급</span>
-                                                <span>{fmt(reverseCalc.hourly)}원 <span style={{ fontWeight: 500, color: '#94a3b8' }}>(÷{reverseCalc.monthlyContractHours}h)</span></span>
+                                                <span>{fmt(reverseCalc.hourly)}원 <span style={{ fontWeight: 500, color: 'var(--text-subtle)' }}>(÷{reverseCalc.monthlyContractHours}h)</span></span>
                                             </div>
                                             {[
                                                 { label: `기본급 (${reverseCalc.monthlyContractHours}h)`, value: reverseCalc.baseSalary },
@@ -1794,7 +1794,7 @@ const Payroll = () => {
                     </div>
 
                     {/* 적용 보험요율 안내 */}
-                    <div style={{ fontSize: '10px', color: '#94a3b8', marginBottom: '16px', padding: '10px 12px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ fontSize: '10px', color: 'var(--text-subtle)', marginBottom: '16px', padding: '10px 12px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
                         <div style={{ fontWeight: 600, marginBottom: '4px', color: '#64748b' }}>■ {year}년 적용 4대보험 요율 (근로자 부담분)</div>
                         <div>• 국민연금: {(rates.nationalPension * 100).toFixed(2)}% | 건강보험: {(rates.healthInsurance * 100).toFixed(3)}% | 장기요양: 건보의 {(rates.longTermCare * 100).toFixed(2)}% | 고용보험: {(rates.employmentInsurance * 100).toFixed(1)}%</div>
                         <div style={{ marginTop: '4px' }}>• 비과세 항목(식대·교통비)은 4대보험료 및 소득세 산정 시 제외됩니다.</div>
@@ -1805,7 +1805,7 @@ const Payroll = () => {
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '30px', fontSize: '11px' }}>
                         <div style={{ textAlign: 'center' }}>
                             <div style={{ marginBottom: '6px', color: '#64748b' }}>위 내용을 확인합니다.</div>
-                            <div style={{ fontSize: '12px', color: '#94a3b8' }}>{(() => { const d = new Date(year, month, 15); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 15일`; })()}</div>
+                            <div style={{ fontSize: '12px', color: 'var(--text-subtle)' }}>{(() => { const d = new Date(year, month, 15); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 15일`; })()}</div>
                         </div>
                         <div style={{ display: 'flex', gap: '40px' }}>
                             <div style={{ textAlign: 'center' }}>

@@ -326,7 +326,7 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                 .report-title { text-align: center; padding-bottom: 1.25rem; border-bottom: 3px solid #4f46e5; margin-bottom: 1.5rem; }
                 .report-title h1 { margin: 0; font-size: 1.75rem; color: var(--text-main); }
                 .report-period { font-size: 1.1rem; color: #4f46e5; font-weight: 700; margin-top: 0.5rem; }
-                .report-generated { font-size: 0.8rem; color: #94a3b8; margin-top: 0.25rem; }
+                .report-generated { font-size: 0.8rem; color: var(--text-subtle); margin-top: 0.25rem; }
 
                 .report-section { margin-bottom: 1.75rem; }
                 .report-section h2 { font-size: 1.05rem; color: var(--text-main); border-left: 4px solid #4f46e5; padding-left: 0.75rem; margin-bottom: 0.75rem; }
@@ -342,8 +342,8 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                 .stat-box span { font-size: 0.75rem; color: #64748b; }
                 .stat-box strong { font-size: 1.1rem; color: var(--text-main); }
 
-                .empty { color: #94a3b8; padding: 0.75rem; }
-                .report-footer { text-align: center; padding-top: 1.5rem; border-top: 1px dashed #e2e8f0; margin-top: 2rem; font-size: 0.8rem; color: #94a3b8; }
+                .empty { color: var(--text-subtle); padding: 0.75rem; }
+                .report-footer { text-align: center; padding-top: 1.5rem; border-top: 1px dashed #e2e8f0; margin-top: 2rem; font-size: 0.8rem; color: var(--text-subtle); }
             `}</style>
         </div>
     );

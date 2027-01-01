@@ -1093,7 +1093,7 @@ const Quality = () => {
                             ))}
                         </div>
                     )}
-                    <p style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                    <p style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', marginTop: '0.25rem' }}>
                         {newItem.files.length > 0 ? `${newItem.files.length}장 선택됨` : '여러 장의 사진을 한번에 또는 추가로 선택할 수 있습니다.'}
                     </p>
                 </div>
@@ -1180,10 +1180,10 @@ const Quality = () => {
                             <div style={{ background: 'var(--danger-soft)', padding: '1rem', borderRadius: '8px', border: '1px solid #fee2e2', marginBottom: '1rem' }}>
                                 <h4 style={{ fontSize: '0.85rem', color: 'var(--danger)', marginBottom: '0.5rem', fontWeight: 700 }}>📋 불량 검사 정보</h4>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', fontSize: '0.85rem' }}>
-                                    <div><span style={{ color: '#94a3b8' }}>검사코드:</span> <strong>{repairForm.inspectionData.qc_code}</strong></div>
-                                    <div><span style={{ color: '#94a3b8' }}>검사일:</span> <strong>{repairForm.inspectionData.date}</strong></div>
-                                    <div><span style={{ color: '#94a3b8' }}>제품명:</span> <strong>{repairForm.inspectionData.product}</strong></div>
-                                    <div><span style={{ color: '#94a3b8' }}>불량유형:</span> <strong style={{ color: '#dc2626' }}>{repairForm.inspectionData.ng_type}</strong></div>
+                                    <div><span style={{ color: 'var(--text-subtle)' }}>검사코드:</span> <strong>{repairForm.inspectionData.qc_code}</strong></div>
+                                    <div><span style={{ color: 'var(--text-subtle)' }}>검사일:</span> <strong>{repairForm.inspectionData.date}</strong></div>
+                                    <div><span style={{ color: 'var(--text-subtle)' }}>제품명:</span> <strong>{repairForm.inspectionData.product}</strong></div>
+                                    <div><span style={{ color: 'var(--text-subtle)' }}>불량유형:</span> <strong style={{ color: '#dc2626' }}>{repairForm.inspectionData.ng_type}</strong></div>
                                 </div>
                                 {repairImages.length > 0 && (
                                     <div style={{ marginTop: '0.75rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -1922,7 +1922,7 @@ const Quality = () => {
                 }
 
                 .filter-separator {
-                    color: #94a3b8;
+                    color: var(--text-subtle);
                     font-weight: 600;
                 }
 
@@ -1982,7 +1982,7 @@ const Quality = () => {
                     display: block;
                     font-size: 0.72rem;
                     font-weight: 500;
-                    color: #94a3b8;
+                    color: var(--text-subtle);
                     margin-bottom: 2px;
                 }
 
@@ -2066,7 +2066,7 @@ const WeightSection = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 {recs.map(rec => (
                     <div key={rec.id} style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-                        <span style={{ fontSize: '0.7rem', color: '#94a3b8', width: '30px' }}>{rec.time_slot === 'PM' ? '오후' : '오전'}</span>
+                        <span style={{ fontSize: '0.7rem', color: 'var(--text-subtle)', width: '30px' }}>{rec.time_slot === 'PM' ? '오후' : '오전'}</span>
                         <button onClick={() => onEdit(rec)} style={{ background: 'var(--info-soft)', color: '#2563eb', border: '1px solid #bfdbfe', padding: '2px 7px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px', fontSize: '0.72rem', fontWeight: 600 }}><Pencil size={11} /></button>
                         <button onClick={() => onDelete(rec.id)} style={{ background: 'var(--danger-soft)', color: '#dc2626', border: '1px solid #fecaca', padding: '2px 7px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px', fontSize: '0.72rem', fontWeight: 600 }}><Trash2 size={11} /></button>
                     </div>

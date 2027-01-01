@@ -597,7 +597,7 @@ const WorkOrders = () => {
                         {historyTab === 'equipment' && (
                             <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
                                 {historyData.equipHistory.length === 0 ? (
-                                    <div style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem', fontSize: '0.9rem' }}>설비 이력이 없습니다.</div>
+                                    <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>설비 이력이 없습니다.</div>
                                 ) : historyData.equipHistory.map((h, i) => (
                                     <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#f8fafc' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
@@ -606,10 +606,10 @@ const WorkOrders = () => {
                                                 background: h.type === '정기점검' ? '#dbeafe' : h.type === '고장수리' ? '#fee2e2' : '#e0e7ff',
                                                 color: h.type === '정기점검' ? '#1d4ed8' : h.type === '고장수리' ? '#dc2626' : '#4338ca'
                                             }}>{h.type}</span>
-                                            <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{h.date || h.created_at?.split('T')[0]}</span>
+                                            <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>{h.date || h.created_at?.split('T')[0]}</span>
                                         </div>
                                         <div style={{ color: 'var(--text-muted)' }}>{h.note || h.notes || '-'}</div>
-                                        {h.worker && <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>작업자: {h.worker}</div>}
+                                        {h.worker && <div style={{ fontSize: '0.75rem', color: 'var(--text-subtle)', marginTop: '2px' }}>작업자: {h.worker}</div>}
                                     </div>
                                 ))}
                             </div>
@@ -619,9 +619,9 @@ const WorkOrders = () => {
                         {historyTab === 'mold' && (
                             <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
                                 {!historyData.matchedMold ? (
-                                    <div style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem', fontSize: '0.9rem' }}>매칭되는 금형이 없습니다.</div>
+                                    <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>매칭되는 금형이 없습니다.</div>
                                 ) : historyData.moldRepairHist.length === 0 ? (
-                                    <div style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem', fontSize: '0.9rem' }}>금형 수리/점검 이력이 없습니다.</div>
+                                    <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>금형 수리/점검 이력이 없습니다.</div>
                                 ) : historyData.moldRepairHist.map((h, i) => (
                                     <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#faf5ff' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
@@ -630,7 +630,7 @@ const WorkOrders = () => {
                                                 background: h.type === '정기점검' ? '#dbeafe' : '#fce7f3',
                                                 color: h.type === '정기점검' ? '#1d4ed8' : '#be185d'
                                             }}>{h.type}</span>
-                                            <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{h.date || h.created_at?.split('T')[0]}</span>
+                                            <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>{h.date || h.created_at?.split('T')[0]}</span>
                                         </div>
                                         <div style={{ color: 'var(--text-muted)' }}>{h.note || '-'}</div>
                                         {h.cost > 0 && <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>비용: {Number(h.cost).toLocaleString()}원</div>}
@@ -643,14 +643,14 @@ const WorkOrders = () => {
                         {historyTab === 'defect' && (
                             <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
                                 {historyData.moldDefects.length === 0 ? (
-                                    <div style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem', fontSize: '0.9rem' }}>이 제품/금형의 불량 이력이 없습니다.</div>
+                                    <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>이 제품/금형의 불량 이력이 없습니다.</div>
                                 ) : historyData.moldDefects.map((d, i) => (
                                     <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#fef2f2' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem', borderLeft: '3px solid #ef4444' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                                             <span style={{ padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: 'var(--danger-soft)', color: '#dc2626' }}>
                                                 {d.ng_type || '불량'}
                                             </span>
-                                            <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{d.date || d.created_at?.split('T')[0]}</span>
+                                            <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>{d.date || d.created_at?.split('T')[0]}</span>
                                         </div>
                                         {d.check_item && <div style={{ color: 'var(--text-muted)' }}>검사항목: {d.check_item}</div>}
                                         {d.action && <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '2px' }}>조치: {d.action}</div>}
@@ -663,9 +663,9 @@ const WorkOrders = () => {
                         {historyTab === 'movement' && (
                             <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
                                 {!historyData.matchedMold ? (
-                                    <div style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem', fontSize: '0.9rem' }}>매칭되는 금형이 없습니다.</div>
+                                    <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>매칭되는 금형이 없습니다.</div>
                                 ) : historyData.moldMoveHist.length === 0 ? (
-                                    <div style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem', fontSize: '0.9rem' }}>출입고 이력이 없습니다.</div>
+                                    <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>출입고 이력이 없습니다.</div>
                                 ) : historyData.moldMoveHist.map((m, i) => (
                                     <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#fffbeb' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
@@ -674,7 +674,7 @@ const WorkOrders = () => {
                                                 background: m.status === '출고중' ? '#fef3c7' : '#d1fae5',
                                                 color: m.status === '출고중' ? '#b45309' : '#047857'
                                             }}>{m.status || '출고'}</span>
-                                            <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                                            <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>
                                                 {m.outgoing_date} {m.incoming_date ? `→ ${m.incoming_date}` : ''}
                                             </span>
                                         </div>
@@ -694,7 +694,7 @@ const WorkOrders = () => {
                         {historyTab === 'orders' && (
                             <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
                                 {historyData.pastOrders.length === 0 ? (
-                                    <div style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem', fontSize: '0.9rem' }}>과거 작업 이력이 없습니다.</div>
+                                    <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>과거 작업 이력이 없습니다.</div>
                                 ) : historyData.pastOrders.map((wo, i) => (
                                     <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#f0fdf4' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
@@ -711,7 +711,7 @@ const WorkOrders = () => {
                                             </span>
                                             <span>{wo.order_date}</span>
                                         </div>
-                                        {wo.notes && <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '2px' }}>{wo.notes}</div>}
+                                        {wo.notes && <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', marginTop: '2px' }}>{wo.notes}</div>}
                                     </div>
                                 ))}
                             </div>

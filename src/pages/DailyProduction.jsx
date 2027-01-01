@@ -97,7 +97,7 @@ const DailyProduction = () => {
                 const material = product?.material_id ? materials.find(m => m.id === product.material_id) : null;
                 return material ? (
                     <span style={{ fontWeight: 600, color: '#0369a1' }}>{material.name}</span>
-                ) : <span style={{ color: '#94a3b8' }}>-</span>;
+                ) : <span style={{ color: 'var(--text-subtle)' }}>-</span>;
             }
         },
         {
@@ -487,7 +487,7 @@ const DailyProduction = () => {
                         <div className="glass-panel" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                             <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>📭</div>
                             <div style={{ fontSize: '1rem' }}>해당 날짜에 기록된 생산 내역이 없습니다.</div>
-                            <div style={{ fontSize: '0.85rem', marginTop: '0.5rem', color: '#94a3b8' }}>
+                            <div style={{ fontSize: '0.85rem', marginTop: '0.5rem', color: 'var(--text-subtle)' }}>
                                 일일작업현황에서 "수량 기록" 버튼으로 생산수량을 먼저 입력해주세요.
                             </div>
                         </div>

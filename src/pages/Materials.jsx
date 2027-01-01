@@ -1056,7 +1056,7 @@ const Materials = () => {
                             <input type="number" className="form-input" value={incomingEditForm.quantity}
                                 onFocus={(e) => e.target.select()}
                                 onChange={(e) => setIncomingEditForm({ ...incomingEditForm, quantity: parseFloat(e.target.value) || 0 })} />
-                            <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4, display: 'block' }}>수량을 바꾸면 원재료 재고가 차이만큼 자동 보정됩니다.</span>
+                            <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)', marginTop: 4, display: 'block' }}>수량을 바꾸면 원재료 재고가 차이만큼 자동 보정됩니다.</span>
                         </div>
                         <div className="form-group">
                             <label className="form-label">단가</label>

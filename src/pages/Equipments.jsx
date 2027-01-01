@@ -223,7 +223,7 @@ const Equipments = () => {
                                 size={120}
                                 segments={[
                                     { value: eqRunning, color: '#16a34a' },
-                                    { value: eqIdle, color: '#94a3b8' },
+                                    { value: eqIdle, color: 'var(--text-subtle)' },
                                     { value: eqStopped, color: '#ef4444' },
                                 ]}
                                 centerValue={`${eqUtil}%`}

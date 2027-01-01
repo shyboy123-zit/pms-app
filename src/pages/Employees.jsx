@@ -1146,7 +1146,7 @@ const Employees = () => {
                                     근태에 기록된 <b>연차 · 여름휴가 · 반차</b> 사용 내역입니다.<br />아래 내역으로 신청서를 만들어 직원 서명을 받으세요.
                                 </div>
                                 {leaveHistory.rows.length === 0 ? (
-                                    <div style={{ fontSize: '0.8rem', color: '#94a3b8', textAlign: 'center', padding: '14px' }}>
+                                    <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)', textAlign: 'center', padding: '14px' }}>
                                         {leaveAppYear}년 사용 내역이 없습니다.
                                     </div>
                                 ) : (
@@ -1306,7 +1306,7 @@ const Employees = () => {
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                                                 <input type="time" className="form-input" value={trainingFormData.startTime}
                                                     onChange={(e) => setTrainingFormData({ ...trainingFormData, startTime: e.target.value })} style={{ flex: 1 }} />
-                                                <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>~</span>
+                                                <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>~</span>
                                                 <input type="time" className="form-input" value={trainingFormData.endTime}
                                                     onChange={(e) => setTrainingFormData({ ...trainingFormData, endTime: e.target.value })} style={{ flex: 1 }} />
                                             </div>
@@ -1420,7 +1420,7 @@ const Employees = () => {
                                                                     📅 {rec.lastDate || '미기록'} | 👤 {rec.instructor || '미기록'} | 📍 {rec.location || '미기록'}
                                                                 </div>
                                                                 {rec.photos && rec.photos.length > 0 && (
-                                                                    <div style={{ fontSize: '0.65rem', color: '#94a3b8', marginTop: '2px' }}>
+                                                                    <div style={{ fontSize: '0.65rem', color: 'var(--text-subtle)', marginTop: '2px' }}>
                                                                         📷 사진 {rec.photos.length}장 첨부
                                                                     </div>
                                                                 )}
@@ -1745,7 +1745,7 @@ const Employees = () => {
                                     <tbody>
                                         {leaveHistory.rows.length === 0 ? (
                                             <tr>
-                                                <td colSpan="5" style={{ ...cellStyle, textAlign: 'center', color: '#94a3b8', height: '50px' }}>
+                                                <td colSpan="5" style={{ ...cellStyle, textAlign: 'center', color: 'var(--text-subtle)', height: '50px' }}>
                                                     {leaveAppYear}년 사용 내역이 없습니다.
                                                 </td>
                                             </tr>
@@ -2080,7 +2080,7 @@ const Employees = () => {
                                 <div>
                                     <div style={{ textAlign: 'center', marginBottom: '36px' }}>
                                         <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '8px', marginBottom: '8px' }}>근 로 계 약 서</h1>
-                                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>(근로기준법 제17조에 의한 근로조건 명시)</div>
+                                        <div style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>(근로기준법 제17조에 의한 근로조건 명시)</div>
                                     </div>
 
                                     <div style={{ marginBottom: '20px', fontSize: '13px', lineHeight: 2 }}>

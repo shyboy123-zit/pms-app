@@ -283,11 +283,11 @@ const Dashboard = () => {
             {/* 실시간 뉴스 속보 티커 */}
             {newsItems.length > 0 && (
                 <div style={{
-                    background: 'linear-gradient(135deg, #1e293b, #0f172a)',
+                    background: 'linear-gradient(135deg, #1f2937, #0b1f3b)',
                     borderRadius: '12px', padding: '0', marginBottom: '1rem',
                     overflow: 'hidden', position: 'relative', height: '42px',
                     display: 'flex', alignItems: 'center',
-                    border: '1px solid #334155'
+                    border: '1px solid #2a3a55'
                 }}>
                     <div style={{
                         background: 'linear-gradient(135deg, #ef4444, #dc2626)',
@@ -313,7 +313,7 @@ const Dashboard = () => {
                                     width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
                                 }}
                             >
-                                <span style={{ color: '#94a3b8', fontSize: '0.7rem', flexShrink: 0 }}>▸</span>
+                                <span style={{ color: 'var(--text-subtle)', fontSize: '0.7rem', flexShrink: 0 }}>▸</span>
                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {newsItems[currentNewsIndex].title}
                                 </span>
@@ -625,7 +625,7 @@ const Dashboard = () => {
                                     {leaveAlerts.length}명
                                 </span>
                             </div>
-                            <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>근로기준법 제61조</span>
+                            <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)' }}>근로기준법 제61조</span>
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -653,7 +653,7 @@ const Dashboard = () => {
                                     <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#dc2626' }}>
                                         잔여 {emp.remainingLeave}일
                                     </span>
-                                    <span style={{ fontSize: '0.72rem', color: '#94a3b8', marginLeft: 'auto' }}>
+                                    <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', marginLeft: 'auto' }}>
                                         기념일까지 {emp.daysToAnniv}일
                                         {emp.level === 'urgent' ? ' (2차 촉진 기한)' : ' (1차 촉진 기한)'}
                                     </span>
@@ -754,7 +754,7 @@ const Dashboard = () => {
                                     {doneCount}/{TRAININGS.length} 완료
                                 </span>
                             </div>
-                            <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>제조업 법정 필수교육</span>
+                            <span style={{ fontSize: '0.7rem', color: 'var(--text-subtle)' }}>제조업 법정 필수교육</span>
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -786,7 +786,7 @@ const Dashboard = () => {
                                         <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
                                             {t.hours} · {t.law}
                                         </span>
-                                        <span style={{ fontSize: '0.7rem', color: '#94a3b8', marginLeft: 'auto', whiteSpace: 'nowrap' }}>
+                                        <span style={{ fontSize: '0.7rem', color: 'var(--text-subtle)', marginLeft: 'auto', whiteSpace: 'nowrap' }}>
                                             {t.lastDate ? `최근: ${t.lastDate.toLocaleDateString('ko-KR')}` : '미실시'}
                                             {!t.isCompleted && ` · 기한: ${t.nextDate.toLocaleDateString('ko-KR')}`}
                                         </span>
@@ -1051,7 +1051,7 @@ const Dashboard = () => {
                             <div className="empty-state">
                                 <Droplets size={48} color="#cbd5e1" />
                                 <p>원재료 소모 데이터가 없습니다</p>
-                                <p style={{ fontSize: '0.8rem', color: '#94a3b8' }}>제품에 원재료를 연결하면 자동 표시됩니다</p>
+                                <p style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>제품에 원재료를 연결하면 자동 표시됩니다</p>
                             </div>
                         )}
                     </div>
@@ -1833,7 +1833,7 @@ const Dashboard = () => {
 
                 .mc-details { display: flex; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
                 .mc-detail { display: flex; flex-direction: column; }
-                .mc-detail-label { font-size: 0.7rem; color: #94a3b8; font-weight: 500; }
+                .mc-detail-label { font-size: 0.7rem; color: var(--text-subtle); font-weight: 500; }
                 .mc-detail-value { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
                 .mc-detail-value.consumed { color: #dc2626; }
 
@@ -1912,7 +1912,7 @@ const Dashboard = () => {
                 .defect-photo-more {
                     font-size: 0.7rem;
                     font-weight: 700;
-                    color: #94a3b8;
+                    color: var(--text-subtle);
                     padding: 0 4px;
                 }
             `}</style>
@@ -1947,7 +1947,7 @@ const Dashboard = () => {
                     </div>
                     <div className="widget-content">
                         {materialRequirement.rows.length === 0 ? (
-                            <div style={{ textAlign: 'center', padding: '1.5rem', color: '#94a3b8', fontSize: '0.9rem' }}>
+                            <div style={{ textAlign: 'center', padding: '1.5rem', color: 'var(--text-subtle)', fontSize: '0.9rem' }}>
                                 진행중인 작업지시가 없습니다.
                             </div>
                         ) : (
@@ -2024,7 +2024,7 @@ const Dashboard = () => {
                                         </tbody>
                                     </table>
                                 </div>
-                                <div style={{ marginTop: 8, fontSize: '0.78rem', color: '#94a3b8' }}>
+                                <div style={{ marginTop: 8, fontSize: '0.78rem', color: 'var(--text-subtle)' }}>
                                     💡 분쇄는 자체 재생분이라 신재만 구매하면 됩니다. "신재(kg)" 합계만큼만 발주하세요.
                                 </div>
                                 {materialRequirement.rows.some(r => r.noRunner) && (

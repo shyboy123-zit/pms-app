@@ -313,12 +313,12 @@ const Dashboard = () => {
                                     width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
                                 }}
                             >
-                                <span style={{ color: 'var(--text-subtle)', fontSize: '0.7rem', flexShrink: 0 }}>▸</span>
+                                <span style={{ color: '#c6d0e0', fontSize: '0.7rem', flexShrink: 0 }}>▸</span>
                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {newsItems[currentNewsIndex].title}
                                 </span>
                                 {newsItems[currentNewsIndex].pubDate && (
-                                    <span style={{ color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 400, flexShrink: 0 }}>
+                                    <span style={{ color: '#c6d0e0', fontSize: '0.68rem', fontWeight: 400, flexShrink: 0 }}>
                                         {new Date(newsItems[currentNewsIndex].pubDate).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
                                     </span>
                                 )}
@@ -326,7 +326,7 @@ const Dashboard = () => {
                         )}
                     </div>
                     <div style={{
-                        padding: '0 10px', fontSize: '0.65rem', color: 'var(--text-muted)',
+                        padding: '0 10px', fontSize: '0.65rem', color: '#c6d0e0',
                         whiteSpace: 'nowrap', flexShrink: 0
                     }}>
                         {currentNewsIndex + 1}/{newsItems.length}

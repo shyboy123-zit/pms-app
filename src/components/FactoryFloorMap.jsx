@@ -617,7 +617,10 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-pop-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 
         @media (max-width: 768px) {
-          .ffm-grid { gap: 7px; padding: 10px; }
+          /* 390px 에서 칸이 42px 밖에 안 되던 건 대부분 여백 탓이었다 —
+             대시보드 24+24, 위젯 28+28 로 104px 이 사라진다.
+             배치도만 위젯 좌우 여백을 되찾는다 (범례·경고줄은 그대로 둔다). */
+          .ffm-grid { gap: 5px; padding: 6px; margin-left: -22px; margin-right: -22px; }
           .ffm-code { font-size: 0.74rem; }
           .ffm-gauge-text { font-size: 0.52rem; }
           .ffm-machine { padding: 5px 6px; }

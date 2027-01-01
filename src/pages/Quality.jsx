@@ -1892,7 +1892,7 @@ const Quality = () => {
 
                 /* 날짜 필터 섹션 */
                 .quality-filter-section {
-                    background: rgba(255,255,255,0.6);
+                    background: var(--glass-bg);
                     backdrop-filter: blur(10px);
                     border: 1px solid var(--border);
                     border-radius: 12px;

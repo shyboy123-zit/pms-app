@@ -918,7 +918,7 @@ const Payroll = () => {
                                         padding: '10px', borderRadius: '8px', border: 'none', cursor: 'pointer',
                                         fontWeight: 600, fontSize: '0.82rem', transition: 'all 0.2s',
                                         background: payType === t.key ? 'var(--primary)' : 'var(--bg-card)',
-                                        color: payType === t.key ? 'white' : 'var(--text-muted)',
+                                        color: payType === t.key ? 'var(--primary-text)' : 'var(--text-muted)',
                                         border: `1px solid ${payType === t.key ? 'var(--primary)' : 'var(--border)'}`
                                     }}>
                                     {t.icon} {t.label}
@@ -956,7 +956,7 @@ const Payroll = () => {
                                             flex: 1, padding: '8px 4px', borderRadius: '8px', cursor: 'pointer',
                                             fontWeight: 700, fontSize: '0.73rem',
                                             background: monthlyMode === t.key ? 'var(--primary)' : 'var(--bg-card)',
-                                            color: monthlyMode === t.key ? 'white' : 'var(--text-muted)',
+                                            color: monthlyMode === t.key ? 'var(--primary-text)' : 'var(--text-muted)',
                                             border: `1px solid ${monthlyMode === t.key ? 'var(--primary)' : 'var(--border)'}`
                                         }}>
                                         {t.label}

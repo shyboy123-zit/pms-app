@@ -284,7 +284,7 @@ const GovernmentSupport = () => {
                                 padding: '8px 14px', borderRadius: '8px', border: 'none',
                                 cursor: 'pointer', fontWeight: 600, fontSize: '0.8rem',
                                 background: regionFilter === r ? 'var(--primary)' : 'var(--bg-card)',
-                                color: regionFilter === r ? 'white' : 'var(--text-muted)',
+                                color: regionFilter === r ? 'var(--primary-text)' : 'var(--text-muted)',
                                 transition: 'all 0.2s',
                                 border: `1px solid ${regionFilter === r ? 'var(--primary)' : 'var(--border)'}`
                             }}>

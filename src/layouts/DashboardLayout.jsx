@@ -6,7 +6,7 @@ import Header from '../components/Header';
 // 페이지(코드 분리) 로딩 중 내용 영역에만 표시되는 가벼운 로더 — 사이드바/헤더는 유지
 const PageFallback = () => (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '60vh', color: 'var(--text-subtle)', fontSize: '0.9rem' }}>
-        <div className="page-spinner" style={{ width: 28, height: 28, border: '3px solid #e2e8f0', borderTopColor: '#6366f1', borderRadius: '50%', marginRight: 12, animation: 'pmsspin 0.7s linear infinite' }} />
+        <div className="page-spinner" style={{ width: 28, height: 28, border: '3px solid var(--border)', borderTopColor: 'var(--primary)', borderRadius: '50%', marginRight: 12, animation: 'pmsspin 0.7s linear infinite' }} />
         불러오는 중…
         <style>{`@keyframes pmsspin{to{transform:rotate(360deg)}}`}</style>
     </div>

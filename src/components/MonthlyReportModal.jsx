@@ -139,7 +139,7 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                 <div className="report-modal-header">
                     <h2><FileText size={20} /> 월말 결산 보고서</h2>
                     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                        <Calendar size={16} color="#64748b" />
+                        <Calendar size={16} color="var(--text-muted)" />
                         <input
                             type="month"
                             className="month-input"
@@ -180,22 +180,22 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                                         <td>매출 (받을)</td>
                                         <td style={{ textAlign: 'right' }}>{reportData.salesCount}건</td>
                                         <td style={{ textAlign: 'right', fontWeight: 700 }}>{f(reportData.totalSales)}</td>
-                                        <td style={{ textAlign: 'right', color: '#059669' }}>{f(reportData.salesPaid)}</td>
-                                        <td style={{ textAlign: 'right', color: '#dc2626', fontWeight: 700 }}>{f(reportData.salesOutstanding)}</td>
+                                        <td style={{ textAlign: 'right', color: 'var(--success)' }}>{f(reportData.salesPaid)}</td>
+                                        <td style={{ textAlign: 'right', color: 'var(--danger)', fontWeight: 700 }}>{f(reportData.salesOutstanding)}</td>
                                     </tr>
                                     <tr>
                                         <td>매입 (지급)</td>
                                         <td style={{ textAlign: 'right' }}>{reportData.purchaseCount}건</td>
                                         <td style={{ textAlign: 'right', fontWeight: 700 }}>{f(reportData.totalPurchases)}</td>
-                                        <td style={{ textAlign: 'right', color: '#059669' }}>{f(reportData.purchasePaid)}</td>
-                                        <td style={{ textAlign: 'right', color: '#2563eb', fontWeight: 700 }}>{f(reportData.purchaseOutstanding)}</td>
+                                        <td style={{ textAlign: 'right', color: 'var(--success)' }}>{f(reportData.purchasePaid)}</td>
+                                        <td style={{ textAlign: 'right', color: 'var(--success)', fontWeight: 700 }}>{f(reportData.purchaseOutstanding)}</td>
                                     </tr>
                                     <tr className="row-summary">
                                         <td><strong>순이익</strong></td>
                                         <td colSpan={3} style={{ textAlign: 'right' }}>
                                             매출 - 매입 = {f(reportData.totalSales)} - {f(reportData.totalPurchases)}
                                         </td>
-                                        <td style={{ textAlign: 'right', fontWeight: 800, color: reportData.profit >= 0 ? '#059669' : '#dc2626' }}>
+                                        <td style={{ textAlign: 'right', fontWeight: 800, color: reportData.profit >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                             {reportData.profit >= 0 ? '+' : ''}{f(reportData.profit)}
                                         </td>
                                     </tr>
@@ -233,9 +233,9 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                                             <tr key={i}>
                                                 <td><strong>{c.client}</strong></td>
                                                 <td style={{ textAlign: 'right' }}>{f(c.sales)}</td>
-                                                <td style={{ textAlign: 'right', color: c.salesOutstanding > 0 ? '#dc2626' : '#94a3b8' }}>{f(c.salesOutstanding)}</td>
+                                                <td style={{ textAlign: 'right', color: c.salesOutstanding > 0 ? 'var(--accent-deep)' : 'var(--text-subtle)' }}>{f(c.salesOutstanding)}</td>
                                                 <td style={{ textAlign: 'right' }}>{f(c.purchases)}</td>
-                                                <td style={{ textAlign: 'right', color: c.purchaseOutstanding > 0 ? '#2563eb' : '#94a3b8' }}>{f(c.purchaseOutstanding)}</td>
+                                                <td style={{ textAlign: 'right', color: c.purchaseOutstanding > 0 ? 'var(--primary)' : 'var(--text-subtle)' }}>{f(c.purchaseOutstanding)}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -262,7 +262,7 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                                                 <td>{i + 1}</td>
                                                 <td><strong>{p.itemName}</strong>{p.itemCode && ` (${p.itemCode})`}</td>
                                                 <td style={{ textAlign: 'right' }}>{fNum(p.qty)}</td>
-                                                <td style={{ textAlign: 'right', fontWeight: 700, color: '#059669' }}>{f(p.amount)}</td>
+                                                <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--success)' }}>{f(p.amount)}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -289,7 +289,7 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                                                 <td><strong>{m.name}</strong></td>
                                                 <td style={{ textAlign: 'right' }}>{fNum(m.stock)} {m.unit}</td>
                                                 <td style={{ textAlign: 'right' }}>{fNum(m.min_stock)} {m.unit}</td>
-                                                <td style={{ textAlign: 'right', color: '#dc2626', fontWeight: 700 }}>
+                                                <td style={{ textAlign: 'right', color: 'var(--danger)', fontWeight: 700 }}>
                                                     -{fNum(m.min_stock - m.stock)} {m.unit}
                                                 </td>
                                             </tr>
@@ -323,27 +323,27 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
                 .report-content * { color: inherit; }
                 .report-content strong { color: #0b1729; }
 
-                .report-title { text-align: center; padding-bottom: 1.25rem; border-bottom: 3px solid #4f46e5; margin-bottom: 1.5rem; }
+                .report-title { text-align: center; padding-bottom: 1.25rem; border-bottom: 3px solid var(--primary); margin-bottom: 1.5rem; }
                 .report-title h1 { margin: 0; font-size: 1.75rem; color: var(--text-main); }
-                .report-period { font-size: 1.1rem; color: #4f46e5; font-weight: 700; margin-top: 0.5rem; }
+                .report-period { font-size: 1.1rem; color: var(--success); font-weight: 700; margin-top: 0.5rem; }
                 .report-generated { font-size: 0.8rem; color: var(--text-subtle); margin-top: 0.25rem; }
 
                 .report-section { margin-bottom: 1.75rem; }
-                .report-section h2 { font-size: 1.05rem; color: var(--text-main); border-left: 4px solid #4f46e5; padding-left: 0.75rem; margin-bottom: 0.75rem; }
+                .report-section h2 { font-size: 1.05rem; color: var(--text-main); border-left: 4px solid var(--primary); padding-left: 0.75rem; margin-bottom: 0.75rem; }
 
                 .report-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-                .report-table th { background: var(--bg-subtle); padding: 0.55rem 0.65rem; text-align: left; border-bottom: 2px solid #e2e8f0; font-weight: 700; color: var(--text-muted); }
-                .report-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid #f1f5f9; }
+                .report-table th { background: var(--bg-subtle); padding: 0.55rem 0.65rem; text-align: left; border-bottom: 2px solid var(--border); font-weight: 700; color: var(--text-muted); }
+                .report-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--bg-subtle); }
                 .row-summary { background: var(--warning-soft); }
-                .row-summary td { padding: 0.7rem 0.65rem; border-top: 2px solid #f59e0b; }
+                .row-summary td { padding: 0.7rem 0.65rem; border-top: 2px solid var(--accent-deep); }
 
                 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.75rem; }
-                .stat-box { background: var(--bg-subtle); padding: 0.85rem 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid #4f46e5; }
-                .stat-box span { font-size: 0.75rem; color: #64748b; }
+                .stat-box { background: var(--bg-subtle); padding: 0.85rem 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid var(--primary); }
+                .stat-box span { font-size: 0.75rem; color: var(--text-muted); }
                 .stat-box strong { font-size: 1.1rem; color: var(--text-main); }
 
                 .empty { color: var(--text-subtle); padding: 0.75rem; }
-                .report-footer { text-align: center; padding-top: 1.5rem; border-top: 1px dashed #e2e8f0; margin-top: 2rem; font-size: 0.8rem; color: var(--text-subtle); }
+                .report-footer { text-align: center; padding-top: 1.5rem; border-top: 1px dashed var(--border); margin-top: 2rem; font-size: 0.8rem; color: var(--text-subtle); }
             `}</style>
         </div>
     );

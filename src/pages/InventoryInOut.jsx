@@ -568,11 +568,11 @@ const InventoryInOut = () => {
                 const bt = (row.box_type || '').trim();
                 const bc = (row.box_count == null || row.box_count === '') ? null : parseFloat(row.box_count);
                 const bg = (row.bag_count == null || row.bag_count === '') ? null : parseFloat(row.bag_count);
-                if (!bt && bc == null && bg == null) return <span style={{ color: '#cbd5e1' }}>-</span>;
+                if (!bt && bc == null && bg == null) return <span style={{ color: 'var(--border-strong)' }}>-</span>;
                 return (
                     <span style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
                         {bt
-                            ? <strong style={{ color: FREE_BOX_TYPES.includes(bt) ? '#64748b' : '#0f172a' }}>
+                            ? <strong style={{ color: FREE_BOX_TYPES.includes(bt) ? 'var(--text-muted)' : 'var(--text-main)' }}>
                                 {bt}{FREE_BOX_TYPES.includes(bt) ? '(무상)' : ''}
                               </strong>
                             : <span style={{ color: 'var(--warning)' }}>박스 미기재</span>}
@@ -1576,7 +1576,7 @@ const InventoryInOut = () => {
                     </div>
                     <div className="stat-content">
                         <div className="stat-label">금일 순변동</div>
-                        <div className="stat-value" style={{ color: stats.net >= 0 ? '#059669' : '#dc2626' }}>
+                        <div className="stat-value" style={{ color: stats.net >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                             {stats.net >= 0 ? '+' : ''}₩{stats.net.toLocaleString()}
                         </div>
                     </div>
@@ -1589,14 +1589,14 @@ const InventoryInOut = () => {
                     <div className="stat-icon"><TrendingUp size={24} /></div>
                     <div className="stat-content">
                         <div className="stat-label">이번 달 총 매입 (입고)</div>
-                        <div className="stat-value" style={{ color: '#2563eb' }}>₩{monthlyStats.purchaseTotal.toLocaleString()}</div>
+                        <div className="stat-value" style={{ color: 'var(--success)' }}>₩{monthlyStats.purchaseTotal.toLocaleString()}</div>
                     </div>
                 </div>
                 <div className="stat-card stat-out">
                     <div className="stat-icon"><TrendingDown size={24} /></div>
                     <div className="stat-content">
                         <div className="stat-label">이번 달 총 매출 (출고)</div>
-                        <div className="stat-value" style={{ color: '#059669' }}>₩{monthlyStats.salesTotal.toLocaleString()}</div>
+                        <div className="stat-value" style={{ color: 'var(--success)' }}>₩{monthlyStats.salesTotal.toLocaleString()}</div>
                     </div>
                 </div>
             </div>
@@ -1616,7 +1616,7 @@ const InventoryInOut = () => {
                             {lotMismatches.length > 3 && <div>… 외 {lotMismatches.length - 3}건</div>}
                         </div>
                     </div>
-                    <button className="adjust-btn" style={{ background: 'white', color: 'var(--danger)', borderColor: '#fecaca' }}
+                    <button className="adjust-btn" style={{ background: 'white', color: 'var(--danger)', borderColor: 'var(--danger-soft)' }}
                         onClick={() => { setActiveTab('out'); setItemFilter('all'); }}>
                         출고 내역 보기
                     </button>
@@ -1704,31 +1704,31 @@ const InventoryInOut = () => {
                 <div className="filtered-summary-bar" style={{
                     display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center',
                     padding: '0.65rem 1rem', margin: '0.5rem 0',
-                    background: 'var(--surface, #f8fafc)', border: '1px solid var(--border, #e2e8f0)',
+                    background: 'var(--surface, var(--bg-subtle))', border: '1px solid var(--border, var(--border))',
                     borderRadius: '8px', fontSize: '0.9rem'
                 }}>
-                    <span style={{ fontWeight: 700, color: 'var(--text-muted, #64748b)' }}>
+                    <span style={{ fontWeight: 700, color: 'var(--text-muted, var(--text-muted))' }}>
                         조회 합계 ({filteredTransactions.length}건)
                     </span>
                     {(activeTab === 'all' || activeTab === 'in') && (
-                        <span style={{ color: '#2563eb' }}>
+                        <span style={{ color: 'var(--success)' }}>
                             입고 <strong>{filteredSummary.inQty.toLocaleString()}{filteredSummary.unit ? ' ' + filteredSummary.unit : ''}</strong>
                             {' / '}₩<strong>{filteredSummary.inAmount.toLocaleString()}</strong>
                         </span>
                     )}
                     {(activeTab === 'all' || activeTab === 'out') && (
-                        <span style={{ color: '#059669' }}>
+                        <span style={{ color: 'var(--success)' }}>
                             출고 <strong>{filteredSummary.outQty.toLocaleString()}{filteredSummary.unit ? ' ' + filteredSummary.unit : ''}</strong>
                             {' / '}₩<strong>{filteredSummary.outAmount.toLocaleString()}</strong>
                         </span>
                     )}
                     {(activeTab === 'all' || activeTab === 'adjust') && filteredSummary.adjustQty !== 0 && (
-                        <span style={{ color: '#d97706' }}>
+                        <span style={{ color: 'var(--danger)' }}>
                             재고조정 <strong>{filteredSummary.adjustQty > 0 ? '+' : ''}{filteredSummary.adjustQty.toLocaleString()}{filteredSummary.unit ? ' ' + filteredSummary.unit : ''}</strong>
                         </span>
                     )}
                     {[
-                        { label: '출고 박스', boxes: filteredSummary.boxesOut, bag: filteredSummary.bagOut, color: '#7c3aed' },
+                        { label: '출고 박스', boxes: filteredSummary.boxesOut, bag: filteredSummary.bagOut, color: 'var(--primary)' },
                         { label: '입고 박스', boxes: filteredSummary.boxesIn, bag: filteredSummary.bagIn, color: '#9f7aea' }
                     ].filter(g => Object.keys(g.boxes).length > 0).map(g => (
                         <span key={g.label} style={{ color: g.color }}>
@@ -1792,20 +1792,20 @@ const InventoryInOut = () => {
                     </div>
 
                     {/* LOT 요약 */}
-                    <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '0.9rem' }}>
+                    <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9rem' }}>
                         <span><strong>{lotRows.length}</strong> LOT</span>
-                        <span style={{ color: '#059669' }}>잔량 보유 <strong>{lotRows.filter(r => r.physicalRemain > 0).length}</strong></span>
-                        <span style={{ color: '#64748b' }}>소진 <strong>{lotRows.filter(r => r.physicalRemain === 0).length}</strong></span>
+                        <span style={{ color: 'var(--success)' }}>잔량 보유 <strong>{lotRows.filter(r => r.physicalRemain > 0).length}</strong></span>
+                        <span style={{ color: 'var(--text-muted)' }}>소진 <strong>{lotRows.filter(r => r.physicalRemain === 0).length}</strong></span>
                         {lotRows.some(r => r.physicalRemain < 0) && (
-                            <span style={{ color: '#dc2626' }}>마이너스 <strong>{lotRows.filter(r => r.physicalRemain < 0).length}</strong></span>
+                            <span style={{ color: 'var(--danger)' }}>마이너스 <strong>{lotRows.filter(r => r.physicalRemain < 0).length}</strong></span>
                         )}
-                        <span style={{ color: '#2563eb' }}>총 잔량 <strong>{lotRows.reduce((sum, r) => sum + r.physicalRemain, 0).toLocaleString()}</strong></span>
+                        <span style={{ color: 'var(--success)' }}>총 잔량 <strong>{lotRows.reduce((sum, r) => sum + r.physicalRemain, 0).toLocaleString()}</strong></span>
                     </div>
 
                     <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white', fontSize: '0.9rem' }}>
                             <thead>
-                                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                                <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목명</th>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>LOT</th>
@@ -1828,8 +1828,8 @@ const InventoryInOut = () => {
                                 {lotRows.map((r) => {
                                     const age = lotAgeDays(r.firstInDate);
                                     return (
-                                        <tr key={`${r.itemName}|${r.lotNo}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                                            <td style={{ padding: '0.7rem', color: '#64748b' }}>{r.itemCode || '-'}</td>
+                                        <tr key={`${r.itemName}|${r.lotNo}`} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
+                                            <td style={{ padding: '0.7rem', color: 'var(--text-muted)' }}>{r.itemCode || '-'}</td>
                                             <td style={{ padding: '0.7rem', fontWeight: 600 }}>{r.itemName}</td>
                                             <td style={{ padding: '0.7rem' }}>
                                                 <span className={`lot-chip ${r.lotNo === UNSPECIFIED_LOT ? 'lot-none' : ''}`}
@@ -1838,12 +1838,12 @@ const InventoryInOut = () => {
                                                     <div style={{ fontSize: '0.7rem', color: 'var(--text-subtle)', marginTop: '2px' }}>제조 {lotDateLabel(r.lotNo)}</div>
                                                 )}
                                             </td>
-                                            <td style={{ padding: '0.7rem', textAlign: 'right', color: '#2563eb' }}>{r.inQty.toLocaleString()}</td>
-                                            <td style={{ padding: '0.7rem', textAlign: 'right', color: '#059669' }}>{r.outQty.toLocaleString()}</td>
-                                            <td style={{ padding: '0.7rem', textAlign: 'right', color: r.adjustQty ? '#d97706' : '#cbd5e1' }}>
+                                            <td style={{ padding: '0.7rem', textAlign: 'right', color: 'var(--success)' }}>{r.inQty.toLocaleString()}</td>
+                                            <td style={{ padding: '0.7rem', textAlign: 'right', color: 'var(--success)' }}>{r.outQty.toLocaleString()}</td>
+                                            <td style={{ padding: '0.7rem', textAlign: 'right', color: r.adjustQty ? 'var(--accent-deep)' : 'var(--border-strong)' }}>
                                                 {r.adjustQty ? `${r.adjustQty > 0 ? '+' : ''}${r.adjustQty.toLocaleString()}` : '-'}
                                             </td>
-                                            <td style={{ padding: '0.7rem', textAlign: 'right', fontWeight: 700, color: r.physicalRemain > 0 ? '#059669' : r.physicalRemain < 0 ? '#dc2626' : '#94a3b8' }}>
+                                            <td style={{ padding: '0.7rem', textAlign: 'right', fontWeight: 700, color: r.physicalRemain > 0 ? 'var(--primary)' : r.physicalRemain < 0 ? 'var(--accent-deep)' : 'var(--text-subtle)' }}>
                                                 {r.physicalRemain.toLocaleString()} {r.unit}
                                                 {(r.scheduledOutQty > 0 || r.scheduledInQty > 0) && (
                                                     <div className="sched-note" style={{ fontSize: '0.7rem', fontWeight: 600, marginTop: 2 }}
@@ -1855,8 +1855,8 @@ const InventoryInOut = () => {
                                                     </div>
                                                 )}
                                             </td>
-                                            <td style={{ padding: '0.7rem', textAlign: 'center', color: '#64748b' }}>{r.firstInDate || '-'}</td>
-                                            <td style={{ padding: '0.7rem', textAlign: 'center', color: age != null && age > 180 ? '#dc2626' : '#64748b' }}>
+                                            <td style={{ padding: '0.7rem', textAlign: 'center', color: 'var(--text-muted)' }}>{r.firstInDate || '-'}</td>
+                                            <td style={{ padding: '0.7rem', textAlign: 'center', color: age != null && age > 180 ? 'var(--accent-deep)' : 'var(--text-muted)' }}>
                                                 {age != null ? `${age}일` : '-'}
                                             </td>
                                             <td style={{ padding: '0.7rem', textAlign: 'center' }}>
@@ -1867,7 +1867,7 @@ const InventoryInOut = () => {
                                                         : <span className="lot-status live">잔량</span>}
                                             </td>
                                             <td style={{ padding: '0.7rem', textAlign: 'center' }}>
-                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: 'var(--primary)', borderColor: '#c7d2fe' }}
+                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: 'var(--primary)', borderColor: 'var(--primary-soft)' }}
                                                     onClick={() => setLotDetail({ itemName: r.itemName, lotNo: r.lotNo })} title="이 LOT의 입출고 이력">
                                                     <Layers size={13} /> 이력
                                                 </button>
@@ -1927,7 +1927,7 @@ const InventoryInOut = () => {
                         </div>
                     </div>
 
-                    <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: 'var(--info-soft)', border: '1px solid #bfdbfe', borderRadius: 8, fontSize: '0.85rem', color: 'var(--info)', lineHeight: 1.7 }}>
+                    <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: 'var(--info-soft)', border: '1px solid var(--primary-soft)', borderRadius: 8, fontSize: '0.85rem', color: 'var(--info)', lineHeight: 1.7 }}>
                         <strong>진행 방법</strong> — ① 엑셀 내보내기로 실사 시트를 뽑아 현장에서 LOT별로 센다
                         (시트의 <strong>실사수량</strong> 열에 적는다) → ② 엑셀 가져오기로 올리거나 아래 표에 직접 입력
                         → ③ 차이 있는 LOT만 한 번에 등록. <strong>LOT를 지정해 조정</strong>하므로 LOT 잔량과 총 재고가 함께 맞습니다.
@@ -1936,20 +1936,20 @@ const InventoryInOut = () => {
                     </div>
 
                     {txAfterCountDate > 0 && (
-                        <div style={{ padding: '0.6rem 1rem', marginBottom: '1rem', background: 'var(--warning-soft)', border: '1px solid #fcd34d', borderRadius: 8, fontSize: '0.85rem', color: 'var(--warning)' }}>
+                        <div style={{ padding: '0.6rem 1rem', marginBottom: '1rem', background: 'var(--warning-soft)', border: '1px solid var(--accent-deep)', borderRadius: 8, fontSize: '0.85rem', color: 'var(--warning)' }}>
                             ⚠️ 실사일({countDate}) <strong>이후</strong> 거래가 {txAfterCountDate}건 있습니다.
                             아래 장부수량에는 그 거래가 포함돼 있으니, 실사 시점으로 맞추려면 실사일을 확인하세요.
                         </div>
                     )}
 
-                    <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8, fontSize: '0.9rem' }}>
+                    <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', padding: '0.65rem 1rem', marginBottom: '1rem', background: 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 8, fontSize: '0.9rem' }}>
                         <span><strong>{countRows.length}</strong> LOT</span>
-                        {newLots.length > 0 && <span style={{ color: '#7c3aed' }}>신규 <strong>{newLots.length}</strong></span>}
+                        {newLots.length > 0 && <span style={{ color: 'var(--primary)' }}>신규 <strong>{newLots.length}</strong></span>}
                         <span style={{ color: 'var(--text-muted)' }}>입력 <strong>{countStats.entered}</strong></span>
-                        <span style={{ color: countStats.changed ? '#d97706' : '#94a3b8' }}>차이 <strong>{countStats.changed}</strong></span>
-                        {countStats.plus > 0 && <span style={{ color: '#059669' }}>증가 <strong>+{countStats.plus.toLocaleString()}</strong></span>}
-                        {countStats.minus < 0 && <span style={{ color: '#dc2626' }}>감소 <strong>{countStats.minus.toLocaleString()}</strong></span>}
-                        {countStats.invalid > 0 && <span style={{ color: '#dc2626' }}>⚠ 음수 입력 <strong>{countStats.invalid}</strong></span>}
+                        <span style={{ color: countStats.changed ? 'var(--accent-deep)' : 'var(--text-subtle)' }}>차이 <strong>{countStats.changed}</strong></span>
+                        {countStats.plus > 0 && <span style={{ color: 'var(--success)' }}>증가 <strong>+{countStats.plus.toLocaleString()}</strong></span>}
+                        {countStats.minus < 0 && <span style={{ color: 'var(--danger)' }}>감소 <strong>{countStats.minus.toLocaleString()}</strong></span>}
+                        {countStats.invalid > 0 && <span style={{ color: 'var(--danger)' }}>⚠ 음수 입력 <strong>{countStats.invalid}</strong></span>}
                         <span style={{ marginLeft: 'auto' }}>
                             {can('delivery', 'create') && (
                                 <button className="btn-primary" disabled={isCountSaving || countStats.changed === 0}
@@ -1964,7 +1964,7 @@ const InventoryInOut = () => {
                     <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white', fontSize: '0.9rem' }}>
                             <thead>
-                                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                                <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목명</th>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>LOT</th>
@@ -1987,8 +1987,8 @@ const InventoryInOut = () => {
                                     const bad = has && (!Number.isFinite(counted) || counted < 0);
                                     const diff = (has && !bad) ? counted - r.physicalRemain : null;
                                     return (
-                                        <tr key={countKey(r)} style={{ borderBottom: '1px solid #e2e8f0', background: diff ? '#fffbeb' : r.isNew ? '#faf5ff' : undefined }}>
-                                            <td style={{ padding: '0.5rem 0.7rem', color: '#64748b' }}>{r.itemCode || '-'}</td>
+                                        <tr key={countKey(r)} style={{ borderBottom: '1px solid var(--border)', background: diff ? 'var(--danger-soft)' : r.isNew ? 'var(--primary-soft)' : undefined }}>
+                                            <td style={{ padding: '0.5rem 0.7rem', color: 'var(--text-muted)' }}>{r.itemCode || '-'}</td>
                                             <td style={{ padding: '0.5rem 0.7rem' }}>{r.itemName}</td>
                                             <td style={{ padding: '0.5rem 0.7rem' }}>
                                                 {r.lotNo === UNSPECIFIED_LOT
@@ -1999,7 +1999,7 @@ const InventoryInOut = () => {
                                                 )}
                                                 {r.isNew && (
                                                     <>
-                                                        <span style={{ marginLeft: 6, fontSize: '0.7rem', fontWeight: 700, color: '#7c3aed', background: '#f3e8ff', border: '1px solid #ddd6fe', borderRadius: 4, padding: '1px 5px' }}>신규</span>
+                                                        <span style={{ marginLeft: 6, fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary)', background: 'var(--primary-soft)', border: '1px solid var(--primary-soft)', borderRadius: 4, padding: '1px 5px' }}>신규</span>
                                                         <button onClick={() => removeNewLot(r)} title="추가한 LOT 빼기"
                                                             style={{ marginLeft: 4, border: 'none', background: 'none', cursor: 'pointer', color: 'var(--text-subtle)', fontSize: '0.8rem' }}>✕</button>
                                                     </>
@@ -2012,9 +2012,9 @@ const InventoryInOut = () => {
                                                     onChange={(e) => setCountValue(r, 'counted', e.target.value)}
                                                     onFocus={(e) => e.target.select()}
                                                     placeholder="—"
-                                                    style={{ width: '110px', textAlign: 'right', padding: '0.3rem 0.45rem', fontSize: '0.85rem', borderColor: bad ? '#fca5a5' : undefined }} />
+                                                    style={{ width: '110px', textAlign: 'right', padding: '0.3rem 0.45rem', fontSize: '0.85rem', borderColor: bad ? 'var(--danger-soft)' : undefined }} />
                                             </td>
-                                            <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right', fontWeight: 700, color: diff > 0 ? '#059669' : diff < 0 ? '#dc2626' : '#94a3b8' }}>
+                                            <td style={{ padding: '0.5rem 0.7rem', textAlign: 'right', fontWeight: 700, color: diff > 0 ? 'var(--primary)' : diff < 0 ? 'var(--accent-deep)' : 'var(--text-subtle)' }}>
                                                 {bad ? '입력오류' : diff == null ? '-' : `${diff > 0 ? '+' : ''}${diff.toLocaleString()}`}
                                             </td>
                                             <td style={{ padding: '0.5rem 0.7rem' }}>
@@ -2037,7 +2037,7 @@ const InventoryInOut = () => {
                     <h3 className="section-title">현재 재고 현황</h3>
                     <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white' }}>
                         <thead>
-                            <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                            <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                 <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
                                 <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>품목명</th>
                                 <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600 }}>재고수량</th>
@@ -2048,18 +2048,18 @@ const InventoryInOut = () => {
                         </thead>
                         <tbody>
                             {inventoryStatus.map((item, idx) => (
-                                <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                <tr key={idx} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                     <td style={{ padding: '0.75rem' }}>{item.itemCode || '-'}</td>
                                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{item.itemName}</td>
                                     <td style={{
                                         padding: '0.75rem',
                                         textAlign: 'right',
                                         fontWeight: 600,
-                                        color: item.stock > 0 ? '#059669' : item.stock < 0 ? '#dc2626' : '#64748b'
+                                        color: item.stock > 0 ? 'var(--primary)' : item.stock < 0 ? 'var(--accent-deep)' : 'var(--text-muted)'
                                     }}>
                                         {parseFloat(item.stock).toLocaleString()} {item.unit}
                                     </td>
-                                    <td style={{ padding: '0.75rem', textAlign: 'right', color: '#64748b' }}>
+                                    <td style={{ padding: '0.75rem', textAlign: 'right', color: 'var(--text-muted)' }}>
                                         ₩{parseFloat(item.lastPrice || 0).toLocaleString()}
                                     </td>
                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
@@ -2067,7 +2067,7 @@ const InventoryInOut = () => {
                                             const lots = getLotsForItem(lotLedger, item.itemName, { onlyRemaining: true });
                                             const named = lots.filter(l => l.lotNo !== UNSPECIFIED_LOT);
                                             return (
-                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: 'var(--primary)', borderColor: '#c7d2fe' }}
+                                                <button className="adjust-btn" style={{ background: 'var(--primary-soft)', color: 'var(--primary)', borderColor: 'var(--primary-soft)' }}
                                                     onClick={() => { setActiveTab('lot'); setLotSearch(item.itemName); setLotOnlyRemaining(true); }}
                                                     title="이 품목의 LOT별 잔량 보기">
                                                     <Layers size={13} /> {named.length ? `${named.length}개` : '미지정'}
@@ -2124,16 +2124,16 @@ const InventoryInOut = () => {
                     const unit = lotDetailTxs[0]?.unit || 'EA';
                     return (
                         <>
-                            <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', padding: '0.7rem 1rem', marginBottom: '0.9rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '0.9rem' }}>
-                                <span style={{ color: '#2563eb' }}>입고 <strong>{inQty.toLocaleString()}</strong></span>
-                                <span style={{ color: '#059669' }}>출고 <strong>{outQty.toLocaleString()}</strong></span>
-                                {adjQty !== 0 && <span style={{ color: '#d97706' }}>조정 <strong>{adjQty > 0 ? '+' : ''}{adjQty.toLocaleString()}</strong></span>}
+                            <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', padding: '0.7rem 1rem', marginBottom: '0.9rem', background: 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9rem' }}>
+                                <span style={{ color: 'var(--success)' }}>입고 <strong>{inQty.toLocaleString()}</strong></span>
+                                <span style={{ color: 'var(--success)' }}>출고 <strong>{outQty.toLocaleString()}</strong></span>
+                                {adjQty !== 0 && <span style={{ color: 'var(--danger)' }}>조정 <strong>{adjQty > 0 ? '+' : ''}{adjQty.toLocaleString()}</strong></span>}
                                 <span style={{ fontWeight: 700 }}>잔량 <strong>{(inQty - outQty + adjQty).toLocaleString()} {unit}</strong></span>
                             </div>
                             <div style={{ maxHeight: '360px', overflowY: 'auto' }}>
                                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.86rem' }}>
                                     <thead>
-                                        <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                                        <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                             <th style={{ padding: '0.5rem', textAlign: 'left' }}>일자</th>
                                             <th style={{ padding: '0.5rem', textAlign: 'center' }}>구분</th>
                                             <th style={{ padding: '0.5rem', textAlign: 'right' }}>수량</th>
@@ -2143,7 +2143,7 @@ const InventoryInOut = () => {
                                     </thead>
                                     <tbody>
                                         {lotDetailTxs.map(t => (
-                                            <tr key={t.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                            <tr key={t.id} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                                 <td style={{ padding: '0.5rem' }}>{t.transaction_date}</td>
                                                 <td style={{ padding: '0.5rem', textAlign: 'center' }}>
                                                     <span className={`type-badge ${t.transaction_type === 'IN' ? 'type-in' : t.transaction_type === 'ADJUST' ? 'type-adjust' : 'type-out'}`} style={{ fontSize: '0.75rem' }}>
@@ -2153,14 +2153,14 @@ const InventoryInOut = () => {
                                                 <td style={{ padding: '0.5rem', textAlign: 'right', fontWeight: 600 }}>
                                                     {parseFloat(t.quantity).toLocaleString()} {t.unit}
                                                 </td>
-                                                <td style={{ padding: '0.5rem', color: '#64748b' }}>{t.client || '-'}</td>
+                                                <td style={{ padding: '0.5rem', color: 'var(--text-muted)' }}>{t.client || '-'}</td>
                                                 <td style={{ padding: '0.5rem' }}>
                                                     {(() => {
                                                         const st = deliveryLotStatus(t);
                                                         if (st === 'ok') return <span className="lot-match ok"><CheckCircle2 size={13} /> {t.delivery_lot_no}</span>;
                                                         if (st === 'mismatch') return <span className="lot-match bad"><AlertTriangle size={13} /> {t.delivery_lot_no}</span>;
                                                         if (st === 'pending') return <span className="lot-match wait">{t.delivery_lot_no} 대조대기</span>;
-                                                        return <span style={{ color: '#cbd5e1' }}>-</span>;
+                                                        return <span style={{ color: 'var(--border-strong)' }}>-</span>;
                                                     })()}
                                                 </td>
                                             </tr>
@@ -2246,7 +2246,7 @@ const InventoryInOut = () => {
                                                 </option>
                                             ))}
                                     </select>
-                                    <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.3rem' }}>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
                                         {newItem.lotNo
                                             ? `LOT [${newItem.lotNo}] 잔량만 조정합니다.`
                                             : "LOT를 비우면 품목 전체 기준으로 조정되고, 조정분은 '(미지정)' LOT로 들어갑니다."}
@@ -2311,7 +2311,7 @@ const InventoryInOut = () => {
                                                 )}
                                             </select>
                                             {newItem.itemName && newItem.lotNo && (
-                                                <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.3rem' }}>
+                                                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
                                                     이 거래를 뺀 LOT 잔량: {getLotRemain(inventoryTransactions, newItem.itemName, newItem.lotNo, editingId).toLocaleString()} {newItem.unit}
                                                 </div>
                                             )}
@@ -2343,7 +2343,7 @@ const InventoryInOut = () => {
                                             </button>
                                         </div>
                                         {(newItem.lotNo || '').trim() && lotDateLabel(newItem.lotNo) && (
-                                            <div style={{ fontSize: '0.75rem', marginTop: '4px', color: '#16a34a' }}>
+                                            <div style={{ fontSize: '0.75rem', marginTop: '4px', color: 'var(--success)' }}>
                                                 {newItem.lotNo.trim().toUpperCase()} = 제조 {lotDateLabel(newItem.lotNo)}
                                             </div>
                                         )}
@@ -2539,7 +2539,7 @@ const InventoryInOut = () => {
                                             if (!batchCommon.boxType) return alert('먼저 기본 박스 종류를 선택하세요.');
                                             setBatchItems(prev => prev.map(it => ({ ...it, boxType: batchCommon.boxType })));
                                         }}
-                                        style={{ background: '#f1f5f9', color: 'var(--text-muted)', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0 0.7rem', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}
+                                        style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: '8px', padding: '0 0.7rem', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}
                                         title="아래 모든 품목의 박스 종류를 이 값으로 덮어씁니다">
                                         전체 적용
                                     </button>
@@ -2560,7 +2560,7 @@ const InventoryInOut = () => {
                             const totalBags = rowsWithPkg.reduce((a, x) => a + (x.bagCount || 0), 0);
                             const totalBoxes = rowsWithPkg.reduce((a, x) => a + (x.boxCount || 0), 0);
                             return (
-                                <div style={{ gridColumn: '1 / -1', marginTop: '0.5rem', padding: '0.6rem 0.8rem', background: '#f1f5f9', borderRadius: 6, fontSize: '0.8rem' }}>
+                                <div style={{ gridColumn: '1 / -1', marginTop: '0.5rem', padding: '0.6rem 0.8rem', background: 'var(--bg-subtle)', borderRadius: 6, fontSize: '0.8rem' }}>
                                     <strong>포장 소요량(자동)</strong>
                                     <div style={{ marginTop: '0.35rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                                         {rowsWithPkg.map((x, i) => (
@@ -2643,7 +2643,7 @@ const InventoryInOut = () => {
                                                 </option>
                                             ))}
                                     </select>
-                                    <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.3rem' }}>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
                                         {newItem.lotNo
                                             ? `LOT [${newItem.lotNo}] 잔량만 조정합니다.`
                                             : "LOT를 비우면 품목 전체 기준으로 조정되고, 조정분은 '(미지정)' LOT로 들어갑니다."}
@@ -2691,7 +2691,7 @@ const InventoryInOut = () => {
                                         )}
                                     </label>
                                     <button type="button" onClick={addBatchItemRow}
-                                        style={{ background: '#4f46e5', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                        style={{ background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                         <Plus size={14} /> 제품 추가
                                     </button>
                                 </div>
@@ -2711,9 +2711,9 @@ const InventoryInOut = () => {
                                         const overDraw = isOutRow && lotRemain != null && (parseFloat(item.quantity) || 0) > lotRemain;
                                         // 포장표준에 박스가 있는데 행에도 공통값에도 박스가 없으면 등록이 막힌다 → 테두리로 미리 표시
                                         const boxMissing = missingBoxRows.some(m => m.idx === idx);
-                                        const rowBorder = !item.itemName ? '#fca5a5' : (boxMissing ? '#fcd34d' : '#e2e8f0');
+                                        const rowBorder = !item.itemName ? 'var(--danger-soft)' : (boxMissing ? 'var(--accent-deep)' : 'var(--border)');
                                         return (
-                                        <div key={idx} style={{ background: item.itemName ? '#f8fafc' : '#fff', border: `1px solid ${rowBorder}`, borderRadius: '10px', padding: '0.6rem 0.75rem', position: 'relative' }}>
+                                        <div key={idx} style={{ background: item.itemName ? 'var(--bg-subtle)' : '#fff', border: `1px solid ${rowBorder}`, borderRadius: '10px', padding: '0.6rem 0.75rem', position: 'relative' }}>
                                             {batchItems.length > 1 && (
                                                 <button type="button" onClick={() => removeBatchItemRow(idx)}
                                                     style={{ position: 'absolute', top: '4px', right: '4px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-subtle)', padding: '2px' }} title="삭제">
@@ -2737,7 +2737,7 @@ const InventoryInOut = () => {
                                                     ))}
                                                 </select>
                                                 <button type="button" onClick={() => openScanner(idx)}
-                                                    style={{ background: '#4f46e5', color: 'white', border: 'none', borderRadius: '8px', padding: '0 0.6rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', fontWeight: 600 }}
+                                                    style={{ background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', padding: '0 0.6rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', fontWeight: 600 }}
                                                     title="바코드/QR 스캔">
                                                     <Camera size={14} />
                                                 </button>
@@ -2760,7 +2760,7 @@ const InventoryInOut = () => {
                                                 </div>
                                                 <div>
                                                     <div style={{ fontSize: '0.68rem', color: 'var(--text-subtle)', marginBottom: '2px' }}>금액</div>
-                                                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#4f46e5', padding: '0.35rem 0' }}>
+                                                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--success)', padding: '0.35rem 0' }}>
                                                         ₩{(item.quantity * item.unitPrice).toLocaleString()}
                                                     </div>
                                                 </div>
@@ -2771,7 +2771,7 @@ const InventoryInOut = () => {
                                                     <div style={{ fontSize: '0.68rem', color: 'var(--text-subtle)', marginBottom: '2px' }}>출고 LOT *</div>
                                                     <div style={{ display: 'flex', gap: '4px' }}>
                                                         <select className="form-input" value={item.lotNo}
-                                                            style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem', flex: 1, borderColor: item.lotNo ? '#e2e8f0' : '#fca5a5' }}
+                                                            style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem', flex: 1, borderColor: item.lotNo ? 'var(--border)' : 'var(--danger-soft)' }}
                                                             onChange={(e) => updateBatchItem(idx, 'lotNo', e.target.value)}>
                                                             <option value="">LOT 선택...</option>
                                                             {lotsForRow.map(l => (
@@ -2791,7 +2791,7 @@ const InventoryInOut = () => {
                                                         </button>
                                                     </div>
                                                     {item.itemName && lotsForRow.length === 0 && (
-                                                        <div style={{ fontSize: '0.72rem', color: '#dc2626', marginTop: '3px' }}>
+                                                        <div style={{ fontSize: '0.72rem', color: 'var(--danger)', marginTop: '3px' }}>
                                                             잔량 있는 LOT가 없습니다. 입고를 먼저 등록하세요.
                                                         </div>
                                                     )}
@@ -2801,7 +2801,7 @@ const InventoryInOut = () => {
                                                         </div>
                                                     )}
                                                     {item.lotNo && lotRemain != null && (
-                                                        <div style={{ fontSize: '0.72rem', marginTop: '3px', color: overDraw ? '#dc2626' : '#64748b', fontWeight: overDraw ? 700 : 400 }}>
+                                                        <div style={{ fontSize: '0.72rem', marginTop: '3px', color: overDraw ? 'var(--accent-deep)' : 'var(--text-muted)', fontWeight: overDraw ? 700 : 400 }}>
                                                             LOT 잔량 {lotRemain.toLocaleString()}{item.unit}
                                                             {(parseFloat(item.quantity) || 0) > 0 && ` → 출고 후 ${(lotRemain - (parseFloat(item.quantity) || 0)).toLocaleString()}${item.unit}`}
                                                             {overDraw && ' ⚠ 잔량 초과'}
@@ -2811,14 +2811,14 @@ const InventoryInOut = () => {
                                                     <div style={{ fontSize: '0.68rem', color: 'var(--text-subtle)', margin: '0.35rem 0 2px' }}>납품서 LOT (대조용, 선택)</div>
                                                     <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
                                                         <input className="form-input" value={item.deliveryLotNo}
-                                                            style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem', flex: 1, borderColor: dlvMatch === false ? '#fca5a5' : '#e2e8f0' }}
+                                                            style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem', flex: 1, borderColor: dlvMatch === false ? 'var(--danger-soft)' : 'var(--border)' }}
                                                             placeholder="납품서에 적힌 LOT를 입력해 대조"
                                                             onChange={(e) => updateBatchItem(idx, 'deliveryLotNo', e.target.value)} />
                                                         {dlvMatch === true && <span className="lot-match ok"><CheckCircle2 size={13} /> 일치</span>}
                                                         {dlvMatch === false && <span className="lot-match bad"><AlertTriangle size={13} /> 불일치</span>}
                                                     </div>
                                                     {(item.deliveryLotNo || '').trim() && lotDateLabel(item.deliveryLotNo) && (
-                                                        <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#64748b' }}>
+                                                        <div style={{ fontSize: '0.72rem', marginTop: '3px', color: 'var(--text-muted)' }}>
                                                             납품서 LOT 제조일 {lotDateLabel(item.deliveryLotNo)}
                                                         </div>
                                                     )}
@@ -2833,14 +2833,14 @@ const InventoryInOut = () => {
                                                             onChange={(e) => updateBatchItem(idx, 'lotNo', e.target.value)} />
                                                         <button type="button"
                                                             onClick={() => updateBatchItem(idx, 'lotNo', suggestLotNo(batchCommon.transactionDate))}
-                                                            style={{ background: '#f1f5f9', color: 'var(--text-muted)', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0 0.55rem', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700 }}
+                                                            style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: '8px', padding: '0 0.55rem', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700 }}
                                                             title="거래일자로 LOT 채우기 (년월일 코드)">
                                                             일자
                                                         </button>
                                                     </div>
                                                     {(item.lotNo || '').trim() && (
                                                         lotDateLabel(item.lotNo)
-                                                            ? <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#16a34a' }}>
+                                                            ? <div style={{ fontSize: '0.72rem', marginTop: '3px', color: 'var(--success)' }}>
                                                                 {item.lotNo.trim().toUpperCase()} = 제조 {lotDateLabel(item.lotNo)}
                                                             </div>
                                                             : <div style={{ fontSize: '0.72rem', marginTop: '3px', color: 'var(--text-subtle)' }}>
@@ -2848,7 +2848,7 @@ const InventoryInOut = () => {
                                                             </div>
                                                     )}
                                                     {item.itemName && item.lotNo && lotRemain != null && lotRemain !== 0 && (
-                                                        <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#d97706' }}>
+                                                        <div style={{ fontSize: '0.72rem', marginTop: '3px', color: 'var(--danger)' }}>
                                                             이미 있는 LOT입니다 (현재 잔량 {lotRemain.toLocaleString()}{item.unit}) — 같은 LOT에 합산됩니다.
                                                         </div>
                                                     )}
@@ -2863,11 +2863,11 @@ const InventoryInOut = () => {
                                                 const merged = [...new Set([...opts, ...BOX_TYPES])];
                                                 return (
                                                     <div>
-                                                        <div style={{ fontSize: '0.68rem', color: boxMissing ? '#b45309' : '#94a3b8', marginBottom: '2px', fontWeight: boxMissing ? 700 : 400 }}>
+                                                        <div style={{ fontSize: '0.68rem', color: boxMissing ? 'var(--accent-deep)' : 'var(--text-subtle)', marginBottom: '2px', fontWeight: boxMissing ? 700 : 400 }}>
                                                             박스 종류{boxMissing ? ' * (필수)' : ''}
                                                         </div>
                                                         <select className="form-input" value={item.boxType}
-                                                            style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem', width: '100%', borderColor: boxMissing ? '#fcd34d' : '#e2e8f0' }}
+                                                            style={{ fontSize: '0.85rem', padding: '0.35rem 0.5rem', width: '100%', borderColor: boxMissing ? 'var(--accent-deep)' : 'var(--border)' }}
                                                             onChange={(e) => updateBatchItem(idx, 'boxType', e.target.value)}>
                                                             <option value="">
                                                                 {batchCommon.boxType ? `기본값 사용 (${batchCommon.boxType})` : '선택 안 함'}
@@ -2891,7 +2891,7 @@ const InventoryInOut = () => {
                                                             </div>
                                                         )}
                                                         {item.productId && pk.boxCount != null && (
-                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: '#64748b' }}>
+                                                            <div style={{ fontSize: '0.72rem', marginTop: '3px', color: 'var(--text-muted)' }}>
                                                                 {effective || '박스 미지정'} {pk.boxCount.toLocaleString()}박스
                                                                 {pk.bagCount != null ? ` · 비닐 ${pk.bagCount.toLocaleString()}봉` : ''}
                                                             </div>
@@ -2907,11 +2907,11 @@ const InventoryInOut = () => {
 
                                 {/* 합계 */}
                                 {batchItems.some(i => i.itemName) && (
-                                    <div style={{ marginTop: '0.75rem', padding: '0.75rem 1rem', background: batchCommon.transactionType === 'OUT' ? '#ecfdf5' : '#eff6ff', borderRadius: '10px', border: `1px solid ${batchCommon.transactionType === 'OUT' ? '#a7f3d0' : '#93c5fd'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <div style={{ marginTop: '0.75rem', padding: '0.75rem 1rem', background: batchCommon.transactionType === 'OUT' ? 'var(--primary-soft)' : 'var(--primary-soft)', borderRadius: '10px', border: `1px solid ${batchCommon.transactionType === 'OUT' ? 'var(--primary-soft)' : 'var(--primary)'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                         <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
                                             총 {batchItems.filter(i => i.itemName).length}건
                                         </span>
-                                        <span style={{ fontWeight: 800, fontSize: '1.15rem', color: batchCommon.transactionType === 'OUT' ? '#059669' : '#2563eb' }}>
+                                        <span style={{ fontWeight: 800, fontSize: '1.15rem', color: batchCommon.transactionType === 'OUT' ? 'var(--primary)' : 'var(--primary)' }}>
                                             ₩{batchItems.reduce((sum, i) => sum + (i.quantity * i.unitPrice), 0).toLocaleString()}
                                         </span>
                                     </div>
@@ -2941,7 +2941,7 @@ const InventoryInOut = () => {
                 isOpen={isNewLotOpen}
                 onClose={() => setIsNewLotOpen(false)}
             >
-                <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: '#faf5ff', border: '1px solid #e9d5ff', borderRadius: 8, fontSize: '0.85rem', color: '#6b21a8', lineHeight: 1.7 }}>
+                <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: 'var(--primary-soft)', border: '1px solid #e9d5ff', borderRadius: 8, fontSize: '0.85rem', color: '#6b21a8', lineHeight: 1.7 }}>
                     실사하다 <strong>장부에 없는 LOT</strong>를 발견했을 때 씁니다. 장부수량 0 인 행으로 표에 들어가고,
                     <strong> 차이 일괄 조정</strong>을 누르면 실사수량만큼 증가(ADJUST)로 등록됩니다.
                     <br />이미 장부에 있는 LOT를 넣으면 새로 만들지 않고 그 행에 수량을 채웁니다.
@@ -3003,16 +3003,16 @@ const InventoryInOut = () => {
                 .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1rem; margin-bottom: 2rem; }
                 .stat-card { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; gap: 1rem; align-items: center; }
                 .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-                .stat-in .stat-icon { background: var(--success-soft); color: #059669; }
-                .stat-out .stat-icon { background: var(--danger-soft); color: #dc2626; }
-                .stat-net .stat-icon { background: var(--info-soft); color: #2563eb; }
+                .stat-in .stat-icon { background: var(--success-soft); color: var(--success); }
+                .stat-out .stat-icon { background: var(--danger-soft); color: var(--danger); }
+                .stat-net .stat-icon { background: var(--info-soft); color: var(--success); }
                 .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem; }
                 .stat-value { font-size: 1.5rem; font-weight: 700; }
 
-                .item-filter { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; background: var(--bg-card); border: 1px solid var(--border, #e2e8f0); border-radius: var(--radius-sm); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+                .item-filter { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; background: var(--bg-card); border: 1px solid var(--border, var(--border)); border-radius: var(--radius-sm); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
                 .item-filter select { border: none; background: transparent; outline: none; font-size: 0.9rem; color: var(--text-main); max-width: 260px; cursor: pointer; }
-                .item-filter-clear { border: none; background: var(--bg-subtle); color: #64748b; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; cursor: pointer; line-height: 1; }
-                .item-filter-clear:hover { background: #e2e8f0; color: #ef4444; }
+                .item-filter-clear { border: none; background: var(--bg-subtle); color: var(--text-muted); border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; cursor: pointer; line-height: 1; }
+                .item-filter-clear:hover { background: var(--border); color: var(--danger); }
 
                 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; background: var(--bg-card); padding: 0.5rem; border-radius: var(--radius-md); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 @media (max-width: 768px) { .tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; } }
@@ -3023,25 +3023,25 @@ const InventoryInOut = () => {
                 .type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
                 /* 미래 날짜 = 아직 재고에 반영 안 된 건 */
                 .sched-badge { margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 0.68rem;
-                    font-weight: 800; background: var(--info-soft); color: var(--info); border: 1px solid #bfdbfe; }
+                    font-weight: 800; background: var(--info-soft); color: var(--info); border: 1px solid var(--primary-soft); }
                 .sched-note { color: var(--info); font-weight: 700; }
-                .type-in { background: var(--success-soft); color: #059669; }
-                .type-out { background: var(--danger-soft); color: #dc2626; }
-                .type-adjust { background: var(--warning-soft); color: #d97706; }
+                .type-in { background: var(--success-soft); color: var(--success); }
+                .type-out { background: var(--danger-soft); color: var(--danger); }
+                .type-adjust { background: var(--warning-soft); color: var(--danger); }
 
-                .adjust-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; background: var(--warning-soft); color: #d97706; border: 1px solid #fde68a; transition: all 0.2s; cursor: pointer; }
-                .adjust-btn:hover { background: #fde68a; color: var(--warning); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(217,119,6,0.2); }
+                .adjust-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; background: var(--warning-soft); color: var(--danger); border: 1px solid var(--danger-soft); transition: all 0.2s; cursor: pointer; }
+                .adjust-btn:hover { background: var(--danger-soft); color: var(--warning); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(217,119,6,0.2); }
 
-                .adjust-info-card { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1px solid #fde68a; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+                .adjust-info-card { background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%); border: 1px solid var(--danger-soft); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
                 .adjust-info-row { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; }
-                .adjust-info-row + .adjust-info-row { border-top: 1px dashed #fde68a; }
+                .adjust-info-row + .adjust-info-row { border-top: 1px dashed var(--danger-soft); }
                 .adjust-label { font-size: 0.9rem; font-weight: 600; color: var(--warning); }
-                .adjust-system-value { font-size: 1.1rem; font-weight: 700; color: #64748b; }
-                .adjust-diff-row { margin-top: 0.25rem; padding-top: 0.75rem !important; border-top: 2px solid #f59e0b !important; }
-                .adjust-diff-value { font-size: 1.2rem; font-weight: 800; color: #64748b; }
-                .adjust-diff-value.positive { color: #059669; }
-                .adjust-diff-value.negative { color: #dc2626; }
-                .adjust-actual-input { border: 2px solid #f59e0b !important; border-radius: 8px; }
+                .adjust-system-value { font-size: 1.1rem; font-weight: 700; color: var(--text-muted); }
+                .adjust-diff-row { margin-top: 0.25rem; padding-top: 0.75rem !important; border-top: 2px solid var(--accent-deep) !important; }
+                .adjust-diff-value { font-size: 1.2rem; font-weight: 800; color: var(--text-muted); }
+                .adjust-diff-value.positive { color: var(--success); }
+                .adjust-diff-value.negative { color: var(--danger); }
+                .adjust-actual-input { border: 2px solid var(--accent-deep) !important; border-radius: 8px; }
 
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-subtle); color: var(--primary); }
@@ -3057,7 +3057,7 @@ const InventoryInOut = () => {
                 .lot-status.live { background: var(--success-soft); color: var(--success); }
                 .lot-status.done { background: var(--bg-subtle); color: var(--text-subtle); }
                 .lot-status.neg { background: var(--danger-soft); color: var(--danger); }
-                .lot-warn-banner { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.85rem 1rem; margin-bottom: 1rem; background: var(--danger-soft); border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 8px; color: var(--danger); }
+                .lot-warn-banner { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.85rem 1rem; margin-bottom: 1rem; background: var(--danger-soft); border: 1px solid var(--danger-soft); border-left: 4px solid var(--accent-deep); border-radius: 8px; color: var(--danger); }
 
                 .inventory-status-table { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }

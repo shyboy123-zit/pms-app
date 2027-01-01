@@ -96,7 +96,7 @@ const DailyProduction = () => {
                 const product = products.find(p => p.id === row.product_id);
                 const material = product?.material_id ? materials.find(m => m.id === product.material_id) : null;
                 return material ? (
-                    <span style={{ fontWeight: 600, color: '#0369a1' }}>{material.name}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--primary)' }}>{material.name}</span>
                 ) : <span style={{ color: 'var(--text-subtle)' }}>-</span>;
             }
         },
@@ -120,11 +120,11 @@ const DailyProduction = () => {
                             <div style={{
                                 width: `${progress}%`,
                                 height: '100%',
-                                background: progress >= 100 ? '#10b981' : '#4f46e5',
+                                background: progress >= 100 ? 'var(--primary)' : 'var(--primary)',
                                 transition: 'width 0.3s'
                             }} />
                         </div>
-                        <span style={{ fontWeight: 600, color: progress >= 100 ? '#10b981' : '#4f46e5' }}>
+                        <span style={{ fontWeight: 600, color: progress >= 100 ? 'var(--primary)' : 'var(--primary)' }}>
                             {progress}%
                         </span>
                     </div>
@@ -156,7 +156,7 @@ const DailyProduction = () => {
                 return (
                     <span style={{
                         fontWeight: 600,
-                        color: totalWeightKg >= 1 ? '#059669' : '#64748b'
+                        color: totalWeightKg >= 1 ? 'var(--primary)' : 'var(--text-muted)'
                     }} title={`제품: ${product.product_weight || 0}g, 런너: ${product.runner_weight || 0}g, 생산: ${logSum}개`}>
                         {totalWeightKg.toFixed(2)} kg
                     </span>
@@ -471,7 +471,7 @@ const DailyProduction = () => {
                         </div>
                         <div className="glass-panel simple-stat">
                             <span className="label">🏭 총 생산수량</span>
-                            <span className="value" style={{ color: '#059669' }}>
+                            <span className="value" style={{ color: 'var(--success)' }}>
                                 {displayLogs.reduce((sum, log) => sum + (log.daily_quantity || 0), 0).toLocaleString()}개
                             </span>
                         </div>
@@ -495,14 +495,14 @@ const DailyProduction = () => {
                         <div className="glass-panel" style={{ overflow: 'auto' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                                 <thead>
-                                    <tr style={{ borderBottom: '2px solid #e2e8f0' }}>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>생산일</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>설비명</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>제품명</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>원재료명</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>당일 생산수량</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)' }}>원재료 소모량</th>
-                                        <th style={{ padding: '0.75rem', textAlign: 'center', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)', minWidth: '100px' }}>관리</th>
+                                    <tr style={{ borderBottom: '2px solid var(--border)' }}>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%)' }}>생산일</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%)' }}>설비명</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%)' }}>제품명</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%)' }}>원재료명</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%)' }}>당일 생산수량</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%)' }}>원재료 소모량</th>
+                                        <th style={{ padding: '0.75rem', textAlign: 'center', fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', background: 'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%)', minWidth: '100px' }}>관리</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -513,18 +513,18 @@ const DailyProduction = () => {
                                         const shotWeight = product ? (product.product_weight || 0) + (product.runner_weight || 0) : 0;
                                         const consumptionKg = (shotWeight * (log.daily_quantity || 0)) / 1000;
                                         return (
-                                            <tr key={log.id || idx} style={{ borderBottom: '1px solid #f1f5f9', transition: 'background 0.15s' }}
-                                                onMouseEnter={(e) => e.currentTarget.style.background = '#f8fafc'}
+                                            <tr key={log.id || idx} style={{ borderBottom: '1px solid var(--bg-subtle)', transition: 'background 0.15s' }}
+                                                onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg-subtle)'}
                                                 onMouseLeave={(e) => e.currentTarget.style.background = ''}
                                             >
                                                 <td style={{ padding: '0.75rem', fontWeight: 500 }}>{log.production_date}</td>
                                                 <td style={{ padding: '0.75rem', fontWeight: 600 }}>{equipment?.name || '-'}</td>
                                                 <td style={{ padding: '0.75rem' }}>{product?.name || '-'}</td>
-                                                <td style={{ padding: '0.75rem', color: '#0369a1', fontWeight: 600 }}>{material?.name || '-'}</td>
-                                                <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, color: '#4f46e5', fontSize: '1.05rem' }}>
+                                                <td style={{ padding: '0.75rem', color: 'var(--primary)', fontWeight: 600 }}>{material?.name || '-'}</td>
+                                                <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--success)', fontSize: '1.05rem' }}>
                                                     {(log.daily_quantity || 0).toLocaleString()}개
                                                 </td>
-                                                <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: consumptionKg >= 1 ? '#059669' : '#64748b' }}>
+                                                <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: consumptionKg >= 1 ? 'var(--primary)' : 'var(--text-muted)' }}>
                                                     {consumptionKg > 0 ? `${consumptionKg.toFixed(2)} kg` : '-'}
                                                 </td>
                                                 <td style={{ padding: '0.75rem', textAlign: 'center' }}>
@@ -533,17 +533,17 @@ const DailyProduction = () => {
                                                             className="icon-btn"
                                                             onClick={() => handleOpenLogEditModal(log)}
                                                             title="수량 수정"
-                                                            style={{ padding: '0.35rem', borderRadius: '6px', border: '1px solid #e2e8f0', background: '#f8fafc', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                                                            style={{ padding: '0.35rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--bg-subtle)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                                         >
-                                                            <Edit size={15} color="#4f46e5" />
+                                                            <Edit size={15} color="var(--primary)" />
                                                         </button>
                                                         <button
                                                             className="icon-btn"
                                                             onClick={() => handleDeleteLog(log)}
                                                             title="삭제"
-                                                            style={{ padding: '0.35rem', borderRadius: '6px', border: '1px solid #fecaca', background: 'var(--danger-soft)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                                                            style={{ padding: '0.35rem', borderRadius: '6px', border: '1px solid var(--danger-soft)', background: 'var(--danger-soft)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                                         >
-                                                            <Trash2 size={15} color="#dc2626" />
+                                                            <Trash2 size={15} color="var(--accent-deep)" />
                                                         </button>
                                                     </div>
                                                 </td>
@@ -552,12 +552,12 @@ const DailyProduction = () => {
                                     })}
                                 </tbody>
                                 <tfoot>
-                                    <tr style={{ borderTop: '2px solid #e2e8f0', background: '#f8fafc' }}>
+                                    <tr style={{ borderTop: '2px solid var(--border)', background: 'var(--bg-subtle)' }}>
                                         <td colSpan={4} style={{ padding: '0.75rem', fontWeight: 700, textAlign: 'right' }}>합계</td>
-                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 800, color: '#4f46e5', fontSize: '1.1rem' }}>
+                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 800, color: 'var(--success)', fontSize: '1.1rem' }}>
                                             {displayLogs.reduce((sum, log) => sum + (log.daily_quantity || 0), 0).toLocaleString()}개
                                         </td>
-                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, color: '#059669' }}>
+                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--success)' }}>
                                             {(() => {
                                                 const totalKg = displayLogs.reduce((sum, log) => {
                                                     const product = products.find(p => p.id === log.product_id);
@@ -677,7 +677,7 @@ const DailyProduction = () => {
                                 onChange={(e) => setSelectedDate(e.target.value)}
                             />
                             {selectedDate !== todayKst() && (
-                                <p style={{ fontSize: '0.75rem', color: '#f59e0b', marginTop: '4px' }}>
+                                <p style={{ fontSize: '0.75rem', color: 'var(--danger)', marginTop: '4px' }}>
                                     소급 입력 — {selectedDate} 생산분으로 기록됩니다.
                                 </p>
                             )}
@@ -702,8 +702,8 @@ const DailyProduction = () => {
                                 style={{
                                     fontWeight: 600,
                                     color: (getLogSum(selectedOrder.id) + dailyQuantity) >= selectedOrder.target_quantity
-                                        ? '#10b981'
-                                        : '#4f46e5'
+                                        ? 'var(--primary)'
+                                        : 'var(--primary)'
                                 }}
                             />
                         </div>
@@ -770,8 +770,8 @@ const DailyProduction = () => {
                                 style={{
                                     fontWeight: 600,
                                     color: editQuantity >= selectedOrder.target_quantity
-                                        ? '#10b981'
-                                        : '#4f46e5'
+                                        ? 'var(--primary)'
+                                        : 'var(--primary)'
                                 }}
                             />
                         </div>

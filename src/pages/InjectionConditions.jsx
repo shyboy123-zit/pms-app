@@ -161,7 +161,7 @@ const InjectionConditions = () => {
                 if (!row.is_hot_runner) return <span style={{ color: 'var(--text-muted)' }}>-</span>;
                 const zones = HOT_RUNNER_ZONES.filter((z) => row[`hot_runner_temp_zone${z}`] != null);
                 return (
-                    <span style={{ color: '#ea580c', fontWeight: 700 }}
+                    <span style={{ color: 'var(--danger)', fontWeight: 700 }}
                         title={zones.length
                             ? zones.map((z) => `${z}번 ${row[`hot_runner_temp_zone${z}`]}°C`).join(' · ')
                             : '핫런너 금형이지만 존 온도가 비어 있습니다'}>
@@ -702,10 +702,10 @@ const InjectionConditions = () => {
                 width="760px"
             >
                 <div style={{ maxHeight: '70vh', overflowY: 'auto' }}>
-                    {historyLoading && <p style={{ color: '#64748b' }}>불러오는 중...</p>}
+                    {historyLoading && <p style={{ color: 'var(--text-muted)' }}>불러오는 중...</p>}
 
                     {!historyLoading && historyLogs.length === 0 && (
-                        <div style={{ padding: '1rem', background: 'var(--warning-soft)', border: '1px solid #fde68a', borderRadius: '8px', color: 'var(--warning)', fontSize: '0.9rem' }}>
+                        <div style={{ padding: '1rem', background: 'var(--warning-soft)', border: '1px solid var(--danger-soft)', borderRadius: '8px', color: 'var(--warning)', fontSize: '0.9rem' }}>
                             기록된 변경 이력이 없습니다.<br />
                             이력은 <strong>2026-12-11부터</strong> 쌓이기 시작합니다. 그 전에 수정된 내용은 남아 있지 않습니다.
                         </div>
@@ -715,16 +715,16 @@ const InjectionConditions = () => {
                         const changes = log.action === 'UPDATE' ? diffFields(log) : [];
                         const snapshot = log.action === 'DELETE' ? log.old_data : (log.old_data || log.new_data);
                         return (
-                            <div key={log.id} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.9rem', marginBottom: '0.75rem' }}>
+                            <div key={log.id} style={{ border: '1px solid var(--border)', borderRadius: '10px', padding: '0.9rem', marginBottom: '0.75rem' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                                     <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
                                         {log.action === 'INSERT' ? '최초 등록' : log.action === 'UPDATE' ? '수정' : '삭제'}
-                                        <span style={{ fontWeight: 400, color: '#64748b', marginLeft: '0.5rem' }}>
+                                        <span style={{ fontWeight: 400, color: 'var(--text-muted)', marginLeft: '0.5rem' }}>
                                             {new Date(log.created_at).toLocaleString('ko-KR')}
                                         </span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                        <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{log.changed_by_name || '-'}</span>
+                                        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{log.changed_by_name || '-'}</span>
                                         {snapshot && log.action !== 'INSERT' && (
                                             <button className="btn-cancel" style={{ padding: '0.25rem 0.6rem', fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                                                 onClick={() => restoreFromLog(snapshot)}
@@ -741,11 +741,11 @@ const InjectionConditions = () => {
                                         : <table style={{ width: '100%', marginTop: '0.55rem', fontSize: '0.85rem', borderCollapse: 'collapse' }}>
                                             <tbody>
                                                 {changes.map(c => (
-                                                    <tr key={c.field} style={{ borderTop: '1px solid #f1f5f9' }}>
-                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#64748b', width: '35%' }}>{c.label}</td>
-                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#dc2626', textDecoration: 'line-through' }}>{fmtValue(c.field, c.from)}</td>
+                                                    <tr key={c.field} style={{ borderTop: '1px solid var(--bg-subtle)' }}>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: 'var(--text-muted)', width: '35%' }}>{c.label}</td>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: 'var(--danger)', textDecoration: 'line-through' }}>{fmtValue(c.field, c.from)}</td>
                                                         <td style={{ padding: '0.3rem 0.4rem', color: 'var(--text-subtle)', width: '24px' }}>→</td>
-                                                        <td style={{ padding: '0.3rem 0.4rem', color: '#059669', fontWeight: 600 }}>{fmtValue(c.field, c.to)}</td>
+                                                        <td style={{ padding: '0.3rem 0.4rem', color: 'var(--success)', fontWeight: 600 }}>{fmtValue(c.field, c.to)}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>
@@ -802,14 +802,14 @@ const InjectionConditions = () => {
                     background: var(--bg-subtle); border: 1px dashed var(--border);
                     cursor: pointer; user-select: none;
                 }
-                .hr-check input { width: 17px; height: 17px; cursor: pointer; accent-color: #ea580c; margin: 0; }
+                .hr-check input { width: 17px; height: 17px; cursor: pointer; accent-color: var(--danger); margin: 0; }
                 .hr-check span { font-weight: 700; font-size: 0.92rem; color: var(--text-main); }
                 .hr-check small { color: var(--text-muted); font-size: 0.76rem; }
                 .hr-zones {
                     margin-top: 0.75rem; padding: 0.8rem; border-radius: 8px;
-                    background: rgba(234,88,12,0.05); border-left: 3px solid #ea580c;
+                    background: rgba(234,88,12,0.05); border-left: 3px solid var(--accent-deep);
                 }
-                .hr-zones-title { font-weight: 700; font-size: 0.86rem; color: #ea580c; margin-bottom: 0.7rem; }
+                .hr-zones-title { font-weight: 700; font-size: 0.86rem; color: var(--danger); margin-bottom: 0.7rem; }
                 .hr-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.5rem; }
             `}</style>
         </div>

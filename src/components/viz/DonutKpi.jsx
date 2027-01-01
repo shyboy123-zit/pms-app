@@ -19,7 +19,7 @@ const DonutKpi = ({ segments = [], centerValue, centerLabel, size = 100, hole = 
         return `${seg.color} ${start}deg ${end}deg`;
       }).join(', ')
     : null;
-  const background = stops ? `conic-gradient(${stops})` : '#e2e8f0';
+  const background = stops ? `conic-gradient(${stops})` : 'var(--border)';
   const holeSize = Math.round(size * hole);
 
   return (

@@ -140,11 +140,11 @@ const Purchase = () => {
                 <div className="glass-panel" style={{ padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
                     <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: 10 }}>발주 단계별 현황</div>
                     <MiniBar unit="건" items={[
-                        { label: '승인대기', value: purchaseRequests.filter(r => r.status === '대기').length, color: '#f59e0b' },
-                        { label: '승인완료', value: purchaseRequests.filter(r => r.status === '승인됨').length, color: '#3b82f6' },
-                        { label: '발주완료', value: purchaseRequests.filter(r => r.status === '발주완료').length, color: '#6366f1' },
-                        { label: '입고완료', value: purchaseRequests.filter(r => r.status === '입고완료').length, color: '#16a34a' },
-                        { label: '반려', value: purchaseRequests.filter(r => r.status === '반려').length, color: '#ef4444' },
+                        { label: '승인대기', value: purchaseRequests.filter(r => r.status === '대기').length, color: 'var(--danger)' },
+                        { label: '승인완료', value: purchaseRequests.filter(r => r.status === '승인됨').length, color: 'var(--success)' },
+                        { label: '발주완료', value: purchaseRequests.filter(r => r.status === '발주완료').length, color: 'var(--success)' },
+                        { label: '입고완료', value: purchaseRequests.filter(r => r.status === '입고완료').length, color: 'var(--success)' },
+                        { label: '반려', value: purchaseRequests.filter(r => r.status === '반려').length, color: 'var(--danger)' },
                     ]} />
                 </div>
             )}
@@ -282,20 +282,20 @@ const Purchase = () => {
                 .success { color: var(--success); }
 
                 .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
-                .status-pending { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
-                .status-approved { background: var(--info-soft); color: #2563eb; border: 1px solid #bfdbfe; }
-                .status-ordered { background: #f3e8ff; color: #9333ea; border: 1px solid #d8b4fe; }
-                .status-received { background: var(--success-soft); color: #059669; border: 1px solid #a7f3d0; }
-                .status-rejected { background: var(--danger-soft); color: #dc2626; border: 1px solid #fecaca; }
+                .status-pending { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-soft); }
+                .status-approved { background: var(--info-soft); color: var(--success); border: 1px solid var(--primary-soft); }
+                .status-ordered { background: var(--primary-soft); color: #9333ea; border: 1px solid #d8b4fe; }
+                .status-received { background: var(--success-soft); color: var(--success); border: 1px solid var(--primary-soft); }
+                .status-rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-soft); }
 
                 .action-btn { padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
-                .btn-approve { background: var(--info-soft); color: #2563eb; border: 1px solid #bfdbfe; }
+                .btn-approve { background: var(--info-soft); color: var(--success); border: 1px solid var(--primary-soft); }
                 .btn-approve:hover { background: var(--info-soft); }
-                .btn-reject { background: var(--danger-soft); color: #dc2626; border: 1px solid #fecaca; }
+                .btn-reject { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-soft); }
                 .btn-reject:hover { background: var(--danger-soft); }
-                .btn-order { background: #f3e8ff; color: #9333ea; border: 1px solid #d8b4fe; }
+                .btn-order { background: var(--primary-soft); color: #9333ea; border: 1px solid #d8b4fe; }
                 .btn-order:hover { background: #e9d5ff; }
-                .btn-receive { background: var(--success-soft); color: #059669; border: 1px solid #a7f3d0; }
+                .btn-receive { background: var(--success-soft); color: var(--success); border: 1px solid var(--primary-soft); }
                 .btn-receive:hover { background: var(--success-soft); }
             `}</style>
         </div>

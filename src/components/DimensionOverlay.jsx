@@ -137,7 +137,7 @@ const DimensionOverlay = ({
                         if (a && Math.abs(a - ar) > 0.001) setNatAspect(a);
                         if (onImgLoad) onImgLoad(a);
                     }}
-                    style={{ width: W, height: H, objectFit: 'contain', display: 'block', borderRadius: 4, background: '#f1f5f9' }}
+                    style={{ width: W, height: H, objectFit: 'contain', display: 'block', borderRadius: 4, background: 'var(--bg-subtle)' }}
                 />
             )}
             <svg
@@ -148,10 +148,10 @@ const DimensionOverlay = ({
             >
                 {/* 내경 윤곽 */}
                 <circle cx={cx} cy={cy} r={r} fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.85} />
-                <circle cx={cx} cy={cy} r={r} fill="none" stroke="#0f172a" strokeWidth={1.6} strokeDasharray="6 4" />
+                <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--text-main)" strokeWidth={1.6} strokeDasharray="6 4" />
 
                 {items.map((it) => {
-                    const color = it.dev == null ? '#334155' : it.over ? '#dc2626' : '#16a34a';
+                    const color = it.dev == null ? 'var(--text-main)' : it.over ? 'var(--accent-deep)' : 'var(--primary)';
                     const tx = it.x2 + it.ux * (fs * 1.5);
                     const ty = it.y2 + it.uy * (fs * 1.5);
                     return (
@@ -194,11 +194,11 @@ const DimensionOverlay = ({
                 {/* 게이트 위치 */}
                 {gate && (
                     <g>
-                        <circle cx={gate.x1} cy={gate.y1} r={fs * 0.45} fill="#ea580c" stroke="#ffffff" strokeWidth={2} />
+                        <circle cx={gate.x1} cy={gate.y1} r={fs * 0.45} fill="var(--accent-deep)" stroke="#ffffff" strokeWidth={2} />
                         <text
                             x={gate.x1 - gate.ux * (fs * 2.3)}
                             y={gate.y1 - gate.uy * (fs * 2.3)}
-                            fontSize={fs} fontWeight="800" fill="#ea580c"
+                            fontSize={fs} fontWeight="800" fill="var(--accent-deep)"
                             textAnchor="middle" dominantBaseline="middle" style={halo}
                         >
                             GATE
@@ -208,10 +208,10 @@ const DimensionOverlay = ({
 
                 <defs>
                     <marker id="dimArrowStart" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
-                        <path d="M9,1.5 L0,4.5 L9,7.5 Z" fill="#0f172a" />
+                        <path d="M9,1.5 L0,4.5 L9,7.5 Z" fill="var(--text-main)" />
                     </marker>
                     <marker id="dimArrowEnd" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
-                        <path d="M0,1.5 L9,4.5 L0,7.5 Z" fill="#0f172a" />
+                        <path d="M0,1.5 L9,4.5 L0,7.5 Z" fill="var(--text-main)" />
                     </marker>
                 </defs>
             </svg>

@@ -67,8 +67,8 @@ const Products = () => {
             header: '구분', accessor: 'product_type', render: (row) => (
                 <span style={{
                     padding: '2px 10px', borderRadius: '12px', fontSize: '0.8rem', fontWeight: 700,
-                    background: row.product_type === '매출' ? '#d1fae5' : '#dbeafe',
-                    color: row.product_type === '매출' ? '#059669' : '#2563eb'
+                    background: row.product_type === '매출' ? 'var(--primary-soft)' : 'var(--primary-soft)',
+                    color: row.product_type === '매출' ? 'var(--primary)' : 'var(--primary)'
                 }}>
                     {row.product_type || '미지정'}
                 </span>
@@ -96,7 +96,7 @@ const Products = () => {
             header: '원재료', accessor: 'material_id', render: (row) => {
                 const mat = materials.find(m => m.id === row.material_id);
                 return mat ? (
-                    <span style={{ fontWeight: 600, color: '#0369a1' }}>{mat.name}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--primary)' }}>{mat.name}</span>
                 ) : <span style={{ color: 'var(--text-subtle)' }}>-</span>;
             }
         },
@@ -113,7 +113,7 @@ const Products = () => {
                 return (
                     <span style={{
                         padding: '2px 8px', borderRadius: '10px', fontSize: '0.78rem', fontWeight: 700,
-                        background: ok ? '#dcfce7' : '#fef3c7', color: ok ? '#166534' : '#d97706'
+                        background: ok ? 'var(--primary-soft)' : 'var(--danger-soft)', color: ok ? 'var(--primary)' : 'var(--accent-deep)'
                     }} title={ok ? '런너로 1:1 이상 충당 가능' : '런너 부족 — 1:1 불가, 신재 더 필요'}>
                         신재 {100 - reg} : 분쇄 {reg}{ok ? '' : ' ⚠'}
                     </span>
@@ -128,16 +128,16 @@ const Products = () => {
                 return (
                     <div style={{ minWidth: 130 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                            <span style={{ fontWeight: 600, color: isLow ? '#dc2626' : isOver ? '#d97706' : 'inherit' }}>
+                            <span style={{ fontWeight: 600, color: isLow ? 'var(--accent-deep)' : isOver ? 'var(--accent-deep)' : 'inherit' }}>
                                 {currentStock.toLocaleString()} {row.unit}
                             </span>
                             {isLow && (
-                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: 'var(--danger-soft)', color: '#dc2626' }}>
+                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: 'var(--danger-soft)', color: 'var(--danger)' }}>
                                     부족
                                 </span>
                             )}
                             {isOver && (
-                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: 'var(--warning-soft)', color: '#d97706' }}>
+                                <span style={{ padding: '1px 6px', borderRadius: '8px', fontSize: '0.65rem', fontWeight: 700, background: 'var(--warning-soft)', color: 'var(--danger)' }}>
                                     초과
                                 </span>
                             )}
@@ -569,7 +569,7 @@ const Products = () => {
                             return <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)', marginTop: '4px', display: 'block' }}>분쇄 미사용 — 신재 100% 투입 (런너는 스크랩)</span>;
                         }
                         return (
-                            <span style={{ fontSize: '0.75rem', color: regPct >= 50 ? '#16a34a' : '#d97706', marginTop: '4px', display: 'block' }}>
+                            <span style={{ fontSize: '0.75rem', color: regPct >= 50 ? 'var(--primary)' : 'var(--accent-deep)', marginTop: '4px', display: 'block' }}>
                                 런너/샷 기준 자체 분쇄율 ≈ <b>{regPct.toFixed(0)}%</b> (신재 {(100 - regPct).toFixed(0)}%)
                                 {' '}— {regPct >= 50 ? '1:1 이상 가능 ✓' : '1:1 불가 (런너 부족)'}
                             </span>
@@ -609,14 +609,14 @@ const Products = () => {
                     return (
                         <div style={{ fontSize: '0.82rem', marginBottom: '0.75rem' }}>
                             대상 {autoStockRows.length}개 · 변경 <b>{changeCnt}</b>개
-                            (<span style={{ color: '#2563eb' }}>▼{downCnt} 감소</span> · <span style={{ color: '#d97706' }}>▲{upCnt} 증가</span>)
+                            (<span style={{ color: 'var(--success)' }}>▼{downCnt} 감소</span> · <span style={{ color: 'var(--danger)' }}>▲{upCnt} 증가</span>)
                         </div>
                     );
                 })()}
                 <div style={{ maxHeight: '50vh', overflowY: 'auto', border: '1px solid var(--border, #e5e7eb)', borderRadius: '8px' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
                         <thead>
-                            <tr style={{ background: 'var(--bg-main, #f8fafc)', position: 'sticky', top: 0 }}>
+                            <tr style={{ background: 'var(--bg-main, var(--bg-subtle))', position: 'sticky', top: 0 }}>
                                 <th style={{ textAlign: 'left', padding: '8px' }}>제품명</th>
                                 <th style={{ textAlign: 'right', padding: '8px' }}>3개월 납품</th>
                                 <th style={{ textAlign: 'right', padding: '8px' }}>일평균</th>
@@ -635,7 +635,7 @@ const Products = () => {
                                     <td style={{ padding: '8px', textAlign: 'right', color: 'var(--text-muted)' }}>{r.avgDaily.toFixed(1)}</td>
                                     <td style={{ padding: '8px', textAlign: 'right' }}>{r.current.toLocaleString()}</td>
                                     <td style={{ padding: '8px', textAlign: 'right', fontWeight: 700,
-                                        color: !r.changed ? 'var(--text-muted)' : (r.suggested < r.current ? '#2563eb' : '#d97706') }}>
+                                        color: !r.changed ? 'var(--text-muted)' : (r.suggested < r.current ? 'var(--primary)' : 'var(--accent-deep)') }}>
                                         {r.changed && (r.suggested < r.current ? '▼ ' : '▲ ')}{r.suggested.toLocaleString()}
                                     </td>
                                 </tr>
@@ -653,8 +653,8 @@ const Products = () => {
 
             <style>{`
                 .page-container { padding: 0 1rem; }
-                .btn-secondary { background: var(--bg-main, #f1f5f9); color: var(--text-main); border: 1px solid var(--border, #e2e8f0); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; cursor: pointer; }
-                .btn-secondary:hover { background: var(--bg-hover, #e2e8f0); }
+                .btn-secondary { background: var(--bg-main, var(--bg-subtle)); color: var(--text-main); border: 1px solid var(--border, var(--border)); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; cursor: pointer; }
+                .btn-secondary:hover { background: var(--bg-hover, var(--border)); }
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
                 .page-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
                 .page-description { color: var(--text-muted); font-size: 0.9rem; }

@@ -163,19 +163,19 @@ const GovernmentSupport = () => {
     }), [programs]);
 
     const quickLinks = [
-        { label: '기업마당', url: 'https://www.bizinfo.go.kr', desc: '국가 지원사업 통합 포털', color: '#4f46e5' },
+        { label: '기업마당', url: 'https://www.bizinfo.go.kr', desc: '국가 지원사업 통합 포털', color: 'var(--success)' },
         { label: '경남 기업지원', url: 'https://www.gyeongnam.go.kr/economy/index.gyeong', desc: '경상남도 기업지원 정보', color: '#0891b2' },
-        { label: '김해시', url: 'https://www.gimhae.go.kr', desc: '김해시 지원사업 공고', color: '#059669' },
+        { label: '김해시', url: 'https://www.gimhae.go.kr', desc: '김해시 지원사업 공고', color: 'var(--success)' },
         { label: 'K-스타트업', url: 'https://www.k-startup.go.kr', desc: '창업진흥원 지원사업', color: '#d946ef' },
-        { label: '중진공', url: 'https://www.kosmes.or.kr', desc: '정책자금 / 수출바우처', color: '#ea580c' },
+        { label: '중진공', url: 'https://www.kosmes.or.kr', desc: '정책자금 / 수출바우처', color: 'var(--danger)' },
         { label: '소상공인마당', url: 'https://www.sbiz.or.kr', desc: '소상공인 지원정책', color: '#ca8a04' }
     ];
 
     const getRegionBadge = (region) => {
         const colors = {
-            '전국': { bg: '#eef2ff', color: '#4f46e5', border: '#c7d2fe' },
-            '경남': { bg: '#ecfdf5', color: '#059669', border: '#a7f3d0' },
-            '김해': { bg: '#fef3c7', color: '#d97706', border: '#fde68a' },
+            '전국': { bg: 'var(--primary-soft)', color: 'var(--success)', border: 'var(--primary-soft)' },
+            '경남': { bg: 'var(--primary-soft)', color: 'var(--success)', border: 'var(--primary-soft)' },
+            '김해': { bg: 'var(--danger-soft)', color: 'var(--danger)', border: 'var(--danger-soft)' },
             '부산': { bg: '#fce7f3', color: '#db2777', border: '#fbcfe8' }
         };
         const c = colors[region] || colors['전국'];
@@ -216,14 +216,14 @@ const GovernmentSupport = () => {
             {/* 통계 카드 */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: '12px', marginBottom: '1.5rem' }}>
                 {[
-                    { label: '전체', count: regionStats.total, icon: '📊', color: '#6366f1', bg: '#eef2ff' },
-                    { label: '국가 (전국)', count: regionStats.national, icon: '🇰🇷', color: '#4f46e5', bg: '#e0e7ff' },
-                    { label: '경남', count: regionStats.gyeongnam, icon: '🏛️', color: '#059669', bg: '#ecfdf5' },
-                    { label: '김해시', count: regionStats.gimhae, icon: '🏢', color: '#d97706', bg: '#fef3c7' }
+                    { label: '전체', count: regionStats.total, icon: '📊', color: 'var(--success)', bg: 'var(--primary-soft)' },
+                    { label: '국가 (전국)', count: regionStats.national, icon: '🇰🇷', color: 'var(--success)', bg: 'var(--primary-soft)' },
+                    { label: '경남', count: regionStats.gyeongnam, icon: '🏛️', color: 'var(--success)', bg: 'var(--primary-soft)' },
+                    { label: '김해시', count: regionStats.gimhae, icon: '🏢', color: 'var(--danger)', bg: 'var(--danger-soft)' }
                 ].map(stat => (
                     <div key={stat.label} onClick={() => setRegionFilter(stat.label === '전체' ? '전체' : stat.label === '국가 (전국)' ? '전국' : stat.label)}
                         style={{
-                            background: 'var(--card)', borderRadius: '14px', padding: '16px 18px',
+                            background: 'var(--bg-card)', borderRadius: '14px', padding: '16px 18px',
                             border: '1px solid var(--border)', cursor: 'pointer', transition: 'all 0.2s',
                             boxShadow: regionFilter === (stat.label === '전체' ? '전체' : stat.label === '국가 (전국)' ? '전국' : stat.label) ? `0 0 0 2px ${stat.color}` : 'none'
                         }}>
@@ -236,7 +236,7 @@ const GovernmentSupport = () => {
 
             {/* 바로가기 */}
             <div style={{
-                background: 'var(--card)', borderRadius: '14px', padding: '16px 18px',
+                background: 'var(--bg-card)', borderRadius: '14px', padding: '16px 18px',
                 border: '1px solid var(--border)', marginBottom: '1.5rem'
             }}>
                 <div style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '10px', color: 'var(--text-secondary)' }}>
@@ -271,8 +271,8 @@ const GovernmentSupport = () => {
                         onChange={(e) => setSearchTerm(e.target.value)}
                         style={{
                             width: '100%', padding: '10px 12px 10px 36px', borderRadius: '10px',
-                            border: '1px solid var(--border)', background: 'var(--card)',
-                            color: 'var(--text)', fontSize: '0.85rem', outline: 'none'
+                            border: '1px solid var(--border)', background: 'var(--bg-card)',
+                            color: 'var(--text-main)', fontSize: '0.85rem', outline: 'none'
                         }}
                     />
                 </div>
@@ -283,10 +283,10 @@ const GovernmentSupport = () => {
                             style={{
                                 padding: '8px 14px', borderRadius: '8px', border: 'none',
                                 cursor: 'pointer', fontWeight: 600, fontSize: '0.8rem',
-                                background: regionFilter === r ? '#4f46e5' : 'var(--card)',
+                                background: regionFilter === r ? 'var(--primary)' : 'var(--bg-card)',
                                 color: regionFilter === r ? 'white' : 'var(--text-muted)',
                                 transition: 'all 0.2s',
-                                border: `1px solid ${regionFilter === r ? '#4f46e5' : 'var(--border)'}`
+                                border: `1px solid ${regionFilter === r ? 'var(--primary)' : 'var(--border)'}`
                             }}>
                             {r}
                         </button>
@@ -298,9 +298,9 @@ const GovernmentSupport = () => {
                         display: 'flex', alignItems: 'center', gap: '4px',
                         padding: '8px 14px', borderRadius: '8px', border: 'none',
                         cursor: 'pointer', fontWeight: 600, fontSize: '0.8rem',
-                        background: showBookmarksOnly ? '#f59e0b' : 'var(--card)',
+                        background: showBookmarksOnly ? 'var(--accent-deep)' : 'var(--bg-card)',
                         color: showBookmarksOnly ? 'white' : 'var(--text-muted)',
-                        border: `1px solid ${showBookmarksOnly ? '#f59e0b' : 'var(--border)'}`
+                        border: `1px solid ${showBookmarksOnly ? 'var(--accent-deep)' : 'var(--border)'}`
                     }}>
                     <BookmarkCheck size={14} /> 즐겨찾기 ({bookmarks.length})
                 </button>
@@ -309,8 +309,8 @@ const GovernmentSupport = () => {
                     <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}
                         style={{
                             padding: '8px 12px', borderRadius: '8px',
-                            border: '1px solid var(--border)', background: 'var(--card)',
-                            color: 'var(--text)', fontSize: '0.8rem', cursor: 'pointer'
+                            border: '1px solid var(--border)', background: 'var(--bg-card)',
+                            color: 'var(--text-main)', fontSize: '0.8rem', cursor: 'pointer'
                         }}>
                         {categories.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
@@ -323,14 +323,14 @@ const GovernmentSupport = () => {
                     display: 'flex', alignItems: 'flex-start', gap: '10px',
                     padding: '12px 16px', borderRadius: '10px', marginBottom: '1rem',
                     background: 'var(--primary-soft)', color: 'var(--primary)', fontSize: '0.8rem',
-                    border: '1px solid #c7d2fe', lineHeight: 1.5
+                    border: '1px solid var(--primary-soft)', lineHeight: 1.5
                 }}>
                     <AlertCircle size={16} style={{ marginTop: '2px', flexShrink: 0 }} />
                     <div>
                         <strong>📋 참고용 샘플 데이터</strong>를 표시하고 있습니다. 실시간 연동을 원하시면{' '}
                         <a href="https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do" target="_blank" rel="noopener noreferrer"
-                            style={{ color: '#4f46e5', fontWeight: 600, textDecoration: 'underline' }}>기업마당</a>에서 API 인증키를 발급받아 Vercel 환경변수에 <code style={{ background: 'var(--primary-soft)', padding: '1px 5px', borderRadius: '4px', fontSize: '0.75rem' }}>BIZINFO_API_KEY</code>로 등록해주세요.
-                        <span style={{ display: 'block', marginTop: '4px', color: '#6366f1' }}>바로가기 링크를 통해 최신 지원사업을 직접 확인하실 수도 있습니다.</span>
+                            style={{ color: 'var(--success)', fontWeight: 600, textDecoration: 'underline' }}>기업마당</a>에서 API 인증키를 발급받아 Vercel 환경변수에 <code style={{ background: 'var(--primary-soft)', padding: '1px 5px', borderRadius: '4px', fontSize: '0.75rem' }}>BIZINFO_API_KEY</code>로 등록해주세요.
+                        <span style={{ display: 'block', marginTop: '4px', color: 'var(--success)' }}>바로가기 링크를 통해 최신 지원사업을 직접 확인하실 수도 있습니다.</span>
                     </div>
                 </div>
             )}
@@ -365,7 +365,7 @@ const GovernmentSupport = () => {
                     {filteredPrograms.map(program => (
                         <div key={program.id}
                             style={{
-                                background: 'var(--card)', borderRadius: '12px',
+                                background: 'var(--bg-card)', borderRadius: '12px',
                                 border: `1px solid ${expandedId === program.id ? 'var(--primary)' : 'var(--border)'}`,
                                 overflow: 'hidden', transition: 'all 0.2s'
                             }}>
@@ -382,13 +382,13 @@ const GovernmentSupport = () => {
                                         {program.category && (
                                             <span style={{
                                                 padding: '2px 8px', borderRadius: '12px', fontSize: '0.72rem',
-                                                background: '#f1f5f9', color: '#64748b', fontWeight: 500
+                                                background: 'var(--bg-subtle)', color: 'var(--text-muted)', fontWeight: 500
                                             }}>
                                                 {program.category}
                                             </span>
                                         )}
                                     </div>
-                                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text)', lineHeight: 1.4 }}>
+                                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.4 }}>
                                         {program.title}
                                     </div>
                                     <div style={{ display: 'flex', gap: '12px', marginTop: '6px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -407,8 +407,8 @@ const GovernmentSupport = () => {
                                     <button onClick={(e) => { e.stopPropagation(); toggleBookmark(program.id); }}
                                         style={{
                                             padding: '6px', borderRadius: '6px', border: 'none', cursor: 'pointer',
-                                            background: bookmarks.includes(program.id) ? '#fef3c7' : 'transparent',
-                                            color: bookmarks.includes(program.id) ? '#f59e0b' : 'var(--text-muted)',
+                                            background: bookmarks.includes(program.id) ? 'var(--danger-soft)' : 'transparent',
+                                            color: bookmarks.includes(program.id) ? 'var(--accent-deep)' : 'var(--text-muted)',
                                             transition: 'all 0.2s'
                                         }}>
                                         {bookmarks.includes(program.id) ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}

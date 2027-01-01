@@ -10,11 +10,11 @@ import React from 'react';
 //  badge: 우측 강조값 (예: '83%')
 //  onClick: 있으면 클릭 가능
 const TONES = {
-  success: { bd: '#16a34a', bg: 'rgba(22,163,74,0.06)', dot: '#16a34a' },
-  neutral: { bd: '#cbd5e1', bg: 'var(--bg-subtle)', dot: '#94a3b8' },
-  warning: { bd: '#f59e0b', bg: 'rgba(245,158,11,0.06)', dot: '#f59e0b' },
-  danger: { bd: '#ef4444', bg: 'rgba(239,68,68,0.06)', dot: '#ef4444' },
-  info: { bd: '#3b82f6', bg: 'rgba(59,130,246,0.06)', dot: '#3b82f6' },
+  success: { bd: 'var(--primary)', bg: 'rgba(22,163,74,0.06)', dot: 'var(--primary)' },
+  neutral: { bd: 'var(--border-strong)', bg: 'var(--bg-subtle)', dot: 'var(--text-subtle)' },
+  warning: { bd: 'var(--accent-deep)', bg: 'rgba(245,158,11,0.06)', dot: 'var(--accent-deep)' },
+  danger: { bd: 'var(--accent-deep)', bg: 'rgba(239,68,68,0.06)', dot: 'var(--accent-deep)' },
+  info: { bd: 'var(--primary)', bg: 'rgba(59,130,246,0.06)', dot: 'var(--primary)' },
 };
 
 const ell = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 };

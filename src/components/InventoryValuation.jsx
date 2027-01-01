@@ -75,23 +75,23 @@ const InventoryValuation = () => {
 
     const handlePrint = () => {
         const rowsHtml = (title, rows, subtotal) => `
-            <h3 style="margin:18px 0 6px;font-size:14px;">${title} <span style="color:#4f46e5;">소계 ${won(subtotal)}</span></h3>
+            <h3 style="margin:18px 0 6px;font-size:14px;">${title} <span style="color:var(--success);">소계 ${won(subtotal)}</span></h3>
             <table style="width:100%;border-collapse:collapse;font-size:12px;">
               <thead><tr style="background:var(--bg-subtle);">
-                <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:left;">품목코드</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:left;">품목명</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;">재고수량</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;">단가</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;">평가액</th>
+                <th style="border:1px solid var(--border-strong);padding:5px 8px;text-align:left;">품목코드</th>
+                <th style="border:1px solid var(--border-strong);padding:5px 8px;text-align:left;">품목명</th>
+                <th style="border:1px solid var(--border-strong);padding:5px 8px;text-align:right;">재고수량</th>
+                <th style="border:1px solid var(--border-strong);padding:5px 8px;text-align:right;">단가</th>
+                <th style="border:1px solid var(--border-strong);padding:5px 8px;text-align:right;">평가액</th>
               </tr></thead>
               <tbody>
-                ${rows.length === 0 ? '<tr><td colspan="5" style="border:1px solid #cbd5e1;padding:8px;text-align:center;color:var(--text-subtle);">내역 없음</td></tr>'
+                ${rows.length === 0 ? '<tr><td colspan="5" style="border:1px solid var(--border-strong);padding:8px;text-align:center;color:var(--text-subtle);">내역 없음</td></tr>'
                 : rows.map(r => `<tr>
-                    <td style="border:1px solid #cbd5e1;padding:5px 8px;">${r.code || '-'}</td>
-                    <td style="border:1px solid #cbd5e1;padding:5px 8px;">${r.name}</td>
-                    <td style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;">${num(r.stock).toLocaleString()} ${r.unit}</td>
-                    <td style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;">${won(r.price)}</td>
-                    <td style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;font-weight:700;">${won(r.value)}</td>
+                    <td style="border:1px solid var(--border-strong);padding:5px 8px;">${r.code || '-'}</td>
+                    <td style="border:1px solid var(--border-strong);padding:5px 8px;">${r.name}</td>
+                    <td style="border:1px solid var(--border-strong);padding:5px 8px;text-align:right;">${num(r.stock).toLocaleString()} ${r.unit}</td>
+                    <td style="border:1px solid var(--border-strong);padding:5px 8px;text-align:right;">${won(r.price)}</td>
+                    <td style="border:1px solid var(--border-strong);padding:5px 8px;text-align:right;font-weight:700;">${won(r.value)}</td>
                   </tr>`).join('')}
               </tbody>
             </table>`;
@@ -99,7 +99,7 @@ const InventoryValuation = () => {
           <style>@page{size:A4;margin:14mm;}body{font-family:'Malgun Gothic',sans-serif;color:var(--text-main);}</style></head>
           <body>
             <h1 style="font-size:20px;text-align:center;margin-bottom:4px;">재 고 평 가 서</h1>
-            <div style="text-align:center;color:#64748b;font-size:13px;margin-bottom:6px;">기준일: ${asOf}${isSnapshot ? ' (현재고 기준)' : ' (원재료는 추정치)'}</div>
+            <div style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:6px;">기준일: ${asOf}${isSnapshot ? ' (현재고 기준)' : ' (원재료는 추정치)'}</div>
             <div style="text-align:right;font-size:16px;font-weight:800;margin-bottom:10px;">총 재고자산 ${won(grandTotal)}</div>
             ${rowsHtml('■ 원재료', materialRows, matTotal)}
             ${rowsHtml('■ 제품', productRows, prodTotal)}
@@ -118,11 +118,11 @@ const InventoryValuation = () => {
                     {icon} {title} <span style={{ color: 'var(--text-subtle)', fontWeight: 500, fontSize: '0.85rem' }}>({rows.length}개 품목)</span>
                     {estimated && <span style={{ fontSize: '0.7rem', background: 'var(--warning-soft)', color: 'var(--warning)', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>추정</span>}
                 </h3>
-                <span style={{ fontWeight: 800, color: '#4f46e5' }}>{won(subtotal)}</span>
+                <span style={{ fontWeight: 800, color: 'var(--success)' }}>{won(subtotal)}</span>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white', fontSize: '0.88rem' }}>
                 <thead>
-                    <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                    <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                         <th style={{ padding: '0.6rem 0.75rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
                         <th style={{ padding: '0.6rem 0.75rem', textAlign: 'left', fontWeight: 600 }}>품목명</th>
                         <th style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 600 }}>재고수량</th>
@@ -134,13 +134,13 @@ const InventoryValuation = () => {
                     {rows.length === 0 ? (
                         <tr><td colSpan="5" style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-subtle)' }}>해당 시점 재고 내역이 없습니다.</td></tr>
                     ) : rows.map((r, i) => (
-                        <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                            <td style={{ padding: '0.55rem 0.75rem', color: '#64748b' }}>{r.code || '-'}</td>
+                        <tr key={i} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
+                            <td style={{ padding: '0.55rem 0.75rem', color: 'var(--text-muted)' }}>{r.code || '-'}</td>
                             <td style={{ padding: '0.55rem 0.75rem', fontWeight: 600 }}>{r.name}</td>
-                            <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', color: r.stock < 0 ? '#dc2626' : '#059669', fontWeight: 600 }}>
+                            <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', color: r.stock < 0 ? 'var(--accent-deep)' : 'var(--primary)', fontWeight: 600 }}>
                                 {num(r.stock).toLocaleString()} {r.unit}
                             </td>
-                            <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', color: r.price === 0 ? '#dc2626' : '#64748b' }}>
+                            <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', color: r.price === 0 ? 'var(--accent-deep)' : 'var(--text-muted)' }}>
                                 {r.price === 0 ? '단가없음' : won(r.price)}
                             </td>
                             <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--text-main)' }}>{won(r.value)}</td>
@@ -161,12 +161,12 @@ const InventoryValuation = () => {
                             <Calendar size={15} /> 조회 기준일
                         </label>
                         <input type="date" value={asOf} max={today} onChange={(e) => setAsOf(e.target.value || today)}
-                            style={{ padding: '0.5rem 0.75rem', border: '1px solid #cbd5e1', borderRadius: '8px', fontSize: '0.95rem' }} />
+                            style={{ padding: '0.5rem 0.75rem', border: '1px solid var(--border-strong)', borderRadius: '8px', fontSize: '0.95rem' }} />
                     </div>
                     <div style={{ display: 'flex', gap: '6px' }}>
                         {[{ l: '오늘', d: today }, { l: '이번달 말', d: (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 0).toISOString().split('T')[0]; })() }, { l: '작년말', d: `${new Date().getFullYear() - 1}-12-31` }].map(b => (
                             <button key={b.l} onClick={() => setAsOf(b.d > today ? today : b.d)}
-                                style={{ padding: '0.4rem 0.7rem', fontSize: '0.78rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: asOf === (b.d > today ? today : b.d) ? '#eef2ff' : '#f8fafc', color: '#4f46e5', cursor: 'pointer', fontWeight: 600 }}>
+                                style={{ padding: '0.4rem 0.7rem', fontSize: '0.78rem', borderRadius: '8px', border: '1px solid var(--border)', background: asOf === (b.d > today ? today : b.d) ? 'var(--primary-soft)' : 'var(--bg-subtle)', color: 'var(--success)', cursor: 'pointer', fontWeight: 600 }}>
                                 {b.l}
                             </button>
                         ))}
@@ -175,7 +175,7 @@ const InventoryValuation = () => {
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                     <ExcelToolbar data={exportData} columns={exportColumns} fileName={`재고평가_${asOf}`} />
                     <button onClick={handlePrint}
-                        style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '0.5rem 0.9rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f8fafc', color: 'var(--text-muted)', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '0.5rem 0.9rem', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-subtle)', color: 'var(--text-muted)', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}>
                         <Printer size={15} /> 인쇄
                     </button>
                 </div>
@@ -183,25 +183,25 @@ const InventoryValuation = () => {
 
             {/* 총액 요약 카드 */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <div style={{ background: 'linear-gradient(135deg,#4f46e5,#6366f1)', color: 'white', padding: '1.1rem 1.25rem', borderRadius: '14px' }}>
+                <div style={{ background: 'linear-gradient(135deg,var(--primary),var(--primary))', color: 'white', padding: '1.1rem 1.25rem', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', opacity: 0.9, marginBottom: '0.35rem' }}><Wallet size={16} /> 총 재고자산</div>
                     <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{won(grandTotal)}</div>
                     <div style={{ fontSize: '0.72rem', opacity: 0.85, marginTop: '0.25rem' }}>{asOf} 기준</div>
                 </div>
-                <div style={{ background: '#f8fafc', padding: '1.1rem 1.25rem', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#64748b', marginBottom: '0.35rem' }}><Boxes size={16} /> 원재료 재고</div>
+                <div style={{ background: 'var(--bg-subtle)', padding: '1.1rem 1.25rem', borderRadius: '14px', border: '1px solid var(--border)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}><Boxes size={16} /> 원재료 재고</div>
                     <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-main)' }}>{won(matTotal)}</div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', marginTop: '0.25rem' }}>{materialRows.length}개 품목</div>
                 </div>
-                <div style={{ background: '#f8fafc', padding: '1.1rem 1.25rem', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#64748b', marginBottom: '0.35rem' }}><Package size={16} /> 제품 재고</div>
+                <div style={{ background: 'var(--bg-subtle)', padding: '1.1rem 1.25rem', borderRadius: '14px', border: '1px solid var(--border)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}><Package size={16} /> 제품 재고</div>
                     <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-main)' }}>{won(prodTotal)}</div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', marginTop: '0.25rem' }}>{productRows.length}개 품목</div>
                 </div>
             </div>
 
             {/* 안내 문구 */}
-            <div style={{ background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '10px', padding: '0.7rem 1rem', fontSize: '0.78rem', color: '#0369a1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+            <div style={{ background: 'var(--primary-soft)', border: '1px solid var(--primary-soft)', borderRadius: '10px', padding: '0.7rem 1rem', fontSize: '0.78rem', color: 'var(--primary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                 평가액 = 기준일 시점 재고수량 × 등록단가(제품/원재료 관리의 단가).&nbsp;
                 <b>제품</b>은 입출고 기록으로 정확히 재구성됩니다.&nbsp;
                 {isSnapshot
@@ -211,7 +211,7 @@ const InventoryValuation = () => {
             </div>
 
             <Section title="원재료" icon={<Boxes size={18} color="#0d9488" />} rows={materialRows} subtotal={matTotal} estimated={!isSnapshot} />
-            <Section title="제품" icon={<Package size={18} color="#4f46e5" />} rows={productRows} subtotal={prodTotal} estimated={false} />
+            <Section title="제품" icon={<Package size={18} color="var(--primary)" />} rows={productRows} subtotal={prodTotal} estimated={false} />
         </div>
     );
 };

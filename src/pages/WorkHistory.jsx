@@ -119,7 +119,7 @@ const WorkHistory = () => {
                         <span style={{ color: 'var(--text-muted)', margin: '0 0.25rem' }}>~</span>
                         {row.to
                             ? fmtDate(row.to)
-                            : <span style={{ color: '#2563eb', fontWeight: 600 }}>진행중</span>}
+                            : <span style={{ color: 'var(--success)', fontWeight: 600 }}>진행중</span>}
                     </span>
                     {row.spanDays != null && (
                         <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
@@ -141,7 +141,7 @@ const WorkHistory = () => {
                 if (!row.materialKg) return <span style={{ color: 'var(--text-muted)' }}>-</span>;
                 const p = product(row.product_id);
                 return (
-                    <span style={{ fontWeight: 600, color: '#059669' }}
+                    <span style={{ fontWeight: 600, color: 'var(--success)' }}
                         title={`제품 ${p?.product_weight || 0}g + 런너 ${p?.runner_weight || 0}g × ${row.quantity.toLocaleString()}개`}>
                         {row.materialKg.toFixed(2)} kg
                     </span>
@@ -178,7 +178,7 @@ const WorkHistory = () => {
                         <tr key={l.id}>
                             <td>{l.production_date}</td>
                             <td style={{ textAlign: 'right' }}>{(l.daily_quantity || 0).toLocaleString()}개</td>
-                            <td style={{ textAlign: 'right', color: '#059669' }}>
+                            <td style={{ textAlign: 'right', color: 'var(--success)' }}>
                                 {((shotWeightOf(row.product_id) * (l.daily_quantity || 0)) / 1000).toFixed(2)} kg
                             </td>
                             <td>
@@ -286,7 +286,7 @@ const WorkHistory = () => {
                 </div>
                 <div className="glass-panel simple-stat">
                     <span className="label">총 원재료 소모량</span>
-                    <span className="value" style={{ color: '#059669' }}>
+                    <span className="value" style={{ color: 'var(--success)' }}>
                         {groups.reduce((sum, g) => sum + g.materialKg, 0).toFixed(2)} kg
                     </span>
                 </div>
@@ -301,8 +301,8 @@ const WorkHistory = () => {
 
             <style>{`
                 .daily-detail { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-                .daily-detail th { text-align: left; padding: 0.35rem 0.6rem; color: var(--text-muted); font-weight: 600; font-size: 0.74rem; border-bottom: 1px solid var(--border, #e2e8f0); }
-                .daily-detail td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--border, #f1f5f9); }
+                .daily-detail th { text-align: left; padding: 0.35rem 0.6rem; color: var(--text-muted); font-weight: 600; font-size: 0.74rem; border-bottom: 1px solid var(--border, var(--border)); }
+                .daily-detail td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--border, var(--bg-subtle)); }
                 .daily-detail tr:last-child td { border-bottom: none; }
             `}</style>
         </div>

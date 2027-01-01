@@ -252,7 +252,7 @@ const Schedules = () => {
                                 const d = daysLeft(s.due_date, today);
                                 return (
                                     <button key={s.id} className="sch-chip" onClick={() => openEdit(s)}>
-                                        <span className="sch-dday" style={{ color: d < 0 ? '#b91c1c' : d === 0 ? '#dc2626' : '#d97706' }}>
+                                        <span className="sch-dday" style={{ color: d < 0 ? 'var(--accent-deep)' : d === 0 ? 'var(--accent-deep)' : 'var(--accent-deep)' }}>
                                             {ddayText(d)}
                                         </span>
                                         <span>{s.title}</span>
@@ -284,7 +284,7 @@ const Schedules = () => {
 
                 <div className="sch-grid sch-dow">
                     {['일', '월', '화', '수', '목', '금', '토'].map((d, i) => (
-                        <div key={d} className="sch-dowcell" style={{ color: i === 0 ? '#dc2626' : i === 6 ? '#2563eb' : '#64748b' }}>{d}</div>
+                        <div key={d} className="sch-dowcell" style={{ color: i === 0 ? 'var(--accent-deep)' : i === 6 ? 'var(--primary)' : 'var(--text-muted)' }}>{d}</div>
                     ))}
                 </div>
 
@@ -298,7 +298,7 @@ const Schedules = () => {
                                 onClick={() => canEdit && openNew(c.date)}
                                 title={canEdit ? '눌러서 이 날짜에 일정 등록' : ''}
                             >
-                                <div className="sch-daynum" style={{ color: c.dow === 0 ? '#dc2626' : c.dow === 6 ? '#2563eb' : undefined }}>
+                                <div className="sch-daynum" style={{ color: c.dow === 0 ? 'var(--accent-deep)' : c.dow === 6 ? 'var(--primary)' : undefined }}>
                                     {c.day}
                                 </div>
                                 {list.slice(0, 3).map(s => {
@@ -308,7 +308,7 @@ const Schedules = () => {
                                         <div
                                             key={s.id}
                                             className={`sch-item${done ? ' done' : ''}`}
-                                            style={{ background: done ? '#f1f5f9' : st.bg, color: done ? '#94a3b8' : st.color }}
+                                            style={{ background: done ? 'var(--bg-subtle)' : st.bg, color: done ? 'var(--text-subtle)' : st.color }}
                                             onClick={(e) => { e.stopPropagation(); openEdit(s); }}
                                             title={`${s.category} · ${s.title}${s.notes ? '\n' + s.notes : ''}`}
                                         >
@@ -382,7 +382,7 @@ const Schedules = () => {
                                     <tr key={s.id} onClick={() => openEdit(s)} className="sch-trow">
                                         <td style={{ whiteSpace: 'nowrap' }}>
                                             {s.due_date}
-                                            {!done && <span className="sch-tdday" style={{ color: d < 0 ? '#b91c1c' : d <= (s.remind_days ?? 3) ? '#d97706' : '#94a3b8' }}>{ddayText(d)}</span>}
+                                            {!done && <span className="sch-tdday" style={{ color: d < 0 ? 'var(--accent-deep)' : d <= (s.remind_days ?? 3) ? 'var(--accent-deep)' : 'var(--text-subtle)' }}>{ddayText(d)}</span>}
                                         </td>
                                         <td><span className="sch-leg" style={{ background: st.bg, color: st.color }}>{s.category}</span></td>
                                         <td style={{ fontWeight: 600 }}>{s.title}</td>
@@ -394,7 +394,7 @@ const Schedules = () => {
                                             {done && s.completed_at && <span className="sch-cdate">{String(s.completed_at).slice(0, 10)}</span>}
                                         </td>
                                         <td style={{ color: 'var(--text-subtle)' }}>{s.created_by || '-'}</td>
-                                        <td style={{ color: '#64748b', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.notes || ''}</td>
+                                        <td style={{ color: 'var(--text-muted)', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.notes || ''}</td>
                                     </tr>
                                 );
                             })}
@@ -520,7 +520,7 @@ const Schedules = () => {
 
                 {editing && (
                     <div className="sch-editinfo">
-                        <span style={{ color: '#059669' }}>완료해도 기록은 목록·이력에 남습니다.</span>{' · '}
+                        <span style={{ color: 'var(--success)' }}>완료해도 기록은 목록·이력에 남습니다.</span>{' · '}
                         {editing.status === '완료'
                             ? <>완료 처리됨{editing.completed_at ? ` · ${editing.completed_at.slice(0, 10)}` : ''}</>
                             : <>남은 일수 <strong>{ddayText(daysLeft(editing.due_date, today))}</strong></>}
@@ -532,7 +532,7 @@ const Schedules = () => {
                     <span>
                         {editing && can('schedules', 'delete') && (
                             <button className="btn-cancel" onClick={() => remove(editing)}
-                                style={{ color: '#dc2626' }}>
+                                style={{ color: 'var(--danger)' }}>
                                 <Trash2 size={15} style={{ verticalAlign: '-3px', marginRight: 4 }} /> 삭제
                             </button>
                         )}
@@ -558,20 +558,20 @@ const Schedules = () => {
                 .sch-help { font-size: 0.86rem; color: var(--text-muted); line-height: 1.7; margin: 0 0 1rem; }
 
                 .sch-alert { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.85rem 1rem; margin-bottom: 1rem;
-                    background: var(--warning-soft); border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; border-radius: 10px; color: var(--warning); }
+                    background: var(--warning-soft); border: 1px solid var(--accent-deep); border-left: 4px solid var(--accent-deep); border-radius: 10px; color: var(--warning); }
                 .sch-alert-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
                 .sch-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; background: var(--bg-card);
-                    border: 1px solid #fde68a; border-radius: 999px; font-size: 0.82rem; color: var(--warning); cursor: pointer; }
-                .sch-chip:hover { border-color: #f59e0b; }
+                    border: 1px solid var(--danger-soft); border-radius: 999px; font-size: 0.82rem; color: var(--warning); cursor: pointer; }
+                .sch-chip:hover { border-color: var(--danger); }
                 .sch-dday { font-weight: 800; }
                 .sch-date { color: #a8a29e; font-size: 0.76rem; }
 
                 .sch-card { background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1rem 1.2rem 1.2rem; }
                 .sch-nav { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
                 .sch-nav strong { font-size: 1.05rem; min-width: 110px; text-align: center; }
-                .sch-navbtn { border: 1px solid #e2e8f0; background: var(--bg-card); border-radius: 8px; padding: 4px 6px; cursor: pointer; color: var(--text-muted); display: flex; }
+                .sch-navbtn { border: 1px solid var(--border); background: var(--bg-card); border-radius: 8px; padding: 4px 6px; cursor: pointer; color: var(--text-muted); display: flex; }
                 .sch-navbtn:hover { background: var(--bg-subtle); }
-                .sch-today { border: 1px solid #e2e8f0; background: var(--bg-card); border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 0.82rem; color: var(--text-muted); }
+                .sch-today { border: 1px solid var(--border); background: var(--bg-card); border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 0.82rem; color: var(--text-muted); }
                 .sch-today:hover { background: var(--bg-subtle); }
                 .sch-legend { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
                 .sch-leg { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
@@ -582,26 +582,26 @@ const Schedules = () => {
                 .sch-cell { min-height: 92px; border: 1px solid #eef2f7; border-radius: 8px; padding: 5px; cursor: pointer; transition: background 0.15s; }
                 .sch-cell:hover { background: var(--bg-subtle); }
                 .sch-cell.out { background: #fcfcfd; opacity: 0.55; }
-                .sch-cell.today { border-color: #6366f1; box-shadow: inset 0 0 0 1px #6366f1; }
+                .sch-cell.today { border-color: var(--success); box-shadow: inset 0 0 0 1px var(--primary); }
                 .sch-daynum { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
                 .sch-item { font-size: 0.74rem; font-weight: 600; padding: 2px 6px; border-radius: 5px; margin-bottom: 2px;
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
                 .sch-item.done { text-decoration: line-through; }
                 .sch-more { font-size: 0.7rem; color: var(--text-subtle); padding-left: 4px; }
 
-                .sch-tabs { display: flex; border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; background: var(--bg-card); }
+                .sch-tabs { display: flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--bg-card); }
                 .sch-tabs button { display: flex; align-items: center; gap: 5px; border: none; background: var(--bg-card); padding: 7px 14px;
-                    font-size: 0.85rem; color: #64748b; cursor: pointer; }
+                    font-size: 0.85rem; color: var(--text-muted); cursor: pointer; }
                 .sch-tabs button.on { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
 
                 .sch-filters { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
                 .sch-f { padding: 0.35rem 0.5rem; font-size: 0.85rem; width: auto; }
                 .sch-sum { display: flex; gap: 1.2rem; flex-wrap: wrap; padding: 0.6rem 1rem; margin-bottom: 0.8rem;
-                    background: var(--bg-subtle); border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem; }
+                    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; }
 
                 .sch-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-                .sch-table th { background: var(--bg-subtle); border-bottom: 2px solid #e2e8f0; padding: 0.6rem 0.7rem; text-align: left; font-weight: 600; white-space: nowrap; }
-                .sch-table td { border-bottom: 1px solid #f1f5f9; padding: 0.55rem 0.7rem; }
+                .sch-table th { background: var(--bg-subtle); border-bottom: 2px solid var(--border); padding: 0.6rem 0.7rem; text-align: left; font-weight: 600; white-space: nowrap; }
+                .sch-table td { border-bottom: 1px solid var(--bg-subtle); padding: 0.55rem 0.7rem; }
                 .sch-trow { cursor: pointer; }
                 .sch-trow:hover { background: var(--bg-subtle); }
                 .sch-tdday { margin-left: 7px; font-size: 0.74rem; font-weight: 800; }
@@ -611,13 +611,13 @@ const Schedules = () => {
                 .sch-cdate { margin-left: 6px; font-size: 0.72rem; color: var(--text-subtle); }
                 .sch-empty { padding: 2rem; text-align: center; color: var(--text-subtle); }
 
-                .sch-detail { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 0.8rem; margin-bottom: 1rem; background: #fbfdff; }
+                .sch-detail { border: 1px dashed var(--border-strong); border-radius: 10px; padding: 0.8rem; margin-bottom: 1rem; background: #fbfdff; }
                 .sch-detail-head { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.6rem; }
 
-                .sch-preset { border: 1px solid #e2e8f0; background: var(--bg-card); border-radius: 7px; padding: 4px 12px; cursor: pointer; font-size: 0.82rem; color: var(--text-muted); }
+                .sch-preset { border: 1px solid var(--border); background: var(--bg-card); border-radius: 7px; padding: 4px 12px; cursor: pointer; font-size: 0.82rem; color: var(--text-muted); }
                 .sch-preset:hover { background: var(--bg-subtle); }
                 .sch-repeat-preview { margin-top: 8px; padding: 8px 10px; border-radius: 8px;
-                    background: #f3e8ff; border: 1px solid #e9d5ff; color: #6b21a8;
+                    background: var(--primary-soft); border: 1px solid #e9d5ff; color: #6b21a8;
                     font-size: 0.82rem; line-height: 1.6; word-break: keep-all; }
                 .sch-editinfo { font-size: 0.82rem; color: var(--text-muted); padding: 0.6rem 0.8rem; background: var(--bg-subtle); border-radius: 8px; margin-bottom: 0.5rem; }
 

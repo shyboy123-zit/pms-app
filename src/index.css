@@ -20,12 +20,12 @@
   /* 텍스트 */
   --text-main: #1f2937;       /* 팔레트 숯 — 본문 */
   --text-muted: #5b6779;
-  --text-subtle: #656e7c;    /* 흰 5.15 / 회색면 4.68 — 종전 #94a3b8 은 2.56 으로 미달 */
+  --text-subtle: #656e7c;    /* 흰 5.15 / 회색면 4.68 — 종전 var(--text-subtle) 은 2.56 으로 미달 */
   --text-inverse: #ffffff;
 
   /* 보더 */
   --border: #e3e6ec;
-  --border-strong: #cbd5e1;
+  --border-strong: var(--border-strong);
 
   /* 프라이머리 — 팔레트 남색. 🔴 글자색으로 80곳에 쓰이므로 반드시 어두운 색 */
   --primary: #0b1f3b;
@@ -42,15 +42,17 @@
   --accent-text: #0b1f3b;
   --accent-deep: #c2560c;     /* 흰 바탕에 글자로 올려도 되는 주황 (4.54) */
 
-  /* 상태 컬러 */
-  --success: #047857;
-  --success-soft: #d1fae5;
-  --warning: #b45309;
-  --warning-soft: #fef3c7;
-  --danger: #b91c1c;
-  --danger-soft: #fee2e2;
-  --info: #1d4ed8;
-  --info-soft: #dbeafe;
+  /* 상태 컬러 — 낮 화면은 팔레트 5색만 쓴다.
+     빨강/초록/파랑을 빼는 대신 '따뜻하면 주의, 차가우면 정상' 2단으로 의미를 유지한다.
+     심각도는 색조가 아니라 채움 세기로 구분한다 (주황 채움 > 살구 채움 > 흰 바탕). */
+  --success: #0b1f3b;         /* 정상 = 남색 */
+  --success-soft: #eef1f6;
+  --warning: #c2560c;         /* 주의 = 주황 (흰 위 4.54) */
+  --warning-soft: var(--danger-soft);
+  --danger: #c2560c;          /* 위험 = 진한 주황 + 채움으로 강조 */
+  --danger-soft: #ffcf9a;     /* 팔레트 살구 */
+  --info: #0b1f3b;            /* 정보 = 남색 */
+  --info-soft: #eef1f6;
 
   /* 그라데이션 */
   --gradient-primary: linear-gradient(135deg, #0b1f3b 0%, #c2560c 100%);
@@ -96,35 +98,35 @@
   --bg-overlay: rgba(0, 0, 0, 0.7);
 
   --text-main: #e8eef9;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
+  --text-muted: var(--text-subtle);
+  --text-subtle: var(--text-muted);
   --text-inverse: #0a1020;
 
   --border: #243049;
   --border-strong: #2d3a55;
 
-  --primary: #60a5fa;
-  --primary-hover: #3b82f6;
-  --primary-active: #2563eb;
+  --primary: var(--primary);
+  --primary-hover: var(--primary);
+  --primary-active: var(--primary);
   --primary-soft: rgba(96, 165, 250, 0.14);
   --primary-text: #0a1020;
 
-  --accent: #fbbf24;
+  --accent: var(--accent-deep);
   --accent-soft: rgba(251, 191, 36, 0.16);
   --accent-text: #0a1020;
-  --accent-deep: #fbbf24;
+  --accent-deep: var(--accent-deep);
 
-  --success: #34d399;
+  --success: var(--primary);
   --success-soft: rgba(52, 211, 153, 0.15);
-  --warning: #fbbf24;
+  --warning: var(--accent-deep);
   --warning-soft: rgba(251, 191, 36, 0.15);
-  --danger: #f87171;
+  --danger: var(--accent-deep);
   --danger-soft: rgba(248, 113, 113, 0.15);
-  --info: #60a5fa;
+  --info: var(--primary);
   --info-soft: rgba(96, 165, 250, 0.15);
 
-  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #60a5fa 100%);
-  --gradient-luxe: linear-gradient(135deg, #0a1020 0%, #1e3a8a 50%, #60a5fa 100%);
+  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, var(--primary) 100%);
+  --gradient-luxe: linear-gradient(135deg, #0a1020 0%, #1e3a8a 50%, var(--primary) 100%);
   --gradient-card: linear-gradient(135deg, rgba(26, 37, 65, 0.85) 0%, rgba(19, 29, 51, 0.85) 100%);
 
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
@@ -224,9 +226,9 @@ input, select, textarea {
   color: var(--text-main);
 }
 
-[data-theme='dark'] [style*="background: #f8fafc"],
-[data-theme='dark'] [style*="background:#f8fafc"],
-[data-theme='dark'] [style*="background: #f1f5f9"] {
+[data-theme='dark'] [style*="background: var(--bg-subtle)"],
+[data-theme='dark'] [style*="background:var(--bg-subtle)"],
+[data-theme='dark'] [style*="background: var(--bg-subtle)"] {
   background: var(--bg-subtle) !important;
 }
 
@@ -405,13 +407,13 @@ input, select, textarea {
 }
 
 .error-message {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-soft);
+  color: var(--danger);
   padding: 0.75rem;
   border-radius: var(--radius-md);
   font-size: 0.875rem;
   text-align: center;
-  border: 1px solid #fecaca;
+  border: 1px solid var(--danger-soft);
 }
 
 .text-muted {
@@ -557,7 +559,7 @@ html:not([data-theme='dark']) .sidebar {
   --border: rgba(255, 255, 255, 0.12);
   --primary: #ffcf9a;          /* 호버 글자 = 팔레트 살구 */
   --primary-soft: rgba(255, 255, 255, 0.09);
-  --danger: #fca5a5;
+  --danger: var(--danger-soft);
   border-color: rgba(255, 255, 255, 0.10);
   /* 🔴 변수만 덮어쓰면 color 는 body 에서 내려온 숯(#1f2937)이 그대로 남아
      남색 위에 숯 글자(대비 1.12)가 된다. color 도 같이 내려줘야 한다 */

@@ -222,17 +222,17 @@ const Equipments = () => {
                             <DonutKpi
                                 size={120}
                                 segments={[
-                                    { value: eqRunning, color: '#16a34a' },
+                                    { value: eqRunning, color: 'var(--success)' },
                                     { value: eqIdle, color: 'var(--text-subtle)' },
-                                    { value: eqStopped, color: '#ef4444' },
+                                    { value: eqStopped, color: 'var(--danger)' },
                                 ]}
                                 centerValue={`${eqUtil}%`}
                                 centerLabel="가동률"
                             />
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', fontSize: '0.78rem', color: 'var(--text-muted)', justifyContent: 'center' }}>
-                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#16a34a', marginRight: 4 }} />가동 <b style={{ color: 'var(--text-main)' }}>{eqRunning}</b></span>
-                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#94a3b8', marginRight: 4 }} />대기 <b style={{ color: 'var(--text-main)' }}>{eqIdle}</b></span>
-                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#ef4444', marginRight: 4 }} />정지 <b style={{ color: 'var(--text-main)' }}>{eqStopped}</b></span>
+                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: 'var(--primary)', marginRight: 4 }} />가동 <b style={{ color: 'var(--text-main)' }}>{eqRunning}</b></span>
+                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: 'var(--text-subtle)', marginRight: 4 }} />대기 <b style={{ color: 'var(--text-main)' }}>{eqIdle}</b></span>
+                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: 'var(--accent-deep)', marginRight: 4 }} />정지 <b style={{ color: 'var(--text-main)' }}>{eqStopped}</b></span>
                                 <span style={{ opacity: 0.75 }}>전체 {eqList.length}대</span>
                             </div>
                         </div>
@@ -483,7 +483,7 @@ const Equipments = () => {
 
                 /* 마지막 청소일 2종 */
                 .eq-clean-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
-                .eq-clean-box { display: flex; flex-direction: column; gap: 2px; padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--bg-subtle); border-left: 3px solid #ea580c; }
+                .eq-clean-box { display: flex; flex-direction: column; gap: 2px; padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--bg-subtle); border-left: 3px solid var(--accent-deep); }
                 .eq-clean-box.none { border-left-color: var(--border); opacity: 0.75; }
                 .eq-clean-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
                 .eq-clean-val { font-size: 0.92rem; font-weight: 700; color: var(--text-main); }

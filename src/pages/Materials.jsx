@@ -93,7 +93,7 @@ const Materials = () => {
         const d = new Date(y, (m - 1) + delta, 1);
         setAnMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
     };
-    const MC_PALETTE = ['#6366f1', '#16a34a', '#f59e0b', '#ef4444', '#06b6d4'];
+    const MC_PALETTE = ['var(--primary)', 'var(--primary)', 'var(--accent-deep)', 'var(--accent-deep)', '#06b6d4'];
 
     const [trackingDate, setTrackingDate] = useState(new Date().toISOString().split('T')[0]);
 
@@ -351,9 +351,9 @@ const Materials = () => {
     const getVerificationStatus = (received, ordered) => {
         if (!ordered || ordered <= 0) return null;
         const diff = received - ordered;
-        if (Math.abs(diff) < 0.01) return { status: '일치', color: '#059669', bg: '#dcfce7', icon: '✅' };
-        if (diff < 0) return { status: '부족', color: '#dc2626', bg: '#fee2e2', icon: '⚠️', diff: Math.abs(diff) };
-        return { status: '초과', color: '#d97706', bg: '#fef3c7', icon: '⚠️', diff: Math.abs(diff) };
+        if (Math.abs(diff) < 0.01) return { status: '일치', color: 'var(--success)', bg: 'var(--primary-soft)', icon: '✅' };
+        if (diff < 0) return { status: '부족', color: 'var(--danger)', bg: 'var(--danger-soft)', icon: '⚠️', diff: Math.abs(diff) };
+        return { status: '초과', color: 'var(--danger)', bg: 'var(--danger-soft)', icon: '⚠️', diff: Math.abs(diff) };
     };
 
     const confirmIncoming = async () => {
@@ -648,7 +648,7 @@ const Materials = () => {
                                         <td style={{ padding: '8px 6px', borderBottom: '1px solid var(--border)', fontWeight: 600, color: 'var(--text-main)' }}>{r.name}</td>
                                         <td style={{ padding: '8px 6px', borderBottom: '1px solid var(--border)', textAlign: 'right', fontWeight: 700 }}>{r.cur.toFixed(1)} kg</td>
                                         <td style={{ padding: '8px 6px', borderBottom: '1px solid var(--border)', textAlign: 'right', color: 'var(--text-muted)' }}>{r.prev.toFixed(1)} kg</td>
-                                        <td style={{ padding: '8px 6px', borderBottom: '1px solid var(--border)', textAlign: 'right', fontWeight: 700, color: r.change == null ? '#6366f1' : r.change > 0 ? '#dc2626' : r.change < 0 ? '#16a34a' : 'var(--text-muted)' }}>
+                                        <td style={{ padding: '8px 6px', borderBottom: '1px solid var(--border)', textAlign: 'right', fontWeight: 700, color: r.change == null ? 'var(--primary)' : r.change > 0 ? 'var(--accent-deep)' : r.change < 0 ? 'var(--primary)' : 'var(--text-muted)' }}>
                                             {r.change == null ? '신규' : r.change === 0 ? '–' : `${r.change > 0 ? '▲' : '▼'} ${Math.abs(r.change)}%`}
                                         </td>
                                     </tr>
@@ -917,7 +917,7 @@ const Materials = () => {
                         )}
                     </select>
                     {supplierNames.length === 0 && (
-                        <span style={{ fontSize: '0.75rem', color: '#f59e0b', marginTop: 4, display: 'block' }}>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--danger)', marginTop: 4, display: 'block' }}>
                             등록된 거래처가 없습니다. 거래처 관리에서 먼저 등록하세요.
                         </span>
                     )}
@@ -958,7 +958,7 @@ const Materials = () => {
                         placeholder="kg당 / EA당 단가"
                     />
                     {incomingData.unit_price && incomingData.quantity > 0 && (
-                        <p style={{ fontSize: '0.82rem', color: '#2563eb', fontWeight: 600, marginTop: '0.3rem' }}>
+                        <p style={{ fontSize: '0.82rem', color: 'var(--success)', fontWeight: 600, marginTop: '0.3rem' }}>
                             합계: ₩{(parseFloat(incomingData.unit_price) * parseFloat(incomingData.quantity)).toLocaleString()}
                         </p>
                     )}
@@ -1066,7 +1066,7 @@ const Materials = () => {
                         </div>
                         <div className="modal-actions" style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', marginTop: '1rem' }}>
                             <button className="btn-cancel" onClick={deleteIncoming}
-                                style={{ background: 'var(--danger-soft)', color: '#dc2626', border: 'none', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>
+                                style={{ background: 'var(--danger-soft)', color: 'var(--danger)', border: 'none', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>
                                 🗑 입고 삭제
                             </button>
                             <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -1089,13 +1089,13 @@ const Materials = () => {
                                 d.setDate(d.getDate() - 1);
                                 setTrackingDate(d.toISOString().split('T')[0]);
                             }}
-                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid #e2e8f0', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
+                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
                         >◀</button>
                         <input
                             type="date"
                             value={trackingDate}
                             onChange={(e) => setTrackingDate(e.target.value)}
-                            style={{ padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.9rem', fontWeight: 600 }}
+                            style={{ padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.9rem', fontWeight: 600 }}
                         />
                         <button
                             onClick={() => {
@@ -1103,11 +1103,11 @@ const Materials = () => {
                                 d.setDate(d.getDate() + 1);
                                 setTrackingDate(d.toISOString().split('T')[0]);
                             }}
-                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid #e2e8f0', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
+                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
                         >▶</button>
                         <button
                             onClick={() => setTrackingDate(new Date().toISOString().split('T')[0])}
-                            style={{ padding: '0.4rem 0.8rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f8fafc', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}
+                            style={{ padding: '0.4rem 0.8rem', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-subtle)', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}
                         >오늘</button>
                     </div>
                 </div>
@@ -1129,13 +1129,13 @@ const Materials = () => {
                         <div>
                             {/* 요약 카드 */}
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
-                                <div style={{ background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)', padding: '1rem', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
+                                <div style={{ background: 'linear-gradient(135deg, var(--primary-soft), var(--primary-soft))', padding: '1rem', borderRadius: '10px', border: '1px solid var(--primary-soft)' }}>
                                     <div style={{ fontSize: '0.78rem', color: 'var(--success)', fontWeight: 600, marginBottom: '4px' }}>📥 입고</div>
-                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#059669' }}>{totalIn}건</div>
+                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--success)' }}>{totalIn}건</div>
                                 </div>
-                                <div style={{ background: 'linear-gradient(135deg, #eff6ff, #dbeafe)', padding: '1rem', borderRadius: '10px', border: '1px solid #93c5fd' }}>
+                                <div style={{ background: 'linear-gradient(135deg, var(--primary-soft), var(--primary-soft))', padding: '1rem', borderRadius: '10px', border: '1px solid var(--primary)' }}>
                                     <div style={{ fontSize: '0.78rem', color: 'var(--info)', fontWeight: 600, marginBottom: '4px' }}>📤 출고 (사용)</div>
-                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#2563eb' }}>{totalOut}건</div>
+                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--success)' }}>{totalOut}건</div>
                                 </div>
                             </div>
 
@@ -1147,7 +1147,7 @@ const Materials = () => {
                                 <div className="usage-history-table">
                                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                                         <thead>
-                                            <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                                            <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                                 <th style={{ padding: '0.75rem', textAlign: 'center', fontWeight: 600 }}>구분</th>
                                                 <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>자재명</th>
                                                 <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600 }}>수량</th>
@@ -1157,36 +1157,36 @@ const Materials = () => {
                                         </thead>
                                         <tbody>
                                             {dayIncoming.map((t) => (
-                                                <tr key={`in-${t.id}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                                <tr key={`in-${t.id}`} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
                                                         <span style={{ background: 'var(--success-soft)', color: 'var(--success)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>입고</span>
                                                     </td>
                                                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{t.item_name}</td>
-                                                    <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: '#059669' }}>
+                                                    <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--success)' }}>
                                                         +{parseFloat(t.quantity).toLocaleString()} {t.unit}
                                                     </td>
                                                     <td style={{ padding: '0.75rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t.client || '-'}</td>
                                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
                                                         <button onClick={() => openIncomingEdit(t)} title="입고 수정"
-                                                            style={{ background: 'var(--primary-soft)', color: '#4f46e5', border: 'none', borderRadius: 6, padding: '4px 8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
+                                                            style={{ background: 'var(--primary-soft)', color: 'var(--success)', border: 'none', borderRadius: 6, padding: '4px 8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>
                                                             ✏️ 수정
                                                         </button>
                                                     </td>
                                                 </tr>
                                             ))}
                                             {dayOutgoing.map((u) => (
-                                                <tr key={`out-${u.id}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                                <tr key={`out-${u.id}`} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
                                                         <span style={{ background: 'var(--info-soft)', color: 'var(--info)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>출고</span>
                                                     </td>
                                                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{u.material_name}</td>
-                                                    <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: '#2563eb' }}>
+                                                    <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--success)' }}>
                                                         -{parseFloat(u.quantity).toLocaleString()} {u.unit}
                                                     </td>
                                                     <td style={{ padding: '0.75rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                                                         {u.work_order ? `작업: ${u.work_order}` : ''}{u.work_order && u.notes ? ' / ' : ''}{u.notes || (!u.work_order ? '-' : '')}
                                                     </td>
-                                                    <td style={{ padding: '0.75rem', textAlign: 'center', color: '#cbd5e1', fontSize: '0.8rem' }}>—</td>
+                                                    <td style={{ padding: '0.75rem', textAlign: 'center', color: 'var(--border-strong)', fontSize: '0.8rem' }}>—</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -1205,7 +1205,7 @@ const Materials = () => {
                     <div className="usage-history-table">
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead>
-                                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                                <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                     <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>사용일자</th>
                                     <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>자재명</th>
                                     <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600 }}>사용량</th>
@@ -1216,7 +1216,7 @@ const Materials = () => {
                             </thead>
                             <tbody>
                                 {materialUsage.slice(0, 10).map((usage) => (
-                                    <tr key={usage.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                    <tr key={usage.id} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                         <td style={{ padding: '0.75rem' }}>{usage.usage_date}</td>
                                         <td style={{ padding: '0.75rem' }}>{usage.material_name}</td>
                                         <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600 }}>
@@ -1267,13 +1267,13 @@ const Materials = () => {
                                 const prev = new Date(y, m - 2, 1);
                                 setSummaryMonth(`${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`);
                             }}
-                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid #e2e8f0', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
+                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
                         >◀</button>
                         <input
                             type="month"
                             value={summaryMonth}
                             onChange={(e) => setSummaryMonth(e.target.value)}
-                            style={{ padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.9rem', fontWeight: 600 }}
+                            style={{ padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.9rem', fontWeight: 600 }}
                         />
                         <button
                             onClick={() => {
@@ -1281,7 +1281,7 @@ const Materials = () => {
                                 const next = new Date(y, m, 1);
                                 setSummaryMonth(`${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`);
                             }}
-                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid #e2e8f0', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
+                            style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'white', cursor: 'pointer', fontSize: '0.85rem' }}
                         >▶</button>
                     </div>
                 </div>
@@ -1346,17 +1346,17 @@ const Materials = () => {
                         <div>
                             {/* 요약 카드 */}
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
-                                <div style={{ background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)', padding: '1rem', borderRadius: '10px', border: '1px solid #a7f3d0' }}>
+                                <div style={{ background: 'linear-gradient(135deg, var(--primary-soft), var(--primary-soft))', padding: '1rem', borderRadius: '10px', border: '1px solid var(--primary-soft)' }}>
                                     <div style={{ fontSize: '0.78rem', color: 'var(--success)', fontWeight: 600, marginBottom: '4px' }}>📥 입고 건수</div>
-                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#059669' }}>{totalIncoming}건</div>
+                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--success)' }}>{totalIncoming}건</div>
                                 </div>
-                                <div style={{ background: 'linear-gradient(135deg, #eff6ff, #dbeafe)', padding: '1rem', borderRadius: '10px', border: '1px solid #93c5fd' }}>
+                                <div style={{ background: 'linear-gradient(135deg, var(--primary-soft), var(--primary-soft))', padding: '1rem', borderRadius: '10px', border: '1px solid var(--primary)' }}>
                                     <div style={{ fontSize: '0.78rem', color: 'var(--info)', fontWeight: 600, marginBottom: '4px' }}>📤 사용 건수</div>
-                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#2563eb' }}>{totalUsage}건</div>
+                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--success)' }}>{totalUsage}건</div>
                                 </div>
-                                <div style={{ background: totalMismatch > 0 ? 'linear-gradient(135deg, #fef3c7, #fde68a)' : 'linear-gradient(135deg, #f0fdf4, #dcfce7)', padding: '1rem', borderRadius: '10px', border: `1px solid ${totalMismatch > 0 ? '#fbbf24' : '#86efac'}` }}>
-                                    <div style={{ fontSize: '0.78rem', color: totalMismatch > 0 ? '#92400e' : '#166534', fontWeight: 600, marginBottom: '4px' }}>🔍 검수 불일치</div>
-                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: totalMismatch > 0 ? '#d97706' : '#16a34a' }}>{totalMismatch}건</div>
+                                <div style={{ background: totalMismatch > 0 ? 'linear-gradient(135deg, var(--danger-soft), var(--danger-soft))' : 'linear-gradient(135deg, var(--primary-soft), var(--primary-soft))', padding: '1rem', borderRadius: '10px', border: `1px solid ${totalMismatch > 0 ? 'var(--accent-deep)' : 'var(--primary-soft)'}` }}>
+                                    <div style={{ fontSize: '0.78rem', color: totalMismatch > 0 ? 'var(--accent-deep)' : 'var(--primary)', fontWeight: 600, marginBottom: '4px' }}>🔍 검수 불일치</div>
+                                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: totalMismatch > 0 ? 'var(--accent-deep)' : 'var(--primary)' }}>{totalMismatch}건</div>
                                 </div>
                             </div>
 
@@ -1368,7 +1368,7 @@ const Materials = () => {
                                 <div className="usage-history-table">
                                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                                         <thead>
-                                            <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                                            <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                                 <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>원재료명</th>
                                                 <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600 }}>발주수량</th>
                                                 <th style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600 }}>실입고수량</th>
@@ -1382,12 +1382,12 @@ const Materials = () => {
                                                 const diff = row.orderedQty > 0 ? row.incomingQty - row.orderedQty : null;
                                                 const stockChange = row.incomingQty - row.usageQty;
                                                 return (
-                                                    <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                                    <tr key={idx} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                                         <td style={{ padding: '0.75rem', fontWeight: 600 }}>{row.name}</td>
                                                         <td style={{ padding: '0.75rem', textAlign: 'right', color: row.orderedQty > 0 ? '#374151' : 'var(--text-muted)' }}>
                                                             {row.orderedQty > 0 ? `${row.orderedQty.toLocaleString()} ${row.unit}` : '-'}
                                                         </td>
-                                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: '#059669' }}>
+                                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--success)' }}>
                                                             {row.incomingQty > 0 ? `${row.incomingQty.toLocaleString()} ${row.unit}` : '-'}
                                                         </td>
                                                         <td style={{ padding: '0.75rem', textAlign: 'center' }}>
@@ -1397,8 +1397,8 @@ const Materials = () => {
                                                                     borderRadius: '12px',
                                                                     fontSize: '0.8rem',
                                                                     fontWeight: 700,
-                                                                    background: Math.abs(diff) < 0.01 ? '#dcfce7' : diff < 0 ? '#fee2e2' : '#fef3c7',
-                                                                    color: Math.abs(diff) < 0.01 ? '#166534' : diff < 0 ? '#dc2626' : '#d97706'
+                                                                    background: Math.abs(diff) < 0.01 ? 'var(--primary-soft)' : diff < 0 ? 'var(--danger-soft)' : 'var(--danger-soft)',
+                                                                    color: Math.abs(diff) < 0.01 ? 'var(--primary)' : diff < 0 ? 'var(--accent-deep)' : 'var(--accent-deep)'
                                                                 }}>
                                                                     {Math.abs(diff) < 0.01 ? '✅ 일치' : diff < 0 ? `▼ ${Math.abs(diff).toFixed(1)} 부족` : `▲ ${diff.toFixed(1)} 초과`}
                                                                 </span>
@@ -1406,10 +1406,10 @@ const Materials = () => {
                                                                 <span style={{ color: 'var(--text-muted)' }}>-</span>
                                                             )}
                                                         </td>
-                                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: '#2563eb' }}>
+                                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--success)' }}>
                                                             {row.usageQty > 0 ? `${row.usageQty.toLocaleString()} ${row.unit}` : '-'}
                                                         </td>
-                                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, color: stockChange >= 0 ? '#059669' : '#dc2626' }}>
+                                                        <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 700, color: stockChange >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                                             {stockChange >= 0 ? '+' : ''}{stockChange.toFixed(1)} {row.unit}
                                                         </td>
                                                     </tr>
@@ -1443,7 +1443,7 @@ const Materials = () => {
                     font-size: 1.5rem; 
                     font-weight: 800; 
                     margin-bottom: 0.25rem;
-                    background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+                    background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
                     background-clip: text;
@@ -1454,7 +1454,7 @@ const Materials = () => {
                     font-weight: 500;
                 }
                 .btn-primary { 
-                    background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+                    background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
                     color: white; 
                     padding: 0.65rem 1.3rem; 
                     border-radius: 8px; 
@@ -1470,9 +1470,9 @@ const Materials = () => {
                     box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3), 0 4px 6px -2px rgba(79, 70, 229, 0.1);
                 }
                 .alert-btn { 
-                    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+                    background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     color: var(--danger); 
-                    border: 1px solid #fca5a5; 
+                    border: 1px solid var(--danger-soft); 
                     padding: 0.5rem 1rem; 
                     border-radius: 8px; 
                     font-size: 0.875rem; 
@@ -1484,14 +1484,14 @@ const Materials = () => {
                     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
                 }
                 .alert-btn:hover { 
-                    background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+                    background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     transform: translateY(-1px);
                     box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2);
                 }
                 .usage-btn { 
-                    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+                    background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary-soft) 100%);
                     color: var(--info); 
-                    border: 1px solid #93c5fd; 
+                    border: 1px solid var(--primary); 
                     padding: 0.5rem 1rem; 
                     border-radius: 8px; 
                     font-size: 0.875rem; 
@@ -1503,14 +1503,14 @@ const Materials = () => {
                     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
                 }
                 .usage-btn:hover { 
-                    background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);
+                    background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary) 100%);
                     transform: translateY(-1px);
                     box-shadow: 0 4px 6px -1px rgba(30, 64, 175, 0.2);
                 }
                 .alert-box { 
-                    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+                    background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     border-left: 4px solid #f43f5e; 
-                    color: #be123c; 
+                    color: var(--danger); 
                     padding: 0.875rem 1.25rem; 
                     border-radius: 10px; 
                     display: flex; 
@@ -1550,7 +1550,7 @@ const Materials = () => {
                     font-weight: 700 !important;
                     text-transform: uppercase !important;
                     letter-spacing: 0.02em !important;
-                    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+                    background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%) !important;
                 }
                 .usage-history-table td {
                     padding: 0.625rem 0.875rem !important;
@@ -1560,7 +1560,7 @@ const Materials = () => {
                     transition: all 0.15s;
                 }
                 .usage-history-table tbody tr:hover {
-                    background: #f8fafc !important;
+                    background: var(--bg-subtle) !important;
                     transform: scale(1.002);
                     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
                 }
@@ -1592,7 +1592,7 @@ const Materials = () => {
                     font-weight: 700 !important;
                     text-transform: uppercase !important;
                     letter-spacing: 0.02em !important;
-                    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+                    background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-subtle) 100%) !important;
                 }
                 :global(.glass-panel td) {
                     padding: 0.625rem 0.875rem !important;
@@ -1602,13 +1602,13 @@ const Materials = () => {
                     transition: all 0.15s;
                 }
                 :global(.glass-panel tbody tr:hover) {
-                    background: #f8fafc !important;
+                    background: var(--bg-subtle) !important;
                     transform: scale(1.002);
                     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
                 }
 
                 .incoming-btn {
-                    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                    background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
                     color: white;
                     padding: 0.4rem 0.75rem;
                     border: none;
@@ -1623,7 +1623,7 @@ const Materials = () => {
                 }
 
                 .incoming-btn:hover {
-                    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+                    background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
                     transform: translateY(-1px);
                     box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
                 }

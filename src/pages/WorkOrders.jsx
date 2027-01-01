@@ -299,7 +299,7 @@ const WorkOrders = () => {
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                         {/* 이력 조회 */}
                         <button className="icon-btn" onClick={() => openHistory(row)} title="금형/설비 이력 조회"
-                            style={{ color: '#6366f1' }}>
+                            style={{ color: 'var(--success)' }}>
                             <FileText size={16} />
                         </button>
 
@@ -343,10 +343,10 @@ const WorkOrders = () => {
             {viewMode === 'kanban' && (
                 <div className="wo-kanban">
                     {[
-                        { key: '대기', tone: '#f59e0b' },
-                        { key: '진행중', tone: '#16a34a' },
-                        { key: '완료', tone: '#94a3b8' },
-                        { key: '취소', tone: '#ef4444' },
+                        { key: '대기', tone: 'var(--accent-deep)' },
+                        { key: '진행중', tone: 'var(--primary)' },
+                        { key: '완료', tone: 'var(--text-subtle)' },
+                        { key: '취소', tone: 'var(--accent-deep)' },
                     ].map(col => {
                         const items = (workOrders || []).filter(wo => wo.status === col.key);
                         return (
@@ -364,12 +364,12 @@ const WorkOrders = () => {
                                             <div key={wo.id} className="wo-card">
                                                 <div className="wo-card-head">
                                                     <span className="wo-code">{wo.order_code}</span>
-                                                    <button className="icon-btn" onClick={() => openHistory(wo)} title="이력" style={{ color: '#6366f1' }}><FileText size={14} /></button>
+                                                    <button className="icon-btn" onClick={() => openHistory(wo)} title="이력" style={{ color: 'var(--success)' }}><FileText size={14} /></button>
                                                 </div>
                                                 <div className="wo-prod">{getProductName(wo.product_id)}</div>
                                                 <div className="wo-eq">⚙ {getEquipmentName(wo.equipment_id)}</div>
                                                 {target > 0 && (
-                                                    <LevelGauge value={made} max={target} color="#6366f1"
+                                                    <LevelGauge value={made} max={target} color="var(--primary)"
                                                         text={`${made.toLocaleString()}/${target.toLocaleString()} (${prog}%)`} />
                                                 )}
                                                 <div className="wo-card-actions">
@@ -476,7 +476,7 @@ const WorkOrders = () => {
                     const totalMaterial = (shotWeight * formData.target_quantity) / 1000; // g to kg
 
                     return (
-                        <div style={{ padding: '1rem', background: 'var(--success-soft)', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #86efac' }}>
+                        <div style={{ padding: '1rem', background: 'var(--success-soft)', borderRadius: '8px', marginBottom: '1rem', border: '1px solid var(--primary-soft)' }}>
                             <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
                                 필요 원재료
                             </div>
@@ -487,7 +487,7 @@ const WorkOrders = () => {
                                 </div>
                                 <div>
                                     <span style={{ color: 'var(--text-muted)' }}>총 소요:</span>{' '}
-                                    <strong style={{ color: '#16a34a', fontSize: '1rem' }}>{totalMaterial.toFixed(2)}kg</strong>
+                                    <strong style={{ color: 'var(--success)', fontSize: '1rem' }}>{totalMaterial.toFixed(2)}kg</strong>
                                 </div>
                             </div>
                         </div>
@@ -557,12 +557,12 @@ const WorkOrders = () => {
                         {/* 요약 헤더 */}
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '1rem' }}>
                             <div style={{ padding: '10px 14px', background: 'var(--info-soft)', borderRadius: '8px', fontSize: '0.85rem' }}>
-                                <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: '2px' }}>설비</div>
+                                <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '2px' }}>설비</div>
                                 <div style={{ fontWeight: 700, color: 'var(--info)' }}>{historyData.equipmentName}</div>
                             </div>
-                            <div style={{ padding: '10px 14px', background: '#faf5ff', borderRadius: '8px', fontSize: '0.85rem' }}>
-                                <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: '2px' }}>금형</div>
-                                <div style={{ fontWeight: 700, color: '#7c3aed' }}>
+                            <div style={{ padding: '10px 14px', background: 'var(--primary-soft)', borderRadius: '8px', fontSize: '0.85rem' }}>
+                                <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '2px' }}>금형</div>
+                                <div style={{ fontWeight: 700, color: 'var(--primary)' }}>
                                     {historyData.matchedMold ? `${historyData.matchedMold.name} (${historyData.matchedMold.cycle_count?.toLocaleString() || 0}타)` : '매칭 금형 없음'}
                                 </div>
                             </div>
@@ -583,8 +583,8 @@ const WorkOrders = () => {
                                     style={{
                                         padding: '6px 12px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600,
                                         display: 'flex', alignItems: 'center', gap: '4px', border: 'none', cursor: 'pointer',
-                                        background: historyTab === tab.key ? '#4f46e5' : '#f1f5f9',
-                                        color: historyTab === tab.key ? 'white' : '#64748b',
+                                        background: historyTab === tab.key ? 'var(--primary)' : 'var(--bg-subtle)',
+                                        color: historyTab === tab.key ? 'white' : 'var(--text-muted)',
                                         transition: 'all 0.2s'
                                     }}
                                 >
@@ -599,12 +599,12 @@ const WorkOrders = () => {
                                 {historyData.equipHistory.length === 0 ? (
                                     <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>설비 이력이 없습니다.</div>
                                 ) : historyData.equipHistory.map((h, i) => (
-                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#f8fafc' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
+                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? 'var(--bg-subtle)' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                                             <span style={{
                                                 padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700,
-                                                background: h.type === '정기점검' ? '#dbeafe' : h.type === '고장수리' ? '#fee2e2' : '#e0e7ff',
-                                                color: h.type === '정기점검' ? '#1d4ed8' : h.type === '고장수리' ? '#dc2626' : '#4338ca'
+                                                background: h.type === '정기점검' ? 'var(--primary-soft)' : h.type === '고장수리' ? 'var(--danger-soft)' : 'var(--primary-soft)',
+                                                color: h.type === '정기점검' ? 'var(--primary)' : h.type === '고장수리' ? 'var(--accent-deep)' : 'var(--primary)'
                                             }}>{h.type}</span>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>{h.date || h.created_at?.split('T')[0]}</span>
                                         </div>
@@ -623,17 +623,17 @@ const WorkOrders = () => {
                                 ) : historyData.moldRepairHist.length === 0 ? (
                                     <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>금형 수리/점검 이력이 없습니다.</div>
                                 ) : historyData.moldRepairHist.map((h, i) => (
-                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#faf5ff' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
+                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? 'var(--primary-soft)' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                                             <span style={{
                                                 padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700,
-                                                background: h.type === '정기점검' ? '#dbeafe' : '#fce7f3',
-                                                color: h.type === '정기점검' ? '#1d4ed8' : '#be185d'
+                                                background: h.type === '정기점검' ? 'var(--primary-soft)' : '#fce7f3',
+                                                color: h.type === '정기점검' ? 'var(--primary)' : '#be185d'
                                             }}>{h.type}</span>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>{h.date || h.created_at?.split('T')[0]}</span>
                                         </div>
                                         <div style={{ color: 'var(--text-muted)' }}>{h.note || '-'}</div>
-                                        {h.cost > 0 && <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>비용: {Number(h.cost).toLocaleString()}원</div>}
+                                        {h.cost > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--success)', fontWeight: 600, marginTop: '2px' }}>비용: {Number(h.cost).toLocaleString()}원</div>}
                                     </div>
                                 ))}
                             </div>
@@ -645,15 +645,15 @@ const WorkOrders = () => {
                                 {historyData.moldDefects.length === 0 ? (
                                     <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>이 제품/금형의 불량 이력이 없습니다.</div>
                                 ) : historyData.moldDefects.map((d, i) => (
-                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#fef2f2' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem', borderLeft: '3px solid #ef4444' }}>
+                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? 'var(--danger-soft)' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem', borderLeft: '3px solid var(--accent-deep)' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                            <span style={{ padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: 'var(--danger-soft)', color: '#dc2626' }}>
+                                            <span style={{ padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: 'var(--danger-soft)', color: 'var(--danger)' }}>
                                                 {d.ng_type || '불량'}
                                             </span>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>{d.date || d.created_at?.split('T')[0]}</span>
                                         </div>
                                         {d.check_item && <div style={{ color: 'var(--text-muted)' }}>검사항목: {d.check_item}</div>}
-                                        {d.action && <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '2px' }}>조치: {d.action}</div>}
+                                        {d.action && <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>조치: {d.action}</div>}
                                     </div>
                                 ))}
                             </div>
@@ -667,12 +667,12 @@ const WorkOrders = () => {
                                 ) : historyData.moldMoveHist.length === 0 ? (
                                     <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>출입고 이력이 없습니다.</div>
                                 ) : historyData.moldMoveHist.map((m, i) => (
-                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#fffbeb' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
+                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? 'var(--danger-soft)' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                                             <span style={{
                                                 padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700,
-                                                background: m.status === '출고중' ? '#fef3c7' : '#d1fae5',
-                                                color: m.status === '출고중' ? '#b45309' : '#047857'
+                                                background: m.status === '출고중' ? 'var(--danger-soft)' : 'var(--primary-soft)',
+                                                color: m.status === '출고중' ? 'var(--accent-deep)' : 'var(--primary)'
                                             }}>{m.status || '출고'}</span>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>
                                                 {m.outgoing_date} {m.incoming_date ? `→ ${m.incoming_date}` : ''}
@@ -682,9 +682,9 @@ const WorkOrders = () => {
                                             {m.destination && <span>행선지: {m.destination}</span>}
                                             {m.repair_vendor && <span> | 업체: {m.repair_vendor}</span>}
                                         </div>
-                                        {m.outgoing_reason && <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '2px' }}>사유: {m.outgoing_reason}</div>}
-                                        {m.repair_result && <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>수리결과: {m.repair_result}</div>}
-                                        {m.actual_cost > 0 && <div style={{ fontSize: '0.78rem', color: '#059669', marginTop: '2px' }}>비용: {Number(m.actual_cost).toLocaleString()}원</div>}
+                                        {m.outgoing_reason && <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>사유: {m.outgoing_reason}</div>}
+                                        {m.repair_result && <div style={{ fontSize: '0.78rem', color: 'var(--success)', fontWeight: 600, marginTop: '2px' }}>수리결과: {m.repair_result}</div>}
+                                        {m.actual_cost > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--success)', marginTop: '2px' }}>비용: {Number(m.actual_cost).toLocaleString()}원</div>}
                                     </div>
                                 ))}
                             </div>
@@ -696,16 +696,16 @@ const WorkOrders = () => {
                                 {historyData.pastOrders.length === 0 ? (
                                     <div style={{ textAlign: 'center', color: 'var(--text-subtle)', padding: '2rem', fontSize: '0.9rem' }}>과거 작업 이력이 없습니다.</div>
                                 ) : historyData.pastOrders.map((wo, i) => (
-                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#f0fdf4' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
+                                    <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? 'var(--primary-soft)' : 'white', borderRadius: '8px', marginBottom: '4px', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                                             <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{getProductName(wo.product_id)}</span>
                                             <span style={{
                                                 padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700,
-                                                background: wo.status === '완료' ? '#dcfce7' : '#dbeafe',
-                                                color: wo.status === '완료' ? '#166534' : '#1d4ed8'
+                                                background: wo.status === '완료' ? 'var(--primary-soft)' : 'var(--primary-soft)',
+                                                color: wo.status === '완료' ? 'var(--primary)' : 'var(--primary)'
                                             }}>{wo.status}</span>
                                         </div>
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748b' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)' }}>
                                             <span>수량: {wo.produced_quantity}/{wo.target_quantity}
                                                 ({wo.target_quantity > 0 ? Math.round((wo.produced_quantity / wo.target_quantity) * 100) : 0}%)
                                             </span>

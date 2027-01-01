@@ -4,7 +4,7 @@ import React from 'react';
 // 전 페이지 재사용 (불량유형, 거래처 잔액, 부서 인건비 등).
 //
 // props: items: [{ label, value, color? }], unit?, barColor?, max?
-const MiniBar = ({ items = [], unit = '', barColor = '#6366f1', max }) => {
+const MiniBar = ({ items = [], unit = '', barColor = 'var(--primary)', max }) => {
   const mx = max || Math.max(...items.map((i) => Number(i.value) || 0), 1);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

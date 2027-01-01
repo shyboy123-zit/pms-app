@@ -31,9 +31,9 @@ const TABLE_LABELS = {
 };
 
 const ACTION_LABELS = {
-    INSERT: { label: '등록', color: '#059669', bg: '#d1fae5' },
-    UPDATE: { label: '수정', color: '#2563eb', bg: '#dbeafe' },
-    DELETE: { label: '삭제', color: '#dc2626', bg: '#fee2e2' }
+    INSERT: { label: '등록', color: 'var(--success)', bg: 'var(--primary-soft)' },
+    UPDATE: { label: '수정', color: 'var(--success)', bg: 'var(--primary-soft)' },
+    DELETE: { label: '삭제', color: 'var(--danger)', bg: 'var(--danger-soft)' }
 };
 
 const PAGE_SIZE = 50;
@@ -189,9 +189,9 @@ const AuditLog = () => {
                 <div className="glass-panel" style={{ padding: '1rem 1.25rem', marginBottom: '1rem' }}>
                     <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: 10 }}>작업 유형 분포 (현재 조회분)</div>
                     <MiniBar unit="건" items={[
-                        { label: '등록(INSERT)', value: logs.filter(l => l.action === 'INSERT').length, color: '#16a34a' },
-                        { label: '수정(UPDATE)', value: logs.filter(l => l.action === 'UPDATE').length, color: '#3b82f6' },
-                        { label: '삭제(DELETE)', value: logs.filter(l => l.action === 'DELETE').length, color: '#ef4444' },
+                        { label: '등록(INSERT)', value: logs.filter(l => l.action === 'INSERT').length, color: 'var(--success)' },
+                        { label: '수정(UPDATE)', value: logs.filter(l => l.action === 'UPDATE').length, color: 'var(--success)' },
+                        { label: '삭제(DELETE)', value: logs.filter(l => l.action === 'DELETE').length, color: 'var(--danger)' },
                     ]} />
                 </div>
             )}
@@ -215,7 +215,7 @@ const AuditLog = () => {
                     <div className="empty-msg">조건에 맞는 변경 이력이 없습니다.</div>
                 ) : (
                     logs.map(log => {
-                        const action = ACTION_LABELS[log.action] || { label: log.action, color: '#64748b', bg: '#f1f5f9' };
+                        const action = ACTION_LABELS[log.action] || { label: log.action, color: 'var(--text-muted)', bg: 'var(--bg-subtle)' };
                         const isExpanded = expandedId === log.id;
                         return (
                             <div key={log.id} className={`log-item ${isExpanded ? 'expanded' : ''}`}>

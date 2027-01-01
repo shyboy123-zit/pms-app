@@ -143,7 +143,7 @@ const Suppliers = () => {
                 return (
                     <div className="glass-panel" style={{ padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
                         <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: 10 }}>거래처별 거래액 TOP (전표 합계)</div>
-                        <MiniBar unit="원" items={top} barColor="#6366f1" />
+                        <MiniBar unit="원" items={top} barColor="var(--primary)" />
                     </div>
                 );
             })()}
@@ -300,11 +300,11 @@ const Suppliers = () => {
                 }
                 .status-good {
                     background-color: var(--success-soft);
-                    color: #059669;
+                    color: var(--success);
                 }
                 .status-bad {
                     background-color: var(--danger-soft);
-                    color: #dc2626;
+                    color: var(--danger);
                 }
             `}</style>
         </div>

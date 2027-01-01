@@ -132,7 +132,7 @@ const AiAssistant = () => {
         .ai-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--gradient-primary); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .ai-bubble { padding: 11px 15px; border-radius: 16px; font-size: 0.92rem; line-height: 1.55; word-break: break-word; }
         .ai-row.assistant .ai-bubble { background: var(--bg-card, #fff); border: 1px solid var(--border); color: var(--text-main); border-top-left-radius: 4px; }
-        .ai-row.user .ai-bubble { background: var(--gradient-primary, #4f46e5); color: #fff; border-top-right-radius: 4px; }
+        .ai-row.user .ai-bubble { background: var(--gradient-primary, var(--primary)); color: #fff; border-top-right-radius: 4px; }
         .ai-line { min-height: 1.1em; }
         .ai-bubble strong { font-weight: 800; }
 

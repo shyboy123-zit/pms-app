@@ -13,10 +13,10 @@ const LoadingScreen = () => {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            background: '#f8fafc',
+            background: 'var(--bg-subtle)',
             zIndex: 9999
         }}>
-            <Activity className="spin" size={48} color="#2563eb" />
+            <Activity className="spin" size={48} color="var(--primary)" />
             <h3 style={{ marginTop: '1rem', color: 'var(--text-muted)' }}>앱 로딩 중...</h3>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>잠시만 기다려주세요</p>
             <style>{`

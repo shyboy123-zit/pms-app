@@ -88,7 +88,7 @@ const Delivery = () => {
             render: (row) => {
                 const total = (row.quantity || 0) * (row.unit_price || 0);
                 return total > 0 ? (
-                    <span style={{ fontWeight: 700, color: row.type === '출고' ? '#10b981' : '#3b82f6' }}>
+                    <span style={{ fontWeight: 700, color: row.type === '출고' ? 'var(--primary)' : 'var(--primary)' }}>
                         ₩{total.toLocaleString()}
                     </span>
                 ) : '-';
@@ -191,19 +191,19 @@ const Delivery = () => {
                 </div>
                 <div className="glass-panel simple-stat month-stat">
                     <span className="label"><Calendar size={13} /> 이번 달 매출 (출고)</span>
-                    <span className="value" style={{ color: '#10b981' }}>
+                    <span className="value" style={{ color: 'var(--success)' }}>
                         ₩{monthlySummary.salesTotal.toLocaleString()}
                     </span>
                 </div>
                 <div className="glass-panel simple-stat month-stat">
                     <span className="label"><Calendar size={13} /> 이번 달 매입 (입고)</span>
-                    <span className="value" style={{ color: '#3b82f6' }}>
+                    <span className="value" style={{ color: 'var(--success)' }}>
                         ₩{monthlySummary.purchaseTotal.toLocaleString()}
                     </span>
                 </div>
                 <div className="glass-panel simple-stat month-stat">
                     <span className="label"><DollarSign size={13} /> 순이익</span>
-                    <span className="value" style={{ color: monthlySummary.profit >= 0 ? '#10b981' : '#ef4444' }}>
+                    <span className="value" style={{ color: monthlySummary.profit >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                         {monthlySummary.profit >= 0 ? '+' : ''}₩{monthlySummary.profit.toLocaleString()}
                     </span>
                 </div>
@@ -238,8 +238,8 @@ const Delivery = () => {
                 </div>
 
                 {formData.product_id && (
-                    <div style={{ padding: '0.6rem 0.75rem', background: '#f0f9ff', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #bae6fd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '0.85rem', color: '#0369a1', fontWeight: 600 }}>
+                    <div style={{ padding: '0.6rem 0.75rem', background: 'var(--primary-soft)', borderRadius: '8px', marginBottom: '1rem', border: '1px solid var(--primary-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
                             📦 {products.find(p => p.id === formData.product_id)?.name}
                         </span>
                         <span style={{ fontSize: '0.85rem', color: '#0ea5e9', fontWeight: 700 }}>
@@ -285,9 +285,9 @@ const Delivery = () => {
                 </div>
 
                 {formData.quantity > 0 && formData.unit_price > 0 && (
-                    <div style={{ padding: '0.85rem', background: transactionType === '출고' ? '#f0fdf4' : '#eff6ff', borderRadius: '8px', marginBottom: '1rem', border: `1px solid ${transactionType === '출고' ? '#86efac' : '#93c5fd'}` }}>
+                    <div style={{ padding: '0.85rem', background: transactionType === '출고' ? 'var(--primary-soft)' : 'var(--primary-soft)', borderRadius: '8px', marginBottom: '1rem', border: `1px solid ${transactionType === '출고' ? 'var(--primary-soft)' : 'var(--primary)'}` }}>
                         <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>총 {transactionType === '출고' ? '매출' : '매입'} 금액</div>
-                        <div style={{ fontSize: '1.35rem', fontWeight: 'bold', color: transactionType === '출고' ? '#16a34a' : '#2563eb' }}>
+                        <div style={{ fontSize: '1.35rem', fontWeight: 'bold', color: transactionType === '출고' ? 'var(--primary)' : 'var(--primary)' }}>
                             ₩{(formData.quantity * formData.unit_price).toLocaleString()}
                         </div>
                     </div>
@@ -314,8 +314,8 @@ const Delivery = () => {
                     />
                 </div>
 
-                <div style={{ padding: '0.75rem', background: transactionType === '출고' ? '#f0fdf4' : '#eff6ff', borderRadius: '6px', marginBottom: '1rem' }}>
-                    <div style={{ fontSize: '0.85rem', color: transactionType === '출고' ? '#16a34a' : '#1e40af', fontWeight: '600' }}>
+                <div style={{ padding: '0.75rem', background: transactionType === '출고' ? 'var(--primary-soft)' : 'var(--primary-soft)', borderRadius: '6px', marginBottom: '1rem' }}>
+                    <div style={{ fontSize: '0.85rem', color: transactionType === '출고' ? 'var(--primary)' : 'var(--primary)', fontWeight: '600' }}>
                         💡 {transactionType} 등록 시 {transactionType === '출고' ? '매출' : '매입'}에 자동으로 등록됩니다.
                     </div>
                 </div>
@@ -329,11 +329,11 @@ const Delivery = () => {
             <style>{`
                 .page-container { padding: 0 1.5rem; max-width: 1600px; margin: 0 auto; }
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
-                .page-subtitle { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+                .page-subtitle { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
                 .page-description { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; }
-                .btn-in { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2); transition: all 0.2s; }
+                .btn-in { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2); transition: all 0.2s; }
                 .btn-in:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); }
-                .btn-out { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2); transition: all 0.2s; }
+                .btn-out { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2); transition: all 0.2s; }
                 .btn-out:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3); }
                 .stats-row { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
                 .simple-stat { padding: 1rem 1.5rem; display: flex; flex-direction: column; flex: 1; min-width: 150px; }

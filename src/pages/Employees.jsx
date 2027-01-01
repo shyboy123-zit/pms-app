@@ -549,7 +549,7 @@ const Employees = () => {
                 if (active.length === 0) return null;
                 const byDept = {};
                 active.forEach(e => { const d = e.department || '미지정'; byDept[d] = (byDept[d] || 0) + 1; });
-                const palette = ['#6366f1', '#16a34a', '#f59e0b', '#ef4444', '#3b82f6', '#a855f7', '#06b6d4', '#94a3b8'];
+                const palette = ['var(--primary)', 'var(--primary)', 'var(--accent-deep)', 'var(--accent-deep)', 'var(--primary)', 'var(--primary)', '#06b6d4', 'var(--text-subtle)'];
                 const entries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const segments = entries.map(([, v], i) => ({ value: v, color: palette[i % palette.length] }));
                 return (
@@ -581,12 +581,12 @@ const Employees = () => {
                         </button>
                         {isAdmin && (
                             <button className="icon-btn" onClick={() => handleResetPassword(row)} title="비밀번호 초기화"
-                                style={{ color: '#f59e0b' }}>
+                                style={{ color: 'var(--danger)' }}>
                                 <KeyRound size={16} />
                             </button>
                         )}
                         <button className="icon-btn" onClick={() => openPdfModal(row)} title="인사 서식 다운로드"
-                            style={{ color: '#6366f1' }}>
+                            style={{ color: 'var(--success)' }}>
                             <FileText size={16} />
                         </button>
                         {row.status === '재직' && (
@@ -613,14 +613,14 @@ const Employees = () => {
                 const attEmp = employees.find(e => e.id === attEmpId);
 
                 const STATUS_MAP = {
-                    '출근': { color: '#059669', bg: '#dcfce7', icon: '✅' },
-                    '지각': { color: '#d97706', bg: '#fef3c7', icon: '⏰' },
-                    '조퇴': { color: '#ea580c', bg: '#ffedd5', icon: '🚪' },
-                    '결근': { color: '#dc2626', bg: '#fee2e2', icon: '❌' },
-                    '연차': { color: '#7c3aed', bg: '#ede9fe', icon: '🌴' },
-                    '반차': { color: '#2563eb', bg: '#dbeafe', icon: '🌗' },
+                    '출근': { color: 'var(--success)', bg: 'var(--primary-soft)', icon: '✅' },
+                    '지각': { color: 'var(--danger)', bg: 'var(--danger-soft)', icon: '⏰' },
+                    '조퇴': { color: 'var(--danger)', bg: 'var(--danger-soft)', icon: '🚪' },
+                    '결근': { color: 'var(--danger)', bg: 'var(--danger-soft)', icon: '❌' },
+                    '연차': { color: 'var(--primary)', bg: 'var(--primary-soft)', icon: '🌴' },
+                    '반차': { color: 'var(--success)', bg: 'var(--primary-soft)', icon: '🌗' },
                     '여름휴가': { color: '#0d9488', bg: '#ccfbf1', icon: '⛱️' },
-                    '휴가': { color: '#0891b2', bg: '#cffafe', icon: '🏝️' },
+                    '휴가': { color: '#0891b2', bg: 'var(--primary-soft)', icon: '🏝️' },
                     '공휴일': { color: '#6b7280', bg: '#f3f4f6', icon: '🏖️' }
                 };
 
@@ -726,7 +726,7 @@ const Employees = () => {
                                 <select
                                     value={attEmpId || ''}
                                     onChange={(e) => setAttEmpId(e.target.value)}
-                                    style={{ padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.9rem', fontWeight: 600, maxWidth: '100%' }}
+                                    style={{ padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.9rem', fontWeight: 600, maxWidth: '100%' }}
                                 >
                                     <option value="">직원 선택</option>
                                     {activeEmployees.map(emp => (
@@ -738,7 +738,7 @@ const Employees = () => {
                                         const d = new Date(year, month - 2);
                                         setAttMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
                                     }}
-                                    style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid #e2e8f0', background: 'white', cursor: 'pointer' }}
+                                    style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'white', cursor: 'pointer' }}
                                 >◀</button>
                                 <span style={{ fontWeight: 700, fontSize: '1rem', minWidth: '100px', textAlign: 'center' }}>
                                     {year}년 {month}월
@@ -748,7 +748,7 @@ const Employees = () => {
                                         const d = new Date(year, month);
                                         setAttMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
                                     }}
-                                    style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid #e2e8f0', background: 'white', cursor: 'pointer' }}
+                                    style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'white', cursor: 'pointer' }}
                                 >▶</button>
                             </div>
                         </div>
@@ -772,21 +772,21 @@ const Employees = () => {
                                 {/* Calendar grid */}
                                 <div style={{
                                     display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px',
-                                    background: '#e2e8f0', borderRadius: '10px', overflow: 'hidden', border: '1px solid #e2e8f0'
+                                    background: 'var(--border)', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border)'
                                 }}>
                                     {/* Day headers */}
                                     {dayNames.map(d => (
                                         <div key={d} style={{
-                                            background: '#f8fafc', padding: '0.5rem', textAlign: 'center',
+                                            background: 'var(--bg-subtle)', padding: '0.5rem', textAlign: 'center',
                                             fontWeight: 700, fontSize: '0.8rem',
-                                            color: d === '일' ? '#dc2626' : d === '토' ? '#2563eb' : '#475569'
+                                            color: d === '일' ? 'var(--accent-deep)' : d === '토' ? 'var(--primary)' : 'var(--text-muted)'
                                         }}>
                                             {d}
                                         </div>
                                     ))}
                                     {/* Empty cells before first day */}
                                     {Array.from({ length: firstDay }).map((_, i) => (
-                                        <div key={`empty-${i}`} style={{ background: '#f8fafc', padding: '0.5rem' }} />
+                                        <div key={`empty-${i}`} style={{ background: 'var(--bg-subtle)', padding: '0.5rem' }} />
                                     ))}
                                     {/* Day cells */}
                                     {Array.from({ length: daysInMonth }).map((_, i) => {
@@ -812,14 +812,14 @@ const Employees = () => {
                                                     display: 'flex', flexDirection: 'column',
                                                     alignItems: 'center', justifyContent: 'center',
                                                     transition: 'all 0.15s',
-                                                    border: isToday ? '2px solid #4f46e5' : 'none',
+                                                    border: isToday ? '2px solid var(--primary)' : 'none',
                                                     borderRadius: isToday ? '4px' : '0'
                                                 }}
                                                 title={record ? `${record.status}` : '클릭하여 근태 등록'}
                                             >
                                                 <div style={{
                                                     fontSize: '0.8rem', fontWeight: isToday ? 800 : 500,
-                                                    color: dayOfWeek === 0 ? '#dc2626' : dayOfWeek === 6 ? '#2563eb' : '#334155',
+                                                    color: dayOfWeek === 0 ? 'var(--accent-deep)' : dayOfWeek === 6 ? 'var(--primary)' : 'var(--text-main)',
                                                     marginBottom: '2px'
                                                 }}>
                                                     {day}
@@ -1005,14 +1005,14 @@ const Employees = () => {
                                 </div>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                                     <span style={{ color: 'var(--text-muted)' }}>사용 연차</span>
-                                    <span style={{ fontWeight: 'bold', color: '#ef4444' }}>{emp?.used_leave}일</span>
+                                    <span style={{ fontWeight: 'bold', color: 'var(--danger)' }}>{emp?.used_leave}일</span>
                                 </div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.5rem', borderTop: '1px solid #bfdbfe' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.5rem', borderTop: '1px solid var(--primary-soft)' }}>
                                     <span style={{ fontWeight: '600' }}>잔여 연차</span>
                                     <span style={{ fontWeight: 'bold', color: 'var(--primary)', fontSize: '1.1rem' }}>{remaining}일</span>
                                 </div>
                                 <button type="button" onClick={() => recomputeLeaveFromAttendance(emp)}
-                                    style={{ width: '100%', marginTop: '0.75rem', padding: '8px', borderRadius: '8px', border: '1px solid #0ea5e9', background: '#e0f2fe', color: '#0369a1', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>
+                                    style={{ width: '100%', marginTop: '0.75rem', padding: '8px', borderRadius: '8px', border: '1px solid #0ea5e9', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>
                                     🔄 근태 기록 기준으로 사용연차 재계산 (연차1·반차0.5)
                                 </button>
                             </div>
@@ -1064,9 +1064,9 @@ const Employees = () => {
             <Modal title="📄 인사 서식 다운로드" isOpen={isPdfModalOpen} onClose={() => setIsPdfModalOpen(false)}>
                 {pdfTarget && (
                     <div>
-                        <div style={{ padding: '12px 16px', background: '#f0f9ff', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.9rem' }}>
+                        <div style={{ padding: '12px 16px', background: 'var(--primary-soft)', borderRadius: '10px', marginBottom: '1rem', fontSize: '0.9rem' }}>
                             <strong>{pdfTarget.name}</strong> ({pdfTarget.department} / {pdfTarget.position})
-                            <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '4px' }}>
+                            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                                 연차: {pdfTarget.used_leave}/{pdfTarget.total_leave}일 사용 (잔여: {pdfTarget.total_leave - pdfTarget.used_leave}일)
                             </div>
                         </div>
@@ -1078,8 +1078,8 @@ const Employees = () => {
                                     style={{
                                         flex: 1, padding: '10px 8px', borderRadius: '10px', border: 'none', cursor: 'pointer',
                                         fontWeight: 700, fontSize: '0.8rem', transition: 'all 0.2s', minWidth: '100px',
-                                        background: pdfType === t.key ? '#4f46e5' : '#f1f5f9',
-                                        color: pdfType === t.key ? 'white' : '#64748b'
+                                        background: pdfType === t.key ? 'var(--primary)' : 'var(--bg-subtle)',
+                                        color: pdfType === t.key ? 'white' : 'var(--text-muted)'
                                     }}
                                 >
                                     {t.icon} {t.label}
@@ -1090,7 +1090,7 @@ const Employees = () => {
                         {pdfType === 'employment' && (
                             <div style={{ background: 'var(--info-soft)', padding: '14px', borderRadius: '10px', marginBottom: '1rem' }}>
                                 <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--info)', marginBottom: '10px' }}>🪪 재직증명서 정보 입력</div>
-                                <div style={{ fontSize: '0.74rem', color: '#3b82f6', marginBottom: '10px', lineHeight: 1.5 }}>
+                                <div style={{ fontSize: '0.74rem', color: 'var(--success)', marginBottom: '10px', lineHeight: 1.5 }}>
                                     성명·부서·직위·입사일은 직원 정보에서 자동으로 들어갑니다. 아래는 추가 입력 항목입니다.<br />빈칸은 인쇄 후 손으로 적거나 직인을 찍으셔도 됩니다.
                                 </div>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -1134,7 +1134,7 @@ const Employees = () => {
                         )}
 
                         {pdfType === 'application' && (
-                            <div style={{ background: '#faf5ff', padding: '14px', borderRadius: '10px', marginBottom: '1rem' }}>
+                            <div style={{ background: 'var(--primary-soft)', padding: '14px', borderRadius: '10px', marginBottom: '1rem' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                                     <label className="form-label" style={{ fontSize: '0.82rem', margin: 0, fontWeight: 700 }}>조회 연도</label>
                                     <select className="form-input" style={{ width: 'auto', padding: '6px 10px' }}
@@ -1152,12 +1152,12 @@ const Employees = () => {
                                 ) : (
                                     <div style={{ maxHeight: '170px', overflowY: 'auto', background: 'white', borderRadius: '8px', padding: '4px 6px' }}>
                                         {leaveHistory.rows.map((r, i) => (
-                                            <div key={r.id || i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', padding: '5px 8px', borderBottom: '1px solid #f1f5f9' }}>
+                                            <div key={r.id || i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', padding: '5px 8px', borderBottom: '1px solid var(--bg-subtle)' }}>
                                                 <span style={{ color: 'var(--text-muted)' }}>{i + 1}. {r.date}</span>
                                                 <span style={{ fontWeight: 600 }}>{r.status} ({r.days}일)</span>
                                             </div>
                                         ))}
-                                        <div style={{ textAlign: 'right', fontSize: '0.82rem', fontWeight: 700, color: '#4f46e5', padding: '7px 8px' }}>
+                                        <div style={{ textAlign: 'right', fontSize: '0.82rem', fontWeight: 700, color: 'var(--success)', padding: '7px 8px' }}>
                                             합계 {leaveHistory.total}일
                                         </div>
                                     </div>
@@ -1202,25 +1202,25 @@ const Employees = () => {
 
                                 {/* 퇴직금 법적 안내 */}
                                 <div style={{
-                                    background: '#f8fafc', borderRadius: '10px', padding: '14px 16px',
-                                    border: '1px solid #e2e8f0', fontSize: '0.72rem',
-                                    lineHeight: 1.7, color: '#64748b'
+                                    background: 'var(--bg-subtle)', borderRadius: '10px', padding: '14px 16px',
+                                    border: '1px solid var(--border)', fontSize: '0.72rem',
+                                    lineHeight: 1.7, color: 'var(--text-muted)'
                                 }}>
                                     <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                         📜 퇴직금 계산 방식 및 법적 근거
                                     </div>
 
                                     <div style={{ marginBottom: '8px' }}>
-                                        <span style={{ fontWeight: 700, color: '#4f46e5' }}>■ 법적 근거</span>
+                                        <span style={{ fontWeight: 700, color: 'var(--success)' }}>■ 법적 근거</span>
                                         <ul style={{ margin: '3px 0 0 14px', padding: 0 }}>
-                                            <li><strong>근로자퇴직급여 보장법 제8조</strong>: 사용자는 퇴직하는 근로자에게 <span style={{ color: '#dc2626', fontWeight: 600 }}>계속근로기간 1년에 대하여 30일분 이상의 평균임금</span>을 퇴직금으로 지급하여야 한다.</li>
+                                            <li><strong>근로자퇴직급여 보장법 제8조</strong>: 사용자는 퇴직하는 근로자에게 <span style={{ color: 'var(--danger)', fontWeight: 600 }}>계속근로기간 1년에 대하여 30일분 이상의 평균임금</span>을 퇴직금으로 지급하여야 한다.</li>
                                             <li><strong>근로기준법 제2조 (평균임금 정의)</strong>: 평균임금이란 이를 산정하여야 할 사유가 발생한 날 이전 <strong>3개월간</strong>에 그 근로자에게 지급된 임금의 총액을 그 기간의 총일수로 나눈 금액을 말한다.</li>
                                         </ul>
                                     </div>
 
                                     <div style={{ marginBottom: '8px' }}>
-                                        <span style={{ fontWeight: 700, color: '#059669' }}>■ 계산 공식</span>
-                                        <div style={{ background: 'white', padding: '8px 12px', borderRadius: '8px', margin: '4px 0', border: '1px solid #e2e8f0', fontFamily: 'monospace', fontSize: '0.7rem' }}>
+                                        <span style={{ fontWeight: 700, color: 'var(--success)' }}>■ 계산 공식</span>
+                                        <div style={{ background: 'white', padding: '8px 12px', borderRadius: '8px', margin: '4px 0', border: '1px solid var(--border)', fontFamily: 'monospace', fontSize: '0.7rem' }}>
                                             • 3개월 임금 총액 = (월 기본급 × 3) + 상여금 비례분 + (기타수당 × 3)<br />
                                             • 1일 평균임금 = 3개월 임금 총액 ÷ 90일<br />
                                             • <strong>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</strong><br />
@@ -1229,7 +1229,7 @@ const Employees = () => {
                                     </div>
 
                                     <div style={{ marginBottom: '8px' }}>
-                                        <span style={{ fontWeight: 700, color: '#d97706' }}>■ 지급 조건</span>
+                                        <span style={{ fontWeight: 700, color: 'var(--danger)' }}>■ 지급 조건</span>
                                         <ul style={{ margin: '3px 0 0 14px', padding: 0 }}>
                                             <li><strong>1년 이상</strong> 계속 근로한 근로자에게 지급 (1년 미만은 의무 아님)</li>
                                             <li>퇴직일로부터 <strong>14일 이내</strong> 지급 (특별한 사정이 있으면 당사자 합의로 연장 가능)</li>
@@ -1239,7 +1239,7 @@ const Employees = () => {
 
                                     <div style={{
                                         background: 'var(--danger-soft)', padding: '8px 12px', borderRadius: '8px',
-                                        border: '1px solid #fecaca', color: 'var(--danger)', fontSize: '0.7rem'
+                                        border: '1px solid var(--danger-soft)', color: 'var(--danger)', fontSize: '0.7rem'
                                     }}>
                                         <span style={{ fontWeight: 700 }}>⚠️ 위반 시 제재</span>: 퇴직금 미지급 시 <strong>근로자퇴직급여 보장법 제44조</strong>에 따라 <strong>3년 이하의 징역</strong> 또는 <strong>3천만원 이하의 벌금</strong>. 14일 이내 미지급 시 <strong>연 20% 지연이자</strong> 발생.
                                     </div>
@@ -1258,8 +1258,8 @@ const Employees = () => {
                                                 style={{
                                                     padding: '8px 10px', borderRadius: '8px',
                                                     display: 'flex', flexDirection: 'column', gap: '6px',
-                                                    background: trainingType === t.code ? '#eef2ff' : '#f8fafc',
-                                                    border: trainingType === t.code ? '2px solid #4f46e5' : '1px solid #e2e8f0',
+                                                    background: trainingType === t.code ? 'var(--primary-soft)' : 'var(--bg-subtle)',
+                                                    border: trainingType === t.code ? '2px solid var(--primary)' : '1px solid var(--border)',
                                                     transition: 'all 0.2s'
                                                 }}
                                             >
@@ -1267,18 +1267,18 @@ const Employees = () => {
                                                     style={{
                                                         background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
                                                         padding: 0, fontSize: '0.75rem', fontWeight: 600,
-                                                        color: trainingType === t.code ? '#4f46e5' : '#334155'
+                                                        color: trainingType === t.code ? 'var(--primary)' : 'var(--text-main)'
                                                     }}
                                                 >
                                                     {t.icon} {t.name}
-                                                    <div style={{ fontSize: '0.65rem', opacity: 0.8, marginTop: '2px', color: '#64748b' }}>{t.law}</div>
+                                                    <div style={{ fontSize: '0.65rem', opacity: 0.8, marginTop: '2px', color: 'var(--text-muted)' }}>{t.law}</div>
                                                 </button>
                                                 <button onClick={() => downloadTrainingForm(t.code)} disabled={isGeneratingPdf}
                                                     title={`${t.name} 양식 다운로드`}
                                                     style={{
                                                         padding: '5px 8px', borderRadius: '6px', border: 'none',
                                                         cursor: isGeneratingPdf ? 'wait' : 'pointer',
-                                                        background: '#4f46e5', color: 'white', fontSize: '0.68rem', fontWeight: 700,
+                                                        background: 'var(--primary)', color: 'white', fontSize: '0.68rem', fontWeight: 700,
                                                         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px',
                                                         opacity: isGeneratingPdf ? 0.6 : 1
                                                     }}
@@ -1291,8 +1291,8 @@ const Employees = () => {
                                 </div>
 
                                 {/* 교육 정보 입력 */}
-                                <div style={{ background: '#f0f9ff', padding: '14px', borderRadius: '10px', marginBottom: '12px' }}>
-                                    <div style={{ fontSize: '0.78rem', color: '#0369a1', marginBottom: '10px', fontWeight: 600 }}>
+                                <div style={{ background: 'var(--primary-soft)', padding: '14px', borderRadius: '10px', marginBottom: '12px' }}>
+                                    <div style={{ fontSize: '0.78rem', color: 'var(--primary)', marginBottom: '10px', fontWeight: 600 }}>
                                         📝 {TRAININGS.find(t => t.code === trainingType)?.name} 교육 정보
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
@@ -1327,7 +1327,7 @@ const Employees = () => {
                                 </div>
 
                                 {/* 사진 업로드 */}
-                                <div style={{ background: '#fefce8', padding: '14px', borderRadius: '10px', marginBottom: '12px' }}>
+                                <div style={{ background: 'var(--danger-soft)', padding: '14px', borderRadius: '10px', marginBottom: '12px' }}>
                                     <div style={{ fontSize: '0.78rem', color: '#854d0e', marginBottom: '8px', fontWeight: 600 }}>📷 교육 현장 사진</div>
                                     <input type="file" accept="image/*" multiple ref={trainingPhotoRef} style={{ display: 'none' }}
                                         onChange={(e) => {
@@ -1344,7 +1344,7 @@ const Employees = () => {
                                     <button
                                         onClick={() => trainingPhotoRef.current?.click()}
                                         style={{
-                                            padding: '8px 16px', borderRadius: '8px', border: '1px dashed #d97706',
+                                            padding: '8px 16px', borderRadius: '8px', border: '1px dashed var(--accent-deep)',
                                             background: 'white', color: 'var(--warning)', fontSize: '0.78rem', fontWeight: 600,
                                             cursor: 'pointer', width: '100%', marginBottom: '8px'
                                         }}>
@@ -1353,13 +1353,13 @@ const Employees = () => {
                                     {trainingPhotos.length > 0 && (
                                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
                                             {trainingPhotos.map((photo, idx) => (
-                                                <div key={idx} style={{ position: 'relative', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+                                                <div key={idx} style={{ position: 'relative', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border)' }}>
                                                     <img src={photo.data} alt={photo.name} style={{ width: '100%', height: '80px', objectFit: 'cover' }} />
                                                     <button
                                                         onClick={() => setTrainingPhotos(prev => prev.filter((_, i) => i !== idx))}
                                                         style={{
                                                             position: 'absolute', top: '2px', right: '2px',
-                                                            background: '#dc2626', color: 'white', border: 'none',
+                                                            background: 'var(--accent-deep)', color: 'white', border: 'none',
                                                             borderRadius: '50%', width: '18px', height: '18px',
                                                             fontSize: '0.6rem', cursor: 'pointer', lineHeight: 1
                                                         }}>✕</button>
@@ -1386,7 +1386,7 @@ const Employees = () => {
                                     }}
                                     style={{
                                         width: '100%', padding: '10px', borderRadius: '10px', border: 'none',
-                                        background: 'linear-gradient(135deg, #16a34a, #15803d)', color: 'white',
+                                        background: 'linear-gradient(135deg, var(--primary), var(--primary))', color: 'white',
                                         fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', marginBottom: '10px'
                                     }}>
                                     💾 교육 실시 기록 저장 (대시보드 D-day 갱신)
@@ -1398,7 +1398,7 @@ const Employees = () => {
                                     const hasAnyRecord = Object.keys(records).length > 0;
                                     if (!hasAnyRecord) return null;
                                     return (
-                                        <div style={{ background: 'var(--success-soft)', padding: '14px', borderRadius: '10px', marginBottom: '10px', border: '1px solid #bbf7d0' }}>
+                                        <div style={{ background: 'var(--success-soft)', padding: '14px', borderRadius: '10px', marginBottom: '10px', border: '1px solid var(--primary-soft)' }}>
                                             <div style={{ fontSize: '0.82rem', color: 'var(--success)', marginBottom: '10px', fontWeight: 700 }}>
                                                 📋 교육 이력 조회
                                             </div>
@@ -1409,14 +1409,14 @@ const Employees = () => {
                                                     return (
                                                         <div key={t.code} style={{
                                                             background: 'white', padding: '10px 12px', borderRadius: '8px',
-                                                            border: trainingType === t.code ? '2px solid #4f46e5' : '1px solid #e2e8f0',
+                                                            border: trainingType === t.code ? '2px solid var(--primary)' : '1px solid var(--border)',
                                                             display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px'
                                                         }}>
                                                             <div style={{ flex: 1, minWidth: 0 }}>
                                                                 <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '3px' }}>
                                                                     {t.icon} {t.name}
                                                                 </div>
-                                                                <div style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                                                                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                                                                     📅 {rec.lastDate || '미기록'} | 👤 {rec.instructor || '미기록'} | 📍 {rec.location || '미기록'}
                                                                 </div>
                                                                 {rec.photos && rec.photos.length > 0 && (
@@ -1442,7 +1442,7 @@ const Employees = () => {
                                                                 }}
                                                                 style={{
                                                                     padding: '6px 12px', borderRadius: '6px', border: 'none',
-                                                                    background: '#4f46e5', color: 'white', fontSize: '0.7rem',
+                                                                    background: 'var(--primary)', color: 'white', fontSize: '0.7rem',
                                                                     fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
                                                                     flexShrink: 0
                                                                 }}
@@ -1462,7 +1462,7 @@ const Employees = () => {
                         {/* ===== 근로계약서 입력 ===== */}
                         {pdfType === 'contract' && (
                             <div style={{ marginBottom: '1rem' }}>
-                                <div style={{ background: 'var(--warning-soft)', padding: '14px', borderRadius: '10px', marginBottom: '12px', border: '1px solid #fde68a' }}>
+                                <div style={{ background: 'var(--warning-soft)', padding: '14px', borderRadius: '10px', marginBottom: '12px', border: '1px solid var(--danger-soft)' }}>
                                     <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '10px' }}>📄 근로계약서 정보 입력</div>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                                         <div className="form-group" style={{ marginBottom: 0 }}>
@@ -1549,7 +1549,7 @@ const Employees = () => {
 
                                     {/* 포괄임금(고정 연장수당) 설정 */}
                                     {contractData.payType === 'monthly' && (
-                                        <div style={{ marginTop: '10px', padding: '10px', background: 'white', borderRadius: '8px', border: '1px solid #fde68a' }}>
+                                        <div style={{ marginTop: '10px', padding: '10px', background: 'white', borderRadius: '8px', border: '1px solid var(--danger-soft)' }}>
                                             <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '8px', cursor: 'pointer' }}>
                                                 <input type="checkbox" checked={contractData.comprehensive}
                                                     onChange={(e) => setContractData({ ...contractData, comprehensive: e.target.checked })} />
@@ -1619,21 +1619,21 @@ const Employees = () => {
                             <div>
                                 <div style={{ textAlign: 'center', marginBottom: '40px' }}>
                                     <h1 style={{ fontSize: '26px', fontWeight: 800, letterSpacing: '6px', marginBottom: '8px' }}>연 차 사 용 촉 진 통 보 서</h1>
-                                    <div style={{ width: '60px', height: '3px', background: '#4f46e5', margin: '0 auto' }}></div>
+                                    <div style={{ width: '60px', height: '3px', background: 'var(--primary)', margin: '0 auto' }}></div>
                                 </div>
 
                                 <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '24px', fontSize: '13px' }}>
                                     <tbody>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '20%' }}>수 신</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '20%' }}>수 신</td>
                                             <td style={{ ...cellStyle, width: '30%' }}>{pdfTarget.name} ({pdfTarget.position})</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '20%' }}>부 서</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '20%' }}>부 서</td>
                                             <td style={{ ...cellStyle, width: '30%' }}>{pdfTarget.department}</td>
                                         </tr>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>입사일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>입사일</td>
                                             <td style={cellStyle}>{pdfTarget.join_date}</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>통보일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>통보일</td>
                                             <td style={cellStyle}>{formatDate(today)}</td>
                                         </tr>
                                     </tbody>
@@ -1642,15 +1642,15 @@ const Employees = () => {
                                 <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '24px', fontSize: '13px' }}>
                                     <tbody>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '25%' }}>총 발생 연차일수</td>
-                                            <td style={{ ...cellStyle, width: '25%', textAlign: 'center', fontWeight: 700, color: '#4f46e5' }}>{pdfTarget.total_leave}일</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '25%' }}>사용 연차일수</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '25%' }}>총 발생 연차일수</td>
+                                            <td style={{ ...cellStyle, width: '25%', textAlign: 'center', fontWeight: 700, color: 'var(--success)' }}>{pdfTarget.total_leave}일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '25%' }}>사용 연차일수</td>
                                             <td style={{ ...cellStyle, width: '25%', textAlign: 'center' }}>{pdfTarget.used_leave}일</td>
                                         </tr>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>미사용 연차일수</td>
-                                            <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: '#dc2626' }}>{pdfTarget.total_leave - pdfTarget.used_leave}일</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>촉진 기한</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>미사용 연차일수</td>
+                                            <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: 'var(--danger)' }}>{pdfTarget.total_leave - pdfTarget.used_leave}일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>촉진 기한</td>
                                             <td style={{ ...cellStyle, textAlign: 'center' }}>
                                                 {(() => { const d = new Date(); d.setMonth(d.getMonth() + 1); return formatDate(d); })()}
                                             </td>
@@ -1658,9 +1658,9 @@ const Employees = () => {
                                     </tbody>
                                 </table>
 
-                                <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '20px', marginBottom: '24px', fontSize: '13px', lineHeight: 2 }}>
+                                <div style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '20px', marginBottom: '24px', fontSize: '13px', lineHeight: 2 }}>
                                     <p style={{ marginBottom: '12px' }}>근로기준법 제61조에 의거하여 귀하의 미사용 연차유급휴가에 대해 아래와 같이 사용을 촉진합니다.</p>
-                                    <p style={{ marginBottom: '12px' }}>귀하의 미사용 연차일수는 <strong style={{ color: '#dc2626' }}>{pdfTarget.total_leave - pdfTarget.used_leave}일</strong>입니다.</p>
+                                    <p style={{ marginBottom: '12px' }}>귀하의 미사용 연차일수는 <strong style={{ color: 'var(--danger)' }}>{pdfTarget.total_leave - pdfTarget.used_leave}일</strong>입니다.</p>
                                     <p style={{ marginBottom: '12px' }}>본 통보서 수령일부터 <strong>10일 이내</strong>에 미사용 연차의 사용 시기를 정하여 서면으로 통보하여 주시기 바랍니다.</p>
                                     <p>기한 내 사용 시기를 정하지 않을 경우, 사용자가 미사용 연차의 사용 시기를 지정하며, 이 경우 미사용 연차에 대한 보상 의무가 면제됨을 알려드립니다.</p>
                                 </div>
@@ -1672,11 +1672,11 @@ const Employees = () => {
                                 <table style={{ width: '80%', margin: '0 auto', borderCollapse: 'collapse', fontSize: '13px' }}>
                                     <tbody>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '30%', textAlign: 'center' }}>통보자 (사업주)</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '30%', textAlign: 'center' }}>통보자 (사업주)</td>
                                             <td style={{ ...cellStyle, textAlign: 'center', height: '50px' }}>(인)</td>
                                         </tr>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>수신자 (근로자)</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>수신자 (근로자)</td>
                                             <td style={{ ...cellStyle, textAlign: 'center', height: '50px' }}>{pdfTarget.name} (인)</td>
                                         </tr>
                                     </tbody>
@@ -1687,28 +1687,28 @@ const Employees = () => {
                             <div>
                                 <div style={{ textAlign: 'center', marginBottom: '32px' }}>
                                     <h1 style={{ fontSize: '24px', fontWeight: 800, letterSpacing: '5px', marginBottom: '8px' }}>연 차 사 용 내 역 확 인 서</h1>
-                                    <div style={{ width: '60px', height: '3px', background: '#4f46e5', margin: '0 auto' }}></div>
-                                    <div style={{ fontSize: '13px', color: '#64748b', marginTop: '10px' }}>{leaveAppYear}년도 · 근로기준법 제60조</div>
+                                    <div style={{ width: '60px', height: '3px', background: 'var(--primary)', margin: '0 auto' }}></div>
+                                    <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '10px' }}>{leaveAppYear}년도 · 근로기준법 제60조</div>
                                 </div>
 
                                 <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                     <tbody>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '20%' }}>성 명</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '20%' }}>성 명</td>
                                             <td style={{ ...cellStyle, width: '30%' }}>{pdfTarget.name}</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '20%' }}>사원번호</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '20%' }}>사원번호</td>
                                             <td style={{ ...cellStyle, width: '30%' }}>{pdfTarget.emp_id}</td>
                                         </tr>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>부 서</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>부 서</td>
                                             <td style={cellStyle}>{pdfTarget.department}</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>직 급</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>직 급</td>
                                             <td style={cellStyle}>{pdfTarget.position}</td>
                                         </tr>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>입사일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>입사일</td>
                                             <td style={cellStyle}>{pdfTarget.join_date}</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>발급일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>발급일</td>
                                             <td style={cellStyle}>{formatDate(today)}</td>
                                         </tr>
                                     </tbody>
@@ -1717,16 +1717,16 @@ const Employees = () => {
                                 <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                     <tbody>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '25%' }}>총 발생 연차</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '25%' }}>총 발생 연차</td>
                                             <td style={{ ...cellStyle, width: '25%', textAlign: 'center', fontWeight: 700 }}>{pdfTarget.total_leave}일</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '25%' }}>총 사용 연차</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '25%' }}>총 사용 연차</td>
                                             <td style={{ ...cellStyle, width: '25%', textAlign: 'center' }}>{pdfTarget.used_leave}일</td>
                                         </tr>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>잔여 연차</td>
-                                            <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: '#4f46e5' }}>{pdfTarget.total_leave - pdfTarget.used_leave}일</td>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>{leaveAppYear}년 사용 합계</td>
-                                            <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: '#dc2626' }}>{leaveHistory.total}일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>잔여 연차</td>
+                                            <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: 'var(--success)' }}>{pdfTarget.total_leave - pdfTarget.used_leave}일</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>{leaveAppYear}년 사용 합계</td>
+                                            <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: 'var(--danger)' }}>{leaveHistory.total}일</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1735,11 +1735,11 @@ const Employees = () => {
                                 <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '24px', fontSize: '13px' }}>
                                     <thead>
                                         <tr>
-                                            <th style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '12%' }}>번호</th>
-                                            <th style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '33%' }}>사용일자</th>
-                                            <th style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '20%' }}>구분</th>
-                                            <th style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '13%' }}>일수</th>
-                                            <th style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '22%' }}>본인 서명</th>
+                                            <th style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '12%' }}>번호</th>
+                                            <th style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '33%' }}>사용일자</th>
+                                            <th style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '20%' }}>구분</th>
+                                            <th style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '13%' }}>일수</th>
+                                            <th style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '22%' }}>본인 서명</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1760,15 +1760,15 @@ const Employees = () => {
                                         ))}
                                         {leaveHistory.rows.length > 0 && (
                                             <tr>
-                                                <td colSpan="3" style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>합 계</td>
-                                                <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: '#4f46e5' }}>{leaveHistory.total}일</td>
+                                                <td colSpan="3" style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>합 계</td>
+                                                <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: 'var(--success)' }}>{leaveHistory.total}일</td>
                                                 <td style={cellStyle}></td>
                                             </tr>
                                         )}
                                     </tbody>
                                 </table>
 
-                                <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '24px', fontSize: '13px', lineHeight: 2, color: '#64748b' }}>
+                                <div style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '16px', marginBottom: '24px', fontSize: '13px', lineHeight: 2, color: 'var(--text-muted)' }}>
                                     본인은 위 휴가(연차·여름휴가·반차) 사용 내역이 사실과 같음을 확인하며, 각 사용 건에 대하여 서명합니다.
                                 </div>
 
@@ -1779,7 +1779,7 @@ const Employees = () => {
                                 <table style={{ width: '80%', margin: '0 auto', borderCollapse: 'collapse', fontSize: '13px' }}>
                                     <tbody>
                                         <tr>
-                                            <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '30%', textAlign: 'center' }}>확인자 (근로자)</td>
+                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '30%', textAlign: 'center' }}>확인자 (근로자)</td>
                                             <td style={{ ...cellStyle, textAlign: 'center', height: '50px' }}>{pdfTarget.name} (인)</td>
                                         </tr>
                                     </tbody>
@@ -1816,33 +1816,33 @@ const Employees = () => {
                                     <div>
                                         <div style={{ textAlign: 'center', marginBottom: '36px' }}>
                                             <h1 style={{ fontSize: '26px', fontWeight: 800, letterSpacing: '6px', marginBottom: '8px' }}>퇴 직 금 산 정 서</h1>
-                                            <div style={{ width: '60px', height: '3px', background: '#4f46e5', margin: '0 auto' }}></div>
+                                            <div style={{ width: '60px', height: '3px', background: 'var(--primary)', margin: '0 auto' }}></div>
                                         </div>
 
                                         {/* 직원 정보 */}
                                         <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                             <tbody>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '20%' }}>성 명</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '20%' }}>성 명</td>
                                                     <td style={{ ...cellStyle, width: '30%' }}>{pdfTarget.name}</td>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '20%' }}>사원번호</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '20%' }}>사원번호</td>
                                                     <td style={{ ...cellStyle, width: '30%' }}>{pdfTarget.emp_id}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>부 서</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>부 서</td>
                                                     <td style={cellStyle}>{pdfTarget.department}</td>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>직 급</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>직 급</td>
                                                     <td style={cellStyle}>{pdfTarget.position}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>입사일</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>입사일</td>
                                                     <td style={cellStyle}>{pdfTarget.join_date}</td>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>퇴직일</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>퇴직일</td>
                                                     <td style={cellStyle}>{retireData.resignDate}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>재직기간</td>
-                                                    <td colSpan="3" style={{ ...cellStyle, fontWeight: 700, color: '#4f46e5' }}>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>재직기간</td>
+                                                    <td colSpan="3" style={{ ...cellStyle, fontWeight: 700, color: 'var(--success)' }}>
                                                         {years}년 {months}개월 {days}일 (총 {totalDays}일)
                                                     </td>
                                                 </tr>
@@ -1854,20 +1854,20 @@ const Employees = () => {
                                         <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                             <tbody>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '30%' }}>월 기본급</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '30%' }}>월 기본급</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right' }}>{fmt(mw)}원</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>기타 수당 (월평균)</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>기타 수당 (월평균)</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right' }}>{fmt(oa)}원</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>최근 3개월 상여금</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>최근 3개월 상여금</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right' }}>{fmt(b3 || bonusProportion)}원</td>
                                                 </tr>
                                                 <tr style={{ background: 'var(--info-soft)' }}>
                                                     <td style={{ ...cellStyle, fontWeight: 700 }}>3개월간 임금 총액</td>
-                                                    <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 700, color: '#4f46e5' }}>{fmt(totalThreeMonth)}원</td>
+                                                    <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 700, color: 'var(--success)' }}>{fmt(totalThreeMonth)}원</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -1877,38 +1877,38 @@ const Employees = () => {
                                         <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                             <tbody>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '40%' }}>① 3개월간 임금 총액</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '40%' }}>① 3개월간 임금 총액</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right' }}>{fmt(totalThreeMonth)}원</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>② 산정 기간 일수</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>② 산정 기간 일수</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right' }}>90일</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>③ 1일 평균임금 (① ÷ ②)</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>③ 1일 평균임금 (① ÷ ②)</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 600 }}>{fmt(dailyAvgWage)}원</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>④ 30일분 평균임금 (③ × 30)</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>④ 30일분 평균임금 (③ × 30)</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 600 }}>{fmt(dailyAvgWage * 30)}원</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700 }}>⑤ 재직일수 / 365</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>⑤ 재직일수 / 365</td>
                                                     <td style={{ ...cellStyle, textAlign: 'right' }}>{(totalDays / 365).toFixed(4)}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
 
-                                        <div style={{ background: 'var(--primary-soft)', border: '2px solid #4f46e5', borderRadius: '10px', padding: '20px', marginBottom: '24px', textAlign: 'center' }}>
-                                            <div style={{ fontSize: '12px', color: '#64748b', marginBottom: '6px' }}>퇴직금 = ④ × ⑤</div>
-                                            <div style={{ fontSize: '24px', fontWeight: 800, color: '#4f46e5' }}>{fmt(retirePay)}원</div>
-                                            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>({Math.floor(retirePay / 10000).toLocaleString()}만원)</div>
+                                        <div style={{ background: 'var(--primary-soft)', border: '2px solid var(--primary)', borderRadius: '10px', padding: '20px', marginBottom: '24px', textAlign: 'center' }}>
+                                            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '6px' }}>퇴직금 = ④ × ⑤</div>
+                                            <div style={{ fontSize: '24px', fontWeight: 800, color: 'var(--success)' }}>{fmt(retirePay)}원</div>
+                                            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>({Math.floor(retirePay / 10000).toLocaleString()}만원)</div>
                                         </div>
 
                                         {/* 계산 공식 설명 */}
                                         <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)' }}>■ 퇴직금 산정 공식</div>
-                                        <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '12px', lineHeight: 1.9, color: 'var(--text-muted)' }}>
-                                            <div style={{ background: '#f1f5f9', padding: '10px', borderRadius: '6px', textAlign: 'center', marginBottom: '12px', fontSize: '13px', fontWeight: 700 }}>
+                                        <div style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '12px', lineHeight: 1.9, color: 'var(--text-muted)' }}>
+                                            <div style={{ background: 'var(--bg-subtle)', padding: '10px', borderRadius: '6px', textAlign: 'center', marginBottom: '12px', fontSize: '13px', fontWeight: 700 }}>
                                                 퇴직금 = 1일 평균임금 × 30일 × (총 재직일수 ÷ 365)
                                             </div>
                                             <p style={{ marginBottom: '6px' }}>• <strong>1일 평균임금</strong> = 퇴직 전 3개월간 지급된 임금 총액 ÷ 해당 기간의 총 일수 (90일)</p>
@@ -1918,7 +1918,7 @@ const Employees = () => {
 
                                         {/* 법적 설명 */}
                                         <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)' }}>■ 법적 근거 및 안내</div>
-                                        <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '11.5px', lineHeight: 2, color: 'var(--text-muted)' }}>
+                                        <div style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '16px', marginBottom: '20px', fontSize: '11.5px', lineHeight: 2, color: 'var(--text-muted)' }}>
                                             <p style={{ marginBottom: '8px' }}><strong>1. 퇴직급여 지급 대상 (근로자퇴직급여 보장법 제4조)</strong></p>
                                             <p style={{ marginBottom: '8px', paddingLeft: '12px' }}>사용자는 계속근로기간이 <strong>1년 이상</strong>이고, <strong>4주간 평균하여 1주간의 소정근로시간이 15시간 이상</strong>인 근로자에게 퇴직급여를 지급하여야 합니다.</p>
 
@@ -1939,7 +1939,7 @@ const Employees = () => {
                                         </div>
 
                                         {/* 주의사항 */}
-                                        <div style={{ background: '#fefce8', border: '1px solid #fde047', borderRadius: '8px', padding: '14px', marginBottom: '24px', fontSize: '11.5px', lineHeight: 1.8, color: '#854d0e' }}>
+                                        <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--accent-deep)', borderRadius: '8px', padding: '14px', marginBottom: '24px', fontSize: '11.5px', lineHeight: 1.8, color: '#854d0e' }}>
                                             <strong>※ 유의사항</strong>
                                             <p>• 본 산정서는 참고용이며, 정확한 퇴직금은 실제 급여대장 기준으로 산정하여야 합니다.</p>
                                             <p>• 퇴직소득세는 별도로 계산되어 원천징수되며, 실수령액은 상이할 수 있습니다.</p>
@@ -1954,11 +1954,11 @@ const Employees = () => {
                                         <table style={{ width: '80%', margin: '0 auto', borderCollapse: 'collapse', fontSize: '13px' }}>
                                             <tbody>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '30%', textAlign: 'center' }}>확인자 (사업주)</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '30%', textAlign: 'center' }}>확인자 (사업주)</td>
                                                     <td style={{ ...cellStyle, textAlign: 'center', height: '50px' }}>(인)</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>수령자 (근로자)</td>
+                                                    <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>수령자 (근로자)</td>
                                                     <td style={{ ...cellStyle, textAlign: 'center', height: '50px' }}>{pdfTarget.name} (인)</td>
                                                 </tr>
                                             </tbody>
@@ -1977,34 +1977,34 @@ const Employees = () => {
                                 <div>
                                     <div style={{ textAlign: 'center', marginBottom: '24px' }}>
                                         <h1 style={{ fontSize: '22px', fontWeight: 800, letterSpacing: '4px', marginBottom: '6px' }}>의 무 교 육 실 시 확 인 서</h1>
-                                        <div style={{ width: '50px', height: '2px', background: '#4f46e5', margin: '0 auto' }}></div>
+                                        <div style={{ width: '50px', height: '2px', background: 'var(--primary)', margin: '0 auto' }}></div>
                                     </div>
 
                                     {/* 교육 정보 */}
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px', fontSize: '11px' }}>
                                         <tbody>
                                             <tr>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, width: '18%' }}>교육명</td>
-                                                <td style={{ ...tCellStyle, width: '32%', fontWeight: 700, color: '#4f46e5' }}>{selTraining?.icon} {selTraining?.name}</td>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, width: '18%' }}>법적 근거</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '18%' }}>교육명</td>
+                                                <td style={{ ...tCellStyle, width: '32%', fontWeight: 700, color: 'var(--success)' }}>{selTraining?.icon} {selTraining?.name}</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '18%' }}>법적 근거</td>
                                                 <td style={{ ...tCellStyle, width: '32%' }}>{selTraining?.law}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700 }}>교육일시</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>교육일시</td>
                                                 <td style={tCellStyle}>{trainingFormData.date} {trainingFormData.startTime}~{trainingFormData.endTime}</td>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700 }}>교육시간</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>교육시간</td>
                                                 <td style={tCellStyle}>{selTraining?.hours}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700 }}>교육장소</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>교육장소</td>
                                                 <td style={tCellStyle}>{trainingFormData.location || '-'}</td>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700 }}>강사</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>강사</td>
                                                 <td style={tCellStyle}>{trainingFormData.instructor || '-'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700 }}>교육주기</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>교육주기</td>
                                                 <td style={tCellStyle}>{selTraining?.period === 'quarterly' ? '분기별 (매 3개월)' : '연 1회'}</td>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700 }}>교육대상</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700 }}>교육대상</td>
                                                 <td style={tCellStyle}>전 직원 ({activeEmps.length}명)</td>
                                             </tr>
                                         </tbody>
@@ -2015,12 +2015,12 @@ const Employees = () => {
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px', fontSize: '11px' }}>
                                         <thead>
                                             <tr>
-                                                <th style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '8%' }}>No.</th>
-                                                <th style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '15%' }}>성명</th>
-                                                <th style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '15%' }}>부서</th>
-                                                <th style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '12%' }}>직급</th>
-                                                <th style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '25%' }}>서명</th>
-                                                <th style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center', width: '25%' }}>비고</th>
+                                                <th style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '8%' }}>No.</th>
+                                                <th style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '15%' }}>성명</th>
+                                                <th style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '15%' }}>부서</th>
+                                                <th style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '12%' }}>직급</th>
+                                                <th style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '25%' }}>서명</th>
+                                                <th style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center', width: '25%' }}>비고</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -2039,7 +2039,7 @@ const Employees = () => {
 
                                     {/* 교육 내용 요약 */}
                                     <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>■ 법적 안내</div>
-                                    <div style={{ border: '1px solid #e2e8f0', borderRadius: '6px', padding: '10px 14px', marginBottom: '16px', fontSize: '10.5px', lineHeight: 1.8, color: 'var(--text-muted)' }}>
+                                    <div style={{ border: '1px solid var(--border)', borderRadius: '6px', padding: '10px 14px', marginBottom: '16px', fontSize: '10.5px', lineHeight: 1.8, color: 'var(--text-muted)' }}>
                                         <p style={{ marginBottom: '6px' }}>• <strong>{selTraining?.name}</strong>은 <strong>{selTraining?.law}</strong>에 의거하여 {selTraining?.period === 'quarterly' ? '매 분기(3개월)마다' : '연 1회 이상'} 실시하여야 합니다.</p>
                                         <p style={{ marginBottom: '6px' }}>• 교육시간: <strong>{selTraining?.hours}</strong> (법정 최소 교육시간)</p>
                                         <p style={{ marginBottom: '6px' }}>• 교육 미실시 시 <strong>과태료 또는 벌금</strong>이 부과될 수 있습니다.</p>
@@ -2056,11 +2056,11 @@ const Employees = () => {
                                     <table style={{ width: '70%', margin: '0 auto', borderCollapse: 'collapse', fontSize: '11px' }}>
                                         <tbody>
                                             <tr>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, width: '30%', textAlign: 'center' }}>교육 실시자</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '30%', textAlign: 'center' }}>교육 실시자</td>
                                                 <td style={{ ...tCellStyle, textAlign: 'center', height: '40px' }}>{trainingFormData.instructor || ''} (인)</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...tCellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>확인자 (사업주)</td>
+                                                <td style={{ ...tCellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>확인자 (사업주)</td>
                                                 <td style={{ ...tCellStyle, textAlign: 'center', height: '40px' }}>(인)</td>
                                             </tr>
                                         </tbody>
@@ -2088,46 +2088,46 @@ const Employees = () => {
                                         다음과 같이 근로계약을 체결하고 이를 성실히 이행할 것을 약정한다.
                                     </div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제1조 (근로조건)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid var(--primary)', paddingBottom: '4px' }}>제1조 (근로조건)</div>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px', fontSize: '13px' }}>
                                         <tbody>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, width: '20%', textAlign: 'center' }}>계약기간</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '20%', textAlign: 'center' }}>계약기간</td>
                                                 <td style={cellStyle}>
                                                     {cStart ? formatDate(cStart) : '____년 __월 __일'} 부터 {cEnd ? formatDate(cEnd) : '____년 __월 __일'} 까지
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>근무장소</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>근무장소</td>
                                                 <td style={cellStyle}>{contractData.workplace || '____________________'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>직무내용</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>직무내용</td>
                                                 <td style={cellStyle}>{pdfTarget.position || '____'} / {pdfTarget.department || '____'} 소속 업무 전반</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>소정근로시간</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>소정근로시간</td>
                                                 <td style={cellStyle}>
                                                     {contractData.workStart || '__:__'}부터 {contractData.workEnd || '__:__'}까지
                                                     (휴게시간: {contractData.breakStart || '__:__'} ~ {contractData.breakEnd || '__:__'})
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>근무일</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>근무일</td>
                                                 <td style={cellStyle}>주 {contractData.weeklyDays || 5}일 (주 {contractData.weeklyHours || 40}시간)</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>휴일</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>휴일</td>
                                                 <td style={cellStyle}>주휴일 (매주 {contractData.restDay || '일'}요일), 근로자의 날, 관공서 공휴일</td>
                                             </tr>
                                         </tbody>
                                     </table>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제2조 (임금)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid var(--primary)', paddingBottom: '4px' }}>제2조 (임금)</div>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '12px', fontSize: '13px' }}>
                                         <tbody>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, width: '25%', textAlign: 'center' }}>임금형태</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '25%', textAlign: 'center' }}>임금형태</td>
                                                 <td style={cellStyle}>
                                                     {contractData.payType === 'monthly'
                                                         ? (contractData.comprehensive ? '월급제 (포괄임금제)' : '월급제')
@@ -2138,16 +2138,16 @@ const Employees = () => {
                                             {contractData.payType === 'monthly' && contractData.comprehensive ? (
                                                 <>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>① 기본급</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>① 기본급</td>
                                                         <td style={cellStyle}>{fmtWon(contractWageBreakdown.base)}원 (월 소정근로 {contractWageBreakdown.mch}시간, 통상시급 {fmtWon(contractWageBreakdown.hourly)}원)</td>
                                                     </tr>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>② 고정 연장근로수당</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>② 고정 연장근로수당</td>
                                                         <td style={cellStyle}>{fmtWon(contractWageBreakdown.fixedOtPay)}원 (월 {contractWageBreakdown.otH}시간분, 통상시급 × 1.5)</td>
                                                     </tr>
                                                     {contractWageBreakdown.meal > 0 && (
                                                         <tr>
-                                                            <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>③ 식대(비과세)</td>
+                                                            <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>③ 식대(비과세)</td>
                                                             <td style={cellStyle}>{fmtWon(contractWageBreakdown.meal)}원</td>
                                                         </tr>
                                                     )}
@@ -2156,7 +2156,7 @@ const Employees = () => {
                                                         <td style={{ ...cellStyle, background: 'var(--primary-soft)', fontWeight: 700 }}>{fmtWon(contractWageBreakdown.total)}원</td>
                                                     </tr>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>④ 상여금</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>④ 상여금</td>
                                                         <td style={cellStyle}>
                                                             {contractData.bonusFlexible
                                                                 ? '회사의 경영성과 및 경영사정에 따라 변동 지급하며, 정기적·일률적으로 지급되지 아니하므로 통상임금에 산입하지 아니한다.'
@@ -2167,21 +2167,21 @@ const Employees = () => {
                                             ) : contractData.payType === 'monthly' && (
                                                 <>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>기본급</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>기본급</td>
                                                         <td style={cellStyle}>월 {fmtWon(contractData.baseSalary)}원</td>
                                                     </tr>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>임금구성</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>임금구성</td>
                                                         <td style={cellStyle}>기본급 + 제수당 (연장·야간·휴일근로수당 등 별도 지급)</td>
                                                     </tr>
                                                 </>
                                             )}
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>임금지급일</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>임금지급일</td>
                                                 <td style={cellStyle}>익월 {contractData.payDay || '15'}일 (해당일이 휴일인 경우 전일 지급)</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f1f5f9', fontWeight: 700, textAlign: 'center' }}>지급방법</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>지급방법</td>
                                                 <td style={cellStyle}>근로자 명의 통장에 입금</td>
                                             </tr>
                                         </tbody>
@@ -2194,56 +2194,56 @@ const Employees = () => {
                                         </div>
                                     )}
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제3조 (연차유급휴가)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid var(--primary)', paddingBottom: '4px' }}>제3조 (연차유급휴가)</div>
                                     <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '13px' }}>근로기준법에서 정하는 바에 따라 연차유급휴가를 부여한다.</div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제4조 (사회보험)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid var(--primary)', paddingBottom: '4px' }}>제4조 (사회보험)</div>
                                     <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '13px' }}>사용자는 관계법령에 따라 국민연금, 건강보험, 고용보험, 산재보험에 가입한다.</div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제5조 (근로계약 해지)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid var(--primary)', paddingBottom: '4px' }}>제5조 (근로계약 해지)</div>
                                     <div style={{ marginBottom: '20px', paddingLeft: '10px', fontSize: '13px' }}>"갑"과 "을"은 근로기준법 등 관계 법령에서 정한 절차에 따라 본 계약을 해지할 수 있다.</div>
 
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid #4f46e5', paddingBottom: '4px' }}>제6조 (기타)</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', borderBottom: '2px solid var(--primary)', paddingBottom: '4px' }}>제6조 (기타)</div>
                                     <div style={{ marginBottom: '30px', paddingLeft: '10px', fontSize: '13px' }}>본 계약에 정하지 아니한 사항은 근로기준법 등 관계법령에 따른다.</div>
 
-                                    <div style={{ textAlign: 'center', marginBottom: '30px', fontSize: '12px', color: '#64748b' }}>본 계약의 성립을 증명하기 위하여 계약서 2부를 작성하여 당사자가 각각 1부씩 보관한다.</div>
+                                    <div style={{ textAlign: 'center', marginBottom: '30px', fontSize: '12px', color: 'var(--text-muted)' }}>본 계약의 성립을 증명하기 위하여 계약서 2부를 작성하여 당사자가 각각 1부씩 보관한다.</div>
 
                                     <div style={{ textAlign: 'center', fontSize: '15px', fontWeight: 700, marginBottom: '30px' }}>{formatDate(today)}</div>
 
                                     <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '10px' }}>
                                         <div style={{ width: '45%' }}>
-                                            <div style={{ fontWeight: 700, marginBottom: '10px', fontSize: '14px', color: '#4f46e5' }}>(갑) 사용자</div>
+                                            <div style={{ fontWeight: 700, marginBottom: '10px', fontSize: '14px', color: 'var(--success)' }}>(갑) 사용자</div>
                                             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
                                                 <tbody>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 600, width: '35%' }}>사업체명</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 600, width: '35%' }}>사업체명</td>
                                                         <td style={cellStyle}>____________________</td>
                                                     </tr>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 600 }}>주    소</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 600 }}>주    소</td>
                                                         <td style={cellStyle}>____________________</td>
                                                     </tr>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 600 }}>대 표 자</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 600 }}>대 표 자</td>
                                                         <td style={cellStyle}>________ (인)</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
                                         </div>
                                         <div style={{ width: '45%' }}>
-                                            <div style={{ fontWeight: 700, marginBottom: '10px', fontSize: '14px', color: '#059669' }}>(을) 근로자</div>
+                                            <div style={{ fontWeight: 700, marginBottom: '10px', fontSize: '14px', color: 'var(--success)' }}>(을) 근로자</div>
                                             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
                                                 <tbody>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 600, width: '35%' }}>성    명</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 600, width: '35%' }}>성    명</td>
                                                         <td style={cellStyle}>{pdfTarget.name} (인)</td>
                                                     </tr>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 600 }}>주    소</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 600 }}>주    소</td>
                                                         <td style={cellStyle}>____________________</td>
                                                     </tr>
                                                     <tr>
-                                                        <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 600 }}>연 락 처</td>
+                                                        <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 600 }}>연 락 처</td>
                                                         <td style={cellStyle}>{pdfTarget.phone || '____________________'}</td>
                                                     </tr>
                                                 </tbody>
@@ -2261,39 +2261,39 @@ const Employees = () => {
                                 <div>
                                     <div style={{ textAlign: 'center', marginBottom: '50px' }}>
                                         <h1 style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '12px' }}>재 직 증 명 서</h1>
-                                        <div style={{ width: '60px', height: '3px', background: '#4f46e5', margin: '14px auto 0' }}></div>
+                                        <div style={{ width: '60px', height: '3px', background: 'var(--primary)', margin: '14px auto 0' }}></div>
                                     </div>
 
                                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '30px', fontSize: '14px' }}>
                                         <tbody>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '22%', textAlign: 'center' }}>성 명</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '22%', textAlign: 'center' }}>성 명</td>
                                                 <td style={{ ...cellStyle, width: '28%' }}>{pdfTarget.name}</td>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '22%', textAlign: 'center' }}>주민등록번호</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '22%', textAlign: 'center' }}>주민등록번호</td>
                                                 <td style={{ ...cellStyle, width: '28%' }}>{certData.residentNo || '____________'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>주 소</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>주 소</td>
                                                 <td style={cellStyle} colSpan={3}>{certData.address || '____________________'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>부 서</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>부 서</td>
                                                 <td style={cellStyle}>{pdfTarget.department || '-'}</td>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>직 위</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>직 위</td>
                                                 <td style={cellStyle}>{pdfTarget.position || '-'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>입 사 일</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>입 사 일</td>
                                                 <td style={cellStyle}>{fmtYmd(pdfTarget.join_date)}</td>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>재직기간</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>재직기간</td>
                                                 <td style={cellStyle}>{fmtYmd(pdfTarget.join_date)} ~ 현재 (재직중)</td>
                                             </tr>
                                         </tbody>
                                     </table>
 
-                                    <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '24px', marginBottom: '40px', fontSize: '15px', lineHeight: 2.2, textAlign: 'center' }}>
+                                    <div style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '24px', marginBottom: '40px', fontSize: '15px', lineHeight: 2.2, textAlign: 'center' }}>
                                         위 사람은 현재 당사에 위와 같이 <strong>재직하고 있음을 증명</strong>합니다.
-                                        {certData.purpose && <div style={{ fontSize: '13px', color: '#64748b', marginTop: '10px' }}>※ 용도: {certData.purpose}</div>}
+                                        {certData.purpose && <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '10px' }}>※ 용도: {certData.purpose}</div>}
                                     </div>
 
                                     <div style={{ textAlign: 'center', margin: '50px 0 40px', fontSize: '15px', fontWeight: 600 }}>{formatDate(today)}</div>
@@ -2301,19 +2301,19 @@ const Employees = () => {
                                     <table style={{ width: '72%', margin: '0 auto', borderCollapse: 'collapse', fontSize: '13px' }}>
                                         <tbody>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, width: '35%', textAlign: 'center' }}>회 사 명</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, width: '35%', textAlign: 'center' }}>회 사 명</td>
                                                 <td style={cellStyle}>{certData.companyName || '____________________'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>사업자등록번호</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>사업자등록번호</td>
                                                 <td style={cellStyle}>{certData.companyBizNo || '____________________'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>주 소</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>주 소</td>
                                                 <td style={cellStyle}>{certData.companyAddress || '____________________'}</td>
                                             </tr>
                                             <tr>
-                                                <td style={{ ...cellStyle, background: '#f8fafc', fontWeight: 700, textAlign: 'center' }}>대 표 자</td>
+                                                <td style={{ ...cellStyle, background: 'var(--bg-subtle)', fontWeight: 700, textAlign: 'center' }}>대 표 자</td>
                                                 <td style={{ ...cellStyle, height: '46px' }}>{certData.ceoName || '________'} &nbsp;&nbsp; (인)</td>
                                             </tr>
                                         </tbody>
@@ -2339,7 +2339,7 @@ const Employees = () => {
                         {trainingPhotos.slice(0, 4).map((photo, idx) => (
                             <div key={idx} style={{ textAlign: 'center', marginBottom: '12px' }}>
                                 <img src={photo.data} alt={`교육사진${idx + 1}`}
-                                    style={{ maxWidth: '100%', height: 'auto', borderRadius: '6px', border: '1px solid #e2e8f0' }} />
+                                    style={{ maxWidth: '100%', height: 'auto', borderRadius: '6px', border: '1px solid var(--border)' }} />
                             </div>
                         ))}
                     </div>
@@ -2354,7 +2354,7 @@ const Employees = () => {
                 .btn-primary { background: var(--accent); color: var(--accent-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-main); color: var(--primary); }
-                .leave-btn:hover { background: var(--success-soft); color: #16a34a; }
+                .leave-btn:hover { background: var(--success-soft); color: var(--success); }
                 .delete-btn:hover { background: var(--danger-soft); color: var(--danger); }
                 
                 .perm-grid {
@@ -2401,7 +2401,7 @@ const Employees = () => {
 };
 
 const cellStyle = {
-    border: '1px solid #e2e8f0',
+    border: '1px solid var(--border)',
     padding: '8px 12px',
     fontSize: '13px'
 };

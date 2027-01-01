@@ -97,7 +97,7 @@ const BarcodeScannerModal = ({ isOpen, onClose, onScan, title = '바코드 / QR 
                 <div className="scanner-body">
                     {error ? (
                         <div className="error-box">
-                            <AlertCircle size={32} color="#dc2626" />
+                            <AlertCircle size={32} color="var(--accent-deep)" />
                             <p>{error}</p>
                             <p className="hint">HTTPS 환경에서만 카메라 사용이 가능합니다. (배포 사이트는 OK)</p>
                         </div>

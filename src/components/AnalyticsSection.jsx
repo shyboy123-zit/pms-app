@@ -182,18 +182,18 @@ const AnalyticsSection = () => {
                 <h3 className="chart-title">매출 · 매입 추이 (단위: 천원)</h3>
                 <ResponsiveContainer width="100%" height={260}>
                     <LineChart data={salesPurchaseData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="date" fontSize={11} stroke="#64748b" />
-                        <YAxis fontSize={11} stroke="#64748b" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                        <XAxis dataKey="date" fontSize={11} stroke="var(--text-muted)" />
+                        <YAxis fontSize={11} stroke="var(--text-muted)" />
                         <Tooltip
                             formatter={(value) => `₩${(value * 1000).toLocaleString()}`}
                             labelStyle={{ color: 'var(--text-main)' }}
                             contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-main)' }}
                         />
                         <Legend />
-                        <Line type="monotone" dataKey="매출" stroke="#059669" strokeWidth={2} dot={false} />
-                        <Line type="monotone" dataKey="매입" stroke="#2563eb" strokeWidth={2} dot={false} />
-                        <Line type="monotone" dataKey="이익" stroke="#f59e0b" strokeWidth={2} strokeDasharray="4 4" dot={false} />
+                        <Line type="monotone" dataKey="매출" stroke="var(--primary)" strokeWidth={2} dot={false} />
+                        <Line type="monotone" dataKey="매입" stroke="var(--primary)" strokeWidth={2} dot={false} />
+                        <Line type="monotone" dataKey="이익" stroke="var(--accent-deep)" strokeWidth={2} strokeDasharray="4 4" dot={false} />
                     </LineChart>
                 </ResponsiveContainer>
             </div>
@@ -203,16 +203,16 @@ const AnalyticsSection = () => {
                 <h3 className="chart-title">입고 · 출고 수량 추이</h3>
                 <ResponsiveContainer width="100%" height={220}>
                     <BarChart data={inventoryFlowData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="date" fontSize={11} stroke="#64748b" />
-                        <YAxis fontSize={11} stroke="#64748b" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                        <XAxis dataKey="date" fontSize={11} stroke="var(--text-muted)" />
+                        <YAxis fontSize={11} stroke="var(--text-muted)" />
                         <Tooltip
                             formatter={(value) => value.toLocaleString()}
                             contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-main)' }}
                         />
                         <Legend />
-                        <Bar dataKey="입고" fill="#3b82f6" />
-                        <Bar dataKey="출고" fill="#ef4444" />
+                        <Bar dataKey="입고" fill="var(--primary)" />
+                        <Bar dataKey="출고" fill="var(--accent-deep)" />
                     </BarChart>
                 </ResponsiveContainer>
             </div>
@@ -242,10 +242,10 @@ const AnalyticsSection = () => {
                                         </td>
                                         <td style={{ textAlign: 'right' }}>{formatNumber(p.out30d)}</td>
                                         <td style={{ textAlign: 'right' }}>{formatNumber(Math.round(p.currentStock))}</td>
-                                        <td style={{ textAlign: 'right', fontWeight: 700, color: '#059669' }}>
+                                        <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--success)' }}>
                                             {p.turnover.toFixed(2)}회
                                         </td>
-                                        <td style={{ textAlign: 'right', color: '#64748b' }}>
+                                        <td style={{ textAlign: 'right', color: 'var(--text-muted)' }}>
                                             {p.daysOfStock === Infinity ? '∞' : `${p.daysOfStock}일`}
                                         </td>
                                     </tr>
@@ -258,7 +258,7 @@ const AnalyticsSection = () => {
                 </div>
 
                 <div className="chart-card">
-                    <h3 className="chart-title"><AlertCircle size={16} style={{ verticalAlign: 'middle', color: '#f59e0b' }} /> 장기 재고 Top 5</h3>
+                    <h3 className="chart-title"><AlertCircle size={16} style={{ verticalAlign: 'middle', color: 'var(--danger)' }} /> 장기 재고 Top 5</h3>
                     <p className="chart-subtitle">출고 없이 오래 묶여있는 재고 — 처분 검토 대상</p>
                     {staleStockTop5.length > 0 ? (
                         <table className="mini-table">
@@ -278,10 +278,10 @@ const AnalyticsSection = () => {
                                             {p.itemCode && <div className="item-code">{p.itemCode}</div>}
                                         </td>
                                         <td style={{ textAlign: 'right' }}>{formatNumber(Math.round(p.currentStock))}</td>
-                                        <td style={{ textAlign: 'right', color: '#64748b', fontSize: '0.85rem' }}>
+                                        <td style={{ textAlign: 'right', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                                             {p.lastOutDate || '없음'}
                                         </td>
-                                        <td style={{ textAlign: 'right', fontWeight: 700, color: p.daysSinceLastOut > 90 ? '#dc2626' : p.daysSinceLastOut > 30 ? '#f59e0b' : '#64748b' }}>
+                                        <td style={{ textAlign: 'right', fontWeight: 700, color: p.daysSinceLastOut > 90 ? 'var(--accent-deep)' : p.daysSinceLastOut > 30 ? 'var(--accent-deep)' : 'var(--text-muted)' }}>
                                             {p.daysSinceLastOut >= 999 ? '출고이력없음' : `${p.daysSinceLastOut}일`}
                                         </td>
                                     </tr>

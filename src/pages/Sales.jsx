@@ -470,7 +470,7 @@ const Sales = () => {
         {
             header: '금액', accessor: 'total_amount',
             render: (row) => (
-                <span style={{ fontWeight: 700, color: row.voucher_type === '매출' ? '#059669' : '#2563eb' }}>
+                <span style={{ fontWeight: 700, color: row.voucher_type === '매출' ? 'var(--primary)' : 'var(--primary)' }}>
                     ₩{parseFloat(row.total_amount || row.quantity * row.unit_price || 0).toLocaleString()}
                 </span>
             )
@@ -483,7 +483,7 @@ const Sales = () => {
                     {((row.notes || '').includes('[자동-입출고]') || (row.notes || '').includes('[자동-원재료]')) && (
                         <span style={{ background: 'var(--info-soft)', color: 'var(--info)', padding: '1px 6px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap' }}>자동</span>
                     )}
-                    <span style={{ fontSize: '0.8rem', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '120px' }}>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '120px' }}>
                         {(row.notes || '').replace('[\uc790\ub3d9-\uc785\ucd9c\uace0] ', '') || '-'}
                     </span>
                 </div>
@@ -580,7 +580,7 @@ const Sales = () => {
                             <div className="card-icon profit-icon"><DollarSign size={22} /></div>
                             <div className="card-body">
                                 <span className="card-label">{selectedYear}년 순이익</span>
-                                <span className="card-value" style={{ color: yearSummary.totalProfit >= 0 ? '#10b981' : '#ef4444' }}>
+                                <span className="card-value" style={{ color: yearSummary.totalProfit >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                     {yearSummary.totalProfit >= 0 ? '+' : ''}₩{yearSummary.totalProfit.toLocaleString()}
                                 </span>
                             </div>
@@ -639,7 +639,7 @@ const Sales = () => {
                                                 <td className="amount-cell sales-text">{m.sales > 0 ? `₩${m.sales.toLocaleString()}` : '-'}</td>
                                                 <td className="amount-cell purchase-text">{m.purchases > 0 ? `₩${m.purchases.toLocaleString()}` : '-'}</td>
                                                 <td className="amount-cell">
-                                                    <span style={{ color: m.profit >= 0 ? '#10b981' : '#ef4444', fontWeight: 700 }}>
+                                                    <span style={{ color: m.profit >= 0 ? 'var(--primary)' : 'var(--accent-deep)', fontWeight: 700 }}>
                                                         {m.profit !== 0 ? `${m.profit >= 0 ? '+' : ''}₩${m.profit.toLocaleString()}` : '-'}
                                                     </span>
                                                 </td>
@@ -661,7 +661,7 @@ const Sales = () => {
                                         <td className="amount-cell sales-text"><strong>₩{yearSummary.totalSales.toLocaleString()}</strong></td>
                                         <td className="amount-cell purchase-text"><strong>₩{yearSummary.totalPurchases.toLocaleString()}</strong></td>
                                         <td className="amount-cell">
-                                            <strong style={{ color: yearSummary.totalProfit >= 0 ? '#10b981' : '#ef4444' }}>
+                                            <strong style={{ color: yearSummary.totalProfit >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                                 {yearSummary.totalProfit >= 0 ? '+' : ''}₩{yearSummary.totalProfit.toLocaleString()}
                                             </strong>
                                         </td>
@@ -713,7 +713,7 @@ const Sales = () => {
                                                 <td className="amount-cell sales-text">{r.sales > 0 ? `₩${r.sales.toLocaleString()}` : '-'}</td>
                                                 <td className="amount-cell purchase-text">{r.purchases > 0 ? `₩${r.purchases.toLocaleString()}` : '-'}</td>
                                                 <td className="amount-cell">
-                                                    <span style={{ color: r.profit >= 0 ? '#10b981' : '#ef4444', fontWeight: 700 }}>
+                                                    <span style={{ color: r.profit >= 0 ? 'var(--primary)' : 'var(--accent-deep)', fontWeight: 700 }}>
                                                         {r.profit !== 0 ? `${r.profit >= 0 ? '+' : ''}₩${r.profit.toLocaleString()}` : '-'}
                                                     </span>
                                                 </td>
@@ -751,7 +751,7 @@ const Sales = () => {
                             <div className="card-icon profit-icon"><DollarSign size={22} /></div>
                             <div className="card-body">
                                 <span className="card-label">전표 순이익</span>
-                                <span className="card-value" style={{ color: (voucherStats.totalSales - voucherStats.totalPurchases) >= 0 ? '#10b981' : '#ef4444' }}>
+                                <span className="card-value" style={{ color: (voucherStats.totalSales - voucherStats.totalPurchases) >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                     {(voucherStats.totalSales - voucherStats.totalPurchases) >= 0 ? '+' : ''}₩{(voucherStats.totalSales - voucherStats.totalPurchases).toLocaleString()}
                                 </span>
                             </div>
@@ -806,7 +806,7 @@ const Sales = () => {
                     {/* 대사 요약 카드 */}
                     <div className="summary-cards">
                         <div className={`summary-card ${reconciliationSummary.mismatchCount === 0 ? 'sales' : 'recon-warn'}`}>
-                            <div className="card-icon" style={{ background: reconciliationSummary.mismatchCount === 0 ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #f59e0b, #d97706)' }}>
+                            <div className="card-icon" style={{ background: reconciliationSummary.mismatchCount === 0 ? 'linear-gradient(135deg, var(--primary), var(--primary))' : 'linear-gradient(135deg, var(--accent-deep), var(--accent-deep))' }}>
                                 {reconciliationSummary.mismatchCount === 0 ? <CheckCircle size={22} /> : <AlertTriangle size={22} />}
                             </div>
                             <div className="card-body">
@@ -820,7 +820,7 @@ const Sales = () => {
                             <div className="card-icon purchase-icon"><TrendingUp size={22} /></div>
                             <div className="card-body">
                                 <span className="card-label">매출 차이 합계</span>
-                                <span className="card-value" style={{ color: Math.abs(reconciliationSummary.salesDiff) < 1 ? '#10b981' : '#ef4444' }}>
+                                <span className="card-value" style={{ color: Math.abs(reconciliationSummary.salesDiff) < 1 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                     {reconciliationSummary.salesDiff >= 0 ? '+' : ''}₩{reconciliationSummary.salesDiff.toLocaleString()}
                                 </span>
                             </div>
@@ -829,7 +829,7 @@ const Sales = () => {
                             <div className="card-icon profit-icon"><TrendingDown size={22} /></div>
                             <div className="card-body">
                                 <span className="card-label">매입 차이 합계</span>
-                                <span className="card-value" style={{ color: Math.abs(reconciliationSummary.purchasesDiff) < 1 ? '#10b981' : '#ef4444' }}>
+                                <span className="card-value" style={{ color: Math.abs(reconciliationSummary.purchasesDiff) < 1 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                     {reconciliationSummary.purchasesDiff >= 0 ? '+' : ''}₩{reconciliationSummary.purchasesDiff.toLocaleString()}
                                 </span>
                             </div>
@@ -896,7 +896,7 @@ const Sales = () => {
                                                             ) : (
                                                                 <span className="status-badge status-match"><CheckCircle size={12} /> 일치</span>
                                                             )
-                                                        ) : <span style={{ color: '#cbd5e1' }}>—</span>}
+                                                        ) : <span style={{ color: 'var(--border-strong)' }}>—</span>}
                                                     </td>
                                                 </tr>
                                             );
@@ -968,21 +968,21 @@ const Sales = () => {
                                                 const net = m.sales - m.purchases;
                                                 const empty = m.sales === 0 && m.purchases === 0;
                                                 return (
-                                                    <tr key={m.month} className={empty ? '' : undefined} style={empty ? { color: '#cbd5e1' } : undefined}>
+                                                    <tr key={m.month} className={empty ? '' : undefined} style={empty ? { color: 'var(--border-strong)' } : undefined}>
                                                         <td style={{ fontWeight: 600, textAlign: 'left' }}>{m.monthLabel}</td>
                                                         <td className="amount-cell">{m.sales > 0 ? `₩${m.sales.toLocaleString()}` : '-'}</td>
                                                         <td className="amount-cell">{m.purchases > 0 ? `₩${m.purchases.toLocaleString()}` : '-'}</td>
-                                                        <td className="amount-cell" style={{ fontWeight: 600, color: net > 0 ? '#059669' : net < 0 ? '#dc2626' : 'inherit' }}>
+                                                        <td className="amount-cell" style={{ fontWeight: 600, color: net > 0 ? 'var(--primary)' : net < 0 ? 'var(--accent-deep)' : 'inherit' }}>
                                                             {net !== 0 ? `${net > 0 ? '+' : ''}₩${net.toLocaleString()}` : '-'}
                                                         </td>
                                                     </tr>
                                                 );
                                             })}
-                                            <tr style={{ borderTop: '2px solid #94a3b8', fontWeight: 700, background: '#f8fafc' }}>
+                                            <tr style={{ borderTop: '2px solid var(--text-subtle)', fontWeight: 700, background: 'var(--bg-subtle)' }}>
                                                 <td style={{ textAlign: 'left' }}>합계</td>
                                                 <td className="amount-cell">₩{clientMonthlyData.totals.sales.toLocaleString()}</td>
                                                 <td className="amount-cell">₩{clientMonthlyData.totals.purchases.toLocaleString()}</td>
-                                                <td className="amount-cell" style={{ color: (clientMonthlyData.totals.sales - clientMonthlyData.totals.purchases) >= 0 ? '#059669' : '#dc2626' }}>
+                                                <td className="amount-cell" style={{ color: (clientMonthlyData.totals.sales - clientMonthlyData.totals.purchases) >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                                     {(() => { const n = clientMonthlyData.totals.sales - clientMonthlyData.totals.purchases; return `${n > 0 ? '+' : ''}₩${n.toLocaleString()}`; })()}
                                                 </td>
                                             </tr>
@@ -1189,7 +1189,7 @@ const Sales = () => {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0.75rem 0 0.5rem' }}>
                             <label className="form-label" style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem' }}>📦 품목 목록 ({voucherItems.filter(i => i.item_name).length}건)</label>
                             <button type="button" onClick={addVoucherItemRow}
-                                style={{ background: '#4f46e5', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                style={{ background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <Plus size={14} /> 품목 추가
                             </button>
                         </div>
@@ -1197,7 +1197,7 @@ const Sales = () => {
                         {/* 품목 행들 */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '340px', overflowY: 'auto', paddingRight: '4px' }}>
                             {voucherItems.map((item, idx) => (
-                                <div key={idx} style={{ background: item.item_name ? '#f8fafc' : '#fff', border: `1px solid ${item.item_name ? '#e2e8f0' : '#fca5a5'}`, borderRadius: '10px', padding: '0.6rem 0.75rem', position: 'relative' }}>
+                                <div key={idx} style={{ background: item.item_name ? 'var(--bg-subtle)' : '#fff', border: `1px solid ${item.item_name ? 'var(--border)' : 'var(--danger-soft)'}`, borderRadius: '10px', padding: '0.6rem 0.75rem', position: 'relative' }}>
                                     {/* 삭제 버튼 */}
                                     {voucherItems.length > 1 && (
                                         <button type="button" onClick={() => removeVoucherItemRow(idx)}
@@ -1252,7 +1252,7 @@ const Sales = () => {
                                         </div>
                                         <div>
                                             <div style={{ fontSize: '0.68rem', color: 'var(--text-subtle)', marginBottom: '2px' }}>금액</div>
-                                            <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#4f46e5', padding: '0.35rem 0' }}>
+                                            <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--success)', padding: '0.35rem 0' }}>
                                                 ₩{(item.quantity * item.unit_price).toLocaleString()}
                                             </div>
                                         </div>
@@ -1263,11 +1263,11 @@ const Sales = () => {
 
                         {/* 합계 */}
                         {voucherItems.some(i => i.item_name) && (
-                            <div style={{ marginTop: '0.75rem', padding: '0.75rem 1rem', background: voucherCommon.voucher_type === '매출' ? '#ecfdf5' : '#eff6ff', borderRadius: '10px', border: `1px solid ${voucherCommon.voucher_type === '매출' ? '#a7f3d0' : '#93c5fd'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <div style={{ marginTop: '0.75rem', padding: '0.75rem 1rem', background: voucherCommon.voucher_type === '매출' ? 'var(--primary-soft)' : 'var(--primary-soft)', borderRadius: '10px', border: `1px solid ${voucherCommon.voucher_type === '매출' ? 'var(--primary-soft)' : 'var(--primary)'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
                                     총 {voucherItems.filter(i => i.item_name).length}건
                                 </span>
-                                <span style={{ fontWeight: 800, fontSize: '1.15rem', color: voucherCommon.voucher_type === '매출' ? '#059669' : '#2563eb' }}>
+                                <span style={{ fontWeight: 800, fontSize: '1.15rem', color: voucherCommon.voucher_type === '매출' ? 'var(--primary)' : 'var(--primary)' }}>
                                     ₩{voucherItems.reduce((sum, i) => sum + (i.quantity * i.unit_price), 0).toLocaleString()}
                                 </span>
                             </div>
@@ -1292,125 +1292,125 @@ const Sales = () => {
             <style>{`
                 .page-container { padding: 0 1.5rem; max-width: 1600px; margin: 0 auto; }
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
-                .page-subtitle { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+                .page-subtitle { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
                 .page-description { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; }
 
-                .year-selector { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--bg-card); border: 2px solid #e2e8f0; border-radius: 10px; }
+                .year-selector { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--bg-card); border: 2px solid var(--border); border-radius: 10px; }
                 .year-selector select { border: none; outline: none; font-weight: 700; font-size: 0.95rem; background: transparent; cursor: pointer; }
 
                 .btn-primary-sales { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; }
                 .btn-primary-sales:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
-                .btn-report { background: #059669; color: white; padding: 0.6rem 1.1rem; border-radius: 10px; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; font-size: 0.9rem; }
-                .btn-report:hover { background: #047857; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
+                .btn-report { background: var(--primary); color: white; padding: 0.6rem 1.1rem; border-radius: 10px; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; font-size: 0.9rem; }
+                .btn-report:hover { background: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
 
                 /* 탭 네비게이션 */
                 .sales-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: var(--bg-card); padding: 0.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-                .sales-tab { padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; color: #64748b; transition: all 0.2s; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; border: none; cursor: pointer; background: transparent; position: relative; }
+                .sales-tab { padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; color: var(--text-muted); transition: all 0.2s; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; border: none; cursor: pointer; background: transparent; position: relative; }
                 .sales-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
                 .sales-tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
-                .mismatch-badge { position: absolute; top: 4px; right: 4px; background: #ef4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+                .mismatch-badge { position: absolute; top: 4px; right: 4px; background: var(--accent-deep); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 
                 /* 요약 카드 */
                 .summary-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
                 .summary-card { padding: 1.25rem; border-radius: 14px; display: flex; align-items: center; gap: 1rem; transition: all 0.2s; }
-                .summary-card.sales { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #a7f3d0; }
-                .summary-card.purchases { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #93c5fd; }
-                .summary-card.profit { background: linear-gradient(135deg, #fefce8, #fef3c7); border: 1px solid #fde68a; }
-                .summary-card.count { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 1px solid #c4b5fd; }
-                .summary-card.recon-warn { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fde68a; }
-                .card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #10b981, #059669); color: white; flex-shrink: 0; }
-                .purchase-icon { background: linear-gradient(135deg, #3b82f6, #2563eb) !important; }
-                .profit-icon { background: linear-gradient(135deg, #f59e0b, #d97706) !important; }
-                .count-icon { background: linear-gradient(135deg, #7c3aed, #6d28d9) !important; }
+                .summary-card.sales { background: linear-gradient(135deg, var(--primary-soft), var(--primary-soft)); border: 1px solid var(--primary-soft); }
+                .summary-card.purchases { background: linear-gradient(135deg, var(--primary-soft), var(--primary-soft)); border: 1px solid var(--primary); }
+                .summary-card.profit { background: linear-gradient(135deg, var(--danger-soft), var(--danger-soft)); border: 1px solid var(--danger-soft); }
+                .summary-card.count { background: linear-gradient(135deg, #f5f3ff, var(--primary-soft)); border: 1px solid #c4b5fd; }
+                .summary-card.recon-warn { background: linear-gradient(135deg, var(--danger-soft), var(--danger-soft)); border: 1px solid var(--danger-soft); }
+                .card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), var(--primary)); color: white; flex-shrink: 0; }
+                .purchase-icon { background: linear-gradient(135deg, var(--primary), var(--primary)) !important; }
+                .profit-icon { background: linear-gradient(135deg, var(--accent-deep), var(--accent-deep)) !important; }
+                .count-icon { background: linear-gradient(135deg, var(--primary), #6d28d9) !important; }
                 .card-body { display: flex; flex-direction: column; }
-                .card-label { font-size: 0.78rem; color: #64748b; font-weight: 600; }
+                .card-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
                 .card-value { font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
                 .card-change { font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 2px; margin-top: 4px; }
-                .card-change.positive { color: #10b981; }
-                .card-change.negative { color: #ef4444; }
+                .card-change.positive { color: var(--success); }
+                .card-change.negative { color: var(--danger); }
 
                 /* 차트 */
                 .chart-section { padding: 1.5rem; margin-bottom: 1.5rem; }
                 .section-title { font-size: 1rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; }
                 .chart-container { display: flex; gap: 6px; height: 180px; align-items: flex-end; padding: 0 4px; }
                 .chart-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-                .chart-bar-group.current .bar-label { color: #4f46e5; font-weight: 800; }
+                .chart-bar-group.current .bar-label { color: var(--success); font-weight: 800; }
                 .bar-wrapper { display: flex; gap: 3px; height: 160px; align-items: flex-end; width: 100%; justify-content: center; }
                 .bar { width: 45%; min-height: 2px; border-radius: 4px 4px 0 0; transition: height 0.5s ease; cursor: pointer; }
                 .bar:hover { opacity: 0.8; }
-                .sales-bar { background: linear-gradient(to top, #10b981, #34d399); }
-                .purchase-bar { background: linear-gradient(to top, #3b82f6, #60a5fa); }
+                .sales-bar { background: linear-gradient(to top, var(--primary), var(--primary)); }
+                .purchase-bar { background: linear-gradient(to top, var(--primary), var(--primary)); }
                 .bar-label { font-size: 0.72rem; color: var(--text-subtle); font-weight: 600; }
                 .chart-legend { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1rem; }
-                .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #64748b; font-weight: 600; }
+                .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
                 .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
-                .sales-dot { background: #10b981; }
-                .purchase-dot { background: #3b82f6; }
+                .sales-dot { background: var(--primary); }
+                .purchase-dot { background: var(--primary); }
 
                 /* 마감 테이블 */
                 .table-section { padding: 1.5rem; }
                 .closing-table-wrapper { overflow-x: auto; }
                 .closing-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-                .closing-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8rem; color: #64748b; background: var(--bg-subtle); border-bottom: 2px solid #e2e8f0; text-transform: uppercase; letter-spacing: 0.5px; }
-                .closing-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
+                .closing-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); background: var(--bg-subtle); border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; }
+                .closing-table td { padding: 12px 14px; border-bottom: 1px solid var(--bg-subtle); }
                 .closing-table tbody tr:hover { background: #fafbff; }
                 .current-row { background: #f5f3ff !important; }
-                .current-row:hover { background: #ede9fe !important; }
+                .current-row:hover { background: var(--primary-soft) !important; }
                 .month-cell { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-                .current-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 700; background: #4f46e5; color: white; }
+                .current-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 700; background: var(--primary); color: white; }
                 .amount-cell { font-weight: 600; font-variant-numeric: tabular-nums; }
-                .sales-text { color: #059669; }
-                .purchase-text { color: #2563eb; }
+                .sales-text { color: var(--success); }
+                .purchase-text { color: var(--success); }
                 .rate-cell { text-align: center; }
                 .rate-badge { padding: 2px 8px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; }
-                .rate-badge.positive { background: var(--success-soft); color: #059669; }
-                .rate-badge.negative { background: var(--danger-soft); color: #dc2626; }
-                .count-cell { text-align: center; color: #64748b; }
-                .total-row { background: var(--bg-subtle); border-top: 2px solid #e2e8f0; }
+                .rate-badge.positive { background: var(--success-soft); color: var(--success); }
+                .rate-badge.negative { background: var(--danger-soft); color: var(--danger); }
+                .count-cell { text-align: center; color: var(--text-muted); }
+                .total-row { background: var(--bg-subtle); border-top: 2px solid var(--border); }
                 .total-row td { padding: 14px; }
 
                 /* 전표 필터 */
                 .voucher-filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-                .v-filter-btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: #64748b; border: 1px solid #e2e8f0; background: var(--bg-card); cursor: pointer; transition: all 0.2s; }
+                .v-filter-btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); border: 1px solid var(--border); background: var(--bg-card); cursor: pointer; transition: all 0.2s; }
                 .v-filter-btn:hover { border-color: var(--primary); color: var(--primary); }
                 .v-filter-btn.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
 
                 /* 전표 배지 */
                 .v-type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
-                .v-type-sales { background: var(--success-soft); color: #059669; }
-                .v-type-purchase { background: var(--info-soft); color: #2563eb; }
+                .v-type-sales { background: var(--success-soft); color: var(--success); }
+                .v-type-purchase { background: var(--info-soft); color: var(--success); }
 
                 /* 대사 테이블 */
                 .recon-table th { text-align: center; }
-                .recon-header-sales { background: #ecfdf5 !important; color: #059669 !important; border-bottom: 2px solid #a7f3d0 !important; }
-                .recon-header-purchase { background: #eff6ff !important; color: #2563eb !important; border-bottom: 2px solid #93c5fd !important; }
+                .recon-header-sales { background: var(--primary-soft) !important; color: var(--success) !important; border-bottom: 2px solid var(--primary-soft) !important; }
+                .recon-header-purchase { background: var(--primary-soft) !important; color: var(--success) !important; border-bottom: 2px solid var(--primary) !important; }
                 .sub-header { font-size: 0.72rem !important; font-weight: 600 !important; padding: 6px 10px !important; }
                 .recon-table td { text-align: center; }
                 .recon-table .month-cell { justify-content: center; }
-                .mismatch-row { background: #fef2f2 !important; }
-                .mismatch-row:hover { background: #fee2e2 !important; }
-                .diff-cell { color: #dc2626 !important; }
-                .diff-value { color: #dc2626; font-weight: 700; }
-                .match-check { color: #10b981; font-weight: 700; font-size: 1rem; }
+                .mismatch-row { background: var(--danger-soft) !important; }
+                .mismatch-row:hover { background: var(--danger-soft) !important; }
+                .diff-cell { color: var(--danger) !important; }
+                .diff-value { color: var(--danger); font-weight: 700; }
+                .match-check { color: var(--success); font-weight: 700; font-size: 1rem; }
                 .status-cell { text-align: center !important; }
                 .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-                .status-match { background: var(--success-soft); color: #059669; }
-                .status-mismatch { background: var(--danger-soft); color: #dc2626; }
+                .status-match { background: var(--success-soft); color: var(--success); }
+                .status-mismatch { background: var(--danger-soft); color: var(--danger); }
 
                 /* 자동완성 드롭다운 */
                 .autocomplete-wrapper { position: relative; }
-                .autocomplete-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-card); border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 220px; overflow-y: auto; z-index: 100; margin-top: 4px; }
+                .autocomplete-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 220px; overflow-y: auto; z-index: 100; margin-top: 4px; }
                 .autocomplete-item { padding: 0.6rem 0.75rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; transition: background 0.15s; font-size: 0.88rem; }
                 .autocomplete-item:hover { background: var(--bg-subtle); }
-                .ac-code { color: #6366f1; font-weight: 700; font-size: 0.78rem; min-width: 60px; }
+                .ac-code { color: var(--success); font-weight: 700; font-size: 0.78rem; min-width: 60px; }
                 .ac-name { flex: 1; color: var(--text-main); font-weight: 500; }
-                .ac-price { color: #10b981; font-weight: 600; font-size: 0.8rem; }
+                .ac-price { color: var(--success); font-weight: 600; font-size: 0.8rem; }
                 .autocomplete-empty { padding: 0.75rem; color: var(--text-subtle); text-align: center; font-size: 0.85rem; }
 
                 /* 아이콘 버튼 */
-                .icon-btn { padding: 0.5rem; border-radius: 6px; color: #64748b; transition: all 0.2s; border: none; cursor: pointer; background: transparent; }
+                .icon-btn { padding: 0.5rem; border-radius: 6px; color: var(--text-muted); transition: all 0.2s; border: none; cursor: pointer; background: transparent; }
                 .icon-btn:hover { background: var(--bg-subtle); color: var(--primary); }
-                .delete-btn:hover { color: #dc2626; background: var(--danger-soft); }
+                .delete-btn:hover { color: var(--danger); background: var(--danger-soft); }
 
                 @media (max-width: 768px) {
                     .summary-cards { grid-template-columns: repeat(2, 1fr); }

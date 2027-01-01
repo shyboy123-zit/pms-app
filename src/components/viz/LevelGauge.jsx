@@ -11,7 +11,7 @@ import React from 'react';
 const LevelGauge = ({ value = 0, max = 0, color, height = 10, text, showText = true }) => {
   const ratio = max > 0 ? value / max : 0;
   const pct = Math.min(Math.max(ratio, 0) * 100, 100);
-  const auto = ratio >= 1 ? '#16a34a' : ratio >= 0.6 ? '#6366f1' : ratio >= 0.3 ? '#f59e0b' : '#ef4444';
+  const auto = ratio >= 1 ? 'var(--primary)' : ratio >= 0.6 ? 'var(--primary)' : ratio >= 0.3 ? 'var(--accent-deep)' : 'var(--accent-deep)';
   const fill = color || auto;
   const r = height / 2;
 

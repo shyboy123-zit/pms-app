@@ -55,7 +55,7 @@ const Molds = () => {
                 const days = Math.floor((Date.now() - new Date(row.last_check).getTime()) / 86400000);
                 const left = MOLD_CHECK_CYCLE - days;
                 const ratio = days / MOLD_CHECK_CYCLE;
-                const color = ratio >= 1 ? '#ef4444' : ratio >= 0.8 ? '#f59e0b' : '#16a34a';
+                const color = ratio >= 1 ? 'var(--accent-deep)' : ratio >= 0.8 ? 'var(--accent-deep)' : 'var(--primary)';
                 const ddayText = left > 0 ? `D-${left}` : `D+${-left} 초과`;
                 return (
                     <div style={{ minWidth: 140 }}>
@@ -253,20 +253,20 @@ const Molds = () => {
                     <div className="glass-panel" style={{ padding: '1.25rem', marginBottom: '1rem', display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                             <DonutKpi size={104}
-                                segments={[{ value: usable, color: '#16a34a' }, { value: other, color: '#cbd5e1' }]}
+                                segments={[{ value: usable, color: 'var(--success)' }, { value: other, color: 'var(--border-strong)' }]}
                                 centerValue={`${list.length ? Math.round((usable / list.length) * 100) : 0}%`} centerLabel="사용가능" />
                             <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                                전체 <b style={{ color: 'var(--text-main)' }}>{list.length}</b>개 · 사용가능 <b style={{ color: '#16a34a' }}>{usable}</b>
+                                전체 <b style={{ color: 'var(--text-main)' }}>{list.length}</b>개 · 사용가능 <b style={{ color: 'var(--success)' }}>{usable}</b>
                             </div>
                         </div>
                         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                             <div style={{ background: due > 0 ? 'rgba(239,68,68,0.08)' : 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 12, padding: '0.85rem 1.25rem', textAlign: 'center', minWidth: 110 }}>
                                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>🔴 점검 초과</div>
-                                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: due > 0 ? '#ef4444' : 'var(--text-main)' }}>{due}건</div>
+                                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: due > 0 ? 'var(--accent-deep)' : 'var(--text-main)' }}>{due}건</div>
                             </div>
                             <div style={{ background: soon > 0 ? 'rgba(245,158,11,0.08)' : 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 12, padding: '0.85rem 1.25rem', textAlign: 'center', minWidth: 110 }}>
                                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>🟠 점검 임박</div>
-                                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: soon > 0 ? '#d97706' : 'var(--text-main)' }}>{soon}건</div>
+                                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: soon > 0 ? 'var(--accent-deep)' : 'var(--text-main)' }}>{soon}건</div>
                             </div>
                         </div>
                     </div>
@@ -289,7 +289,7 @@ const Molds = () => {
                             <button className="icon-btn" onClick={() => handleHistory(row)} title="수리/점검 이력">
                                 <History size={16} />
                             </button>
-                            <button className="icon-btn" onClick={() => setDefectMold(row)} title="불량 이력" style={{ color: '#ef4444' }}>
+                            <button className="icon-btn" onClick={() => setDefectMold(row)} title="불량 이력" style={{ color: 'var(--danger)' }}>
                                 <AlertTriangle size={16} />
                             </button>
                             {canGoOut && (
@@ -330,16 +330,16 @@ const Molds = () => {
                         <div>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: '1rem' }}>
                                 {typeEntries.map(([t, c]) => (
-                                    <span key={t} style={{ background: 'var(--danger-soft)', color: '#dc2626', fontWeight: 700, fontSize: '0.78rem', padding: '4px 10px', borderRadius: 8 }}>
+                                    <span key={t} style={{ background: 'var(--danger-soft)', color: 'var(--danger)', fontWeight: 700, fontSize: '0.78rem', padding: '4px 10px', borderRadius: 8 }}>
                                         {t} {c}건
                                     </span>
                                 ))}
                             </div>
                             <div style={{ maxHeight: '360px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 5 }}>
                                 {defects.map((d, i) => (
-                                    <div key={i} style={{ padding: '10px 12px', background: 'var(--bg-subtle)', borderRadius: 8, fontSize: '0.85rem', borderLeft: '3px solid #ef4444' }}>
+                                    <div key={i} style={{ padding: '10px 12px', background: 'var(--bg-subtle)', borderRadius: 8, fontSize: '0.85rem', borderLeft: '3px solid var(--accent-deep)' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 3 }}>
-                                            <span style={{ fontWeight: 700, color: '#dc2626' }}>{d.ng_type || '불량'}</span>
+                                            <span style={{ fontWeight: 700, color: 'var(--danger)' }}>{d.ng_type || '불량'}</span>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{d.date || d.created_at?.split('T')[0]}</span>
                                         </div>
                                         {d.check_item && <div style={{ color: 'var(--text-main)' }}>검사항목: {d.check_item}</div>}
@@ -550,8 +550,8 @@ const Molds = () => {
                 .btn-primary { background: var(--accent); color: var(--accent-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 .icon-btn { padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-muted); transition: all 0.2s; }
                 .icon-btn:hover { background: var(--bg-main); color: var(--primary); }
-                .outgoing-btn:hover { background: #ffe5e5; color: #dc2626; }
-                .incoming-btn:hover { background: #e0f2fe; color: #0284c7; }
+                .outgoing-btn:hover { background: #ffe5e5; color: var(--danger); }
+                .incoming-btn:hover { background: var(--primary-soft); color: #0284c7; }
                 .history-item { border: 1px solid var(--border); }
             `}</style>
         </div>

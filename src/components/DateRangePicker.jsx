@@ -90,7 +90,7 @@ const DateRangePicker = ({ onApply, initialStart = '', initialEnd = '' }) => {
                     background: var(--bg-card);
                     padding: 1rem;
                     border-radius: var(--radius-md);
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid var(--border);
                     margin-bottom: 1.5rem;
                 }
 
@@ -156,7 +156,7 @@ const DateRangePicker = ({ onApply, initialStart = '', initialEnd = '' }) => {
                 }
 
                 .quick-select button:hover {
-                    background: #e2e8f0;
+                    background: var(--border);
                     color: var(--primary);
                 }
             `}</style>

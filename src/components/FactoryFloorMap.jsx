@@ -233,13 +233,13 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
   // ── 우측 종합 현황 패널 콘텐츠 (PC: 그리드 / 폰: 버튼→팝업 재사용) ──
   const utilContent = (
     <div className="ffm-util">
-      <div className="ffm-donut" style={{ background: `conic-gradient(#16a34a 0 ${stats.runDeg}deg, #94a3b8 ${stats.runDeg}deg ${stats.idleDeg}deg, #ef4444 ${stats.idleDeg}deg 360deg)` }}>
+      <div className="ffm-donut" style={{ background: `conic-gradient(var(--primary) 0 ${stats.runDeg}deg, var(--text-subtle) ${stats.runDeg}deg ${stats.idleDeg}deg, var(--accent-deep) ${stats.idleDeg}deg 360deg)` }}>
         <div className="ffm-donut-hole"><b>{stats.util}%</b><span>가동률</span></div>
       </div>
       <div className="ffm-util-legend">
-        <div><i style={{ background: '#16a34a' }} /> 가동 <b>{stats.running}</b></div>
-        <div><i style={{ background: '#94a3b8' }} /> 대기 <b>{stats.idle}</b></div>
-        <div><i style={{ background: '#ef4444' }} /> 정지 <b>{stats.stopped}</b></div>
+        <div><i style={{ background: 'var(--primary)' }} /> 가동 <b>{stats.running}</b></div>
+        <div><i style={{ background: 'var(--text-subtle)' }} /> 대기 <b>{stats.idle}</b></div>
+        <div><i style={{ background: 'var(--accent-deep)' }} /> 정지 <b>{stats.stopped}</b></div>
         <div className="ffm-util-total">전체 {stats.total}대</div>
       </div>
     </div>
@@ -267,8 +267,8 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         )}
       </div>
       <div className="ffm-today-bars">
-        <div className="ffm-today-bar"><span style={{ width: `${(stats.todayQty / stats.todayMax) * 100}%`, background: '#6366f1' }} /><em>오늘</em></div>
-        <div className="ffm-today-bar"><span style={{ width: `${(stats.yQty / stats.todayMax) * 100}%`, background: '#cbd5e1' }} /><em>어제</em></div>
+        <div className="ffm-today-bar"><span style={{ width: `${(stats.todayQty / stats.todayMax) * 100}%`, background: 'var(--primary)' }} /><em>오늘</em></div>
+        <div className="ffm-today-bar"><span style={{ width: `${(stats.yQty / stats.todayMax) * 100}%`, background: 'var(--border-strong)' }} /><em>어제</em></div>
       </div>
     </>
   );
@@ -444,15 +444,15 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           transition: transform 0.12s, box-shadow 0.12s;
           min-width: 0;
         }
-        .ffm-machine.running { cursor: pointer; border-color: #16a34a; box-shadow: 0 0 0 1px rgba(22,163,74,0.25); }
+        .ffm-machine.running { cursor: pointer; border-color: var(--success); box-shadow: 0 0 0 1px rgba(22,163,74,0.25); }
         .ffm-machine.running:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(22,163,74,0.25); }
         .ffm-machine.idle { opacity: 0.92; }
-        .ffm-machine.fault { border-color: #ef4444; }
+        .ffm-machine.fault { border-color: var(--danger); }
         .ffm-machine.missing { border-style: dashed; opacity: 0.55; }
 
         /* 금형청소요망 — 3주 이상 연속 가동 호기 강조 */
         .ffm-machine.needs-cleaning {
-          border-color: #dc2626 !important;
+          border-color: var(--danger) !important;
           box-shadow: 0 0 0 2px rgba(220,38,38,0.40), 0 0 12px rgba(220,38,38,0.40) !important;
           animation: ffmCleanGlow 1.2s ease-in-out infinite;
           overflow: visible;
@@ -474,15 +474,15 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           padding: 2px 7px; border-radius: 7px; white-space: nowrap;
           font-family: inherit; line-height: 1.5;
         }
-        .ffm-clean-badge.mold { background: #dc2626; box-shadow: 0 2px 6px rgba(220,38,38,0.55); }
-        .ffm-clean-badge.screw { background: #ea580c; box-shadow: 0 2px 6px rgba(234,88,12,0.55); }
+        .ffm-clean-badge.mold { background: var(--accent-deep); box-shadow: 0 2px 6px rgba(220,38,38,0.55); }
+        .ffm-clean-badge.screw { background: var(--accent-deep); box-shadow: 0 2px 6px rgba(234,88,12,0.55); }
         .ffm-clean-badge:hover { filter: brightness(1.15); }
         @keyframes ffmCleanBadge { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.06); } }
-        .ffm-tag.sc { background: rgba(234,88,12,0.14); color: #ea580c; }
+        .ffm-tag.sc { background: rgba(234,88,12,0.14); color: var(--danger); }
         .ffm-alert-click { cursor: pointer; }
-        .ffm-clean-why { background: var(--bg-subtle, #f8fafc); border-left: 3px solid #ea580c; padding: 0.6rem 0.8rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.88rem; font-weight: 600; }
+        .ffm-clean-why { background: var(--bg-subtle, var(--bg-subtle)); border-left: 3px solid var(--accent-deep); padding: 0.6rem 0.8rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.88rem; font-weight: 600; }
         .ffm-clean-why-sub { font-weight: 400; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.45; }
-        .ffm-alert-click:hover { background: var(--bg-subtle, #f8fafc); }
+        .ffm-alert-click:hover { background: var(--bg-subtle, var(--bg-subtle)); }
 
         /* 사출기 호퍼(상단 돌출부) */
         .ffm-hopper {
@@ -494,18 +494,18 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           border-bottom: none;
           border-radius: 3px 3px 0 0;
         }
-        .ffm-machine.running .ffm-hopper { border-color: #16a34a; }
-        .ffm-machine.fault .ffm-hopper { border-color: #ef4444; }
+        .ffm-machine.running .ffm-hopper { border-color: var(--success); }
+        .ffm-machine.fault .ffm-hopper { border-color: var(--danger); }
 
         .ffm-body { display: flex; flex-direction: column; justify-content: center; gap: 3px; width: 100%; min-width: 0; }
         .ffm-top { display: flex; align-items: center; justify-content: space-between; }
         .ffm-code { font-size: 0.82rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
 
         .ffm-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
-        .ffm-dot.running { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.18); animation: ffmPulse 1.6s infinite; }
-        .ffm-dot.idle { background: #94a3b8; }
-        .ffm-dot.fault { background: #ef4444; }
-        .ffm-dot.missing { background: #cbd5e1; }
+        .ffm-dot.running { background: var(--primary); box-shadow: 0 0 0 3px rgba(22,163,74,0.18); animation: ffmPulse 1.6s infinite; }
+        .ffm-dot.idle { background: var(--text-subtle); }
+        .ffm-dot.fault { background: var(--accent-deep); }
+        .ffm-dot.missing { background: var(--border-strong); }
         @keyframes ffmPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(22,163,74,0.25); } 50% { box-shadow: 0 0 0 5px rgba(22,163,74,0.05); } }
 
         .ffm-product {
@@ -513,8 +513,8 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .ffm-state { font-size: 0.7rem; font-weight: 700; }
-        .ffm-state.idle { color: #64748b; }
-        .ffm-state.fault { color: #ef4444; }
+        .ffm-state.idle { color: var(--text-muted); }
+        .ffm-state.fault { color: var(--danger); }
         .ffm-state.missing { color: var(--text-subtle); }
 
         .ffm-gauge {
@@ -523,7 +523,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         }
         .ffm-gauge-fill {
           position: absolute; inset: 0; right: auto;
-          background: linear-gradient(90deg, #22c55e, #16a34a);
+          background: linear-gradient(90deg, var(--primary), var(--primary));
           border-radius: 7px; transition: width 0.4s;
         }
         .ffm-gauge-text {
@@ -536,7 +536,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-legend span { display: inline-flex; align-items: center; gap: 5px; }
         .ffm-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-        .ffm-extras { margin-top: 10px; font-size: 0.78rem; color: var(--warning); background: var(--warning-soft); border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; }
+        .ffm-extras { margin-top: 10px; font-size: 0.78rem; color: var(--warning); background: var(--warning-soft); border: 1px solid var(--accent-deep); border-radius: 8px; padding: 8px 12px; }
 
         /* === 우측 종합 현황 패널 === */
         .ffm-side { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 12px; min-height: 0; }
@@ -563,14 +563,14 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-eta li { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; }
         .ffm-eta-code { font-weight: 800; color: var(--text-main); min-width: 44px; }
         .ffm-eta-prod { flex: 1; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-        .ffm-eta-time { font-weight: 700; color: #16a34a; white-space: nowrap; }
+        .ffm-eta-time { font-weight: 700; color: var(--success); white-space: nowrap; }
 
         /* 오늘 생산 */
         .ffm-today-num { font-size: 1.6rem; font-weight: 800; color: var(--text-main); line-height: 1.1; }
         .ffm-today-num span { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
         .ffm-today-cmp { font-size: 0.76rem; color: var(--text-muted); margin: 4px 0 10px; }
-        .ffm-today-cmp .up { color: #16a34a; font-weight: 700; }
-        .ffm-today-cmp .down { color: #ef4444; font-weight: 700; }
+        .ffm-today-cmp .up { color: var(--success); font-weight: 700; }
+        .ffm-today-cmp .down { color: var(--danger); font-weight: 700; }
         .ffm-today-bars { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
         .ffm-today-bar { position: relative; height: 16px; background: var(--bg-subtle); border-radius: 8px; overflow: hidden; }
         .ffm-today-bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; min-width: 2px; transition: width 0.4s; }
@@ -582,23 +582,23 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
         .ffm-tag.im { background: var(--success-soft); color: var(--success); }
         .ffm-tag.dl { background: var(--danger-soft); color: var(--danger); }
-        .ffm-tag.cl { background: #dc2626; color: #fff; }
+        .ffm-tag.cl { background: var(--accent-deep); color: #fff; }
         .ffm-alert-label { flex: 1; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .ffm-alert-val { font-weight: 700; color: var(--text-muted); white-space: nowrap; }
 
         /* 원재료 소진 예상 */
         .ffm-mat-list { display: flex; flex-direction: column; gap: 6px; }
         .ffm-mat-row { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; padding: 5px 8px; border-radius: 7px; background: var(--bg-subtle); border-left: 3px solid var(--border); }
-        .ffm-mat-row.critical { border-left-color: #ef4444; background: rgba(239,68,68,0.06); }
-        .ffm-mat-row.warn { border-left-color: #f59e0b; background: rgba(245,158,11,0.06); }
-        .ffm-mat-row.ok { border-left-color: #16a34a; }
+        .ffm-mat-row.critical { border-left-color: var(--danger); background: rgba(239,68,68,0.06); }
+        .ffm-mat-row.warn { border-left-color: var(--danger); background: rgba(245,158,11,0.06); }
+        .ffm-mat-row.ok { border-left-color: var(--success); }
         .ffm-mat-name { font-weight: 700; color: var(--text-main); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .ffm-mat-stock { color: var(--text-muted); white-space: nowrap; }
         .ffm-mat-rate { color: var(--text-muted); white-space: nowrap; opacity: 0.85; }
         .ffm-mat-eta { font-weight: 800; white-space: nowrap; min-width: 64px; text-align: right; }
-        .ffm-mat-eta.critical { color: #ef4444; }
-        .ffm-mat-eta.warn { color: #d97706; }
-        .ffm-mat-eta.ok { color: #16a34a; }
+        .ffm-mat-eta.critical { color: var(--danger); }
+        .ffm-mat-eta.warn { color: var(--danger); }
+        .ffm-mat-eta.ok { color: var(--success); }
 
         .ffm-empty-sm { font-size: 0.78rem; color: var(--text-muted); margin: auto; padding: 12px 0; text-align: center; }
 

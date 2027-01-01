@@ -349,7 +349,7 @@ const Expenses = () => {
         { header: '출처', width: '90px', render: (r) => <span className="exp-src">{r.source || '-'}</span> },
         { header: '거래처', accessor: 'vendor', width: '140px', render: (r) => r.vendor || '-' },
         { header: '품목/적요', accessor: 'description', width: '180px', render: (r) => r.description || '-' },
-        { header: '금액', width: '120px', render: (r) => <strong style={{ color: '#ef4444' }}>{won(r.amount)}</strong> },
+        { header: '금액', width: '120px', render: (r) => <strong style={{ color: 'var(--danger)' }}>{won(r.amount)}</strong> },
         { header: '결제수단', accessor: 'payment_method', width: '100px', render: (r) => r.payment_method || '-' },
     ];
 
@@ -395,10 +395,10 @@ const Expenses = () => {
 
             {/* KPI */}
             <MiniKpiCards cards={[
-                { label: `${selectedYear}년 총지출`, value: won(summary.yearTotal), color: '#ef4444', icon: <Wallet size={18} /> },
-                { label: '이번달 총지출', value: won(summary.thisMonth), color: '#f59e0b', icon: <Calendar size={18} /> },
-                { label: '월평균 지출', value: won(summary.monthlyAvg), color: '#6366f1', icon: <TrendingDown size={18} /> },
-                { label: '지출 건수', value: `${summary.count}건`, color: '#10b981', icon: <Receipt size={18} /> },
+                { label: `${selectedYear}년 총지출`, value: won(summary.yearTotal), color: 'var(--danger)', icon: <Wallet size={18} /> },
+                { label: '이번달 총지출', value: won(summary.thisMonth), color: 'var(--danger)', icon: <Calendar size={18} /> },
+                { label: '월평균 지출', value: won(summary.monthlyAvg), color: 'var(--success)', icon: <TrendingDown size={18} /> },
+                { label: '지출 건수', value: `${summary.count}건`, color: 'var(--success)', icon: <Receipt size={18} /> },
             ]} />
 
             {/* 월별 총지출 차트 */}
@@ -414,7 +414,7 @@ const Expenses = () => {
                         <Tooltip formatter={(v) => won(v)} labelStyle={{ color: '#111' }} />
                         <Bar dataKey="total" radius={[4, 4, 0, 0]}>
                             {monthlyData.map((m, i) => (
-                                <Cell key={i} fill={m.total >= maxMonthly * 0.99 ? '#ef4444' : '#f87171'} />
+                                <Cell key={i} fill={m.total >= maxMonthly * 0.99 ? 'var(--accent-deep)' : 'var(--accent-deep)'} />
                             ))}
                         </Bar>
                     </BarChart>
@@ -438,7 +438,7 @@ const Expenses = () => {
                                             <span style={{ fontWeight: 600 }}>{won(c.total)} <span style={{ color: 'var(--text-muted)' }}>({pct.toFixed(0)}%)</span></span>
                                         </div>
                                         <div style={{ height: 6, background: 'var(--bg-subtle)', borderRadius: 3 }}>
-                                            <div style={{ width: `${pct}%`, height: '100%', background: '#ef4444', borderRadius: 3 }} />
+                                            <div style={{ width: `${pct}%`, height: '100%', background: 'var(--accent-deep)', borderRadius: 3 }} />
                                         </div>
                                     </div>
                                 );
@@ -482,7 +482,7 @@ const Expenses = () => {
                         {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
                     <span style={{ marginLeft: 'auto', fontSize: '0.9rem' }}>
-                        {filtered.length}건 · 합계 <strong style={{ color: '#ef4444' }}>{won(filteredTotal)}</strong>
+                        {filtered.length}건 · 합계 <strong style={{ color: 'var(--danger)' }}>{won(filteredTotal)}</strong>
                     </span>
                     <ExcelToolbar data={filtered} columns={EXCEL_COLUMNS} fileName="지출내역" onImport={handleImport} />
                 </div>
@@ -554,10 +554,10 @@ const Expenses = () => {
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
                 .year-select, .flt { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); font-size: 0.9rem; }
                 .btn-primary-exp, .btn-sync, .btn-htx, .btn-cancel { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
-                .btn-primary-exp { background: #ef4444; color: #fff; }
-                .btn-primary-exp:hover { background: #dc2626; }
-                .btn-htx { background: #2563eb; color: #fff; }
-                .btn-htx:hover { background: #1d4ed8; }
+                .btn-primary-exp { background: var(--accent-deep); color: #fff; }
+                .btn-primary-exp:hover { background: var(--accent-deep); }
+                .btn-htx { background: var(--primary); color: #fff; }
+                .btn-htx:hover { background: var(--primary); }
                 .btn-htx:disabled { opacity: 0.6; cursor: default; }
                 .btn-sync { background: var(--bg-card); color: var(--text-main); border-color: var(--border); }
                 .btn-sync:hover { background: var(--bg-subtle); }
@@ -568,15 +568,15 @@ const Expenses = () => {
                 .guide-panel li { margin-bottom: 0.3rem; }
                 .spin { animation: expspin 0.9s linear infinite; }
                 @keyframes expspin { to { transform: rotate(360deg); } }
-                .exp-badge { padding: 2px 8px; border-radius: 999px; background: rgba(239,68,68,0.1); color: #ef4444; font-size: 0.78rem; font-weight: 600; }
+                .exp-badge { padding: 2px 8px; border-radius: 999px; background: rgba(239,68,68,0.1); color: var(--danger); font-size: 0.78rem; font-weight: 600; }
                 .exp-src { font-size: 0.8rem; color: var(--text-muted); }
                 .exp-split { display: grid; grid-template-columns: minmax(min(220px, 100%), 1fr) 2fr; gap: 1.25rem; margin-bottom: 1.25rem; align-items: start; }
                 @media (max-width: 768px) { .exp-split { grid-template-columns: 1fr; } }
                 .month-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
                 @media (max-width: 768px) { .month-grid { grid-template-columns: repeat(3, 1fr); } }
                 .month-cell { display: flex; flex-direction: column; gap: 2px; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s; text-align: left; }
-                .month-cell:hover { border-color: #ef4444; }
-                .month-cell.active { border-color: #ef4444; background: rgba(239,68,68,0.08); }
+                .month-cell:hover { border-color: var(--danger); }
+                .month-cell.active { border-color: var(--danger); background: rgba(239,68,68,0.08); }
                 .mc-label { font-size: 0.75rem; color: var(--text-muted); }
                 .mc-total { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
                 .mc-count { font-size: 0.68rem; color: var(--text-subtle); }
@@ -584,7 +584,7 @@ const Expenses = () => {
                 .search-box input { border: none; background: transparent; outline: none; color: var(--text-main); font-size: 0.9rem; width: 200px; }
                 .icon-btn { display: inline-flex; padding: 0.35rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; color: var(--text-main); }
                 .icon-btn:hover { background: var(--bg-subtle); }
-                .icon-btn.danger:hover { background: rgba(239,68,68,0.1); color: #ef4444; border-color: #ef4444; }
+                .icon-btn.danger:hover { background: rgba(239,68,68,0.1); color: var(--danger); border-color: var(--danger); }
                 .exp-form { display: flex; flex-direction: column; gap: 0.75rem; }
                 .exp-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--text-muted); }
                 .exp-form input, .exp-form select { padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); font-size: 0.92rem; }

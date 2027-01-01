@@ -596,7 +596,7 @@ const Header = ({ onToggleSidebar }) => {
                 }
 
                 .notif-delete:hover {
-                    color: #ef4444;
+                    color: var(--danger);
                 }
 
                 .no-notifications {

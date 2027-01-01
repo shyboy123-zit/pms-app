@@ -441,12 +441,12 @@ const PaymentTab = () => {
                     <div style={{ display: 'flex', gap: '1.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
                             <DonutKpi size={120}
-                                segments={[{ value: totals.receivable, color: '#dc2626' }, { value: totals.payable, color: '#2563eb' }]}
+                                segments={[{ value: totals.receivable, color: 'var(--danger)' }, { value: totals.payable, color: 'var(--success)' }]}
                                 centerValue={`${(totals.receivable - totals.payable) >= 0 ? '+' : '-'}${Math.abs(Math.round((totals.receivable - totals.payable) / 10000)).toLocaleString()}만`}
                                 centerLabel="순잔액" />
                             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#dc2626', marginRight: 5 }} />미수금 ₩{totals.receivable.toLocaleString()}</span>
-                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#2563eb', marginRight: 5 }} />미지급 ₩{totals.payable.toLocaleString()}</span>
+                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: 'var(--accent-deep)', marginRight: 5 }} />미수금 ₩{totals.receivable.toLocaleString()}</span>
+                                <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: 'var(--primary)', marginRight: 5 }} />미지급 ₩{totals.payable.toLocaleString()}</span>
                             </div>
                         </div>
                         <div style={{ flex: 1, minWidth: 260 }}>
@@ -458,7 +458,7 @@ const PaymentTab = () => {
                                     .map(b => ({ label: b.client, net: b.receivable - b.payable }))
                                     .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))
                                     .slice(0, 6)
-                                    .map(b => ({ label: b.label, value: Math.abs(b.net), color: b.net >= 0 ? '#16a34a' : '#ef4444' }))} />
+                                    .map(b => ({ label: b.label, value: Math.abs(b.net), color: b.net >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }))} />
                         </div>
                     </div>
                 </div>
@@ -481,15 +481,15 @@ const PaymentTab = () => {
                             {clientBalances.map((b, i) => (
                                 <tr key={i}>
                                     <td className="client-cell">{b.client}</td>
-                                    <td style={{ textAlign: 'right', color: b.receivable > 0 ? '#dc2626' : '#94a3b8' }}>
+                                    <td style={{ textAlign: 'right', color: b.receivable > 0 ? 'var(--accent-deep)' : 'var(--text-subtle)' }}>
                                         ₩{b.receivable.toLocaleString()}
                                         {b.receivableCount > 0 && <span className="count-badge">{b.receivableCount}</span>}
                                     </td>
-                                    <td style={{ textAlign: 'right', color: b.payable > 0 ? '#2563eb' : '#94a3b8' }}>
+                                    <td style={{ textAlign: 'right', color: b.payable > 0 ? 'var(--primary)' : 'var(--text-subtle)' }}>
                                         ₩{b.payable.toLocaleString()}
                                         {b.payableCount > 0 && <span className="count-badge">{b.payableCount}</span>}
                                     </td>
-                                    <td style={{ textAlign: 'right', fontWeight: 700, color: (b.receivable - b.payable) >= 0 ? '#059669' : '#dc2626' }}>
+                                    <td style={{ textAlign: 'right', fontWeight: 700, color: (b.receivable - b.payable) >= 0 ? 'var(--primary)' : 'var(--accent-deep)' }}>
                                         {(b.receivable - b.payable) >= 0 ? '+' : ''}₩{(b.receivable - b.payable).toLocaleString()}
                                     </td>
                                 </tr>
@@ -541,13 +541,13 @@ const PaymentTab = () => {
                                     const taxNum = raw === '' ? null : parseFloat(String(raw).replace(/,/g, ''));
                                     const gap = (taxNum == null || !Number.isFinite(taxNum)) ? null : taxNum - r.total;
                                     return (
-                                        <tr key={r.month} style={{ background: monthFilter === r.month ? '#eff6ff' : undefined }}>
+                                        <tr key={r.month} style={{ background: monthFilter === r.month ? 'var(--primary-soft)' : undefined }}>
                                             <td style={{ fontWeight: 700, cursor: 'pointer' }}
                                                 onClick={() => { setMonthFilter(r.month); setSelectedIds(new Set()); }}
                                                 title="이 달만 목록에 보기">
                                                 {r.month}
                                                 {r.carriedInCount > 0 && (
-                                                    <div style={{ fontSize: '0.68rem', color: 'var(--warning, #b45309)', fontWeight: 600, whiteSpace: 'nowrap' }}
+                                                    <div style={{ fontSize: '0.68rem', color: 'var(--warning, var(--accent-deep))', fontWeight: 600, whiteSpace: 'nowrap' }}
                                                         title={`다른 달 출고분 ${r.carriedInCount}건이 이 달로 이월되어 청구 합계에 포함돼 있습니다`}>
                                                         ↪ 이월 유입 {r.carriedInCount}건 ₩{r.carriedIn.toLocaleString()}
                                                     </div>
@@ -672,7 +672,7 @@ const PaymentTab = () => {
                             </label>
                             <button className="bulk-pay-btn" onClick={handleBulkCarryover}
                                 disabled={selectedVouchers.length === 0 || carryBusy}
-                                style={{ background: 'var(--warning-soft, #fef3c7)', color: 'var(--warning, #b45309)' }}
+                                style={{ background: 'var(--warning-soft, var(--danger-soft))', color: 'var(--warning, var(--accent-deep))' }}
                                 title="선택한 전표의 청구월만 옮깁니다 (출고일·재고 영향 없음)">
                                 <Calendar size={15} /> {carryBusy ? '이월 중…' : '선택 이월'}
                             </button>
@@ -718,7 +718,7 @@ const PaymentTab = () => {
                                         <td>
                                             {view === 'paid' ? (v.paid_date || v.voucher_date) : v.voucher_date}
                                             {isCarried(v) && (
-                                                <div style={{ fontSize: '0.68rem', color: 'var(--warning, #b45309)', fontWeight: 700, whiteSpace: 'nowrap' }}
+                                                <div style={{ fontSize: '0.68rem', color: 'var(--warning, var(--accent-deep))', fontWeight: 700, whiteSpace: 'nowrap' }}
                                                     title={v.carryover_notes || ''}>
                                                     ↪ {v.billing_month} 청구
                                                 </div>
@@ -760,7 +760,7 @@ const PaymentTab = () => {
                                                     </button>
                                                     {isCarried(v) && (
                                                         <button className="full-pay-btn" onClick={() => handleUncarry(v)}
-                                                            style={{ background: 'var(--warning-soft, #fef3c7)', color: 'var(--warning, #b45309)' }}
+                                                            style={{ background: 'var(--warning-soft, var(--danger-soft))', color: 'var(--warning, var(--accent-deep))' }}
                                                             title={`이월 취소 → 청구월을 ${issueMonth(v)} 로 되돌림`}>
                                                             <X size={14} />
                                                         </button>
@@ -789,7 +789,7 @@ const PaymentTab = () => {
                             <div><strong>거래처:</strong> {editingVoucher.client || '-'}</div>
                             <div><strong>청구금액:</strong> ₩{parseFloat(editingVoucher.total_amount || editingVoucher.quantity * editingVoucher.unit_price || 0).toLocaleString()}</div>
                             <div><strong>기결제액:</strong> ₩{parseFloat(editingVoucher.paid_amount || 0).toLocaleString()}</div>
-                            <div><strong>잔액:</strong> <span style={{ color: '#dc2626', fontWeight: 700 }}>₩{getOutstanding(editingVoucher).toLocaleString()}</span></div>
+                            <div><strong>잔액:</strong> <span style={{ color: 'var(--danger)', fontWeight: 700 }}>₩{getOutstanding(editingVoucher).toLocaleString()}</span></div>
                         </div>
 
                         <div className="form-group">

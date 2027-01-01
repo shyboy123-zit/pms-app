@@ -290,7 +290,7 @@ const Dashboard = () => {
                     border: '1px solid #2a3a55'
                 }}>
                     <div style={{
-                        background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                        background: 'linear-gradient(135deg, var(--accent-deep), var(--accent-deep))',
                         padding: '0 14px', height: '100%',
                         display: 'flex', alignItems: 'center', gap: '5px',
                         fontWeight: 800, fontSize: '0.78rem', color: 'white',
@@ -306,7 +306,7 @@ const Dashboard = () => {
                         {newsItems[currentNewsIndex] && (
                             <a href={newsItems[currentNewsIndex].link} target="_blank" rel="noopener noreferrer"
                                 style={{
-                                    color: '#e2e8f0', textDecoration: 'none', fontSize: '0.8rem',
+                                    color: 'var(--border)', textDecoration: 'none', fontSize: '0.8rem',
                                     fontWeight: 500, display: 'flex', alignItems: 'center', gap: '8px',
                                     transition: 'opacity 0.4s ease, color 0.2s',
                                     opacity: newsFade ? 1 : 0,
@@ -318,7 +318,7 @@ const Dashboard = () => {
                                     {newsItems[currentNewsIndex].title}
                                 </span>
                                 {newsItems[currentNewsIndex].pubDate && (
-                                    <span style={{ color: '#64748b', fontSize: '0.68rem', fontWeight: 400, flexShrink: 0 }}>
+                                    <span style={{ color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 400, flexShrink: 0 }}>
                                         {new Date(newsItems[currentNewsIndex].pubDate).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
                                     </span>
                                 )}
@@ -326,7 +326,7 @@ const Dashboard = () => {
                         )}
                     </div>
                     <div style={{
-                        padding: '0 10px', fontSize: '0.65rem', color: '#64748b',
+                        padding: '0 10px', fontSize: '0.65rem', color: 'var(--text-muted)',
                         whiteSpace: 'nowrap', flexShrink: 0
                     }}>
                         {currentNewsIndex + 1}/{newsItems.length}
@@ -384,7 +384,7 @@ const Dashboard = () => {
                             const late = d < 0;
                             return (
                                 <div key={s.id} className={`due-sch-row${late ? ' late' : ''}`}>
-                                    <span className="due-sch-dday" style={{ color: late ? '#b91c1c' : d === 0 ? '#dc2626' : '#d97706' }}>
+                                    <span className="due-sch-dday" style={{ color: late ? 'var(--accent-deep)' : d === 0 ? 'var(--accent-deep)' : 'var(--accent-deep)' }}>
                                         {ddayText(d)}
                                     </span>
                                     <span className="due-sch-cat" style={{ background: st.bg, color: st.color }}>{s.category}</span>
@@ -548,7 +548,7 @@ const Dashboard = () => {
                     .cd-mid { color: var(--text-muted); font-size: 0.82rem; white-space: nowrap; }
                     .cd-val { font-weight: 700; color: var(--text-main); white-space: nowrap; }
                     .cd-val.danger { color: var(--danger); }
-                    .cd-val.warn { color: #d97706; }
+                    .cd-val.warn { color: var(--danger); }
                     .cd-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
                     .cd-tag.mat { background: var(--warning-soft); color: var(--warning); }
                     .cd-tag.prod { background: var(--info-soft); color: var(--info); }
@@ -607,20 +607,20 @@ const Dashboard = () => {
 
                 return (
                     <div style={{
-                        background: urgentCount > 0 ? 'linear-gradient(135deg, #fef2f2, #fff7ed)' : 'linear-gradient(135deg, #fffbeb, #fef3c7)',
-                        border: `1px solid ${urgentCount > 0 ? '#fecaca' : '#fde68a'}`,
+                        background: urgentCount > 0 ? 'linear-gradient(135deg, var(--danger-soft), var(--danger-soft))' : 'linear-gradient(135deg, var(--danger-soft), var(--danger-soft))',
+                        border: `1px solid ${urgentCount > 0 ? 'var(--danger-soft)' : 'var(--danger-soft)'}`,
                         borderRadius: '16px', padding: '18px 22px', marginBottom: '1.5rem'
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <Calendar size={18} style={{ color: urgentCount > 0 ? '#dc2626' : '#d97706' }} />
-                                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: urgentCount > 0 ? '#dc2626' : '#92400e' }}>
+                                <Calendar size={18} style={{ color: urgentCount > 0 ? 'var(--accent-deep)' : 'var(--accent-deep)' }} />
+                                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: urgentCount > 0 ? 'var(--accent-deep)' : 'var(--accent-deep)' }}>
                                     연차사용촉진 대상자
                                 </span>
                                 <span style={{
                                     padding: '2px 10px', borderRadius: '12px', fontSize: '0.75rem', fontWeight: 700,
-                                    background: urgentCount > 0 ? '#fee2e2' : '#fef3c7',
-                                    color: urgentCount > 0 ? '#dc2626' : '#d97706'
+                                    background: urgentCount > 0 ? 'var(--danger-soft)' : 'var(--danger-soft)',
+                                    color: urgentCount > 0 ? 'var(--accent-deep)' : 'var(--accent-deep)'
                                 }}>
                                     {leaveAlerts.length}명
                                 </span>
@@ -633,13 +633,13 @@ const Dashboard = () => {
                                 <div key={emp.id} style={{
                                     display: 'flex', alignItems: 'center', gap: '10px',
                                     padding: '10px 14px', borderRadius: '10px',
-                                    background: emp.level === 'urgent' ? '#fff1f2' : '#fffbeb',
-                                    border: `1px solid ${emp.level === 'urgent' ? '#fecdd3' : '#fde68a'}`,
+                                    background: emp.level === 'urgent' ? 'var(--danger-soft)' : 'var(--danger-soft)',
+                                    border: `1px solid ${emp.level === 'urgent' ? '#fecdd3' : 'var(--danger-soft)'}`,
                                     flexWrap: 'wrap'
                                 }}>
                                     <span style={{
                                         padding: '2px 8px', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700,
-                                        background: emp.level === 'urgent' ? '#dc2626' : '#f59e0b',
+                                        background: emp.level === 'urgent' ? 'var(--accent-deep)' : 'var(--accent-deep)',
                                         color: 'white', whiteSpace: 'nowrap'
                                     }}>
                                         {emp.level === 'urgent' ? '🚨 긴급' : '⚠️ 주의'}
@@ -647,10 +647,10 @@ const Dashboard = () => {
                                     <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}>
                                         {emp.name}
                                     </span>
-                                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                                         {emp.department} · {emp.position}
                                     </span>
-                                    <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#dc2626' }}>
+                                    <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--danger)' }}>
                                         잔여 {emp.remainingLeave}일
                                     </span>
                                     <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', marginLeft: 'auto' }}>
@@ -725,31 +725,31 @@ const Dashboard = () => {
                 const doneCount = trainingStatus.filter(t => t.urgency === 'done').length;
 
                 const urgencyColors = {
-                    overdue: { bg: '#fef2f2', border: '#fecaca', badge: '#dc2626', text: '#991b1b' },
-                    urgent: { bg: '#fff7ed', border: '#fed7aa', badge: '#ea580c', text: '#9a3412' },
-                    warning: { bg: '#fffbeb', border: '#fde68a', badge: '#d97706', text: '#92400e' },
-                    normal: { bg: 'var(--card)', border: 'var(--border)', badge: '#6366f1', text: 'var(--text)' },
-                    done: { bg: '#f0fdf4', border: '#bbf7d0', badge: '#16a34a', text: '#166534' }
+                    overdue: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
+                    urgent: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
+                    warning: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
+                    normal: { bg: 'var(--bg-card)', border: 'var(--border)', badge: '#0b1f3b', text: 'var(--text-main)' },
+                    done: { bg: 'var(--primary-soft)', border: 'var(--primary-soft)', badge: 'var(--primary)', text: 'var(--primary)' }
                 };
 
                 return (
                     <div style={{
-                        background: overdueCount > 0 ? 'linear-gradient(135deg, #fef2f2, #fff1f2)' :
-                            urgentCount2 > 0 ? 'linear-gradient(135deg, #fff7ed, #fffbeb)' :
-                                'linear-gradient(135deg, #f0f9ff, #f0fdf4)',
-                        border: `1px solid ${overdueCount > 0 ? '#fecaca' : urgentCount2 > 0 ? '#fed7aa' : '#bae6fd'}`,
+                        background: overdueCount > 0 ? 'linear-gradient(135deg, var(--danger-soft), var(--danger-soft))' :
+                            urgentCount2 > 0 ? 'linear-gradient(135deg, var(--danger-soft), var(--danger-soft))' :
+                                'linear-gradient(135deg, var(--primary-soft), var(--primary-soft))',
+                        border: `1px solid ${overdueCount > 0 ? '#f3b679' : urgentCount2 > 0 ? 'var(--danger-soft)' : 'var(--primary-soft)'}`,
                         borderRadius: '16px', padding: '18px 22px', marginBottom: '1.5rem'
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span style={{ fontSize: '1.1rem' }}>📚</span>
-                                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: overdueCount > 0 ? '#dc2626' : '#1e293b' }}>
+                                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: overdueCount > 0 ? '#0b1f3b' : 'var(--text-main)' }}>
                                     의무교육 관리
                                 </span>
                                 <span style={{
                                     padding: '2px 10px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 700,
-                                    background: doneCount === TRAININGS.length ? '#dcfce7' : overdueCount > 0 ? '#fee2e2' : '#dbeafe',
-                                    color: doneCount === TRAININGS.length ? '#16a34a' : overdueCount > 0 ? '#dc2626' : '#2563eb'
+                                    background: doneCount === TRAININGS.length ? 'var(--primary-soft)' : overdueCount > 0 ? '#ffffff' : 'var(--primary-soft)',
+                                    color: doneCount === TRAININGS.length ? 'var(--primary)' : overdueCount > 0 ? 'var(--accent-deep)' : 'var(--primary)'
                                 }}>
                                     {doneCount}/{TRAININGS.length} 완료
                                 </span>
@@ -783,7 +783,7 @@ const Dashboard = () => {
                                                     t.urgency === 'urgent' ? `⚠️ D-${t.dday}` :
                                                         t.period === 'quarterly' ? '분기별' : '연 1회'}
                                         </span>
-                                        <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                                        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                                             {t.hours} · {t.law}
                                         </span>
                                         <span style={{ fontSize: '0.7rem', color: 'var(--text-subtle)', marginLeft: 'auto', whiteSpace: 'nowrap' }}>
@@ -895,14 +895,14 @@ const Dashboard = () => {
 
                         {todayDefects.length === 0 && todayInspections.length > 0 && (
                             <div className="empty-state success">
-                                <CheckCircle2 size={48} color="#10b981" />
+                                <CheckCircle2 size={48} color="var(--primary)" />
                                 <p>오늘은 불량이 발생하지 않았습니다!</p>
                             </div>
                         )}
 
                         {todayInspections.length === 0 && (
                             <div className="empty-state">
-                                <XCircle size={48} color="#cbd5e1" />
+                                <XCircle size={48} color="var(--border-strong)" />
                                 <p>오늘 검사 기록이 없습니다</p>
                             </div>
                         )}
@@ -964,7 +964,7 @@ const Dashboard = () => {
                             </div>
                         ) : (
                             <div className="empty-state success">
-                                <CheckCircle2 size={48} color="#10b981" />
+                                <CheckCircle2 size={48} color="var(--primary)" />
                                 <p>모든 금형이 정상 보관 중입니다</p>
                             </div>
                         )}
@@ -1049,7 +1049,7 @@ const Dashboard = () => {
                             </div>
                         ) : (
                             <div className="empty-state">
-                                <Droplets size={48} color="#cbd5e1" />
+                                <Droplets size={48} color="var(--border-strong)" />
                                 <p>원재료 소모 데이터가 없습니다</p>
                                 <p style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>제품에 원재료를 연결하면 자동 표시됩니다</p>
                             </div>
@@ -1067,17 +1067,17 @@ const Dashboard = () => {
                 {selectedCondition && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         {/* 온도 설정 */}
-                        <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '8px' }}>
+                        <div style={{ background: 'var(--bg-subtle)', padding: '1rem', borderRadius: '8px' }}>
                             <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: 'var(--text-main)' }}>🌡️ 온도 설정</h4>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem', fontSize: '0.9rem' }}>
-                                {selectedCondition.hopper_temp && <div><span style={{ color: '#64748b' }}>호퍼:</span> <strong>{selectedCondition.hopper_temp}°C</strong></div>}
-                                {selectedCondition.cylinder_temp_zone1 && <div><span style={{ color: '#64748b' }}>실린더1:</span> <strong>{selectedCondition.cylinder_temp_zone1}°C</strong></div>}
-                                {selectedCondition.cylinder_temp_zone2 && <div><span style={{ color: '#64748b' }}>실린더2:</span> <strong>{selectedCondition.cylinder_temp_zone2}°C</strong></div>}
-                                {selectedCondition.cylinder_temp_zone3 && <div><span style={{ color: '#64748b' }}>실린더3:</span> <strong>{selectedCondition.cylinder_temp_zone3}°C</strong></div>}
-                                {selectedCondition.cylinder_temp_zone4 && <div><span style={{ color: '#64748b' }}>실린더4:</span> <strong>{selectedCondition.cylinder_temp_zone4}°C</strong></div>}
-                                {selectedCondition.nozzle_temp && <div><span style={{ color: '#64748b' }}>노즐:</span> <strong>{selectedCondition.nozzle_temp}°C</strong></div>}
-                                {selectedCondition.mold_temp_fixed && <div><span style={{ color: '#64748b' }}>금형(고정):</span> <strong>{selectedCondition.mold_temp_fixed}°C</strong></div>}
-                                {selectedCondition.mold_temp_moving && <div><span style={{ color: '#64748b' }}>금형(가동):</span> <strong>{selectedCondition.mold_temp_moving}°C</strong></div>}
+                                {selectedCondition.hopper_temp && <div><span style={{ color: 'var(--text-muted)' }}>호퍼:</span> <strong>{selectedCondition.hopper_temp}°C</strong></div>}
+                                {selectedCondition.cylinder_temp_zone1 && <div><span style={{ color: 'var(--text-muted)' }}>실린더1:</span> <strong>{selectedCondition.cylinder_temp_zone1}°C</strong></div>}
+                                {selectedCondition.cylinder_temp_zone2 && <div><span style={{ color: 'var(--text-muted)' }}>실린더2:</span> <strong>{selectedCondition.cylinder_temp_zone2}°C</strong></div>}
+                                {selectedCondition.cylinder_temp_zone3 && <div><span style={{ color: 'var(--text-muted)' }}>실린더3:</span> <strong>{selectedCondition.cylinder_temp_zone3}°C</strong></div>}
+                                {selectedCondition.cylinder_temp_zone4 && <div><span style={{ color: 'var(--text-muted)' }}>실린더4:</span> <strong>{selectedCondition.cylinder_temp_zone4}°C</strong></div>}
+                                {selectedCondition.nozzle_temp && <div><span style={{ color: 'var(--text-muted)' }}>노즐:</span> <strong>{selectedCondition.nozzle_temp}°C</strong></div>}
+                                {selectedCondition.mold_temp_fixed && <div><span style={{ color: 'var(--text-muted)' }}>금형(고정):</span> <strong>{selectedCondition.mold_temp_fixed}°C</strong></div>}
+                                {selectedCondition.mold_temp_moving && <div><span style={{ color: 'var(--text-muted)' }}>금형(가동):</span> <strong>{selectedCondition.mold_temp_moving}°C</strong></div>}
                             </div>
                         </div>
 
@@ -1085,14 +1085,14 @@ const Dashboard = () => {
                         <div style={{ background: 'var(--success-soft)', padding: '1rem', borderRadius: '8px' }}>
                             <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: 'var(--success)' }}>💉 사출 조건</h4>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem', fontSize: '0.9rem' }}>
-                                {selectedCondition.injection_pressure && <div><span style={{ color: '#64748b' }}>사출압력:</span> <strong>{selectedCondition.injection_pressure} kgf/cm²</strong></div>}
-                                {selectedCondition.injection_speed && <div><span style={{ color: '#64748b' }}>사출속도:</span> <strong>{selectedCondition.injection_speed} mm/s</strong></div>}
-                                {selectedCondition.injection_time && <div><span style={{ color: '#64748b' }}>사출시간:</span> <strong>{selectedCondition.injection_time}초</strong></div>}
-                                {selectedCondition.dosing_position_1 && <div><span style={{ color: '#64748b' }}>계량위치1:</span> <strong>{selectedCondition.dosing_position_1}mm</strong></div>}
-                                {selectedCondition.injection_pressure_2 && <div><span style={{ color: '#64748b' }}>사출압력2:</span> <strong>{selectedCondition.injection_pressure_2} kgf/cm²</strong></div>}
-                                {selectedCondition.injection_speed_2 && <div><span style={{ color: '#64748b' }}>사출속도2:</span> <strong>{selectedCondition.injection_speed_2} mm/s</strong></div>}
-                                {selectedCondition.injection_time_2 && <div><span style={{ color: '#64748b' }}>사출시간2:</span> <strong>{selectedCondition.injection_time_2}초</strong></div>}
-                                {selectedCondition.dosing_position_2 && <div><span style={{ color: '#64748b' }}>계량위치2:</span> <strong>{selectedCondition.dosing_position_2}mm</strong></div>}
+                                {selectedCondition.injection_pressure && <div><span style={{ color: 'var(--text-muted)' }}>사출압력:</span> <strong>{selectedCondition.injection_pressure} kgf/cm²</strong></div>}
+                                {selectedCondition.injection_speed && <div><span style={{ color: 'var(--text-muted)' }}>사출속도:</span> <strong>{selectedCondition.injection_speed} mm/s</strong></div>}
+                                {selectedCondition.injection_time && <div><span style={{ color: 'var(--text-muted)' }}>사출시간:</span> <strong>{selectedCondition.injection_time}초</strong></div>}
+                                {selectedCondition.dosing_position_1 && <div><span style={{ color: 'var(--text-muted)' }}>계량위치1:</span> <strong>{selectedCondition.dosing_position_1}mm</strong></div>}
+                                {selectedCondition.injection_pressure_2 && <div><span style={{ color: 'var(--text-muted)' }}>사출압력2:</span> <strong>{selectedCondition.injection_pressure_2} kgf/cm²</strong></div>}
+                                {selectedCondition.injection_speed_2 && <div><span style={{ color: 'var(--text-muted)' }}>사출속도2:</span> <strong>{selectedCondition.injection_speed_2} mm/s</strong></div>}
+                                {selectedCondition.injection_time_2 && <div><span style={{ color: 'var(--text-muted)' }}>사출시간2:</span> <strong>{selectedCondition.injection_time_2}초</strong></div>}
+                                {selectedCondition.dosing_position_2 && <div><span style={{ color: 'var(--text-muted)' }}>계량위치2:</span> <strong>{selectedCondition.dosing_position_2}mm</strong></div>}
                             </div>
                         </div>
 
@@ -1100,21 +1100,21 @@ const Dashboard = () => {
                         <div style={{ background: 'var(--info-soft)', padding: '1rem', borderRadius: '8px' }}>
                             <h4 style={{ marginBottom: '0.75rem', fontWeight: 700, color: 'var(--info)' }}>⚙️ 보압 및 기타</h4>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem', fontSize: '0.9rem' }}>
-                                {selectedCondition.holding_pressure && <div><span style={{ color: '#64748b' }}>보압:</span> <strong>{selectedCondition.holding_pressure} kgf/cm²</strong></div>}
-                                {selectedCondition.holding_speed && <div><span style={{ color: '#64748b' }}>보압속도:</span> <strong>{selectedCondition.holding_speed} mm/s</strong></div>}
-                                {selectedCondition.holding_time && <div><span style={{ color: '#64748b' }}>보압시간:</span> <strong>{selectedCondition.holding_time}초</strong></div>}
-                                {selectedCondition.back_pressure && <div><span style={{ color: '#64748b' }}>배압:</span> <strong>{selectedCondition.back_pressure} kgf/cm²</strong></div>}
-                                {selectedCondition.cooling_time && <div><span style={{ color: '#64748b' }}>냉각시간:</span> <strong>{selectedCondition.cooling_time}초</strong></div>}
-                                {selectedCondition.cycle_time && <div><span style={{ color: '#64748b' }}>사이클타임:</span> <strong>{selectedCondition.cycle_time}초</strong></div>}
-                                {selectedCondition.shot_size && <div><span style={{ color: '#64748b' }}>샷크기:</span> <strong>{selectedCondition.shot_size}mm</strong></div>}
-                                {selectedCondition.screw_rpm && <div><span style={{ color: '#64748b' }}>스크류RPM:</span> <strong>{selectedCondition.screw_rpm}</strong></div>}
-                                {selectedCondition.cushion && <div><span style={{ color: '#64748b' }}>쿠션:</span> <strong>{selectedCondition.cushion}mm</strong></div>}
+                                {selectedCondition.holding_pressure && <div><span style={{ color: 'var(--text-muted)' }}>보압:</span> <strong>{selectedCondition.holding_pressure} kgf/cm²</strong></div>}
+                                {selectedCondition.holding_speed && <div><span style={{ color: 'var(--text-muted)' }}>보압속도:</span> <strong>{selectedCondition.holding_speed} mm/s</strong></div>}
+                                {selectedCondition.holding_time && <div><span style={{ color: 'var(--text-muted)' }}>보압시간:</span> <strong>{selectedCondition.holding_time}초</strong></div>}
+                                {selectedCondition.back_pressure && <div><span style={{ color: 'var(--text-muted)' }}>배압:</span> <strong>{selectedCondition.back_pressure} kgf/cm²</strong></div>}
+                                {selectedCondition.cooling_time && <div><span style={{ color: 'var(--text-muted)' }}>냉각시간:</span> <strong>{selectedCondition.cooling_time}초</strong></div>}
+                                {selectedCondition.cycle_time && <div><span style={{ color: 'var(--text-muted)' }}>사이클타임:</span> <strong>{selectedCondition.cycle_time}초</strong></div>}
+                                {selectedCondition.shot_size && <div><span style={{ color: 'var(--text-muted)' }}>샷크기:</span> <strong>{selectedCondition.shot_size}mm</strong></div>}
+                                {selectedCondition.screw_rpm && <div><span style={{ color: 'var(--text-muted)' }}>스크류RPM:</span> <strong>{selectedCondition.screw_rpm}</strong></div>}
+                                {selectedCondition.cushion && <div><span style={{ color: 'var(--text-muted)' }}>쿠션:</span> <strong>{selectedCondition.cushion}mm</strong></div>}
                             </div>
                         </div>
 
                         {/* 비고 */}
                         {selectedCondition.notes && (
-                            <div style={{ padding: '1rem', background: 'white', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
+                            <div style={{ padding: '1rem', background: 'white', border: '1px solid var(--border)', borderRadius: '8px' }}>
                                 <h4 style={{ marginBottom: '0.5rem', fontWeight: 700 }}>📝 비고</h4>
                                 <p style={{ fontSize: '0.95rem', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{selectedCondition.notes}</p>
                             </div>
@@ -1125,14 +1125,14 @@ const Dashboard = () => {
             <style>{`
                 /* 다가오는 일정 (일정관리 D-N 알림) */
                 /* 예약 입출고 — 일정 알림(노랑)과 구별되게 파랑 계열 */
-                .sched-tx { background: var(--info-soft); border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6;
+                .sched-tx { background: var(--info-soft); border: 1px solid var(--primary-soft); border-left: 4px solid var(--primary);
                     border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
                 .sched-tx-head { display: flex; align-items: center; gap: 7px; color: var(--info);
                     font-size: 0.92rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
-                .sched-tx-sub { font-size: 0.78rem; color: #3b82f6; font-weight: 600; }
+                .sched-tx-sub { font-size: 0.78rem; color: var(--success); font-weight: 600; }
                 .sched-tx-list { display: flex; flex-direction: column; gap: 5px; }
                 .sched-tx-item { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
-                    border: 1px solid #dbeafe; border-radius: 8px; font-size: 0.85rem; }
+                    border: 1px solid var(--primary-soft); border-radius: 8px; font-size: 0.85rem; }
                 .sched-tx-date { font-weight: 800; font-size: 0.82rem; color: var(--info); white-space: nowrap; }
                 .sched-tx-type { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
                 .sched-tx-type.is-in { background: var(--success-soft); color: var(--success); }
@@ -1140,28 +1140,28 @@ const Dashboard = () => {
                 .sched-tx-name { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted);
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                 .sched-tx-qty { font-weight: 700; color: var(--text-muted); white-space: nowrap; }
-                .sched-tx-client { font-size: 0.78rem; color: #64748b; white-space: nowrap; }
-                .sched-tx-more { font-size: 0.8rem; color: #3b82f6; padding-left: 4px; }
+                .sched-tx-client { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+                .sched-tx-more { font-size: 0.8rem; color: var(--success); padding-left: 4px; }
 
-                .due-sch { background: var(--warning-soft); border: 1px solid #fcd34d; border-left: 4px solid #f59e0b;
+                .due-sch { background: var(--warning-soft); border: 1px solid var(--accent-deep); border-left: 4px solid var(--accent-deep);
                     border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
                 .due-sch-head { display: flex; align-items: center; gap: 7px; color: var(--warning); font-size: 0.92rem; margin-bottom: 0.6rem; }
                 .due-sch-all { margin-left: auto; border: none; background: none; color: var(--warning); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
                 .due-sch-all:hover { text-decoration: underline; }
                 .due-sch-list { display: flex; flex-direction: column; gap: 5px; }
                 .due-sch-row { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
-                    border: 1px solid #fde68a; border-radius: 8px; font-size: 0.85rem; }
-                .due-sch-row.late { border-color: #fecaca; background: #fff5f5; }
+                    border: 1px solid var(--danger-soft); border-radius: 8px; font-size: 0.85rem; }
+                .due-sch-row.late { border-color: var(--danger-soft); background: #fff5f5; }
                 .due-sch-dday { font-weight: 800; min-width: 58px; font-size: 0.82rem; }
                 .due-sch-cat { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
                 .due-sch-title { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted); cursor: pointer;
                     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                 .due-sch-title:hover { text-decoration: underline; }
                 .due-sch-date { color: #a8a29e; font-size: 0.76rem; white-space: nowrap; }
-                .due-sch-item { margin-left: 7px; font-weight: 600; font-size: 0.78rem; color: #7c3aed; }
-                .due-sch-done { border: 1px solid #e2e8f0; background: var(--bg-card); border-radius: 6px; padding: 3px 10px;
+                .due-sch-item { margin-left: 7px; font-weight: 600; font-size: 0.78rem; color: var(--primary); }
+                .due-sch-done { border: 1px solid var(--border); background: var(--bg-card); border-radius: 6px; padding: 3px 10px;
                     font-size: 0.76rem; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
-                .due-sch-done:hover { background: var(--success-soft); border-color: #86efac; color: var(--success); }
+                .due-sch-done:hover { background: var(--success-soft); border-color: var(--primary-soft); color: var(--success); }
                 .due-sch-more { font-size: 0.8rem; color: var(--warning); cursor: pointer; padding: 3px 11px; }
                 @media (max-width: 640px) {
                     .due-sch-date { display: none; }
@@ -1183,7 +1183,7 @@ const Dashboard = () => {
                     font-size: 2rem;
                     font-weight: 800;
                     margin-bottom: 0.25rem;
-                    background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+                    background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
                     background-clip: text;
@@ -1221,42 +1221,42 @@ const Dashboard = () => {
                 }
 
                 .stat-card.running .stat-icon {
-                    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+                    background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary-soft) 100%);
                     color: var(--info);
                 }
 
                 .stat-card.stock .stat-icon {
-                    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+                    background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     color: var(--warning);
                 }
 
                 .stat-card.stock.alert .stat-icon {
-                    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+                    background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     color: var(--danger);
                 }
 
                 .stat-card.overstock .stat-icon {
-                    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+                    background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary-soft) 100%);
                     color: var(--info);
                 }
 
                 .stat-card.overstock.warning .stat-icon {
-                    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+                    background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     color: var(--warning);
                 }
 
                 .stat-card.defect .stat-icon {
-                    background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+                    background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary-soft) 100%);
                     color: var(--primary);
                 }
 
                 .stat-card.defect.warning .stat-icon {
-                    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+                    background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     color: var(--danger);
                 }
 
                 .stat-card.defect.good .stat-icon {
-                    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+                    background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary-soft) 100%);
                     color: var(--success);
                 }
 
@@ -1332,7 +1332,7 @@ const Dashboard = () => {
                 }
 
                 .badge-live {
-                    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+                    background: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent-deep) 100%);
                     color: white;
                     font-size: 0.7rem;
                     padding: 0.25rem 0.75rem;
@@ -1348,7 +1348,7 @@ const Dashboard = () => {
                 }
 
                 .badge-alert {
-                    background: #dc2626;
+                    background: var(--accent-deep);
                     color: white;
                     font-size: 0.75rem;
                     padding: 0.25rem 0.75rem;
@@ -1357,7 +1357,7 @@ const Dashboard = () => {
                 }
 
                 .defect-rate-badge {
-                    background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+                    background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary-soft) 100%);
                     color: var(--primary);
                     font-size: 1rem;
                     padding: 0.5rem 1rem;
@@ -1376,7 +1376,7 @@ const Dashboard = () => {
                     background: var(--bg-subtle);
                     padding: 1.25rem;
                     border-radius: 10px;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid var(--border);
                     transition: all 0.2s;
                 }
 
@@ -1403,18 +1403,18 @@ const Dashboard = () => {
                     width: 12px;
                     height: 12px;
                     border-radius: 50%;
-                    background: #cbd5e1;
+                    background: var(--border-strong);
                 }
 
                 .status-dot.active {
-                    background: #10b981;
-                    box-shadow: 0 0 10px #10b981;
+                    background: var(--primary);
+                    box-shadow: 0 0 10px var(--primary);
                     animation: pulse-green 2s infinite;
                 }
 
                 @keyframes pulse-green {
-                    0%, 100% { box-shadow: 0 0 10px #10b981; }
-                    50% { box-shadow: 0 0 20px #10b981; }
+                    0%, 100% { box-shadow: 0 0 10px var(--primary); }
+                    50% { box-shadow: 0 0 20px var(--primary); }
                 }
 
                 .eq-name {
@@ -1454,14 +1454,14 @@ const Dashboard = () => {
 
                 .progress-bar {
                     height: 8px;
-                    background: #e2e8f0;
+                    background: var(--border);
                     border-radius: 4px;
                     overflow: hidden;
                 }
 
                 .progress-fill {
                     height: 100%;
-                    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+                    background: linear-gradient(90deg, var(--primary) 0%, var(--primary) 100%);
                     transition: width 0.3s;
                 }
 
@@ -1483,16 +1483,16 @@ const Dashboard = () => {
                     background: var(--bg-card);
                     padding: 1rem;
                     border-radius: 10px;
-                    border-left: 4px solid #f59e0b;
+                    border-left: 4px solid var(--accent-deep);
                 }
 
                 .stock-alert-item.high {
-                    border-left-color: #ea580c;
-                    background: #fff7ed;
+                    border-left-color: var(--danger);
+                    background: var(--danger-soft);
                 }
 
                 .stock-alert-item.critical {
-                    border-left-color: #dc2626;
+                    border-left-color: var(--danger);
                     background: var(--danger-soft);
                 }
 
@@ -1522,7 +1522,7 @@ const Dashboard = () => {
                 }
 
                 .severity-badge.high {
-                    background: #fed7aa;
+                    background: var(--danger-soft);
                     color: #7c2d12;
                 }
 
@@ -1564,13 +1564,13 @@ const Dashboard = () => {
                 }
 
                 .shortage-value {
-                    color: #dc2626;
+                    color: var(--danger);
                     font-weight: 700;
                 }
 
                 .stock-progress-bar {
                     height: 6px;
-                    background: #e2e8f0;
+                    background: var(--border);
                     border-radius: 3px;
                     overflow: hidden;
                 }
@@ -1593,17 +1593,17 @@ const Dashboard = () => {
                     padding: 1rem;
                     border-radius: 8px;
                     text-align: center;
-                    border: 2px solid #e2e8f0;
+                    border: 2px solid var(--border);
                 }
 
                 .defect-stat.danger {
                     background: var(--danger-soft);
-                    border-color: #fecaca;
+                    border-color: var(--danger-soft);
                 }
 
                 .defect-stat.success {
                     background: var(--success-soft);
-                    border-color: #bbf7d0;
+                    border-color: var(--primary-soft);
                 }
 
                 .defect-label {
@@ -1622,11 +1622,11 @@ const Dashboard = () => {
                 }
 
                 .defect-stat.danger .defect-value {
-                    color: #dc2626;
+                    color: var(--danger);
                 }
 
                 .defect-stat.success .defect-value {
-                    color: #16a34a;
+                    color: var(--success);
                 }
 
                 .defect-list-header {
@@ -1648,7 +1648,7 @@ const Dashboard = () => {
                     background: var(--bg-card);
                     padding: 0.875rem;
                     border-radius: 8px;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid var(--border);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
@@ -1668,7 +1668,7 @@ const Dashboard = () => {
 
                 .defect-type {
                     font-size: 0.8rem;
-                    color: #dc2626;
+                    color: var(--danger);
                     font-weight: 600;
                 }
 
@@ -1712,7 +1712,7 @@ const Dashboard = () => {
                 }
 
                 .empty-state.success {
-                    color: #16a34a;
+                    color: var(--success);
                 }
 
                 /* 출고 금형 위젯 */
@@ -1726,7 +1726,7 @@ const Dashboard = () => {
                     background: var(--bg-card);
                     padding: 1.25rem;
                     border-radius: 10px;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid var(--border);
                     transition: all 0.2s;
                 }
 
@@ -1736,7 +1736,7 @@ const Dashboard = () => {
                 }
 
                 .outgoing-item.overdue {
-                    border-left: 4px solid #dc2626;
+                    border-left: 4px solid var(--accent-deep);
                     background: var(--danger-soft);
                 }
 
@@ -1797,7 +1797,7 @@ const Dashboard = () => {
                 }
 
                 .detail-value.text-danger {
-                    color: #dc2626;
+                    color: var(--danger);
                     font-weight: 700;
                 }
 
@@ -1808,13 +1808,13 @@ const Dashboard = () => {
                     background: var(--bg-card);
                     padding: 1rem;
                     border-radius: 10px;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid var(--border);
                     transition: all 0.2s;
                 }
                 .mc-item:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08); }
-                .mc-item.critical { border-left: 4px solid #dc2626; background: #fef8f8; }
-                .mc-item.warning { border-left: 4px solid #f59e0b; background: #fffdf5; }
-                .mc-item.safe { border-left: 4px solid #10b981; }
+                .mc-item.critical { border-left: 4px solid var(--accent-deep); background: #fef8f8; }
+                .mc-item.warning { border-left: 4px solid var(--accent-deep); background: #fffdf5; }
+                .mc-item.safe { border-left: 4px solid var(--primary); }
 
                 .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
                 .mc-name { font-weight: 700; font-size: 1rem; color: var(--text-main); }
@@ -1826,16 +1826,16 @@ const Dashboard = () => {
                 .mc-bar-wrapper { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
                 .mc-bar { flex: 1; height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
                 .mc-bar-fill { height: 100%; border-radius: 5px; transition: width 0.5s ease; }
-                .mc-bar-fill.safe { background: linear-gradient(90deg, #10b981, #34d399); }
-                .mc-bar-fill.warning { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-                .mc-bar-fill.critical { background: linear-gradient(90deg, #dc2626, #ef4444); }
+                .mc-bar-fill.safe { background: linear-gradient(90deg, var(--primary), var(--primary)); }
+                .mc-bar-fill.warning { background: linear-gradient(90deg, var(--accent-deep), var(--accent-deep)); }
+                .mc-bar-fill.critical { background: linear-gradient(90deg, var(--accent-deep), var(--accent-deep)); }
                 .mc-rate { font-size: 0.85rem; font-weight: 800; min-width: 48px; text-align: right; }
 
                 .mc-details { display: flex; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
                 .mc-detail { display: flex; flex-direction: column; }
                 .mc-detail-label { font-size: 0.7rem; color: var(--text-subtle); font-weight: 500; }
                 .mc-detail-value { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
-                .mc-detail-value.consumed { color: #dc2626; }
+                .mc-detail-value.consumed { color: var(--danger); }
 
                 .mc-products { display: flex; gap: 4px; flex-wrap: wrap; }
                 .mc-product-tag {
@@ -1855,7 +1855,7 @@ const Dashboard = () => {
                 }
                 .mc-date-input {
                     padding: 4px 8px;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid var(--border);
                     border-radius: 6px;
                     font-size: 0.8rem;
                     font-weight: 600;
@@ -1865,19 +1865,19 @@ const Dashboard = () => {
                 }
                 .mc-date-btn {
                     padding: 4px 8px;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid var(--border);
                     border-radius: 6px;
                     background: var(--bg-subtle);
                     cursor: pointer;
                     font-size: 0.75rem;
                     transition: all 0.15s;
                 }
-                .mc-date-btn:hover { background: #e2e8f0; }
+                .mc-date-btn:hover { background: var(--border); }
                 .mc-today-btn {
                     padding: 4px 10px;
                     border: none;
                     border-radius: 6px;
-                    background: linear-gradient(135deg, #4f46e5, #6366f1);
+                    background: linear-gradient(135deg, var(--primary), var(--primary));
                     color: white;
                     font-size: 0.72rem;
                     font-weight: 700;
@@ -1899,12 +1899,12 @@ const Dashboard = () => {
                     height: 40px;
                     border-radius: 6px;
                     object-fit: cover;
-                    border: 2px solid #fee2e2;
+                    border: 2px solid var(--danger-soft);
                     transition: all 0.2s;
                 }
 
                 .defect-thumb:hover {
-                    border-color: #f87171;
+                    border-color: var(--danger);
                     transform: scale(1.15);
                     z-index: 1;
                 }
@@ -1971,7 +1971,7 @@ const Dashboard = () => {
                                                     </span>
                                                 </div>
                                                 {m.stock != null && (
-                                                    <div style={{ marginTop: 6, fontSize: '0.76rem', color: short ? '#dc2626' : '#94a3b8', fontWeight: short ? 700 : 400 }}>
+                                                    <div style={{ marginTop: 6, fontSize: '0.76rem', color: short ? 'var(--accent-deep)' : 'var(--text-subtle)', fontWeight: short ? 700 : 400 }}>
                                                         신재 재고 {m.stock.toLocaleString()}kg {short ? `→ ${(m.virgin - m.stock).toFixed(1)}kg 부족 ⚠️` : '✓'}
                                                     </div>
                                                 )}
@@ -2015,7 +2015,7 @@ const Dashboard = () => {
                                                     <td style={{ padding: '0.5rem 0.6rem', textAlign: 'right', color: 'var(--success)', fontWeight: 700 }}>{r.regrindKg.toFixed(1)}</td>
                                                 </tr>
                                             ))}
-                                            <tr style={{ borderTop: '2px solid #94a3b8', fontWeight: 800, background: 'var(--bg-subtle)' }}>
+                                            <tr style={{ borderTop: '2px solid var(--text-subtle)', fontWeight: 800, background: 'var(--bg-subtle)' }}>
                                                 <td style={{ padding: '0.6rem' }} colSpan={5}>합계</td>
                                                 <td style={{ padding: '0.6rem', textAlign: 'right' }}>{materialRequirement.totalNeeded.toFixed(1)}</td>
                                                 <td style={{ padding: '0.6rem', textAlign: 'right', color: 'var(--info)' }}>{materialRequirement.totalVirgin.toFixed(1)}</td>
@@ -2028,7 +2028,7 @@ const Dashboard = () => {
                                     💡 분쇄는 자체 재생분이라 신재만 구매하면 됩니다. "신재(kg)" 합계만큼만 발주하세요.
                                 </div>
                                 {materialRequirement.rows.some(r => r.noRunner) && (
-                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: 'var(--danger)', background: 'var(--danger-soft)', border: '1px solid #fecaca', borderRadius: 8, padding: '0.6rem 0.8rem', lineHeight: 1.7 }}>
+                                    <div style={{ marginTop: 8, fontSize: '0.78rem', color: 'var(--danger)', background: 'var(--danger-soft)', border: '1px solid var(--danger-soft)', borderRadius: 8, padding: '0.6rem 0.8rem', lineHeight: 1.7 }}>
                                         ⚠️ <strong>런너중량이 없어 분쇄분이 빠진 품목</strong> — 아래는 신재량이 실제보다 적게 나옵니다.
                                         제품관리에서 런너중량을 넣으면 자동으로 신재:분쇄가 갈립니다.
                                         <div style={{ marginTop: 4, color: 'var(--danger)' }}>
@@ -2066,7 +2066,7 @@ const Dashboard = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem' }}>
                     {viewerImages.map((url, i) => (
                         <a key={i} href={url} target="_blank" rel="noreferrer">
-                            <img src={url} alt={`불량 사진 ${i + 1}`} style={{ width: '100%', borderRadius: '8px', border: '1px solid #e2e8f0' }} />
+                            <img src={url} alt={`불량 사진 ${i + 1}`} style={{ width: '100%', borderRadius: '8px', border: '1px solid var(--border)' }} />
                         </a>
                     ))}
                 </div>

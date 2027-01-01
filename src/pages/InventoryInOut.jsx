@@ -1616,7 +1616,7 @@ const InventoryInOut = () => {
                             {lotMismatches.length > 3 && <div>… 외 {lotMismatches.length - 3}건</div>}
                         </div>
                     </div>
-                    <button className="adjust-btn" style={{ background: 'white', color: 'var(--danger)', borderColor: 'var(--danger-soft)' }}
+                    <button className="adjust-btn" style={{ background: 'var(--bg-card)', color: 'var(--danger)', borderColor: 'var(--danger-soft)' }}
                         onClick={() => { setActiveTab('out'); setItemFilter('all'); }}>
                         출고 내역 보기
                     </button>
@@ -1803,7 +1803,7 @@ const InventoryInOut = () => {
                     </div>
 
                     <div style={{ overflowX: 'auto' }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white', fontSize: '0.9rem' }}>
+                        <table className="inv-status-tbl" style={{ width: '100%', borderCollapse: 'collapse', background: 'var(--bg-card)', fontSize: '0.9rem' }}>
                             <thead>
                                 <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
@@ -1962,7 +1962,7 @@ const InventoryInOut = () => {
                     </div>
 
                     <div style={{ overflowX: 'auto' }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white', fontSize: '0.9rem' }}>
+                        <table className="inv-status-tbl" style={{ width: '100%', borderCollapse: 'collapse', background: 'var(--bg-card)', fontSize: '0.9rem' }}>
                             <thead>
                                 <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                     <th style={{ padding: '0.7rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
@@ -2035,7 +2035,8 @@ const InventoryInOut = () => {
             ) : activeTab === 'status' ? (
                 <div className="inventory-status-table">
                     <h3 className="section-title">현재 재고 현황</h3>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', background: 'white' }}>
+                    <div style={{ overflowX: 'auto' }}>
+                    <table className="inv-status-tbl" style={{ width: '100%', borderCollapse: 'collapse', background: 'var(--bg-card)' }}>
                         <thead>
                             <tr style={{ background: 'var(--bg-subtle)', borderBottom: '2px solid var(--border)' }}>
                                 <th style={{ padding: '0.75rem', textAlign: 'left', fontWeight: 600 }}>품목코드</th>
@@ -2050,14 +2051,14 @@ const InventoryInOut = () => {
                             {inventoryStatus.map((item, idx) => (
                                 <tr key={idx} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                     <td style={{ padding: '0.75rem' }}>{item.itemCode || '-'}</td>
-                                    <td style={{ padding: '0.75rem', fontWeight: 600 }}>{item.itemName}</td>
+                                    <td className="inv-item-name" style={{ padding: '0.75rem', fontWeight: 600 }}>{item.itemName}</td>
                                     <td style={{
                                         padding: '0.75rem',
                                         textAlign: 'right',
                                         fontWeight: 600,
                                         color: item.stock > 0 ? 'var(--primary)' : item.stock < 0 ? 'var(--accent-deep)' : 'var(--text-muted)'
                                     }}>
-                                        {parseFloat(item.stock).toLocaleString()} {item.unit}
+                                        {parseFloat(item.stock).toLocaleString()}<span className="inv-unit">{item.unit}</span>
                                     </td>
                                     <td style={{ padding: '0.75rem', textAlign: 'right', color: 'var(--text-muted)' }}>
                                         ₩{parseFloat(item.lastPrice || 0).toLocaleString()}
@@ -2088,6 +2089,7 @@ const InventoryInOut = () => {
                             ))}
                         </tbody>
                     </table>
+                    </div>
                 </div>
             ) : (
                 <Table
@@ -3060,6 +3062,18 @@ const InventoryInOut = () => {
                 .lot-warn-banner { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.85rem 1rem; margin-bottom: 1rem; background: var(--danger-soft); border: 1px solid var(--danger-soft); border-left: 4px solid var(--accent-deep); border-radius: 8px; color: var(--danger); }
 
                 .inventory-status-table { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+                /* 재고현황 표 — 폰에서 '108,000 EA' 가 세 줄로 쪼개지던 것.
+                   숫자는 어떤 칸 폭에서도 통째로 붙여 쓰고, 그래서 모자라면
+                   표만 가로로 민다(표 바깥 화면은 그대로). 품목명만 줄바꿈 허용. */
+                .inv-status-tbl th, .inv-status-tbl td { white-space: nowrap; }
+                .inv-status-tbl td.inv-item-name { white-space: normal; word-break: keep-all; min-width: 6.5rem; }
+                .inv-unit { font-size: 0.78em; font-weight: 600; color: var(--text-muted); margin-left: 3px; }
+                @media (max-width: 768px) {
+                    .inventory-status-table { padding: 0.9rem; }
+                    .inv-status-tbl { font-size: 0.82rem; }
+                    .inv-status-tbl th, .inv-status-tbl td { padding: 0.5rem 0.45rem !important; }
+                }
                 .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
             `}</style>
         </div>

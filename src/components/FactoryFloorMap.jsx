@@ -328,6 +328,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
             key={c.code}
             className={`ffm-machine ${c.state} ${c.needsCleaning ? 'needs-cleaning' : ''}`}
             style={{ gridRow: c.row, gridColumn: c.col }}
+            data-lonely={cells.filter((x) => x.row === c.row).length === 1 ? '1' : undefined}
             onClick={() => c.eq && onMachineClick && onMachineClick(c.eq, c.wo)}
             title={c.state === 'running' ? '클릭하여 사출조건 보기' : c.code}
           >
@@ -616,11 +617,23 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-pop-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 
         @media (max-width: 768px) {
-          .ffm-grid { grid-auto-rows: 58px; gap: 7px; padding: 10px; }
+          .ffm-grid { gap: 7px; padding: 10px; }
           .ffm-code { font-size: 0.74rem; }
-          .ffm-product { font-size: 0.6rem; }
           .ffm-gauge-text { font-size: 0.52rem; }
           .ffm-machine { padding: 5px 6px; }
+          /* 🔴 칸 수·위치는 그대로다. 한 행에 호기가 하나뿐인 줄(왼쪽 벽)만
+             비어 있는 옆 칸 쪽으로 넓힌다 — 390px 에서 칸이 42px 라
+             제품명에 28px 밖에 안 남아 "제품 미지정"(43px)조차 안 들어갔다.
+             inline style 을 이기려면 !important 가 필요하다. */
+          .ffm-machine[data-lonely='1'] { grid-column: 1 / 3 !important; }
+          .ffm-mobile-tabs { grid-column: 3 / 6 !important; }
+          /* 아래 벽 줄은 5칸이 다 차 있어 넓힐 수 없다 — 두 줄로 접어서 최대한 보여준다 */
+          .ffm-product {
+            font-size: 0.58rem; line-height: 1.08;
+            white-space: normal; word-break: break-all;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+          }
+          .ffm-grid { grid-auto-rows: 62px; }
           /* 폰: 우측 패널 숨기고, 배치도 옆 빈 공간에 버튼 세로 배치 */
           .ffm-side { display: none !important; }
           .ffm-mobile-tabs { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 2px 4px; align-content: start; }

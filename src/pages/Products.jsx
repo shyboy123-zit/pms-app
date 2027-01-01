@@ -113,7 +113,7 @@ const Products = () => {
                 return (
                     <span style={{
                         padding: '2px 8px', borderRadius: '10px', fontSize: '0.78rem', fontWeight: 700,
-                        background: ok ? 'var(--primary-soft)' : 'var(--danger-soft)', color: ok ? 'var(--primary)' : 'var(--accent-deep)'
+                        background: ok ? 'var(--primary-soft)' : 'var(--danger-soft)', color: ok ? 'var(--primary)' : 'var(--warning)'
                     }} title={ok ? '런너로 1:1 이상 충당 가능' : '런너 부족 — 1:1 불가, 신재 더 필요'}>
                         신재 {100 - reg} : 분쇄 {reg}{ok ? '' : ' ⚠'}
                     </span>

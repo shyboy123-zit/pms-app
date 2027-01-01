@@ -43,7 +43,15 @@ const GovernmentSupport = () => {
                             id: item.pblancId || item.inqireCo || Math.random().toString(36).substr(2, 9),
                             title: item.pblancNm || '',
                             organization: item.jrsdInsttNm || '',
-                            category: item.bsnsSumryCn || item.pldirSportRealmLclasCodeNm || '',
+                            // 🔴 bsnsSumryCn 은 '분야'가 아니라 공고 본문(HTML)이다.
+                            //    먼저 보던 탓에 분야 칸에 공고 전문이 통째로 들어가
+                            //    드롭다운이 11,552px 까지 부풀고 화면이 옆으로 밀렸다.
+                            //    실제 분야는 pldirSportRealmLclasCodeNm (예: '수출').
+                            category: (item.pldirSportRealmLclasCodeNm || '')
+                                .replace(/<[^>]*>/g, '')
+                                .replace(/&[a-z]+;/gi, ' ')
+                                .trim()
+                                .slice(0, 20),
                             region: region || detectRegion(item.jrsdInsttNm || '', item.pblancNm || ''),
                             startDate: item.reqstBeginEndDe?.split('~')[0]?.trim() || '',
                             endDate: item.reqstBeginEndDe?.split('~')[1]?.trim() || '',

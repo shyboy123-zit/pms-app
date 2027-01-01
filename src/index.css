@@ -535,6 +535,10 @@ input, select, textarea {
   input.form-input,
   textarea.form-input { max-width: 100% !important; }
 
+  /* 클래스를 안 붙인 select 도 막는다 — 국가지원사업의 '분야' 칸이
+     보기 글자가 길어 11,552px 까지 부풀어 화면이 통째로 밀렸다 */
+  select { max-width: 100% !important; min-width: 0 !important; }
+
   /* 그리드·플렉스 칸은 내용보다 좁아질 수 있어야 한다 */
   .widget,
   .glass-panel { min-width: 0; }
@@ -582,6 +586,26 @@ input, select, textarea {
 
   /* 금액칸(입출고)은 자릿수가 길어 한 줄을 통째로 쓴다 */
   .simple-stat.month-stat { grid-column: 1 / -1 !important; }
+
+  /* 🔴 인쇄·PDF 서식은 A4 실치수(794/800px)로 그려야 한다.
+     화면 밖(left:-9999px)에 숨겨둔 서식까지 `max-width:100%` 가 잡는 바람에
+     폰에서 380px 로 찌그러진 채 html2canvas 에 찍혔다 — 폰으로 뽑은
+     금형수리의뢰서·급여명세서 PDF 가 눌려 나오던 원인. 화면엔 안 보이는
+     영역이라 가로 밀림과는 무관하다. */
+  [style*="-9999px"],
+  [style*="-9999px"] *,
+  .a4-sheet,
+  .a4-sheet * { max-width: none !important; }
+
+  /* 가로로 넘겨 보는 표 안에서는 글자를 토큰 한가운데서 끊지 않는다.
+     어차피 좌우로 스크롤되는 표라 끊어봐야 읽기만 나빠진다
+     ("120-6020" → 120-/6020, "2026-12-31" → 2026-/12-31).
+     공용 Table(.table-container)은 이미 nowrap 이고, 여기는
+     화면마다 직접 만든 표들이다. */
+  [style*="overflow-x: auto"] table th,
+  [style*="overflow-x: auto"] table td,
+  .usage-history-table th,
+  .usage-history-table td { white-space: nowrap; }
 }
 
 /* 본문 영역: 세로만 스크롤한다.

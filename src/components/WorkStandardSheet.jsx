@@ -250,7 +250,10 @@ const WorkStandardSheet = () => {
                 {/* 미리보기 + PDF 캡처 영역 */}
                 {product && (
                     <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
+                      {/* a4-sheet: 폰의 max-width:100% 가드에서 빼둔다 —
+                          안 그러면 794px 서식이 폰 폭으로 눌린 채 PDF 에 찍힌다 */}
                       <div
+                        className="a4-sheet"
                         style={{
                             width: PAGE_W_PX,
                             margin: '0 auto',

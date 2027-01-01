@@ -728,27 +728,26 @@ const Dashboard = () => {
                     overdue: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
                     urgent: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
                     warning: { bg: 'var(--danger-soft)', border: 'var(--danger-soft)', badge: 'var(--accent-deep)', text: 'var(--accent-deep)' },
-                    normal: { bg: 'var(--bg-card)', border: 'var(--border)', badge: '#0b1f3b', text: 'var(--text-main)' },
+                    normal: { bg: 'var(--bg-card)', border: 'var(--border)', badge: 'var(--primary)', text: 'var(--text-main)' },
                     done: { bg: 'var(--primary-soft)', border: 'var(--primary-soft)', badge: 'var(--primary)', text: 'var(--primary)' }
                 };
 
                 return (
                     <div style={{
-                        background: overdueCount > 0 ? 'linear-gradient(135deg, var(--danger-soft), var(--danger-soft))' :
-                            urgentCount2 > 0 ? 'linear-gradient(135deg, var(--danger-soft), var(--danger-soft))' :
-                                'linear-gradient(135deg, var(--primary-soft), var(--primary-soft))',
-                        border: `1px solid ${overdueCount > 0 ? '#f3b679' : urgentCount2 > 0 ? 'var(--danger-soft)' : 'var(--primary-soft)'}`,
+                        background: overdueCount > 0 ? 'var(--danger-soft)' :
+                            urgentCount2 > 0 ? 'var(--warning-soft)' : 'var(--primary-soft)',
+                        border: `1px solid ${overdueCount > 0 ? 'var(--accent-deep)' : urgentCount2 > 0 ? 'var(--danger-soft)' : 'var(--primary-soft)'}`,
                         borderRadius: '16px', padding: '18px 22px', marginBottom: '1.5rem'
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span style={{ fontSize: '1.1rem' }}>📚</span>
-                                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: overdueCount > 0 ? '#0b1f3b' : 'var(--text-main)' }}>
+                                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)' }}>
                                     의무교육 관리
                                 </span>
                                 <span style={{
                                     padding: '2px 10px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 700,
-                                    background: doneCount === TRAININGS.length ? 'var(--primary-soft)' : overdueCount > 0 ? '#ffffff' : 'var(--primary-soft)',
+                                    background: doneCount === TRAININGS.length ? 'var(--primary-soft)' : overdueCount > 0 ? 'var(--bg-card)' : 'var(--primary-soft)',
                                     color: doneCount === TRAININGS.length ? 'var(--primary)' : overdueCount > 0 ? 'var(--accent-deep)' : 'var(--primary)'
                                 }}>
                                     {doneCount}/{TRAININGS.length} 완료

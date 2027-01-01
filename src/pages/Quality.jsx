@@ -1945,7 +1945,7 @@ const Quality = () => {
 
                 .filter-chip.active {
                     background: var(--primary);
-                    color: white;
+                    color: var(--primary-text);
                     border-color: var(--success);
                 }
 

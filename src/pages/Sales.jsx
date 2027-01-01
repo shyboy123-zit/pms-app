@@ -1300,7 +1300,7 @@ const Sales = () => {
 
                 .btn-primary-sales { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; }
                 .btn-primary-sales:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
-                .btn-report { background: var(--primary); color: white; padding: 0.6rem 1.1rem; border-radius: 10px; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; font-size: 0.9rem; }
+                .btn-report { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.1rem; border-radius: 10px; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; font-size: 0.9rem; }
                 .btn-report:hover { background: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
 
                 /* 탭 네비게이션 */
@@ -1357,7 +1357,7 @@ const Sales = () => {
                 .current-row { background: #f5f3ff !important; }
                 .current-row:hover { background: var(--primary-soft) !important; }
                 .month-cell { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-                .current-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 700; background: var(--primary); color: white; }
+                .current-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 700; background: var(--primary); color: var(--primary-text); }
                 .amount-cell { font-weight: 600; font-variant-numeric: tabular-nums; }
                 .sales-text { color: var(--success); }
                 .purchase-text { color: var(--success); }

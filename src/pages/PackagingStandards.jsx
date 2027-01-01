@@ -123,7 +123,7 @@ const PackagingStandards = () => {
         { header: '비닐규격', accessor: 'vinyl_spec', render: (row) => row.vinyl_spec || '-' },
         { header: '박스 종류', accessor: 'box_spec', render: (row) => row.box_spec || '-' },
         { header: '비닐색상', accessor: 'vinyl_color', render: (row) => row.vinyl_color || '-' },
-        { header: '비고', accessor: 'notes', render: (row) => row.notes || '-' }
+        { header: '비고', accessor: 'notes', render: (row) => <div className="pkg-notes">{row.notes || '-'}</div> }
     ];
 
     const openModal = (row = null) => {
@@ -422,11 +422,17 @@ const PackagingStandards = () => {
                         white-space: normal;
                         word-break: keep-all;
                         min-width: 10rem;
+                        overflow: hidden;
+                        text-overflow: clip;
+                    }
+                    /* 🔴 줄 수 제한(-webkit-line-clamp)은 td 에 직접 걸면 안 된다.
+                       display:-webkit-box 가 칸을 표 레이아웃에서 빼버려 칸 정렬이
+                       무너지고 제품명 위로 글자가 겹쳐 찍혔다. 속에 div 를 한 겹 둔다. */
+                    .pkg-page .pkg-notes {
                         display: -webkit-box;
                         -webkit-line-clamp: 2;
                         -webkit-box-orient: vertical;
                         overflow: hidden;
-                        text-overflow: ellipsis;
                     }
                 }
             `}</style>

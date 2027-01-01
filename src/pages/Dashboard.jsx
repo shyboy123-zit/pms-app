@@ -553,6 +553,20 @@ const Dashboard = () => {
                     .cd-tag.mat { background: var(--warning-soft); color: var(--warning); }
                     .cd-tag.prod { background: var(--info-soft); color: var(--info); }
                     .cd-empty { padding: 2rem; text-align: center; color: var(--text-muted); }
+
+                    /* 🔴 폰에서는 한 줄에 셋이 안 들어간다.
+                       제품명(.cd-mid)과 수치(.cd-val)가 nowrap 이라 안 줄어드는데,
+                       "CHRYSLER DS OTR BALL SEAT"(약 180px) + "22,500/50,000 (45%)"(약 140px)
+                       만으로 이미 화면을 넘는다. 그러면 남는 폭을 설비명이 다 뒤집어써서
+                       폭이 10px 로 눌리고, "100-3호 사출성형기" 가 글자 하나씩 세로로
+                       흘러내렸다(전역 overflow-wrap:break-word 가 마지막 수단으로 끊는다).
+                       → 제품명을 아랫줄로 내리고, 윗줄에 설비명과 수치만 둔다. */
+                    @media (max-width: 768px) {
+                        .cd-row { flex-wrap: wrap; row-gap: 3px; }
+                        .cd-name { flex: 1 1 auto; min-width: 7.5rem; }
+                        .cd-mid { order: 3; flex: 1 1 100%; white-space: normal; word-break: keep-all; }
+                        .cd-val { flex-shrink: 0; margin-left: auto; }
+                    }
                 `}</style>
             </Modal>
 

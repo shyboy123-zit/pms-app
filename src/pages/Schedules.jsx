@@ -284,7 +284,7 @@ const Schedules = () => {
 
                 <div className="sch-grid sch-dow">
                     {['일', '월', '화', '수', '목', '금', '토'].map((d, i) => (
-                        <div key={d} className="sch-dowcell" style={{ color: i === 0 ? 'var(--accent-deep)' : i === 6 ? 'var(--primary)' : 'var(--text-muted)' }}>{d}</div>
+                        <div key={d} className="sch-dowcell" style={{ color: i === 0 ? 'var(--warning)' : i === 6 ? 'var(--primary)' : 'var(--text-muted)' }}>{d}</div>
                     ))}
                 </div>
 
@@ -298,7 +298,7 @@ const Schedules = () => {
                                 onClick={() => canEdit && openNew(c.date)}
                                 title={canEdit ? '눌러서 이 날짜에 일정 등록' : ''}
                             >
-                                <div className="sch-daynum" style={{ color: c.dow === 0 ? 'var(--accent-deep)' : c.dow === 6 ? 'var(--primary)' : undefined }}>
+                                <div className="sch-daynum" style={{ color: c.dow === 0 ? 'var(--warning)' : c.dow === 6 ? 'var(--primary)' : undefined }}>
                                     {c.day}
                                 </div>
                                 {list.slice(0, 3).map(s => {

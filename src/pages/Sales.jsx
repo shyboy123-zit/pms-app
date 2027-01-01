@@ -1324,6 +1324,9 @@ const Sales = () => {
                 .count-icon { background: linear-gradient(135deg, var(--primary), #0b1f3b) !important; }
                 .card-body { display: flex; flex-direction: column; }
                 .card-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+                /* 살구 바탕 카드(순이익·대조경고)에서는 흐린 회색이 4.00 으로 모자란다 */
+                .summary-card.profit .card-label,
+                .summary-card.recon-warn .card-label { color: var(--warning); }
                 .card-value { font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
                 .card-change { font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 2px; margin-top: 4px; }
                 .card-change.positive { color: var(--success); }

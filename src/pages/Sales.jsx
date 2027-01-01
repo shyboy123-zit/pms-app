@@ -1356,7 +1356,7 @@ const Sales = () => {
                 .closing-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
                 .closing-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); background: var(--bg-subtle); border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; }
                 .closing-table td { padding: 12px 14px; border-bottom: 1px solid var(--bg-subtle); }
-                .closing-table tbody tr:hover { background: #fafbff; }
+                .closing-table tbody tr:hover { background: var(--bg-subtle); }
                 .current-row { background: var(--primary-soft) !important; }
                 .current-row:hover { background: var(--primary-soft) !important; }
                 .month-cell { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }

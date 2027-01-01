@@ -1830,7 +1830,7 @@ const Dashboard = () => {
                 .mc-severity-badge.safe { background: var(--success-soft); color: var(--success); }
 
                 .mc-bar-wrapper { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
-                .mc-bar { flex: 1; height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
+                .mc-bar { flex: 1; height: 10px; background: var(--bg-subtle); border-radius: 5px; overflow: hidden; }
                 .mc-bar-fill { height: 100%; border-radius: 5px; transition: width 0.5s ease; }
                 .mc-bar-fill.safe { background: linear-gradient(90deg, var(--primary), var(--primary)); }
                 .mc-bar-fill.warning { background: linear-gradient(90deg, var(--accent-deep), var(--accent-deep)); }

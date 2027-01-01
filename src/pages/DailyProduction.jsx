@@ -113,7 +113,7 @@ const DailyProduction = () => {
                         <div style={{
                             width: '100px',
                             height: '8px',
-                            background: '#e5e7eb',
+                            background: 'var(--bg-subtle)',
                             borderRadius: '4px',
                             overflow: 'hidden'
                         }}>

@@ -766,11 +766,11 @@ const InjectionConditions = () => {
                 .form-section {
                     margin-bottom: 2rem;
                     padding: 1.5rem;
-                    background: #f9fafb;
+                    background: var(--bg-subtle);
                     border-radius: 8px;
                 }
                 .stage-section {
-                    background: #f0f7ff;
+                    background: var(--primary-soft);
                     border-left: 4px solid var(--primary);
                 }
                 .stage-section.highlight {

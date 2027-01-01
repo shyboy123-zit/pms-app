@@ -579,9 +579,10 @@ const Schedules = () => {
                 .sch-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
                 .sch-dow { margin-bottom: 4px; }
                 .sch-dowcell { text-align: center; font-size: 0.8rem; font-weight: 700; padding: 4px 0; }
-                .sch-cell { min-height: 92px; border: 1px solid #eef2f7; border-radius: 8px; padding: 5px; cursor: pointer; transition: background 0.15s; }
+                .sch-cell { min-height: 92px; border: 1px solid var(--border); border-radius: 8px; padding: 5px; cursor: pointer; transition: background 0.15s; }
                 .sch-cell:hover { background: var(--bg-subtle); }
-                .sch-cell.out { background: #fcfcfd; opacity: 0.55; }
+                /* 🔴 고정 흰색이면 밤모드에서 달력 빈칸만 하얗게 뜨고 글자가 사라진다 */
+                .sch-cell.out { background: var(--bg-subtle); opacity: 0.55; }
                 .sch-cell.today { border-color: var(--success); box-shadow: inset 0 0 0 1px var(--primary); }
                 .sch-daynum { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
                 .sch-item { font-size: 0.74rem; font-weight: 600; padding: 2px 6px; border-radius: 5px; margin-bottom: 2px;

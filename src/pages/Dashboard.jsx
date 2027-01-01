@@ -1626,6 +1626,11 @@ const Dashboard = () => {
                     color: var(--danger);
                 }
 
+                /* 살구 바탕 위에서는 회색 라벨이 4.00 으로 모자란다 — 짙은 주황(4.64) */
+                .defect-stat.danger .defect-label {
+                    color: var(--warning);
+                }
+
                 .defect-stat.success .defect-value {
                     color: var(--success);
                 }

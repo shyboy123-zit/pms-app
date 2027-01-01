@@ -7,7 +7,7 @@ import React from 'react';
 // props: valuesByDate: { 'YYYY-MM-DD': number }, days?, unit?, hue?(rgb 'r,g,b')
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
-const HeatCalendar = ({ valuesByDate = {}, days = 35, unit = '', hue = '22,163,74' }) => {
+const HeatCalendar = ({ valuesByDate = {}, days = 35, unit = '', hue = '11,31,59' }) => {
   const dkey = (d) => d.toISOString().split('T')[0];
   const today = new Date();
   const start = new Date(today.getTime() - (days - 1) * 86400000);
@@ -21,7 +21,10 @@ const HeatCalendar = ({ valuesByDate = {}, days = 35, unit = '', hue = '22,163,7
     cells.push({ key, value: Number(valuesByDate[key]) || 0, label: `${d.getUTCMonth() + 1}/${d.getUTCDate()}` });
   }
   const max = Math.max(...cells.filter(Boolean).map((c) => c.value), 1);
-  const color = (v) => (v <= 0 ? 'var(--bg-subtle)' : `rgba(${hue}, ${0.18 + (v / max) * 0.82})`);
+  // 🔴 칸 안에 날짜 숫자가 들어가므로 진하기를 0.45 까지만 올린다.
+  //    예전처럼 1.0 까지 칠하면 중간 농도(0.5~0.65)에서 흰 글자도 검은 글자도
+  //    4.5:1 이 안 나오는 구간이 생긴다. 0.10~0.45 면 어느 칸이든 본문색으로 읽힌다.
+  const color = (v) => (v <= 0 ? 'var(--bg-subtle)' : `rgba(${hue}, ${0.10 + (v / max) * 0.35})`);
 
   return (
     <div>
@@ -37,7 +40,7 @@ const HeatCalendar = ({ valuesByDate = {}, days = 35, unit = '', hue = '22,163,7
             style={{
               aspectRatio: '1 / 1', borderRadius: 4, background: color(c.value),
               border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '0.55rem', color: c.value > max * 0.5 ? '#fff' : 'var(--text-muted)', fontWeight: 600,
+              fontSize: '0.6rem', color: 'var(--text-main)', fontWeight: 700,
             }}>
             {c.value > 0 ? c.label.split('/')[1] : ''}
           </div>
@@ -45,7 +48,7 @@ const HeatCalendar = ({ valuesByDate = {}, days = 35, unit = '', hue = '22,163,7
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: '0.68rem', color: 'var(--text-muted)' }}>
         적음
-        {[0.18, 0.45, 0.7, 1].map((a) => (
+        {[0.10, 0.22, 0.33, 0.45].map((a) => (
           <span key={a} style={{ width: 12, height: 12, borderRadius: 3, background: `rgba(${hue}, ${a})`, border: '1px solid var(--border)' }} />
         ))}
         많음

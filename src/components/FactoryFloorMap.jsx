@@ -361,7 +361,9 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
                   <div className="ffm-product" title={c.product?.name || ''}>{c.product?.name || '제품 미지정'}</div>
                   <div className="ffm-gauge">
                     <div className="ffm-gauge-fill" style={{ width: `${c.progress}%` }} />
-                    <span className="ffm-gauge-text">{compactNum(c.produced)}/{compactNum(c.target)} · {c.progress}%</span>
+                    <span className="ffm-gauge-text">
+                      <span className="ffm-gauge-qty">{compactNum(c.produced)}/{compactNum(c.target)} · </span>{c.progress}%
+                    </span>
                   </div>
                 </>
               ) : (
@@ -628,7 +630,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
                넓히는 것이라 문서가 가로로 넘치지는 않는다. */
             max-width: none;
           }
-          .ffm-product { font-size: 0.54rem; }
+
           .ffm-code { font-size: 0.74rem; }
           .ffm-gauge-text { font-size: 0.52rem; }
           .ffm-machine { padding: 5px 6px; }
@@ -640,11 +642,13 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           .ffm-mobile-tabs { grid-column: 3 / 6 !important; }
           /* 아래 벽 줄은 5칸이 다 차 있어 넓힐 수 없다 — 두 줄로 접어서 최대한 보여준다 */
           .ffm-product {
-            font-size: 0.58rem; line-height: 1.08;
+            font-size: 0.54rem; line-height: 1.08;
             white-space: normal; word-break: break-all;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
           }
           .ffm-grid { grid-auto-rows: 62px; }
+          /* 아래 벽 줄은 54px 이라 "12.3만/30만 · 41%"(66px)가 안 들어간다 — 퍼센트만 */
+          .ffm-machine:not([data-lonely='1']) .ffm-gauge-qty { display: none; }
           /* 폰: 우측 패널 숨기고, 배치도 옆 빈 공간에 버튼 세로 배치 */
           .ffm-side { display: none !important; }
           .ffm-mobile-tabs { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 2px 4px; align-content: start; }

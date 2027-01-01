@@ -101,8 +101,9 @@
   --bg-overlay: rgba(0, 0, 0, 0.7);
 
   --text-main: #e8eef9;
-  --text-muted: #94a3b8;
-  --text-subtle: #8b98ad;   /* 카드 5.75 / 유리판 4.50 — 종전 #64748b 은 유리판에서 2.76 */
+  --text-muted: #b4bfd0;
+  /* 주황 tint 가 겹쳐 깔린 패널(2겹) 위에서도 읽혀야 한다 — #8b98ad 는 거기서 2.84 */
+  --text-subtle: #a3b0c4;      /* tint 1겹 6.76 / 2겹 5.01 / 카드 6.9 */
   --text-inverse: #0a1020;
 
   --border: #243049;
@@ -128,7 +129,7 @@
   --warning: #ff9a4d;          /* 주의 = 따뜻함 */
   --warning-soft: rgba(255, 154, 77, 0.15);
   --danger: #ff9a4d;
-  --danger-soft: rgba(255, 154, 77, 0.22);
+  --danger-soft: rgba(255, 154, 77, 0.15);   /* 0.22 는 겹쳐 쓰인 자리에서 2겹이 되어 너무 밝다 */
   --info: #9db4d6;
   --info-soft: rgba(157, 180, 214, 0.14);
 

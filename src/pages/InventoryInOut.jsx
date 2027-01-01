@@ -3073,6 +3073,20 @@ const InventoryInOut = () => {
                     .inventory-status-table { padding: 0.9rem; }
                     .inv-status-tbl { font-size: 0.82rem; }
                     .inv-status-tbl th, .inv-status-tbl td { padding: 0.5rem 0.45rem !important; }
+
+                    /* 품목명 칸을 왼쪽에 붙박는다 — 칸이 7~11개라 옆으로 밀면
+                       어느 품목 줄인지 알 수 없었다(잔량만 보이고 품목명은 화면 밖).
+                       🔴 배경을 고정색으로 칠하면 실사 탭의 차이(살구)·신규(남색) 줄이
+                          이 칸에서만 끊긴다. tr 에 기본 바탕을 주고 inherit 으로 물려받을 것. */
+                    .inv-status-tbl tbody tr { background: var(--bg-card); }
+                    .inv-status-tbl th:nth-child(2),
+                    .inv-status-tbl td:nth-child(2) {
+                        position: sticky; left: 0; z-index: 2;
+                        background: inherit;
+                        box-shadow: 1px 0 0 var(--border);
+                        max-width: 6.6rem; white-space: normal; word-break: keep-all;
+                    }
+                    .inv-status-tbl thead th:nth-child(2) { z-index: 3; }
                 }
                 .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
             `}</style>

@@ -78,14 +78,19 @@ const PackagingStandards = () => {
             header: '제품명', accessor: 'product_name',
             render: (row) => {
                 const n = boxCountByProduct[row.product_id] || 1;
+                const nm = productName(row.product_id);
+                // 🔴 폰에서 칸이 좁아지면 "120-9300" 이 하이픈에서 "120-" / "9300" 으로
+                //    쪼개진다. 품번이라 읽기 나쁘다. 띄어쓰기가 없는 이름은 통째로 붙여
+                //    쓰고, 띄어쓰기가 있는 이름(BESTA LOWER BALL)은 그대로 접히게 둔다.
+                const solo = !/\s/.test(nm);
                 return (
                     <span>
-                        {productName(row.product_id)}
+                        <span style={solo ? { whiteSpace: 'nowrap' } : undefined}>{nm}</span>
                         {n > 1 && (
                             <span title={`이 제품은 박스 ${n}종으로 나갑니다 (행 ${n}개)`}
                                 style={{
                                     marginLeft: 6, padding: '1px 6px', borderRadius: 10, fontSize: '0.7rem',
-                                    background: 'var(--warning-bg, #fff4d6)', color: 'var(--warning-fg, #8a6100)',
+                                    background: 'var(--warning-soft)', color: 'var(--warning)',
                                     whiteSpace: 'nowrap'
                                 }}>
                                 박스 {n}종
@@ -217,7 +222,7 @@ const PackagingStandards = () => {
     );
 
     return (
-        <div className="page-container">
+        <div className="page-container pkg-page">
             <div className="page-header-row">
                 <div>
                     <h2 className="page-subtitle">포장표준관리</h2>
@@ -347,7 +352,7 @@ const PackagingStandards = () => {
                     {siblingRows.length > 0 && (
                         <div style={{
                             marginTop: '0.75rem', padding: '0.6rem 0.8rem', borderRadius: 6,
-                            background: 'var(--warning-bg, #fff4d6)', fontSize: '0.85rem'
+                            background: 'var(--warning-soft)', fontSize: '0.85rem'
                         }}>
                             <strong>이 제품은 박스 {siblingRows.length + 1}종으로 나갑니다.</strong>
                             {' '}박스 종류는 한 칸에 하나씩만 들어가므로, 박스마다 행이 따로 있습니다.
@@ -397,6 +402,33 @@ const PackagingStandards = () => {
                     gap: 1rem;
                 }
                 .pkg-form .form-group { margin-bottom: 0; }
+
+                /* 폰: 비고에는 발주서 역산 근거가 적혀 있어 한 줄 '...' 로 자르면
+                   무슨 근거인지 안 보인다. 두 줄까지 펴고 그 뒤를 자른다.
+                   (다 펴면 줄 높이가 110px 까지 뛰어 네 줄밖에 안 보인다)
+                   칸 번호로 집되 다른 화면에 번지지 않게 이 화면 안으로 묶는다. */
+                @media (max-width: 768px) {
+                    /* 제품명은 접어서 다 보이게 — 품번(120-9300)은 위 render 에서
+                       통째로 묶어 뒀으므로 하이픈에서 쪼개지지 않는다. */
+                    .pkg-page .custom-table th.sticky-col,
+                    .pkg-page .custom-table td.sticky-col {
+                        white-space: normal;
+                        word-break: keep-all;
+                        overflow: visible;
+                        text-overflow: clip;
+                    }
+
+                    .pkg-page .custom-table td[data-col-index="8"] {
+                        white-space: normal;
+                        word-break: keep-all;
+                        min-width: 10rem;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
             `}</style>
         </div>
     );

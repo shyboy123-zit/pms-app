@@ -206,8 +206,32 @@ const Table = ({ columns, data, actions, pageSize, renderExpanded }) => {
 
             .custom-table th,
             .custom-table td {
-                min-width: 100px;
+                min-width: 92px;
                 white-space: nowrap;
+                /* 🔴 글이 긴 칸 하나가 표 전체를 망가뜨린다. 포장표준관리의
+                   비고 칸은 nowrap 탓에 폭 1,377px 까지 늘어나 표가 2,413px 이
+                   됐고(화면은 342px), 아이폰 사파리는 그 넓은 칸의 글자를
+                   읽기 쉬우라고 두 배로 키워버렸다. 칸 폭에 천장을 둔다. */
+                max-width: 12rem;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            /* 버튼이 든 관리 칸은 자르지 않는다 */
+            .custom-table th:last-child,
+            .custom-table td:last-child {
+                max-width: none;
+                overflow: visible;
+            }
+
+            /* 고정열이 화면의 2/3(231px)를 먹고 있었다. 천장을 낮춘다.
+               🔴 여기서 줄바꿈(white-space:normal)을 허용하면 안 된다 —
+                  1열이 날짜인 화면이 여럿이라 "2026-12-28" 이 하이픈에서
+                  "2026-" / "12-28" 로 쪼개진다. 화면별로 품번을 보호해 둔
+                  곳에서만 따로 풀 것(예: .pkg-page). */
+            .custom-table th.sticky-col,
+            .custom-table td.sticky-col {
+                max-width: 9rem;
             }
         }
       `}</style>

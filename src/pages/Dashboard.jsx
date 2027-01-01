@@ -318,14 +318,14 @@ const Dashboard = () => {
                                     {newsItems[currentNewsIndex].title}
                                 </span>
                                 {newsItems[currentNewsIndex].pubDate && (
-                                    <span style={{ color: '#c6d0e0', fontSize: '0.68rem', fontWeight: 400, flexShrink: 0 }}>
+                                    <span className="news-time" style={{ color: '#c6d0e0', fontSize: '0.68rem', fontWeight: 400, flexShrink: 0 }}>
                                         {new Date(newsItems[currentNewsIndex].pubDate).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
                                     </span>
                                 )}
                             </a>
                         )}
                     </div>
-                    <div style={{
+                    <div className="news-count" style={{
                         padding: '0 10px', fontSize: '0.65rem', color: '#c6d0e0',
                         whiteSpace: 'nowrap', flexShrink: 0
                     }}>
@@ -1157,6 +1157,23 @@ const Dashboard = () => {
                 .sched-tx-qty { font-weight: 700; color: var(--text-muted); white-space: nowrap; }
                 .sched-tx-client { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
                 .sched-tx-more { font-size: 0.8rem; color: var(--success); padding-left: 4px; }
+
+                /* 🔴 폰: 예약 입출고 줄에서 제품명이 통째로 사라져 있었다.
+                   날짜·구분·수량·거래처가 전부 nowrap 이라 줄지 않는데 그 합(약 286px)이
+                   이미 줄 폭(273px)을 넘어, flex:1 인 제품명이 0px 로 눌린 것이다.
+                   ellipsis 조차 보일 자리가 없어 '…' 도 안 나온다.
+                   → 윗줄에 날짜·구분·수량, 아랫줄에 제품명·거래처. */
+                @media (max-width: 768px) {
+                    .sched-tx-item { flex-wrap: wrap; row-gap: 3px; }
+                    .sched-tx-qty { margin-left: auto; }
+                    .sched-tx-name { order: 3; flex: 1 1 auto; min-width: 0;
+                        white-space: normal; word-break: keep-all; overflow: visible; text-overflow: clip; }
+                    .sched-tx-client { order: 4; margin-left: auto; }
+
+                    /* 속보 띠: 시각과 번호가 90px 을 차지해 제목이 94px(7글자)밖에
+                       안 남았다. 폰에서는 제목에 자리를 다 준다. */
+                    .news-time, .news-count { display: none; }
+                }
 
                 .due-sch { background: var(--warning-soft); border: 1px solid var(--accent-deep); border-left: 4px solid var(--accent-deep);
                     border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }

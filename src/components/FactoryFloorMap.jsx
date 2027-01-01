@@ -444,7 +444,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           transition: transform 0.12s, box-shadow 0.12s;
           min-width: 0;
         }
-        .ffm-machine.running { cursor: pointer; border-color: var(--success); box-shadow: 0 0 0 1px rgba(22,163,74,0.25); }
+        .ffm-machine.running { cursor: pointer; border-color: var(--success); box-shadow: 0 0 0 1px var(--success-soft); }
         .ffm-machine.running:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(22,163,74,0.25); }
         .ffm-machine.idle { opacity: 0.92; }
         .ffm-machine.fault { border-color: var(--danger); }

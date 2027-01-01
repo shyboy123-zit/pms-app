@@ -108,29 +108,32 @@
   --border: #243049;
   --border-strong: #2d3a55;
 
-  --primary: #60a5fa;
-  --primary-hover: #3b82f6;
-  --primary-active: #2563eb;
-  --primary-soft: rgba(96, 165, 250, 0.14);
-  --primary-text: #0a1020;
+  /* 밤 팔레트도 낮과 같은 5색 체계. 어두운 바탕이라 남색·주황을 밝은 톤으로
+     뒤집어 쓴다. 역할은 낮과 동일: 차가우면 정상, 따뜻하면 주의. */
+  --primary: #9db4d6;          /* 남색의 밝은 톤 — 배경 8.97 / 카드 7.94 */
+  --primary-hover: #b0c4e0;
+  --primary-active: #9db4d6;
+  --primary-soft: rgba(157, 180, 214, 0.14);
+  --primary-text: #0a1020;     /* --primary 채움 위 글자 8.97 */
 
-  --accent: #fbbf24;
-  --accent-soft: rgba(251, 191, 36, 0.16);
+  --accent: #ff8c33;           /* 주황 채움 (글자는 --accent-text, 8.17) */
+  --accent-hover: #ff9d52;
+  --accent-soft: rgba(255, 140, 51, 0.16);
   --accent-text: #0a1020;
-  --accent-deep: #fbbf24;
+  --accent-deep: #ff9a4d;      /* 글자로도 쓰는 주황 — 배경 9.01 / 카드 7.98 */
   --on-accent-deep: #0a1020;
 
-  --success: #34d399;
-  --success-soft: rgba(52, 211, 153, 0.15);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.15);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.15);
-  --info: #60a5fa;
-  --info-soft: rgba(96, 165, 250, 0.15);
+  --success: #9db4d6;          /* 정상 = 차가움 */
+  --success-soft: rgba(157, 180, 214, 0.14);
+  --warning: #ff9a4d;          /* 주의 = 따뜻함 */
+  --warning-soft: rgba(255, 154, 77, 0.15);
+  --danger: #ff9a4d;
+  --danger-soft: rgba(255, 154, 77, 0.22);
+  --info: #9db4d6;
+  --info-soft: rgba(157, 180, 214, 0.14);
 
-  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #60a5fa 100%);
-  --gradient-luxe: linear-gradient(135deg, #0a1020 0%, #1e3a8a 50%, #60a5fa 100%);
+  --gradient-primary: linear-gradient(135deg, #9db4d6 0%, #ff9a4d 100%);
+  --gradient-luxe: linear-gradient(135deg, #7d93b5 0%, #9db4d6 45%, #ff9a4d 100%);
   --gradient-card: linear-gradient(135deg, rgba(26, 37, 65, 0.85) 0%, rgba(19, 29, 51, 0.85) 100%);
 
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);

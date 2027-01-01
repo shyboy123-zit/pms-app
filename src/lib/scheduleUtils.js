@@ -3,12 +3,14 @@
  * 페이지(Schedules.jsx)에서 직접 import 하면 lazy 청크가 대시보드에 딸려오므로 여기 둔다.
  */
 
+// 팔레트(남색·주황·살구·회색·숯) 안에서만 구분한다.
+// 색조를 5개 쓰는 대신 '채움 세기'로 급한 순서가 드러나게 했다.
 export const CATEGORIES = [
-    { key: '박스발주', color: '#7c3aed', bg: '#f3e8ff' },
-    { key: '납기', color: '#dc2626', bg: '#fee2e2' },
-    { key: '점검', color: '#0891b2', bg: '#cffafe' },
-    { key: '회계', color: '#d97706', bg: '#fef3c7' },
-    { key: '기타', color: '#475569', bg: '#f1f5f9' },
+    { key: '납기', color: 'var(--on-accent-deep)', bg: 'var(--accent-deep)' },   // 제일 급함 — 꽉 채움
+    { key: '박스발주', color: 'var(--primary-text)', bg: 'var(--primary)' },      // 남색 채움
+    { key: '회계', color: 'var(--accent-text)', bg: 'var(--accent-soft)' },       // 살구
+    { key: '점검', color: 'var(--primary)', bg: 'var(--primary-soft)' },          // 옅은 남색
+    { key: '기타', color: 'var(--text-muted)', bg: 'var(--bg-subtle)' },
 ];
 
 export const catStyle = (c) =>

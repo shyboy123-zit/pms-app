@@ -606,6 +606,10 @@ input, select, textarea {
   [style*="overflow-x: auto"] table td,
   .usage-history-table th,
   .usage-history-table td { white-space: nowrap; }
+
+  /* 급여 입력(지급/공제)을 폰에서 2칸으로 두면 칸이 115px 로 눌려
+     '기본급 직접' 같은 버튼이 세 줄로 쪼개진다 */
+  .payroll-2col { grid-template-columns: 1fr !important; }
 }
 
 /* 본문 영역: 세로만 스크롤한다.

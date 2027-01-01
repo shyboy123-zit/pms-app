@@ -929,8 +929,10 @@ const Payroll = () => {
                 </div>
             </div>
 
-            {/* 급여 입력 */}
-            <div style={{
+            {/* 급여 입력 — 폰에서는 한 칸으로 내려온다(payroll-2col).
+                2칸을 유지하면 칸이 115px 로 눌려 '기본급 직접' 같은 버튼이
+                세 줄로 쪼개진다. */}
+            <div className="payroll-2col" style={{
                 display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', marginBottom: '1.5rem'
             }}>
                 {/* 지급 항목 */}

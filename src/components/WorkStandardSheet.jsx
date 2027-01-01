@@ -447,26 +447,26 @@ const WorkStandardSheet = () => {
                         <SectionTitle>
                             <AlertTriangle
                                 size={15}
-                                style={{ verticalAlign: '-2px', marginRight: 4, color: '#dc2626' }}
+                                style={{ verticalAlign: '-2px', marginRight: 4, color: '#c2560c' }}
                             />
                             3. 불량유형 및 작업 주의사항 (과거 이력 기반)
                         </SectionTitle>
                         {defectSummary.length === 0 ? (
-                            <div data-ws-block style={{ ...emptyStyle, color: '#16a34a' }}>
+                            <div data-ws-block style={{ ...emptyStyle, color: '#0b1f3b' }}>
                                 등록된 불량 이력이 없습니다. ✓ 표준조건 준수 시 양호.
                             </div>
                         ) : (
                             <table data-ws-block style={tableStyle}>
                                 <thead>
                                     <tr>
-                                        <th style={{ ...thStyle, background: '#fef2f2' }}>불량유형</th>
-                                        <th style={{ ...thStyle, background: '#fef2f2', width: 70 }}>
+                                        <th style={{ ...thStyle, background: '#fff4e8' }}>불량유형</th>
+                                        <th style={{ ...thStyle, background: '#fff4e8', width: 70 }}>
                                             발생횟수
                                         </th>
-                                        <th style={{ ...thStyle, background: '#fef2f2', width: 100 }}>
+                                        <th style={{ ...thStyle, background: '#fff4e8', width: 100 }}>
                                             최근발생
                                         </th>
-                                        <th style={{ ...thStyle, background: '#fef2f2' }}>
+                                        <th style={{ ...thStyle, background: '#fff4e8' }}>
                                             조치사항 / 주의점
                                         </th>
                                     </tr>
@@ -474,7 +474,7 @@ const WorkStandardSheet = () => {
                                 <tbody>
                                     {defectSummary.map((d) => (
                                         <tr key={d.type}>
-                                            <td style={{ ...tdStyle, fontWeight: 700, color: '#dc2626' }}>
+                                            <td style={{ ...tdStyle, fontWeight: 700, color: '#c2560c' }}>
                                                 {d.type}
                                             </td>
                                             <td style={{ ...tdStyle, textAlign: 'center' }}>

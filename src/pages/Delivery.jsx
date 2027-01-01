@@ -242,7 +242,7 @@ const Delivery = () => {
                         <span style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
                             📦 {products.find(p => p.id === formData.product_id)?.name}
                         </span>
-                        <span style={{ fontSize: '0.85rem', color: '#0ea5e9', fontWeight: 700 }}>
+                        <span style={{ fontSize: '0.85rem', color: '#0b1f3b', fontWeight: 700 }}>
                             단가: ₩{Number(formData.unit_price).toLocaleString()}
                         </span>
                     </div>

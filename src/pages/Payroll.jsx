@@ -830,7 +830,7 @@ const Payroll = () => {
                 });
                 const months = Object.keys(byMonth).sort().slice(-6);
                 if (monthRecords.length === 0 && months.length === 0) return null;
-                const palette = ['var(--primary)', 'var(--primary)', 'var(--accent-deep)', 'var(--accent-deep)', 'var(--primary)', 'var(--primary)', '#06b6d4', 'var(--text-subtle)'];
+                const palette = ['#0b1f3b', '#ff7a18', '#5b7aa8', '#9a4208', '#1f2937', '#e8a469', '#8f9aab', '#c2560c'];
                 const deptEntries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const monthTotal = monthRecords.reduce((s, r) => s + (parseFloat(r.net_pay || 0) || 0), 0);
                 return (
@@ -1165,7 +1165,7 @@ const Payroll = () => {
                                     <div style={{ marginBottom: '8px' }}>
                                         {attendanceWeekly?.hasHours ? (
                                             <button type="button" onClick={applyAttendance}
-                                                style={{ width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid #0ea5e9', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.76rem', cursor: 'pointer' }}>
+                                                style={{ width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid #0b1f3b', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.76rem', cursor: 'pointer' }}>
                                                 📥 근태기록에서 자동 불러오기 ({yearMonth} · 총 {Math.round(attendanceWeekly.total * 10) / 10}h{attendanceWeekly.leaveTotal > 0 ? ` · 연차/반차/공휴일 유급 ${attendanceWeekly.leaveTotal}h 포함` : ''})
                                             </button>
                                         ) : (
@@ -1486,7 +1486,7 @@ const Payroll = () => {
                             }}>
                                 <div style={{ fontWeight: 700, color: 'var(--success)', marginBottom: '4px' }}>📊 주별 주휴수당 상세</div>
                                 {calculation.weeklyBreakdown.map(w => (
-                                    <div key={w.week} style={{ display: 'flex', justifyContent: 'space-between', padding: '1px 0', color: w.qualifies ? '#065f46' : 'var(--accent-deep)' }}>
+                                    <div key={w.week} style={{ display: 'flex', justifyContent: 'space-between', padding: '1px 0', color: w.qualifies ? '#0b1f3b' : 'var(--accent-deep)' }}>
                                         <span>{w.label || `${w.week}주차`}: {w.hours}h / {w.days || 0}일{w.label ? ' (전체주)' : ''} {w.qualifies ? '✅' : `❌(${w.reason})`}</span>
                                         <span style={{ fontWeight: 600 }}>{w.qualifies ? `${fmt(w.pay)}원` : '미지급'}</span>
                                     </div>

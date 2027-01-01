@@ -634,7 +634,7 @@ const Dashboard = () => {
                                     display: 'flex', alignItems: 'center', gap: '10px',
                                     padding: '10px 14px', borderRadius: '10px',
                                     background: emp.level === 'urgent' ? 'var(--danger-soft)' : 'var(--danger-soft)',
-                                    border: `1px solid ${emp.level === 'urgent' ? '#fecdd3' : 'var(--danger-soft)'}`,
+                                    border: `1px solid ${emp.level === 'urgent' ? '#ffcf9a' : 'var(--danger-soft)'}`,
                                     flexWrap: 'wrap'
                                 }}>
                                     <span style={{
@@ -1152,7 +1152,7 @@ const Dashboard = () => {
                 .due-sch-list { display: flex; flex-direction: column; gap: 5px; }
                 .due-sch-row { display: flex; align-items: center; gap: 9px; padding: 7px 11px; background: var(--bg-card);
                     border: 1px solid var(--danger-soft); border-radius: 8px; font-size: 0.85rem; }
-                .due-sch-row.late { border-color: var(--danger-soft); background: #fff5f5; }
+                .due-sch-row.late { border-color: var(--danger-soft); background: #fff4e8; }
                 .due-sch-dday { font-weight: 800; min-width: 58px; font-size: 0.82rem; }
                 .due-sch-cat { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
                 .due-sch-title { flex: 1; min-width: 0; font-weight: 600; color: var(--text-muted); cursor: pointer;
@@ -1813,8 +1813,8 @@ const Dashboard = () => {
                     transition: all 0.2s;
                 }
                 .mc-item:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08); }
-                .mc-item.critical { border-left: 4px solid var(--accent-deep); background: #fef8f8; }
-                .mc-item.warning { border-left: 4px solid var(--accent-deep); background: #fffdf5; }
+                .mc-item.critical { border-left: 4px solid var(--accent-deep); background: #fff4e8; }
+                .mc-item.warning { border-left: 4px solid var(--accent-deep); background: #fff4e8; }
                 .mc-item.safe { border-left: 4px solid var(--primary); }
 
                 .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }

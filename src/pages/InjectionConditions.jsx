@@ -774,8 +774,8 @@ const InjectionConditions = () => {
                     border-left: 4px solid var(--primary);
                 }
                 .stage-section.highlight {
-                    background: #fdf4ff;
-                    border-left-color: #d946ef;
+                    background: #eef1f6;
+                    border-left-color: #0b1f3b;
                 }
 
                 .section-title {

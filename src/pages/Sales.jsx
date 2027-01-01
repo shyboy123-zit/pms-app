@@ -1316,12 +1316,12 @@ const Sales = () => {
                 .summary-card.sales { background: linear-gradient(135deg, var(--primary-soft), var(--primary-soft)); border: 1px solid var(--primary-soft); }
                 .summary-card.purchases { background: linear-gradient(135deg, var(--primary-soft), var(--primary-soft)); border: 1px solid var(--primary); }
                 .summary-card.profit { background: linear-gradient(135deg, var(--danger-soft), var(--danger-soft)); border: 1px solid var(--danger-soft); }
-                .summary-card.count { background: linear-gradient(135deg, #f5f3ff, var(--primary-soft)); border: 1px solid #c4b5fd; }
+                .summary-card.count { background: linear-gradient(135deg, #eef1f6, var(--primary-soft)); border: 1px solid #c6d0e0; }
                 .summary-card.recon-warn { background: linear-gradient(135deg, var(--danger-soft), var(--danger-soft)); border: 1px solid var(--danger-soft); }
                 .card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), var(--primary)); color: white; flex-shrink: 0; }
                 .purchase-icon { background: linear-gradient(135deg, var(--primary), var(--primary)) !important; }
                 .profit-icon { background: linear-gradient(135deg, var(--accent-deep), var(--accent-deep)) !important; }
-                .count-icon { background: linear-gradient(135deg, var(--primary), #6d28d9) !important; }
+                .count-icon { background: linear-gradient(135deg, var(--primary), #0b1f3b) !important; }
                 .card-body { display: flex; flex-direction: column; }
                 .card-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
                 .card-value { font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
@@ -1354,7 +1354,7 @@ const Sales = () => {
                 .closing-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); background: var(--bg-subtle); border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; }
                 .closing-table td { padding: 12px 14px; border-bottom: 1px solid var(--bg-subtle); }
                 .closing-table tbody tr:hover { background: #fafbff; }
-                .current-row { background: #f5f3ff !important; }
+                .current-row { background: #eef1f6 !important; }
                 .current-row:hover { background: var(--primary-soft) !important; }
                 .month-cell { font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
                 .current-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 700; background: var(--primary); color: var(--primary-text); }

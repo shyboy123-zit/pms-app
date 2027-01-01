@@ -549,7 +549,7 @@ const Employees = () => {
                 if (active.length === 0) return null;
                 const byDept = {};
                 active.forEach(e => { const d = e.department || '미지정'; byDept[d] = (byDept[d] || 0) + 1; });
-                const palette = ['var(--primary)', 'var(--primary)', 'var(--accent-deep)', 'var(--accent-deep)', 'var(--primary)', 'var(--primary)', '#06b6d4', 'var(--text-subtle)'];
+                const palette = ['#0b1f3b', '#ff7a18', '#5b7aa8', '#9a4208', '#1f2937', '#e8a469', '#8f9aab', '#c2560c'];
                 const entries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const segments = entries.map(([, v], i) => ({ value: v, color: palette[i % palette.length] }));
                 return (
@@ -619,8 +619,8 @@ const Employees = () => {
                     '결근': { color: 'var(--danger)', bg: 'var(--danger-soft)', icon: '❌' },
                     '연차': { color: 'var(--primary)', bg: 'var(--primary-soft)', icon: '🌴' },
                     '반차': { color: 'var(--success)', bg: 'var(--primary-soft)', icon: '🌗' },
-                    '여름휴가': { color: '#0d9488', bg: '#ccfbf1', icon: '⛱️' },
-                    '휴가': { color: '#0891b2', bg: 'var(--primary-soft)', icon: '🏝️' },
+                    '여름휴가': { color: '#0b1f3b', bg: '#eef1f6', icon: '⛱️' },
+                    '휴가': { color: '#0b1f3b', bg: 'var(--primary-soft)', icon: '🏝️' },
                     '공휴일': { color: '#6b7280', bg: '#f3f4f6', icon: '🏖️' }
                 };
 
@@ -1012,7 +1012,7 @@ const Employees = () => {
                                     <span style={{ fontWeight: 'bold', color: 'var(--primary)', fontSize: '1.1rem' }}>{remaining}일</span>
                                 </div>
                                 <button type="button" onClick={() => recomputeLeaveFromAttendance(emp)}
-                                    style={{ width: '100%', marginTop: '0.75rem', padding: '8px', borderRadius: '8px', border: '1px solid #0ea5e9', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>
+                                    style={{ width: '100%', marginTop: '0.75rem', padding: '8px', borderRadius: '8px', border: '1px solid #0b1f3b', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>
                                     🔄 근태 기록 기준으로 사용연차 재계산 (연차1·반차0.5)
                                 </button>
                             </div>
@@ -1142,7 +1142,7 @@ const Employees = () => {
                                         {leaveYears.map(y => <option key={y} value={y}>{y}년</option>)}
                                     </select>
                                 </div>
-                                <div style={{ fontSize: '0.76rem', color: '#6b21a8', marginBottom: '10px', lineHeight: 1.5 }}>
+                                <div style={{ fontSize: '0.76rem', color: '#0b1f3b', marginBottom: '10px', lineHeight: 1.5 }}>
                                     근태에 기록된 <b>연차 · 여름휴가 · 반차</b> 사용 내역입니다.<br />아래 내역으로 신청서를 만들어 직원 서명을 받으세요.
                                 </div>
                                 {leaveHistory.rows.length === 0 ? (

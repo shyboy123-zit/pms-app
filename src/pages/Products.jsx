@@ -77,7 +77,7 @@ const Products = () => {
         { header: '업체명', accessor: 'company_name', render: (row) => row.company_name || '-' },
         {
             header: '단가', accessor: 'unit_price', render: (row) => (
-                <span style={{ fontWeight: 700, color: '#0ea5e9' }}>
+                <span style={{ fontWeight: 700, color: '#0b1f3b' }}>
                     {row.unit_price ? `₩${Number(row.unit_price).toLocaleString()}` : '-'}
                 </span>
             )

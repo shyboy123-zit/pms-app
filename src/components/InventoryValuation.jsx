@@ -210,7 +210,7 @@ const InventoryValuation = () => {
                 {noPriceCount > 0 && <> · 단가 미등록 재고 {noPriceCount}건은 평가액 0원으로 집계됩니다.</>}
             </div>
 
-            <Section title="원재료" icon={<Boxes size={18} color="#0d9488" />} rows={materialRows} subtotal={matTotal} estimated={!isSnapshot} />
+            <Section title="원재료" icon={<Boxes size={18} color="#0b1f3b" />} rows={materialRows} subtotal={matTotal} estimated={!isSnapshot} />
             <Section title="제품" icon={<Package size={18} color="var(--primary)" />} rows={productRows} subtotal={prodTotal} estimated={false} />
         </div>
     );

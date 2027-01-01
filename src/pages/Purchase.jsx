@@ -284,7 +284,7 @@ const Purchase = () => {
                 .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
                 .status-pending { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-soft); }
                 .status-approved { background: var(--info-soft); color: var(--success); border: 1px solid var(--primary-soft); }
-                .status-ordered { background: var(--primary-soft); color: #9333ea; border: 1px solid #d8b4fe; }
+                .status-ordered { background: var(--primary-soft); color: #0b1f3b; border: 1px solid #c6d0e0; }
                 .status-received { background: var(--success-soft); color: var(--success); border: 1px solid var(--primary-soft); }
                 .status-rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-soft); }
 
@@ -293,8 +293,8 @@ const Purchase = () => {
                 .btn-approve:hover { background: var(--info-soft); }
                 .btn-reject { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-soft); }
                 .btn-reject:hover { background: var(--danger-soft); }
-                .btn-order { background: var(--primary-soft); color: #9333ea; border: 1px solid #d8b4fe; }
-                .btn-order:hover { background: #e9d5ff; }
+                .btn-order { background: var(--primary-soft); color: #0b1f3b; border: 1px solid #c6d0e0; }
+                .btn-order:hover { background: #c6d0e0; }
                 .btn-receive { background: var(--success-soft); color: var(--success); border: 1px solid var(--primary-soft); }
                 .btn-receive:hover { background: var(--success-soft); }
             `}</style>

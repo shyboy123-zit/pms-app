@@ -1729,7 +1729,7 @@ const InventoryInOut = () => {
                     )}
                     {[
                         { label: '출고 박스', boxes: filteredSummary.boxesOut, bag: filteredSummary.bagOut, color: 'var(--primary)' },
-                        { label: '입고 박스', boxes: filteredSummary.boxesIn, bag: filteredSummary.bagIn, color: '#9f7aea' }
+                        { label: '입고 박스', boxes: filteredSummary.boxesIn, bag: filteredSummary.bagIn, color: '#0b1f3b' }
                     ].filter(g => Object.keys(g.boxes).length > 0).map(g => (
                         <span key={g.label} style={{ color: g.color }}>
                             {g.label}{' '}
@@ -2785,7 +2785,7 @@ const InventoryInOut = () => {
                                                             )}
                                                         </select>
                                                         <button type="button" onClick={() => splitRowByFifo(idx)}
-                                                            style={{ background: '#0ea5e9', color: 'white', border: 'none', borderRadius: '8px', padding: '0 0.55rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '3px', fontSize: '0.72rem', fontWeight: 700 }}
+                                                            style={{ background: '#0b1f3b', color: 'white', border: 'none', borderRadius: '8px', padding: '0 0.55rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '3px', fontSize: '0.72rem', fontWeight: 700 }}
                                                             title="수량을 오래된 LOT부터 자동 분할 (FIFO)">
                                                             <Split size={13} /> 분할
                                                         </button>
@@ -2941,7 +2941,7 @@ const InventoryInOut = () => {
                 isOpen={isNewLotOpen}
                 onClose={() => setIsNewLotOpen(false)}
             >
-                <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: 'var(--primary-soft)', border: '1px solid #e9d5ff', borderRadius: 8, fontSize: '0.85rem', color: '#6b21a8', lineHeight: 1.7 }}>
+                <div style={{ padding: '0.7rem 1rem', marginBottom: '1rem', background: 'var(--primary-soft)', border: '1px solid #c6d0e0', borderRadius: 8, fontSize: '0.85rem', color: '#0b1f3b', lineHeight: 1.7 }}>
                     실사하다 <strong>장부에 없는 LOT</strong>를 발견했을 때 씁니다. 장부수량 0 인 행으로 표에 들어가고,
                     <strong> 차이 일괄 조정</strong>을 누르면 실사수량만큼 증가(ADJUST)로 등록됩니다.
                     <br />이미 장부에 있는 LOT를 넣으면 새로 만들지 않고 그 행에 수량을 채웁니다.
@@ -3030,7 +3030,7 @@ const InventoryInOut = () => {
                 .type-adjust { background: var(--warning-soft); color: var(--danger); }
 
                 .adjust-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; background: var(--warning-soft); color: var(--danger); border: 1px solid var(--danger-soft); transition: all 0.2s; cursor: pointer; }
-                .adjust-btn:hover { background: var(--danger-soft); color: var(--warning); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(217,119,6,0.2); }
+                .adjust-btn:hover { background: var(--danger-soft); color: var(--warning); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(194, 86, 12, 0.2); }
 
                 .adjust-info-card { background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%); border: 1px solid var(--danger-soft); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
                 .adjust-info-row { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; }

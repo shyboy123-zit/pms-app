@@ -498,7 +498,7 @@ const Quality = () => {
                     <button
                         onClick={() => openRepairModal(row)}
                         style={{
-                            background: 'linear-gradient(135deg, var(--primary), #8b5cf6)',
+                            background: 'linear-gradient(135deg, var(--primary), var(--accent-deep))',
                             color: 'white',
                             border: 'none',
                             padding: '0.35rem 0.7rem',

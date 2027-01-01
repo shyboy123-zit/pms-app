@@ -497,7 +497,7 @@ const Board = () => {
                 .photo-attach-btn {
                     display: flex; align-items: center; gap: 8px;
                     padding: 10px 18px; border-radius: 10px;
-                    border: 2px dashed var(--primary-soft); background: #f5f3ff;
+                    border: 2px dashed var(--primary-soft); background: #eef1f6;
                     color: var(--success); font-weight: 600; font-size: 0.88rem;
                     cursor: pointer; transition: all 0.15s; width: 100%;
                     justify-content: center;

@@ -563,7 +563,7 @@ const Expenses = () => {
                 .btn-sync:hover { background: var(--bg-subtle); }
                 .btn-cancel { background: var(--bg-subtle); color: var(--text-main); }
                 .sync-msg { padding: 0.6rem 1rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg-subtle); border: 1px solid var(--border); font-size: 0.88rem; }
-                .guide-panel { padding: 0.9rem 1.1rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: rgba(37,99,235,0.06); border: 1px solid rgba(37,99,235,0.25); font-size: 0.86rem; line-height: 1.5; }
+                .guide-panel { padding: 0.9rem 1.1rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: rgba(11, 31, 59, 0.06); border: 1px solid rgba(11, 31, 59, 0.25); font-size: 0.86rem; line-height: 1.5; }
                 .guide-panel ol { margin: 0.5rem 0 0.4rem; padding-left: 1.2rem; }
                 .guide-panel li { margin-bottom: 0.3rem; }
                 .spin { animation: expspin 0.9s linear infinite; }

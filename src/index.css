@@ -10,33 +10,37 @@
 :root,
 [data-theme='light'] {
   /* 배경 */
-  --bg-main: #f6f7fb;        /* 미세한 쿨톤 라이트 그레이 */
+  --bg-main: #f3f4f6;        /* 팔레트 회색 */
   --bg-card: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-subtle: #f1f5f9;
+  --bg-subtle: #f3f4f6;
   --bg-glass: rgba(255, 255, 255, 0.65);
-  --bg-overlay: rgba(15, 23, 42, 0.45);
+  --bg-overlay: rgba(11, 31, 59, 0.48);
 
   /* 텍스트 */
-  --text-main: #0b1729;       /* 깊은 네이비 블랙 */
+  --text-main: #1f2937;       /* 팔레트 숯 — 본문 */
   --text-muted: #5b6779;
   --text-subtle: #94a3b8;
   --text-inverse: #ffffff;
 
   /* 보더 */
-  --border: #e3e8f0;
+  --border: #e3e6ec;
   --border-strong: #cbd5e1;
 
-  /* 프라이머리 — 프리미엄 딥 네이비 */
-  --primary: #1e3a8a;
-  --primary-hover: #1e40af;
-  --primary-active: #1d4ed8;
-  --primary-soft: #eef2ff;
+  /* 프라이머리 — 팔레트 남색. 🔴 글자색으로 80곳에 쓰이므로 반드시 어두운 색 */
+  --primary: #0b1f3b;
+  --primary-hover: #13305c;
+  --primary-active: #0b1f3b;
+  --primary-soft: #eef1f6;
   --primary-text: #ffffff;
 
-  /* 액센트 — 워밍 골드 */
-  --accent: #b45309;
-  --accent-soft: #fef3c7;
+  /* 액센트 — 팔레트 주황. 🔴 바탕으로만 쓴다.
+     흰 바탕 주황 글자는 대비 2.61 로 미달이라, 주황 위 글자는 남색(6.32) */
+  --accent: #ff7a18;
+  --accent-hover: #e86a0d;
+  --accent-soft: #ffcf9a;     /* 팔레트 살구 */
+  --accent-text: #0b1f3b;
+  --accent-deep: #c2560c;     /* 흰 바탕에 글자로 올려도 되는 주황 (4.54) */
 
   /* 상태 컬러 */
   --success: #047857;
@@ -49,23 +53,23 @@
   --info-soft: #dbeafe;
 
   /* 그라데이션 */
-  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-  --gradient-luxe: linear-gradient(135deg, #0b1729 0%, #1e3a8a 50%, #3b82f6 100%);
-  --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(246,247,251,0.9) 100%);
+  --gradient-primary: linear-gradient(135deg, #0b1f3b 0%, #c2560c 100%);
+  --gradient-luxe: linear-gradient(135deg, #0b1f3b 0%, #1f2937 45%, #c2560c 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(243,244,246,0.92) 100%);
 
   /* 다층 그림자 (premium feel) */
-  --shadow-xs: 0 1px 2px 0 rgba(11, 23, 41, 0.04);
-  --shadow-sm: 0 1px 3px 0 rgba(11, 23, 41, 0.06), 0 1px 2px -1px rgba(11, 23, 41, 0.04);
-  --shadow-md: 0 4px 8px -2px rgba(11, 23, 41, 0.08), 0 2px 4px -2px rgba(11, 23, 41, 0.05);
-  --shadow-lg: 0 12px 24px -6px rgba(11, 23, 41, 0.12), 0 4px 8px -4px rgba(11, 23, 41, 0.06);
-  --shadow-xl: 0 24px 48px -12px rgba(11, 23, 41, 0.18), 0 8px 16px -8px rgba(11, 23, 41, 0.08);
-  --shadow-glow: 0 0 0 4px rgba(30, 58, 138, 0.08);
-  --shadow-focus: 0 0 0 3px rgba(30, 58, 138, 0.15);
+  --shadow-xs: 0 1px 2px 0 rgba(11, 31, 59, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(11, 31, 59, 0.06), 0 1px 2px -1px rgba(11, 31, 59, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(11, 31, 59, 0.08), 0 2px 4px -2px rgba(11, 31, 59, 0.05);
+  --shadow-lg: 0 12px 24px -6px rgba(11, 31, 59, 0.12), 0 4px 8px -4px rgba(11, 31, 59, 0.06);
+  --shadow-xl: 0 24px 48px -12px rgba(11, 31, 59, 0.18), 0 8px 16px -8px rgba(11, 31, 59, 0.08);
+  --shadow-glow: 0 0 0 4px rgba(255, 122, 24, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(255, 122, 24, 0.30);
 
   /* 글래스 */
   --glass-bg: rgba(255, 255, 255, 0.65);
   --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-shadow: 0 8px 32px 0 rgba(11, 23, 41, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(11, 31, 59, 0.08);
 
   /* 라운드 */
   --radius-xs: 0.25rem;
@@ -107,6 +111,8 @@
 
   --accent: #fbbf24;
   --accent-soft: rgba(251, 191, 36, 0.16);
+  --accent-text: #0a1020;
+  --accent-deep: #fbbf24;
 
   --success: #34d399;
   --success-soft: rgba(52, 211, 153, 0.15);
@@ -343,8 +349,7 @@ input, select, textarea {
 
 /* Auth Page Styles */
 .btn-primary {
-  background: var(--primary);
-  color: var(--primary-text);
+  background: var(--accent); color: var(--accent-text);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-md);
   display: flex;
@@ -360,7 +365,7 @@ input, select, textarea {
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
+  background: var(--accent-hover);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
 }

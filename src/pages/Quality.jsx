@@ -1885,7 +1885,7 @@ const Quality = () => {
 
                 .page-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
                 .page-description { color: var(--text-muted); font-size: 0.9rem; }
-                .btn-primary { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+                .btn-primary { background: var(--accent); color: var(--accent-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
                 
                 @keyframes blink { 50% { opacity: 0.5; } }
                 .blink-red { animation: blink 1.5s infinite; }

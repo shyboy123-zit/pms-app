@@ -33,7 +33,7 @@ const AuthLayout = () => {
           justify-content: center;
           position: relative;
           overflow: hidden;
-          background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+          background: linear-gradient(135deg, #f3f4f6 0%, #e7eaf0 100%);
         }
 
         .auth-background {
@@ -53,7 +53,7 @@ const AuthLayout = () => {
         .circle-1 {
           width: 400px;
           height: 400px;
-          background: #a5b4fc;
+          background: #0b1f3b;
           top: -100px;
           left: -100px;
           animation: float 6s ease-in-out infinite;
@@ -62,7 +62,7 @@ const AuthLayout = () => {
         .circle-2 {
           width: 300px;
           height: 300px;
-          background: #67e8f9;
+          background: #ff7a18;
           bottom: -50px;
           right: -50px;
           animation: float 8s ease-in-out infinite reverse;

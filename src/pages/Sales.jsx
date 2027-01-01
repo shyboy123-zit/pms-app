@@ -1299,15 +1299,15 @@ const Sales = () => {
                 .year-selector select { border: none; outline: none; font-weight: 700; font-size: 0.95rem; background: transparent; cursor: pointer; }
 
                 .btn-primary-sales { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.2rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; }
-                .btn-primary-sales:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+                .btn-primary-sales:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(11, 31, 59, 0.3); }
                 .btn-report { background: var(--primary); color: var(--primary-text); padding: 0.6rem 1.1rem; border-radius: 10px; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; font-size: 0.9rem; }
-                .btn-report:hover { background: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5,150,105,0.3); }
+                .btn-report:hover { background: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(11, 31, 59, 0.3); }
 
                 /* 탭 네비게이션 */
                 .sales-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: var(--bg-card); padding: 0.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
                 .sales-tab { padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; color: var(--text-muted); transition: all 0.2s; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; border: none; cursor: pointer; background: transparent; position: relative; }
                 .sales-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
-                .sales-tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
+                .sales-tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(11, 31, 59, 0.3); }
                 .mismatch-badge { position: absolute; top: 4px; right: 4px; background: var(--accent-deep); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 
                 /* 요약 카드 */

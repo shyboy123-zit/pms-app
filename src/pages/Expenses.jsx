@@ -568,7 +568,7 @@ const Expenses = () => {
                 .guide-panel li { margin-bottom: 0.3rem; }
                 .spin { animation: expspin 0.9s linear infinite; }
                 @keyframes expspin { to { transform: rotate(360deg); } }
-                .exp-badge { padding: 2px 8px; border-radius: 999px; background: rgba(239,68,68,0.1); color: var(--danger); font-size: 0.78rem; font-weight: 600; }
+                .exp-badge { padding: 2px 8px; border-radius: 999px; background: rgba(194, 86, 12, 0.1); color: var(--danger); font-size: 0.78rem; font-weight: 600; }
                 .exp-src { font-size: 0.8rem; color: var(--text-muted); }
                 .exp-split { display: grid; grid-template-columns: minmax(min(220px, 100%), 1fr) 2fr; gap: 1.25rem; margin-bottom: 1.25rem; align-items: start; }
                 @media (max-width: 768px) { .exp-split { grid-template-columns: 1fr; } }
@@ -576,7 +576,7 @@ const Expenses = () => {
                 @media (max-width: 768px) { .month-grid { grid-template-columns: repeat(3, 1fr); } }
                 .month-cell { display: flex; flex-direction: column; gap: 2px; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s; text-align: left; }
                 .month-cell:hover { border-color: var(--danger); }
-                .month-cell.active { border-color: var(--danger); background: rgba(239,68,68,0.08); }
+                .month-cell.active { border-color: var(--danger); background: rgba(194, 86, 12, 0.08); }
                 .mc-label { font-size: 0.75rem; color: var(--text-muted); }
                 .mc-total { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
                 .mc-count { font-size: 0.68rem; color: var(--text-subtle); }
@@ -584,7 +584,7 @@ const Expenses = () => {
                 .search-box input { border: none; background: transparent; outline: none; color: var(--text-main); font-size: 0.9rem; width: 200px; }
                 .icon-btn { display: inline-flex; padding: 0.35rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; color: var(--text-main); }
                 .icon-btn:hover { background: var(--bg-subtle); }
-                .icon-btn.danger:hover { background: rgba(239,68,68,0.1); color: var(--danger); border-color: var(--danger); }
+                .icon-btn.danger:hover { background: rgba(194, 86, 12, 0.1); color: var(--danger); border-color: var(--danger); }
                 .exp-form { display: flex; flex-direction: column; gap: 0.75rem; }
                 .exp-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--text-muted); }
                 .exp-form input, .exp-form select { padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-main); font-size: 0.92rem; }

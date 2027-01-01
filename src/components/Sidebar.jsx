@@ -450,7 +450,7 @@ const Sidebar = ({ isMobileOpen, onClose }) => {
   }
 
   .logout-btn:hover {
-    background: rgba(239, 68, 68, 0.1);
+    background: rgba(194, 86, 12, 0.1);
   }
 
   /* 모바일 반응형 */

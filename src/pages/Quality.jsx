@@ -1080,7 +1080,7 @@ const Quality = () => {
                                         onClick={() => removeFile(i)}
                                         style={{
                                             position: 'absolute', top: '2px', right: '2px',
-                                            background: 'rgba(239,68,68,0.9)', color: 'white',
+                                            background: 'rgba(194, 86, 12, 0.9)', color: 'white',
                                             border: 'none', borderRadius: '50%',
                                             width: '20px', height: '20px',
                                             display: 'flex', alignItems: 'center', justifyContent: 'center',

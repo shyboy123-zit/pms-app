@@ -807,7 +807,7 @@ const InjectionConditions = () => {
                 .hr-check small { color: var(--text-muted); font-size: 0.76rem; }
                 .hr-zones {
                     margin-top: 0.75rem; padding: 0.8rem; border-radius: 8px;
-                    background: rgba(234,88,12,0.05); border-left: 3px solid var(--accent-deep);
+                    background: rgba(194, 86, 12, 0.05); border-left: 3px solid var(--accent-deep);
                 }
                 .hr-zones-title { font-weight: 700; font-size: 0.86rem; color: var(--danger); margin-bottom: 0.7rem; }
                 .hr-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.5rem; }

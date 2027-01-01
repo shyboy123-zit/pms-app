@@ -459,7 +459,7 @@ const Board = () => {
                     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
                     overflow: hidden;
                 }
-                .board-item:hover { border-color: var(--primary-soft); box-shadow: 0 4px 12px rgba(79,70,229,0.08); transform: translateY(-1px); overflow: hidden; }
+                .board-item:hover { border-color: var(--primary-soft); box-shadow: 0 4px 12px rgba(11, 31, 59, 0.08); transform: translateY(-1px); overflow: hidden; }
                 .board-item.pinned { background: linear-gradient(135deg, var(--danger-soft), var(--danger-soft)); border-color: var(--danger-soft); }
 
                 .board-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }

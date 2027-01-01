@@ -396,7 +396,7 @@ const Equipments = () => {
                                             border: '1px solid var(--danger)',
                                             padding: '4px 8px',
                                             borderRadius: '4px',
-                                            background: 'rgba(239, 68, 68, 0.1)'
+                                            background: 'rgba(194, 86, 12, 0.1)'
                                         }}
                                     >
                                         <Trash2 size={14} /> 이력 삭제

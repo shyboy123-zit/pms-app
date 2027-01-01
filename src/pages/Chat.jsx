@@ -378,10 +378,10 @@ const Chat = () => {
         .chat-date-divider span { background: var(--bg-subtle); color: var(--text-muted); font-size: 0.72rem; padding: 4px 12px; border-radius: 12px; border: 1px solid var(--border); }
 
         /* 중요 이슈 카드 */
-        .chat-issue-card { align-self: stretch; background: linear-gradient(135deg,var(--danger-soft),var(--danger-soft)); border: 1px solid var(--accent-deep); border-left: 5px solid var(--accent-deep); border-radius: 12px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(245,158,11,0.12); }
+        .chat-issue-card { align-self: stretch; background: linear-gradient(135deg,var(--danger-soft),var(--danger-soft)); border: 1px solid var(--accent-deep); border-left: 5px solid var(--accent-deep); border-radius: 12px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(194, 86, 12, 0.12); }
         .issue-head { display: flex; align-items: center; gap: 6px; color: var(--warning); font-weight: 800; font-size: 0.85rem; margin-bottom: 6px; }
         .issue-label { letter-spacing: -0.01em; }
-        .issue-by { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: var(--warning); background: rgba(245,158,11,0.15); padding: 2px 8px; border-radius: 10px; }
+        .issue-by { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: var(--warning); background: rgba(194, 86, 12, 0.15); padding: 2px 8px; border-radius: 10px; }
         .issue-del { color: var(--warning); display: flex; padding: 2px; }
         .issue-body { font-size: 0.95rem; color: #422006; line-height: 1.55; white-space: pre-wrap; word-break: break-word; margin-bottom: 8px; }
         .issue-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.76rem; color: var(--warning); border-top: 1px dashed var(--accent-deep); padding-top: 6px; }

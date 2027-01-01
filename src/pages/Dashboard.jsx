@@ -1998,7 +1998,7 @@ const Dashboard = () => {
                                         </thead>
                                         <tbody>
                                             {materialRequirement.rows.map((r, i) => (
-                                                <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: r.basis ? '#fffdf5' : 'transparent' }}>
+                                                <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: r.basis ? '#fff6ea' : 'transparent' }}>
                                                     <td style={{ padding: '0.5rem 0.6rem', whiteSpace: 'nowrap', color: 'var(--text-muted)' }}>{r.equipment}</td>
                                                     <td style={{ padding: '0.5rem 0.6rem', fontWeight: 600 }}>
                                                         {r.product}

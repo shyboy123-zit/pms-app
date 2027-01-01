@@ -1462,12 +1462,12 @@ const Materials = () => {
                     align-items: center; 
                     gap: 0.5rem; 
                     font-weight: 600;
-                    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2), 0 2px 4px -1px rgba(79, 70, 229, 0.1);
+                    box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.2), 0 2px 4px -1px rgba(11, 31, 59, 0.1);
                     transition: all 0.2s;
                 }
                 .btn-primary:hover {
                     transform: translateY(-1px);
-                    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3), 0 4px 6px -2px rgba(79, 70, 229, 0.1);
+                    box-shadow: 0 10px 15px -3px rgba(11, 31, 59, 0.3), 0 4px 6px -2px rgba(11, 31, 59, 0.1);
                 }
                 .alert-btn { 
                     background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
@@ -1486,7 +1486,7 @@ const Materials = () => {
                 .alert-btn:hover { 
                     background: linear-gradient(135deg, var(--danger-soft) 0%, var(--danger-soft) 100%);
                     transform: translateY(-1px);
-                    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2);
+                    box-shadow: 0 4px 6px -1px rgba(194, 86, 12, 0.2);
                 }
                 .usage-btn { 
                     background: linear-gradient(135deg, var(--primary-soft) 0%, var(--primary-soft) 100%);
@@ -1625,7 +1625,7 @@ const Materials = () => {
                 .incoming-btn:hover {
                     background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
                     transform: translateY(-1px);
-                    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+                    box-shadow: 0 4px 8px rgba(11, 31, 59, 0.3);
                 }
             `}</style>
         </div>

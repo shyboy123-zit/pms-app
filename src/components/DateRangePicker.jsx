@@ -136,7 +136,7 @@ const DateRangePicker = ({ onApply, initialStart = '', initialEnd = '' }) => {
                 .btn-apply:hover {
                     background: var(--primary-dark);
                     transform: translateY(-1px);
-                    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+                    box-shadow: 0 4px 12px rgba(11, 31, 59, 0.3);
                 }
 
                 .quick-select {

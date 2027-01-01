@@ -2998,7 +2998,7 @@ const InventoryInOut = () => {
                 .page-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
                 .page-description { color: var(--text-muted); font-size: 0.9rem; }
                 .btn-primary { background: var(--accent); color: var(--accent-text); padding: 0.6rem 1.2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.5rem; font-weight: 500; transition: all 0.2s; }
-                .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+                .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(11, 31, 59, 0.3); }
 
                 .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1rem; margin-bottom: 2rem; }
                 .stat-card { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; gap: 1rem; align-items: center; }
@@ -3018,7 +3018,7 @@ const InventoryInOut = () => {
                 @media (max-width: 768px) { .tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; } }
                 .tab { padding: 0.75rem 1.5rem; border-radius: var(--radius-sm); font-weight: 500; color: var(--text-muted); transition: all 0.2s; }
                 .tab:hover { background: var(--bg-subtle); color: var(--text-main); }
-                .tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3); }
+                .tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(11, 31, 59, 0.3); }
 
                 .type-badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
                 /* 미래 날짜 = 아직 재고에 반영 안 된 건 */

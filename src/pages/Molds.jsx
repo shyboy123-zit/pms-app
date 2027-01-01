@@ -260,11 +260,11 @@ const Molds = () => {
                             </div>
                         </div>
                         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                            <div style={{ background: due > 0 ? 'rgba(239,68,68,0.08)' : 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 12, padding: '0.85rem 1.25rem', textAlign: 'center', minWidth: 110 }}>
+                            <div style={{ background: due > 0 ? 'rgba(194, 86, 12, 0.08)' : 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 12, padding: '0.85rem 1.25rem', textAlign: 'center', minWidth: 110 }}>
                                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>🔴 점검 초과</div>
                                 <div style={{ fontSize: '1.5rem', fontWeight: 800, color: due > 0 ? 'var(--accent-deep)' : 'var(--text-main)' }}>{due}건</div>
                             </div>
-                            <div style={{ background: soon > 0 ? 'rgba(245,158,11,0.08)' : 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 12, padding: '0.85rem 1.25rem', textAlign: 'center', minWidth: 110 }}>
+                            <div style={{ background: soon > 0 ? 'rgba(194, 86, 12, 0.08)' : 'var(--bg-subtle)', border: '1px solid var(--border)', borderRadius: 12, padding: '0.85rem 1.25rem', textAlign: 'center', minWidth: 110 }}>
                                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>🟠 점검 임박</div>
                                 <div style={{ fontSize: '1.5rem', fontWeight: 800, color: soon > 0 ? 'var(--accent-deep)' : 'var(--text-main)' }}>{soon}건</div>
                             </div>
@@ -424,7 +424,7 @@ const Molds = () => {
                                             border: '1px solid var(--danger)',
                                             padding: '4px 8px',
                                             borderRadius: '4px',
-                                            background: 'rgba(239, 68, 68, 0.1)'
+                                            background: 'rgba(194, 86, 12, 0.1)'
                                         }}
                                     >
                                         <Trash2 size={14} /> 이력 삭제

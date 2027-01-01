@@ -304,7 +304,7 @@ const Header = ({ onToggleSidebar }) => {
                     width: 40px;
                     height: 40px;
                     border-radius: 8px;
-                    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+                    box-shadow: 0 2px 8px rgba(11, 31, 59, 0.2);
                     transition: all 0.2s;
                     position: absolute;
                     left: 1rem;
@@ -547,11 +547,11 @@ const Header = ({ onToggleSidebar }) => {
                 }
 
                 .notification-item:hover {
-                    background: rgba(79, 70, 229, 0.05);
+                    background: rgba(11, 31, 59, 0.05);
                 }
 
                 .notification-item.unread {
-                    background: rgba(79, 70, 229, 0.08);
+                    background: rgba(11, 31, 59, 0.08);
                 }
 
                 .notif-icon {

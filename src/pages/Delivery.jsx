@@ -331,10 +331,10 @@ const Delivery = () => {
                 .page-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
                 .page-subtitle { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
                 .page-description { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; }
-                .btn-in { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2); transition: all 0.2s; }
-                .btn-in:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); }
-                .btn-out { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2); transition: all 0.2s; }
-                .btn-out:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3); }
+                .btn-in { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.2); transition: all 0.2s; }
+                .btn-in:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(11, 31, 59, 0.3); }
+                .btn-out { background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%); color: white; padding: 0.65rem 1.3rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.2); transition: all 0.2s; }
+                .btn-out:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(11, 31, 59, 0.3); }
                 .stats-row { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
                 .simple-stat { padding: 1rem 1.5rem; display: flex; flex-direction: column; flex: 1; min-width: 150px; }
                 .simple-stat .label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 4px; }

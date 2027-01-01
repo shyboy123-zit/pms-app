@@ -429,10 +429,10 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           border-radius: 14px;
           background:
             linear-gradient(var(--bg-subtle), var(--bg-subtle)) padding-box,
-            repeating-linear-gradient(45deg, rgba(148,163,184,0.06) 0 10px, transparent 10px 20px);
+            repeating-linear-gradient(45deg, rgba(11, 31, 59, 0.06) 0 10px, transparent 10px 20px);
           border: 1px solid var(--border);
           /* 좌측·하단 공장 벽 느낌 */
-          box-shadow: inset 4px 0 0 rgba(99,102,241,0.12), inset 0 -4px 0 rgba(99,102,241,0.12);
+          box-shadow: inset 4px 0 0 rgba(11, 31, 59, 0.12), inset 0 -4px 0 rgba(11, 31, 59, 0.12);
         }
 
         .ffm-machine {
@@ -448,7 +448,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           min-width: 0;
         }
         .ffm-machine.running { cursor: pointer; border-color: var(--success); box-shadow: 0 0 0 1px var(--success-soft); }
-        .ffm-machine.running:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(22,163,74,0.25); }
+        .ffm-machine.running:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(11, 31, 59, 0.25); }
         .ffm-machine.idle { opacity: 0.92; }
         .ffm-machine.fault { border-color: var(--danger); }
         .ffm-machine.missing { border-style: dashed; opacity: 0.55; }
@@ -456,13 +456,13 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         /* 금형청소요망 — 3주 이상 연속 가동 호기 강조 */
         .ffm-machine.needs-cleaning {
           border-color: var(--danger) !important;
-          box-shadow: 0 0 0 2px rgba(220,38,38,0.40), 0 0 12px rgba(220,38,38,0.40) !important;
+          box-shadow: 0 0 0 2px rgba(194, 86, 12, 0.40), 0 0 12px rgba(194, 86, 12, 0.40) !important;
           animation: ffmCleanGlow 1.2s ease-in-out infinite;
           overflow: visible;
         }
         @keyframes ffmCleanGlow {
-          0%, 100% { box-shadow: 0 0 0 2px rgba(220,38,38,0.40), 0 0 10px rgba(220,38,38,0.35); }
-          50% { box-shadow: 0 0 0 4px rgba(220,38,38,0.18), 0 0 20px rgba(220,38,38,0.60); }
+          0%, 100% { box-shadow: 0 0 0 2px rgba(194, 86, 12, 0.40), 0 0 10px rgba(194, 86, 12, 0.35); }
+          50% { box-shadow: 0 0 0 4px rgba(194, 86, 12, 0.18), 0 0 20px rgba(194, 86, 12, 0.60); }
         }
         /* 뱃지 2종 — 한 호기에 둘 다 켜질 수 있어 가로로 나란히 둔다.
            둘 다일 때는 라벨을 '금형'/'스크류'로 줄여서 칸을 넘지 않게 했다. */
@@ -477,11 +477,11 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
           padding: 2px 7px; border-radius: 7px; white-space: nowrap;
           font-family: inherit; line-height: 1.5;
         }
-        .ffm-clean-badge.mold { background: var(--accent-deep); box-shadow: 0 2px 6px rgba(220,38,38,0.55); }
-        .ffm-clean-badge.screw { background: var(--accent-deep); box-shadow: 0 2px 6px rgba(234,88,12,0.55); }
+        .ffm-clean-badge.mold { background: var(--accent-deep); box-shadow: 0 2px 6px rgba(194, 86, 12, 0.55); }
+        .ffm-clean-badge.screw { background: var(--accent-deep); box-shadow: 0 2px 6px rgba(194, 86, 12, 0.55); }
         .ffm-clean-badge:hover { filter: brightness(1.15); }
         @keyframes ffmCleanBadge { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.06); } }
-        .ffm-tag.sc { background: rgba(234,88,12,0.14); color: var(--danger); }
+        .ffm-tag.sc { background: rgba(194, 86, 12, 0.14); color: var(--danger); }
         .ffm-alert-click { cursor: pointer; }
         .ffm-clean-why { background: var(--bg-subtle, var(--bg-subtle)); border-left: 3px solid var(--accent-deep); padding: 0.6rem 0.8rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.88rem; font-weight: 600; }
         .ffm-clean-why-sub { font-weight: 400; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.45; }
@@ -505,11 +505,11 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         .ffm-code { font-size: 0.82rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
 
         .ffm-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
-        .ffm-dot.running { background: var(--primary); box-shadow: 0 0 0 3px rgba(22,163,74,0.18); animation: ffmPulse 1.6s infinite; }
+        .ffm-dot.running { background: var(--primary); box-shadow: 0 0 0 3px rgba(11, 31, 59, 0.18); animation: ffmPulse 1.6s infinite; }
         .ffm-dot.idle { background: var(--text-subtle); }
         .ffm-dot.fault { background: var(--accent-deep); }
         .ffm-dot.missing { background: var(--border-strong); }
-        @keyframes ffmPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(22,163,74,0.25); } 50% { box-shadow: 0 0 0 5px rgba(22,163,74,0.05); } }
+        @keyframes ffmPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(11, 31, 59, 0.25); } 50% { box-shadow: 0 0 0 5px rgba(11, 31, 59, 0.05); } }
 
         .ffm-product {
           font-size: 0.68rem; color: var(--text-muted); font-weight: 600;
@@ -592,8 +592,8 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         /* 원재료 소진 예상 */
         .ffm-mat-list { display: flex; flex-direction: column; gap: 6px; }
         .ffm-mat-row { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; padding: 5px 8px; border-radius: 7px; background: var(--bg-subtle); border-left: 3px solid var(--border); }
-        .ffm-mat-row.critical { border-left-color: var(--danger); background: rgba(239,68,68,0.06); }
-        .ffm-mat-row.warn { border-left-color: var(--danger); background: rgba(245,158,11,0.06); }
+        .ffm-mat-row.critical { border-left-color: var(--danger); background: rgba(194, 86, 12, 0.06); }
+        .ffm-mat-row.warn { border-left-color: var(--danger); background: rgba(194, 86, 12, 0.06); }
         .ffm-mat-row.ok { border-left-color: var(--success); }
         .ffm-mat-name { font-weight: 700; color: var(--text-main); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .ffm-mat-stock { color: var(--text-muted); white-space: nowrap; }

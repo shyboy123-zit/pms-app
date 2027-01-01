@@ -118,7 +118,7 @@ const EquipmentMaterialSheet = () => {
                         </label>
                     )}
                     <button onClick={printSheet} disabled={data.rows.length === 0}
-                        style={{ display: 'flex', alignItems: 'center', gap: 4, background: '#475569', color: '#fff', border: 'none', borderRadius: 8, padding: '0.4rem 0.8rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.82rem', opacity: data.rows.length === 0 ? 0.5 : 1 }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: 4, background: '#1f2937', color: '#fff', border: 'none', borderRadius: 8, padding: '0.4rem 0.8rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.82rem', opacity: data.rows.length === 0 ? 0.5 : 1 }}>
                         <Printer size={15} /> 인쇄
                     </button>
                     <button onClick={generatePdf} disabled={data.rows.length === 0 || isGen}
@@ -133,16 +133,16 @@ const EquipmentMaterialSheet = () => {
                     <div style={{ textAlign: 'center', padding: '1.5rem', color: '#656e7c' }}>진행중인 작업지시가 없습니다.</div>
                 ) : (
                     <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-                    <div ref={sheetRef} style={{ background: '#fff', color: '#1e293b', padding: '24px 28px', border: '1px solid #e2e8f0', borderRadius: 8, minWidth: 'min-content' }}>
+                    <div ref={sheetRef} style={{ background: '#fff', color: '#1f2937', padding: '24px 28px', border: '1px solid #d8dce4', borderRadius: 8, minWidth: 'min-content' }}>
                         {/* 문서 헤더 */}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '3px solid #1e293b', paddingBottom: 10, marginBottom: 16 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '3px solid #1f2937', paddingBottom: 10, marginBottom: 16 }}>
                             <div>
                                 <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 4 }}>호기별 원재료 투입량</div>
-                                <div style={{ fontSize: 12, color: '#64748b', marginTop: 3 }}>
+                                <div style={{ fontSize: 12, color: '#656e7c', marginTop: 3 }}>
                                     {mode === 'daily' ? `일일 기준 (가동 ${hours}시간/일)` : '작업 전체 기준'} · 신재/분쇄 비율 적용
                                 </div>
                             </div>
-                            <div style={{ fontSize: 12, color: '#475569', textAlign: 'right' }}>
+                            <div style={{ fontSize: 12, color: '#1f2937', textAlign: 'right' }}>
                                 <div>작성일: {today}</div>
                                 <div>진행중 작업 {data.rows.length}건</div>
                             </div>
@@ -153,54 +153,54 @@ const EquipmentMaterialSheet = () => {
                             <thead>
                                 <tr>
                                     {['호기', '제품', '원재료', '신재:분쇄', mode === 'daily' ? '일일생산' : '남은수량', '신재(kg)', '분쇄(kg)', '총투입(kg)'].map((h, i) => (
-                                        <th key={i} style={{ border: '1px solid #cbd5e1', background: '#1e293b', color: '#fff', padding: '6px 8px', textAlign: i < 4 ? 'left' : 'right', whiteSpace: 'nowrap' }}>{h}</th>
+                                        <th key={i} style={{ border: '1px solid #d8dce4', background: '#1f2937', color: '#fff', padding: '6px 8px', textAlign: i < 4 ? 'left' : 'right', whiteSpace: 'nowrap' }}>{h}</th>
                                     ))}
                                 </tr>
                             </thead>
                             <tbody>
                                 {data.rows.map((r, i) => (
                                     <tr key={i}>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', fontWeight: 700 }}>{r.eqName}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px' }}>{r.product}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', color: '#0369a1', fontWeight: 600 }}>{r.material}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px' }}>{r.ratio}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', textAlign: 'right' }}>{Math.round(r.qty).toLocaleString()}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', textAlign: 'right', color: '#1e40af', fontWeight: 700 }}>{r.virginKg.toFixed(1)}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', textAlign: 'right', color: '#166534', fontWeight: 700 }}>{r.regrindKg.toFixed(1)}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', textAlign: 'right', fontWeight: 700 }}>{r.totalKg.toFixed(1)}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', fontWeight: 700 }}>{r.eqName}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px' }}>{r.product}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', color: '#0b1f3b', fontWeight: 600 }}>{r.material}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px' }}>{r.ratio}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', textAlign: 'right' }}>{Math.round(r.qty).toLocaleString()}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', textAlign: 'right', color: '#0b1f3b', fontWeight: 700 }}>{r.virginKg.toFixed(1)}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', textAlign: 'right', color: '#656e7c', fontWeight: 700 }}>{r.regrindKg.toFixed(1)}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', textAlign: 'right', fontWeight: 700 }}>{r.totalKg.toFixed(1)}</td>
                                     </tr>
                                 ))}
-                                <tr style={{ background: '#f1f5f9', fontWeight: 800 }}>
-                                    <td style={{ border: '1px solid #cbd5e1', padding: '7px 8px' }} colSpan={5}>합계</td>
-                                    <td style={{ border: '1px solid #cbd5e1', padding: '7px 8px', textAlign: 'right', color: '#1e40af' }}>{data.totV.toFixed(1)}</td>
-                                    <td style={{ border: '1px solid #cbd5e1', padding: '7px 8px', textAlign: 'right', color: '#166534' }}>{data.totR.toFixed(1)}</td>
-                                    <td style={{ border: '1px solid #cbd5e1', padding: '7px 8px', textAlign: 'right' }}>{(data.totV + data.totR).toFixed(1)}</td>
+                                <tr style={{ background: '#f3f4f6', fontWeight: 800 }}>
+                                    <td style={{ border: '1px solid #d8dce4', padding: '7px 8px' }} colSpan={5}>합계</td>
+                                    <td style={{ border: '1px solid #d8dce4', padding: '7px 8px', textAlign: 'right', color: '#0b1f3b' }}>{data.totV.toFixed(1)}</td>
+                                    <td style={{ border: '1px solid #d8dce4', padding: '7px 8px', textAlign: 'right', color: '#656e7c' }}>{data.totR.toFixed(1)}</td>
+                                    <td style={{ border: '1px solid #d8dce4', padding: '7px 8px', textAlign: 'right' }}>{(data.totV + data.totR).toFixed(1)}</td>
                                 </tr>
                             </tbody>
                         </table>
 
                         {/* 원재료별 준비량 요약 */}
-                        <div style={{ fontSize: 14, fontWeight: 700, margin: '18px 0 8px', paddingLeft: 8, borderLeft: '4px solid #6366f1' }}>원재료별 준비량 (신재 발주 기준)</div>
+                        <div style={{ fontSize: 14, fontWeight: 700, margin: '18px 0 8px', paddingLeft: 8, borderLeft: '4px solid #c2560c' }}>원재료별 준비량 (신재 발주 기준)</div>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
                             <thead>
                                 <tr>
                                     {['원재료', '신재(kg)', '분쇄(kg)', '총(kg)'].map((h, i) => (
-                                        <th key={i} style={{ border: '1px solid #cbd5e1', background: '#f1f5f9', padding: '6px 8px', textAlign: i === 0 ? 'left' : 'right' }}>{h}</th>
+                                        <th key={i} style={{ border: '1px solid #d8dce4', background: '#f3f4f6', padding: '6px 8px', textAlign: i === 0 ? 'left' : 'right' }}>{h}</th>
                                     ))}
                                 </tr>
                             </thead>
                             <tbody>
                                 {data.mats.map((m, i) => (
                                     <tr key={i}>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', fontWeight: 600 }}>{m.material}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', textAlign: 'right', color: '#1e40af', fontWeight: 700 }}>{m.virgin.toFixed(1)}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', textAlign: 'right', color: '#166534', fontWeight: 700 }}>{m.regrind.toFixed(1)}</td>
-                                        <td style={{ border: '1px solid #cbd5e1', padding: '6px 8px', textAlign: 'right', fontWeight: 700 }}>{(m.virgin + m.regrind).toFixed(1)}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', fontWeight: 600 }}>{m.material}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', textAlign: 'right', color: '#0b1f3b', fontWeight: 700 }}>{m.virgin.toFixed(1)}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', textAlign: 'right', color: '#656e7c', fontWeight: 700 }}>{m.regrind.toFixed(1)}</td>
+                                        <td style={{ border: '1px solid #d8dce4', padding: '6px 8px', textAlign: 'right', fontWeight: 700 }}>{(m.virgin + m.regrind).toFixed(1)}</td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
-                        <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 10 }}>
+                        <div style={{ fontSize: 11.5, color: '#656e7c', marginTop: 10 }}>
                             ※ 신재 = 제품중량분(런너 제외, 런너는 100% 분쇄 재사용) / 분쇄 = 자체 런너 발생분. 신재만 제품은 전량 신재.
                         </div>
                     </div>

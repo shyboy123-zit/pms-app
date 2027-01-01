@@ -830,7 +830,7 @@ const Payroll = () => {
                 });
                 const months = Object.keys(byMonth).sort().slice(-6);
                 if (monthRecords.length === 0 && months.length === 0) return null;
-                const palette = ['#0b1f3b', '#ff7a18', '#5b7aa8', '#9a4208', '#1f2937', '#e8a469', '#8f9aab', '#c2560c'];
+                const palette = ['#0b1f3b', '#c2560c', '#5b7aa8', '#9a4208', '#1f2937', '#7a8699', '#a8712e', '#2f4a73'];
                 const deptEntries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const monthTotal = monthRecords.reduce((s, r) => s + (parseFloat(r.net_pay || 0) || 0), 0);
                 return (

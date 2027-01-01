@@ -549,7 +549,7 @@ const Employees = () => {
                 if (active.length === 0) return null;
                 const byDept = {};
                 active.forEach(e => { const d = e.department || '미지정'; byDept[d] = (byDept[d] || 0) + 1; });
-                const palette = ['#0b1f3b', '#ff7a18', '#5b7aa8', '#9a4208', '#1f2937', '#e8a469', '#8f9aab', '#c2560c'];
+                const palette = ['#0b1f3b', '#c2560c', '#5b7aa8', '#9a4208', '#1f2937', '#7a8699', '#a8712e', '#2f4a73'];
                 const entries = Object.entries(byDept).sort((a, b) => b[1] - a[1]);
                 const segments = entries.map(([, v], i) => ({ value: v, color: palette[i % palette.length] }));
                 return (

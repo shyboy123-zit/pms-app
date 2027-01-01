@@ -727,11 +727,11 @@ const Dashboard = () => {
                 const urgencyColors = {
                     // 배지는 진주황/남색 두 가지만 쓰고, 단계는 행 배경 세기로 구분한다.
                     // 배지 글자는 반드시 badgeFg — 흰색 고정이면 밤모드에서 1.67 로 죽는다.
-                    overdue: { bg: 'var(--danger-soft)', border: 'var(--accent-deep)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)' },
-                    urgent: { bg: 'var(--warning-soft)', border: 'var(--warning-soft)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)' },
-                    warning: { bg: 'var(--bg-subtle)', border: 'var(--border)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)' },
-                    normal: { bg: 'var(--bg-card)', border: 'var(--border)', badge: 'var(--primary)', badgeFg: 'var(--primary-text)', text: 'var(--text-main)' },
-                    done: { bg: 'var(--primary-soft)', border: 'var(--primary-soft)', badge: 'var(--primary)', badgeFg: 'var(--primary-text)', text: 'var(--text-main)' }
+                    overdue: { bg: 'var(--danger-soft)', border: 'var(--accent-deep)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)', sub: 'var(--warning)' },
+                    urgent: { bg: 'var(--warning-soft)', border: 'var(--warning-soft)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)', sub: 'var(--warning)' },
+                    warning: { bg: 'var(--bg-subtle)', border: 'var(--border)', badge: 'var(--accent-deep)', badgeFg: 'var(--on-accent-deep)', text: 'var(--text-main)', sub: 'var(--text-muted)' },
+                    normal: { bg: 'var(--bg-card)', border: 'var(--border)', badge: 'var(--primary)', badgeFg: 'var(--primary-text)', text: 'var(--text-main)', sub: 'var(--text-muted)' },
+                    done: { bg: 'var(--primary-soft)', border: 'var(--primary-soft)', badge: 'var(--primary)', badgeFg: 'var(--primary-text)', text: 'var(--text-main)', sub: 'var(--text-muted)' }
                 };
 
                 return (
@@ -755,7 +755,7 @@ const Dashboard = () => {
                                     {doneCount}/{TRAININGS.length} 완료
                                 </span>
                             </div>
-                            <span style={{ fontSize: '0.7rem', color: 'var(--text-subtle)' }}>제조업 법정 필수교육</span>
+                            <span style={{ fontSize: '0.7rem', color: (overdueCount > 0 || urgentCount2 > 0) ? 'var(--warning)' : 'var(--text-muted)' }}>제조업 법정 필수교육</span>
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -784,10 +784,10 @@ const Dashboard = () => {
                                                     t.urgency === 'urgent' ? `⚠️ D-${t.dday}` :
                                                         t.period === 'quarterly' ? '분기별' : '연 1회'}
                                         </span>
-                                        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                                        <span style={{ fontSize: '0.7rem', color: c.sub }}>
                                             {t.hours} · {t.law}
                                         </span>
-                                        <span style={{ fontSize: '0.7rem', color: 'var(--text-subtle)', marginLeft: 'auto', whiteSpace: 'nowrap' }}>
+                                        <span style={{ fontSize: '0.7rem', color: c.sub, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
                                             {t.lastDate ? `최근: ${t.lastDate.toLocaleDateString('ko-KR')}` : '미실시'}
                                             {!t.isCompleted && ` · 기한: ${t.nextDate.toLocaleDateString('ko-KR')}`}
                                         </span>

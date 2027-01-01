@@ -93,7 +93,7 @@ const Materials = () => {
         const d = new Date(y, (m - 1) + delta, 1);
         setAnMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
     };
-    const MC_PALETTE = ['#0b1f3b', '#ff7a18', '#5b7aa8', '#9a4208', '#8f9aab'];
+    const MC_PALETTE = ['#0b1f3b', '#c2560c', '#5b7aa8', '#9a4208', '#7a8699'];
 
     const [trackingDate, setTrackingDate] = useState(new Date().toISOString().split('T')[0]);
 
@@ -619,7 +619,8 @@ const Materials = () => {
                             <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                             <YAxis tick={{ fontSize: 11 }} />
                             <Tooltip formatter={(v) => `${v} kg`} />
-                            <Legend wrapperStyle={{ fontSize: 12 }} />
+                            <Legend wrapperStyle={{ fontSize: 12 }}
+                                formatter={(v) => <span style={{ color: 'var(--text-main)' }}>{v}</span>} />
                             {consumptionAnalysis.topIds.map((id, i) => (
                                 <Line key={id} type="monotone" dataKey={matName(id)} stroke={MC_PALETTE[i % MC_PALETTE.length]} strokeWidth={2} dot={{ r: 2 }} />
                             ))}

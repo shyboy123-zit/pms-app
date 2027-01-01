@@ -568,7 +568,7 @@ const InventoryInOut = () => {
                 const bt = (row.box_type || '').trim();
                 const bc = (row.box_count == null || row.box_count === '') ? null : parseFloat(row.box_count);
                 const bg = (row.bag_count == null || row.bag_count === '') ? null : parseFloat(row.bag_count);
-                if (!bt && bc == null && bg == null) return <span style={{ color: 'var(--border-strong)' }}>-</span>;
+                if (!bt && bc == null && bg == null) return <span style={{ color: 'var(--text-subtle)' }}>-</span>;
                 return (
                     <span style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
                         {bt
@@ -2160,7 +2160,7 @@ const InventoryInOut = () => {
                                                         if (st === 'ok') return <span className="lot-match ok"><CheckCircle2 size={13} /> {t.delivery_lot_no}</span>;
                                                         if (st === 'mismatch') return <span className="lot-match bad"><AlertTriangle size={13} /> {t.delivery_lot_no}</span>;
                                                         if (st === 'pending') return <span className="lot-match wait">{t.delivery_lot_no} 대조대기</span>;
-                                                        return <span style={{ color: 'var(--border-strong)' }}>-</span>;
+                                                        return <span style={{ color: 'var(--text-subtle)' }}>-</span>;
                                                     })()}
                                                 </td>
                                             </tr>

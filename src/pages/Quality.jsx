@@ -1986,6 +1986,12 @@ const Quality = () => {
                     margin-bottom: 2px;
                 }
 
+                /* 살구(--danger-soft) 바탕 위에서는 흐린 회색이 3.59 로 모자란다 */
+                .quality-stat.ng .quality-stat-label,
+                .quality-stat.rate.danger .quality-stat-label {
+                    color: var(--warning);
+                }
+
                 .quality-stat-value {
                     display: block;
                     font-size: 1.1rem;

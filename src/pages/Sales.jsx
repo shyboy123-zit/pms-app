@@ -896,7 +896,7 @@ const Sales = () => {
                                                             ) : (
                                                                 <span className="status-badge status-match"><CheckCircle size={12} /> 일치</span>
                                                             )
-                                                        ) : <span style={{ color: 'var(--border-strong)' }}>—</span>}
+                                                        ) : <span style={{ color: 'var(--text-subtle)' }}>—</span>}
                                                     </td>
                                                 </tr>
                                             );
@@ -968,7 +968,7 @@ const Sales = () => {
                                                 const net = m.sales - m.purchases;
                                                 const empty = m.sales === 0 && m.purchases === 0;
                                                 return (
-                                                    <tr key={m.month} className={empty ? '' : undefined} style={empty ? { color: 'var(--border-strong)' } : undefined}>
+                                                    <tr key={m.month} className={empty ? '' : undefined} style={empty ? { color: 'var(--text-subtle)' } : undefined}>
                                                         <td style={{ fontWeight: 600, textAlign: 'left' }}>{m.monthLabel}</td>
                                                         <td className="amount-cell">{m.sales > 0 ? `₩${m.sales.toLocaleString()}` : '-'}</td>
                                                         <td className="amount-cell">{m.purchases > 0 ? `₩${m.purchases.toLocaleString()}` : '-'}</td>

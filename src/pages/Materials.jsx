@@ -1187,7 +1187,7 @@ const Materials = () => {
                                                     <td style={{ padding: '0.75rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                                                         {u.work_order ? `작업: ${u.work_order}` : ''}{u.work_order && u.notes ? ' / ' : ''}{u.notes || (!u.work_order ? '-' : '')}
                                                     </td>
-                                                    <td style={{ padding: '0.75rem', textAlign: 'center', color: 'var(--border-strong)', fontSize: '0.8rem' }}>—</td>
+                                                    <td style={{ padding: '0.75rem', textAlign: 'center', color: 'var(--text-subtle)', fontSize: '0.8rem' }}>—</td>
                                                 </tr>
                                             ))}
                                         </tbody>

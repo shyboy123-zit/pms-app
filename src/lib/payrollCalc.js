@@ -66,7 +66,7 @@ const getIncomeTax = (monthlySalary, dependents = 1) => {
 // 월급제의 통상시급 = 기본급 ÷ 월 소정근로시간.
 // 1주 = 소정근로시간 + 주휴 1일분(min(주,40)/5), 월 환산 × 4.345(=52주/12개월).
 // 주 40시간 → (40 + 8) × 4.345 ≒ 209시간 (법정 기준).
-const getMonthlyContractHours = (weeklyHours = 40) => {
+export const getMonthlyContractHours = (weeklyHours = 40) => {
     const w = parseFloat(weeklyHours) || 40;
     const weeklyPaid = w + Math.min(w, 40) / 5;
     return Math.round(weeklyPaid * 4.345);

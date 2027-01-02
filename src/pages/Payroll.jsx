@@ -8,7 +8,7 @@ import DonutKpi from '../components/viz/DonutKpi';
 import MiniBar from '../components/viz/MiniBar';
 import AttendanceBoard from '../components/AttendanceBoard';
 import Modal from '../components/Modal';
-import { computePayroll } from '../lib/payrollCalc';
+import { computePayroll, getMonthlyContractHours } from '../lib/payrollCalc';
 
 // ===== 4대보험 요율 (근로자 부담분) =====
 //

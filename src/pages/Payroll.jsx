@@ -6,6 +6,7 @@ import html2canvas from 'html2canvas';
 import { exportToExcel } from '../lib/excel';
 import DonutKpi from '../components/viz/DonutKpi';
 import MiniBar from '../components/viz/MiniBar';
+import AttendanceBoard from '../components/AttendanceBoard';
 
 // ===== 4대보험 요율 (근로자 부담분) =====
 //
@@ -445,7 +446,10 @@ const Payroll = () => {
         // === 공제 계산 ===
         // 4대보험 (과세 총액 기준)
         // 국민연금은 기준소득월액 상·하한 안에서만 매긴다 (상·하한은 매년 7월 변경)
-        const pensionBase = Math.min(Math.max(taxableTotal, pensionLimits.min), pensionLimits.max);
+        // 🔴 하한(기준소득월액 최저)은 '급여가 있을 때'만 적용한다.
+        //    지급액 0원인데 하한을 먹이면 '지급 0원 / 공제 -20,500원' 같은 명세서가 나온다.
+        const pensionBase = taxableTotal <= 0 ? 0
+            : Math.min(Math.max(taxableTotal, pensionLimits.min), pensionLimits.max);
         const nationalPension = Math.round(pensionBase * rates.nationalPension);
         const healthInsurance = Math.round(taxableTotal * rates.healthInsurance);
         const longTermCare = Math.round(healthInsurance * rates.longTermCare);
@@ -690,22 +694,32 @@ const Payroll = () => {
     }));
 
     // 근태기록 → 달력 (이 달 칸만 채운다)
-    const loadCalendarFromAttendance = () => setPayData(prev => {
-        const dh = { ...(prev.dayHours || {}) };
-        Object.entries(attendanceByDate).forEach(([ds, a]) => {
-            if (!ds.startsWith(yearMonth)) return;
-            dh[ds] = { h: a.work_hours == null ? '' : String(a.work_hours), st: a.status || '' };
+    const loadCalendarFromAttendance = () => {
+        if (!selectedEmpId) { alert('직원을 먼저 선택하세요.\n달력은 직원마다 따로입니다.'); return; }
+        const thisMonth = Object.keys(attendanceByDate).filter(ds => ds.startsWith(yearMonth));
+        if (thisMonth.length === 0) {
+            alert(`${selectedEmp?.name || '이 직원'}의 ${year}년 ${month}월 근태기록이 없습니다.\n\n` +
+                `아래 '📅 근태 관리'에서 먼저 등록하거나,\n달력에 직접 넣은 뒤 '📤 근태에 저장'을 누르세요.`);
+            return;
+        }
+        setPayData(prev => {
+            const dh = { ...(prev.dayHours || {}) };
+            Object.entries(attendanceByDate).forEach(([ds, a]) => {
+                if (!ds.startsWith(yearMonth)) return;
+                dh[ds] = { h: a.work_hours == null ? '' : String(a.work_hours), st: a.status || '' };
+            });
+            return { ...prev, dayHours: dh };
         });
-        return { ...prev, dayHours: dh };
-    });
+        alert(`${year}년 ${month}월 근태기록 ${thisMonth.length}일치를 달력에 불러왔습니다.`);
+    };
 
     // 달력 → 근태기록 (한 번 적어 두면 다음 달부터는 불러오기만 하면 된다)
     const [isSyncingAtt, setIsSyncingAtt] = useState(false);
     const saveCalendarToAttendance = async () => {
-        if (!selectedEmpId) { alert('직원을 먼저 선택하세요.'); return; }
+        if (!selectedEmpId) { alert('직원을 먼저 선택하세요.\n근태기록은 직원마다 따로 쌓입니다.'); return; }
         const entries = Object.entries(payData.dayHours || {})
             .filter(([ds, c]) => ds.startsWith(yearMonth) && ((c.h !== '' && c.h != null) || c.st));
-        if (entries.length === 0) { alert('달력에 입력된 날이 없습니다.'); return; }
+        if (entries.length === 0) { alert('달력이 비어 있습니다.\n\n\'평일 8h 채우기\'를 누르거나 날짜 칸에 시간을 넣은 뒤 저장하세요.'); return; }
         if (!confirm(`${selectedEmp?.name} ${yearMonth} 근태기록 ${entries.length}일치를 저장(덮어쓰기)합니다. 계속할까요?`)) return;
 
         setIsSyncingAtt(true);
@@ -1163,7 +1177,7 @@ const Payroll = () => {
                                 <button key={t.key} onClick={() => setPayType(t.key)}
                                     style={{
                                         flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px',
-                                        padding: '10px', borderRadius: '8px', border: 'none', cursor: 'pointer',
+                                        padding: '10px', borderRadius: '8px', cursor: 'pointer',
                                         fontWeight: 600, fontSize: '0.82rem', transition: 'all 0.2s',
                                         background: payType === t.key ? 'var(--primary)' : 'var(--bg-card)',
                                         color: payType === t.key ? 'var(--primary-text)' : 'var(--text-muted)',
@@ -1421,14 +1435,17 @@ const Payroll = () => {
                                         style={{ padding: '7px 4px', borderRadius: '7px', border: '1px solid var(--primary)', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer' }}>
                                         평일 8h 채우기
                                     </button>
+                                    {/* 🔴 예전에는 직원 미선택이면 disabled 라 눌러도 아무 일도 안 났고,
+                                        색도 거의 그대로여서 "왜 안 되지?" 하게 됐다. 이제 눌리고, 이유를 말해 준다. */}
                                     <button type="button" onClick={loadCalendarFromAttendance}
-                                        disabled={!selectedEmpId}
-                                        style={{ padding: '7px 4px', borderRadius: '7px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.72rem', cursor: selectedEmpId ? 'pointer' : 'not-allowed' }}>
+                                        title={selectedEmpId ? '이 달 근태기록을 달력으로 불러옵니다' : '직원을 먼저 선택하세요'}
+                                        style={{ padding: '7px 4px', borderRadius: '7px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer', opacity: selectedEmpId ? 1 : 0.5 }}>
                                         📥 근태에서 가져오기
                                     </button>
                                     <button type="button" onClick={saveCalendarToAttendance}
-                                        disabled={!selectedEmpId || isSyncingAtt || !calendarHasInput}
-                                        style={{ padding: '7px 4px', borderRadius: '7px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.72rem', cursor: (selectedEmpId && calendarHasInput) ? 'pointer' : 'not-allowed' }}>
+                                        disabled={isSyncingAtt}
+                                        title={!selectedEmpId ? '직원을 먼저 선택하세요' : !calendarHasInput ? '달력에 근무시간을 먼저 넣으세요' : '달력 내용을 근태기록에 저장합니다'}
+                                        style={{ padding: '7px 4px', borderRadius: '7px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer', opacity: (selectedEmpId && calendarHasInput) ? 1 : 0.5 }}>
                                         {isSyncingAtt ? '저장 중…' : '📤 근태에 저장'}
                                     </button>
                                     <button type="button" onClick={clearCalendar}
@@ -1440,10 +1457,12 @@ const Payroll = () => {
 
                                 {/* 요일 머리 */}
                                 <div className="cal-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: '3px', marginBottom: '3px' }}>
-                                    {['일', '월', '화', '수', '목', '금', '토'].map((d, i) => (
+                                    {/* 🔴 월요일부터다. getMonthWeeks() 가 주휴(월~일) 기준으로 주를 만들기 때문.
+                                        예전에 여기만 '일'부터여서 1/1(금)이 '목' 칸에 보이는 등 한 칸씩 밀려 있었다. */}
+                                    {['월', '화', '수', '목', '금', '토', '일'].map((d, i) => (
                                         <div key={d} style={{
                                             textAlign: 'center', fontSize: '0.64rem', fontWeight: 700, padding: '2px 0',
-                                            color: i === 0 ? 'var(--danger)' : i === 6 ? 'var(--primary)' : 'var(--text-muted)'
+                                            color: i === 6 ? 'var(--danger)' : i === 5 ? 'var(--primary)' : 'var(--text-muted)'
                                         }}>{d}</div>
                                     ))}
                                 </div>
@@ -2339,6 +2358,10 @@ const Payroll = () => {
                     </div>
                 )}
             </div>
+
+            {/* 근태 관리 — 직원관리 맨 아래에 있던 것을 여기로 옮겼다.
+                급여를 계산하다 근태를 고쳐야 할 때 화면을 옮겨 다니지 않게. */}
+            <AttendanceBoard />
         </div>
     );
 };

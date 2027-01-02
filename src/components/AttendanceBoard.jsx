@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
+import Modal from './Modal';
 
 /**
  * 근태 관리 (달력)
@@ -20,6 +21,50 @@ const AttendanceBoard = () => {
         const now = new Date();
         return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     });
+
+    // ── 연차 ──────────────────────────────────────────────
+    // 직원관리 표의 작은 아이콘 안에 숨어 있어 찾아 들어가기 번거로웠다.
+    // 근태를 넣으면 연차가 자동 차감되므로, 같은 화면에 두는 게 자연스럽다.
+    const [leaveTarget, setLeaveTarget] = useState(null);   // 사용 처리할 직원
+    const [leaveForm, setLeaveForm] = useState({ days: 1, startDate: '', reason: '' });
+
+    const openLeave = (emp) => {
+        setLeaveTarget(emp);
+        setLeaveForm({ days: 1, startDate: new Date().toISOString().split('T')[0], reason: '' });
+    };
+
+    const submitLeave = async () => {
+        if (!leaveTarget) return;
+        const days = parseFloat(leaveForm.days) || 0;
+        if (!leaveForm.startDate || days <= 0) return alert('사용일자와 일수를 입력해주세요.');
+        const total = parseFloat(leaveTarget.total_leave) || 0;
+        const used = parseFloat(leaveTarget.used_leave) || 0;
+        const remaining = total - used;
+        if (days > remaining) return alert(`잔여 연차(${remaining}일)가 부족합니다.`);
+        const { error } = await updateEmployee(leaveTarget.id, { used_leave: used + days }) || {};
+        if (error) return alert('연차 처리에 실패했습니다.\n' + (error.message || ''));
+        alert(`${leaveTarget.name}님의 연차 ${days}일이 사용 처리되었습니다.\n(사용 ${used + days}일 / 잔여 ${remaining - days}일)`);
+        setLeaveTarget(null);
+    };
+
+    // 근태 기록을 진짜 기준으로 사용연차 재계산 (연차·여름휴가 1일 + 반차 0.5일, 그 해 기록 합산)
+    // 자동차감 누락/표류를 한 번에 보정한다.
+    const recomputeLeaveFromAttendance = async (emp) => {
+        if (!emp) return;
+        const yr = String(new Date().getFullYear());
+        const recs = (attendance || []).filter(a => a.employee_id === emp.id && a.date && a.date.startsWith(yr));
+        const used = recs.reduce((s, a) => s + ((a.status === '연차' || a.status === '여름휴가') ? 1 : a.status === '반차' ? 0.5 : 0), 0);
+        const rounded = Math.round(used * 2) / 2;
+        const cur = parseFloat(emp.used_leave) || 0;
+        const detail = `연차 ${recs.filter(a => a.status === '연차').length}일`
+            + ` + 여름휴가 ${recs.filter(a => a.status === '여름휴가').length}일`
+            + ` + 반차 ${recs.filter(a => a.status === '반차').length}개×0.5`;
+        if (rounded === cur) { alert(`이미 일치합니다.\n${yr}년 근태기준 사용연차 = ${rounded}일 (${detail})`); return; }
+        if (!window.confirm(`${emp.name} 사용연차를 근태기준으로 보정합니다.\n${cur}일 → ${rounded}일\n(${yr}년: ${detail})\n\n진행할까요?`)) return;
+        await updateEmployee(emp.id, { used_leave: rounded });
+        alert(`✅ 보정 완료: 사용연차 ${cur}일 → ${rounded}일`);
+    };
+
 
     const activeEmployees = employees.filter(e => e.status === '재직');
 
@@ -126,6 +171,7 @@ const AttendanceBoard = () => {
     const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
 
     return (
+      <>
         <div style={{
             marginTop: '2rem', background: 'var(--bg-card)', padding: '1.5rem',
             borderRadius: '12px', border: '1px solid var(--border)',
@@ -263,6 +309,107 @@ const AttendanceBoard = () => {
                 </div>
             )}
         </div>
+
+            {/* ===== 연차 현황 — 직원관리 아이콘 안에 숨어 있던 것을 표로 펼쳤다 ===== */}
+            <div style={{
+                marginTop: '2rem', background: 'var(--bg-card)', padding: '1.25rem',
+                borderRadius: '12px', border: '1px solid var(--border)'
+            }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', paddingBottom: '0.6rem', borderBottom: '2px solid var(--border)' }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>🌴 연차 현황</h3>
+                    <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                        위 달력에 연차·여름휴가·반차를 넣으면 사용 연차가 자동으로 깎입니다
+                    </span>
+                </div>
+                <div style={{ overflowX: 'auto' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem', minWidth: 520 }}>
+                        <thead>
+                            <tr style={{ background: 'var(--bg-subtle)' }}>
+                                {['직원', '부여', '사용', '잔여', ''].map((h, i) => (
+                                    <th key={h + i} style={{ padding: '8px 10px', textAlign: i === 0 ? 'left' : i === 4 ? 'right' : 'right', color: 'var(--text-muted)', fontWeight: 700, whiteSpace: 'nowrap' }}>{h}</th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {activeEmployees.map(emp => {
+                                const total = parseFloat(emp.total_leave) || 0;
+                                const used = parseFloat(emp.used_leave) || 0;
+                                const remain = total - used;
+                                return (
+                                    <tr key={emp.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                                        <td style={{ padding: '8px 10px', fontWeight: 700, color: 'var(--text-main)', whiteSpace: 'nowrap' }}>
+                                            {emp.name} <span style={{ fontWeight: 500, color: 'var(--text-muted)', fontSize: '0.76rem' }}>{emp.department}</span>
+                                        </td>
+                                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--text-muted)' }}>{total}일</td>
+                                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--accent-deep)', fontWeight: 700 }}>{used}일</td>
+                                        <td style={{ padding: '8px 10px', textAlign: 'right', fontWeight: 700, color: remain <= 0 ? 'var(--danger)' : 'var(--primary)' }}>{remain}일</td>
+                                        <td style={{ padding: '8px 10px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                                            <button type="button" onClick={() => openLeave(emp)}
+                                                style={{ padding: '4px 10px', marginRight: 4, borderRadius: 6, border: '1px solid var(--primary)', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer' }}>
+                                                연차 사용
+                                            </button>
+                                            <button type="button" onClick={() => recomputeLeaveFromAttendance(emp)}
+                                                title="올해 근태기록(연차1·여름휴가1·반차0.5)으로 사용 연차를 다시 셉니다"
+                                                style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer' }}>
+                                                🔄 재계산
+                                            </button>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* 연차 사용 처리 */}
+            <Modal title={`연차 사용 처리 - ${leaveTarget?.name || ''}`} isOpen={!!leaveTarget} onClose={() => setLeaveTarget(null)}>
+                {leaveTarget && (() => {
+                    const total = parseFloat(leaveTarget.total_leave) || 0;
+                    const used = parseFloat(leaveTarget.used_leave) || 0;
+                    const remaining = total - used;
+                    return (
+                        <>
+                            <div style={{ background: 'var(--primary-soft)', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+                                    <span style={{ color: 'var(--text-muted)' }}>부여 연차</span>
+                                    <span style={{ fontWeight: 700 }}>{total}일</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+                                    <span style={{ color: 'var(--text-muted)' }}>사용 연차</span>
+                                    <span style={{ fontWeight: 700, color: 'var(--accent-deep)' }}>{used}일</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.4rem', borderTop: '1px solid var(--border)' }}>
+                                    <span style={{ fontWeight: 600 }}>잔여 연차</span>
+                                    <span style={{ fontWeight: 700, color: 'var(--primary)', fontSize: '1.1rem' }}>{remaining}일</span>
+                                </div>
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">사용 일수</label>
+                                <input type="number" className="form-input" min="0.5" step="0.5" max={remaining}
+                                    value={leaveForm.days}
+                                    onChange={(e) => setLeaveForm({ ...leaveForm, days: parseFloat(e.target.value) || 0 })} />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">사용 시작일</label>
+                                <input type="date" className="form-input" value={leaveForm.startDate}
+                                    onChange={(e) => setLeaveForm({ ...leaveForm, startDate: e.target.value })} />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">사유 (선택)</label>
+                                <textarea className="form-input" rows="3" placeholder="예: 개인 사유, 가족 행사 등"
+                                    value={leaveForm.reason}
+                                    onChange={(e) => setLeaveForm({ ...leaveForm, reason: e.target.value })} />
+                            </div>
+                        </>
+                    );
+                })()}
+                <div className="modal-actions">
+                    <button className="btn-cancel" onClick={() => setLeaveTarget(null)}>취소</button>
+                    <button className="btn-submit" onClick={submitLeave}>사용 처리</button>
+                </div>
+            </Modal>
+      </>
     );
 };
 

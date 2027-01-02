@@ -28,8 +28,6 @@ const Employees = () => {
     const [selectedEmp, setSelectedEmp] = useState(null);
     const [tempPerms, setTempPerms] = useState({});
     const [viewMode, setViewMode] = useState('재직'); // '재직' or '퇴사'
-    const [isLeaveModalOpen, setIsLeaveModalOpen] = useState(false);
-    const [leaveUsage, setLeaveUsage] = useState({ employeeId: null, days: 1, startDate: '', reason: '' });
 
     // PDF 관련 상태
     const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
@@ -216,59 +214,6 @@ const Employees = () => {
         setNewItem({ name: '', phone: '', ssn: '', department: '생산팀', position: '사원', joinDate: '', totalLeave: 15 });
     };
 
-    const openLeaveModal = (emp) => {
-        setLeaveUsage({
-            employeeId: emp.id,
-            employeeName: emp.name,
-            days: 1,
-            startDate: new Date().toISOString().split('T')[0],
-            reason: ''
-        });
-        setIsLeaveModalOpen(true);
-    };
-
-    const handleLeaveUsage = () => {
-        if (!leaveUsage.startDate || leaveUsage.days <= 0) {
-            return alert('사용일자와 일수를 입력해주세요.');
-        }
-
-        const emp = employees.find(e => e.id === leaveUsage.employeeId);
-        const remainingLeave = emp.total_leave - emp.used_leave;
-
-        if (leaveUsage.days > remainingLeave) {
-            return alert(`잔여 연차(${remainingLeave}일)가 부족합니다.`);
-        }
-
-        const newUsedLeave = emp.used_leave + leaveUsage.days;
-        updateEmployee(leaveUsage.employeeId, { used_leave: newUsedLeave });
-
-        alert(`${leaveUsage.employeeName}님의 연차 ${leaveUsage.days}일이 사용 처리되었습니다.`);
-        setIsLeaveModalOpen(false);
-        setLeaveUsage({ employeeId: null, employeeName: '', days: 1, startDate: '', reason: '' });
-    };
-
-    // 근태 기록을 진짜 기준으로 사용연차 재계산 (연차 1일 + 반차 0.5일, 올해 기록 합산)
-    // 자동차감 누락/표류(예: 기능 배포 전 입력분)를 한 번에 보정.
-    const recomputeLeaveFromAttendance = async (emp) => {
-        if (!emp) return;
-        const year = String(new Date().getFullYear());
-        const recs = (attendance || []).filter(a => a.employee_id === emp.id && a.date && a.date.startsWith(year));
-        const used = recs.reduce((s, a) => s + ((a.status === '연차' || a.status === '여름휴가') ? 1 : a.status === '반차' ? 0.5 : 0), 0);
-        const rounded = Math.round(used * 2) / 2;
-        const cur = parseFloat(emp.used_leave) || 0;
-        const nYeoncha = recs.filter(a => a.status === '연차').length;
-        const nSummer = recs.filter(a => a.status === '여름휴가').length;
-        const nBancha = recs.filter(a => a.status === '반차').length;
-        const detail = `연차 ${nYeoncha}일 + 여름휴가 ${nSummer}일 + 반차 ${nBancha}개×0.5`;
-        if (rounded === cur) {
-            alert(`이미 일치합니다.\n${year}년 근태기준 사용연차 = ${rounded}일 (${detail})`);
-            return;
-        }
-        if (!window.confirm(`${emp.name} 사용연차를 근태기준으로 보정합니다.\n${cur}일 → ${rounded}일\n(${year}년: ${detail})\n\n진행할까요?`)) return;
-        await updateEmployee(emp.id, { used_leave: rounded });
-        alert(`✅ 보정 완료: 사용연차 ${cur}일 → ${rounded}일`);
-    };
-
     const handleResign = (id) => {
         if (!window.confirm('해당 직원을 퇴사 처리하시겠습니까?')) return;
         const today = new Date().toISOString().split('T')[0];
@@ -296,6 +241,33 @@ const Employees = () => {
         setIsModalOpen(true);
     };
 
+
+    // ── 직원 계정 찾기 (관리자 전용) ──────────────────────
+    // 아이디·비번을 까먹는 직원이 많은데, 초기화 버튼이 표의 작은 아이콘에 숨어 있었고
+    // 로그인 아이디(이메일)는 아예 화면 어디에도 안 보였다.
+    const [acctQuery, setAcctQuery] = useState('');
+    const [revealed, setRevealed] = useState({});   // { [empId]: true } — 눌러야 아이디가 보인다
+
+    const accountRows = useMemo(() => {
+        const q = acctQuery.trim().toLowerCase();
+        return (employees || [])
+            .filter(e => e.status === '재직')
+            .filter(e => !q
+                || (e.name || '').toLowerCase().includes(q)
+                || (e.email || '').toLowerCase().includes(q)
+                || String(e.emp_id || '').toLowerCase().includes(q))
+            .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    }, [employees, acctQuery]);
+
+    const copyText = async (text, what) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            alert(`${what}를 복사했습니다.\n\n${text}`);
+        } catch {
+            window.prompt(`${what} — 길게 눌러 복사하세요`, text);
+        }
+    };
+
     // 관리자: 직원 비밀번호 초기화 (임시 비번 설정)
     const handleResetPassword = async (emp) => {
         const temp = window.prompt(
@@ -313,7 +285,10 @@ const Employees = () => {
             });
             const data = await res.json();
             if (!res.ok) { alert('초기화 실패: ' + (data.error || '오류')); return; }
-            alert(`✅ ${emp.name} 직원의 비밀번호가 초기화되었습니다.\n\n임시 비밀번호: ${temp}\n\n이 비밀번호를 직원에게 전달하세요. (로그인 후 변경 권장)`);
+            alert(`✅ ${emp.name} 직원의 비밀번호가 초기화되었습니다.\n\n`
+                + `로그인 아이디: ${emp.email || '(등록된 아이디 없음)'}\n`
+                + `임시 비밀번호: ${temp}\n\n`
+                + `이 두 줄을 직원에게 전달하세요. 로그인한 뒤 본인이 바꾸도록 안내해 주세요.`);
         } catch (e) {
             alert('초기화 중 오류: ' + e.message);
         }
@@ -589,9 +564,6 @@ const Employees = () => {
                         </button>
                         {row.status === '재직' && (
                             <>
-                                <button className="icon-btn leave-btn" onClick={() => openLeaveModal(row)} title="연차 사용 처리">
-                                    <Calendar size={16} />
-                                </button>
                                 <button className="icon-btn" onClick={() => handleResign(row.id)} title="퇴사 처리">
                                     <UserMinus size={16} />
                                 </button>
@@ -604,6 +576,113 @@ const Employees = () => {
                 )}
             />
 
+
+            {/* ===== 직원 계정 (관리자 전용) =====
+                아이디·비번을 잊은 직원을 도와주는 자리.
+                🔴 비밀번호 원문은 보여 줄 수 없다 — Supabase Auth 가 해시로만 보관한다.
+                   대신 임시 비밀번호를 발급해 전달하는 것이 정상적인 방법이다. */}
+            {isAdmin && (
+                <div style={{
+                    marginTop: '2rem', background: 'var(--bg-card)', padding: '1.25rem',
+                    borderRadius: '12px', border: '1px solid var(--border)'
+                }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.9rem', paddingBottom: '0.6rem', borderBottom: '2px solid var(--border)' }}>
+                        <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                            🔑 직원 계정 찾기
+                        </h3>
+                        <input
+                            value={acctQuery}
+                            onChange={(e) => setAcctQuery(e.target.value)}
+                            placeholder="이름 · 아이디 · 사원번호로 찾기"
+                            style={{ padding: '0.4rem 0.7rem', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.84rem', minWidth: 200 }}
+                        />
+                    </div>
+
+                    <div style={{
+                        background: 'var(--warning-soft)', border: '1px solid var(--accent-deep)',
+                        borderRadius: 8, padding: '0.7rem 0.9rem', marginBottom: '0.9rem',
+                        fontSize: '0.76rem', color: 'var(--warning)', lineHeight: 1.7, fontWeight: 600
+                    }}>
+                        🔒 <b>비밀번호는 원문을 볼 수 없습니다.</b> 로그인 비밀번호는 되돌릴 수 없는 형태(해시)로만
+                        저장되어, 관리자도 시스템도 원래 값을 꺼낼 수 없습니다.
+                        <span style={{ fontWeight: 500 }}>
+                            {' '}비밀번호를 잊은 직원에게는 <b>임시 비밀번호를 발급</b>해 전달하고,
+                            로그인 후 본인이 바꾸도록 안내하세요.
+                        </span>
+                    </div>
+
+                    <div style={{ overflowX: 'auto' }}>
+                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem', minWidth: 560 }}>
+                            <thead>
+                                <tr style={{ background: 'var(--bg-subtle)' }}>
+                                    <th style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 700 }}>직원</th>
+                                    <th style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 700 }}>로그인 아이디</th>
+                                    <th style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--text-muted)', fontWeight: 700 }}>비밀번호</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {accountRows.map(emp => {
+                                    const linked = !!emp.auth_user_id;
+                                    const show = !!revealed[emp.id];
+                                    return (
+                                        <tr key={emp.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                                            <td style={{ padding: '8px 10px', fontWeight: 700, color: 'var(--text-main)', whiteSpace: 'nowrap' }}>
+                                                {emp.name}
+                                                <span style={{ fontWeight: 500, color: 'var(--text-muted)', fontSize: '0.76rem', marginLeft: 5 }}>
+                                                    {emp.department}{emp.emp_id ? ` · ${emp.emp_id}` : ''}
+                                                </span>
+                                            </td>
+                                            <td style={{ padding: '8px 10px' }}>
+                                                {!emp.email ? (
+                                                    <span style={{ color: 'var(--text-subtle)' }}>— 등록된 아이디 없음</span>
+                                                ) : show ? (
+                                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                                                        <code style={{ background: 'var(--bg-subtle)', padding: '2px 7px', borderRadius: 5, color: 'var(--text-main)', fontSize: '0.82rem' }}>{emp.email}</code>
+                                                        <button type="button" onClick={() => copyText(emp.email, '로그인 아이디')}
+                                                            style={{ padding: '2px 8px', borderRadius: 5, border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}>
+                                                            복사
+                                                        </button>
+                                                    </span>
+                                                ) : (
+                                                    <button type="button" onClick={() => setRevealed(p => ({ ...p, [emp.id]: true }))}
+                                                        style={{ padding: '3px 10px', borderRadius: 6, border: '1px solid var(--primary)', background: 'var(--primary-soft)', color: 'var(--primary)', fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer' }}>
+                                                        👁 아이디 보기
+                                                    </button>
+                                                )}
+                                                {!linked && emp.email && (
+                                                    <div style={{ fontSize: '0.7rem', color: 'var(--warning)', marginTop: 3, fontWeight: 600 }}>
+                                                        ⚠ 앱 로그인 계정이 연결되어 있지 않습니다
+                                                    </div>
+                                                )}
+                                            </td>
+                                            <td style={{ padding: '8px 10px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                                                <button type="button" onClick={() => handleResetPassword(emp)}
+                                                    disabled={!linked}
+                                                    title={linked ? '새 임시 비밀번호를 만들어 직원에게 전달합니다' : '로그인 계정이 연결되어 있지 않아 초기화할 수 없습니다'}
+                                                    style={{
+                                                        padding: '4px 11px', borderRadius: 6,
+                                                        border: '1px solid var(--border)', background: 'var(--bg-card)',
+                                                        color: linked ? 'var(--accent-deep)' : 'var(--text-subtle)',
+                                                        fontSize: '0.76rem', fontWeight: 700,
+                                                        cursor: linked ? 'pointer' : 'not-allowed', opacity: linked ? 1 : 0.55
+                                                    }}>
+                                                    🔄 임시 비밀번호 발급
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                                {accountRows.length === 0 && (
+                                    <tr><td colSpan={3} style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                                        찾는 직원이 없습니다.
+                                    </td></tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            )}
+
             {/* 근태 관리는 급여관리 화면으로 옮겼다 (급여를 만지며 근태를 같이 고칠 수 있게).
                 여기서는 어디로 갔는지만 알려 준다. */}
             <div style={{
@@ -613,9 +692,10 @@ const Employees = () => {
                 flexWrap: 'wrap', gap: '0.6rem'
             }}>
                 <div style={{ fontSize: '0.88rem', color: 'var(--text-main)', fontWeight: 600 }}>
-                    📅 <b>근태 관리</b>는 <b>급여관리</b> 화면으로 옮겼습니다.
+                    📅 <b>근태 관리</b>와 🌴 <b>연차 사용</b>은 <b>급여관리</b> 화면으로 옮겼습니다.
                     <span style={{ fontWeight: 500, color: 'var(--text-muted)', marginLeft: 6, fontSize: '0.8rem' }}>
-                        급여를 계산하면서 같은 화면에서 근태를 고칠 수 있습니다.
+                        급여를 계산하면서 같은 화면에서 근태·연차를 고칠 수 있습니다.
+                        (연차 잔여일수는 아래 표에서 그대로 보입니다)
                     </span>
                 </div>
                 <button type="button" onClick={() => navigate('/payroll')}
@@ -763,75 +843,6 @@ const Employees = () => {
                 <div className="modal-actions">
                     <button className="btn-cancel" onClick={() => setIsPermModalOpen(false)}>취소</button>
                     <button className="btn-submit" onClick={handlePermSave}>저장</button>
-                </div>
-            </Modal>
-
-            {/* Leave Usage Modal */}
-            <Modal title={`연차 사용 처리 - ${leaveUsage.employeeName}`} isOpen={isLeaveModalOpen} onClose={() => setIsLeaveModalOpen(false)}>
-                {leaveUsage.employeeId && (() => {
-                    const emp = employees.find(e => e.id === leaveUsage.employeeId);
-                    const remaining = emp ? emp.total_leave - emp.used_leave : 0;
-                    return (
-                        <>
-                            <div style={{ background: 'var(--info-soft)', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                                    <span style={{ color: 'var(--text-muted)' }}>부여 연차</span>
-                                    <span style={{ fontWeight: 'bold' }}>{emp?.total_leave}일</span>
-                                </div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                                    <span style={{ color: 'var(--text-muted)' }}>사용 연차</span>
-                                    <span style={{ fontWeight: 'bold', color: 'var(--danger)' }}>{emp?.used_leave}일</span>
-                                </div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.5rem', borderTop: '1px solid var(--primary-soft)' }}>
-                                    <span style={{ fontWeight: '600' }}>잔여 연차</span>
-                                    <span style={{ fontWeight: 'bold', color: 'var(--primary)', fontSize: '1.1rem' }}>{remaining}일</span>
-                                </div>
-                                <button type="button" onClick={() => recomputeLeaveFromAttendance(emp)}
-                                    style={{ width: '100%', marginTop: '0.75rem', padding: '8px', borderRadius: '8px', border: '1px solid var(--primary)', background: 'var(--primary-soft)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>
-                                    🔄 근태 기록 기준으로 사용연차 재계산 (연차1·반차0.5)
-                                </button>
-                            </div>
-
-                            <div className="form-group">
-                                <label className="form-label">사용 일수</label>
-                                <input
-                                    type="number"
-                                    className="form-input"
-                                    value={leaveUsage.days}
-                                    onChange={(e) => setLeaveUsage({ ...leaveUsage, days: parseFloat(e.target.value) || 0 })}
-                                    min="0.5"
-                                    step="0.5"
-                                    max={remaining}
-                                />
-                            </div>
-
-                            <div className="form-group">
-                                <label className="form-label">사용 시작일</label>
-                                <input
-                                    type="date"
-                                    className="form-input"
-                                    value={leaveUsage.startDate}
-                                    onChange={(e) => setLeaveUsage({ ...leaveUsage, startDate: e.target.value })}
-                                />
-                            </div>
-
-                            <div className="form-group">
-                                <label className="form-label">사유 (선택)</label>
-                                <textarea
-                                    className="form-input"
-                                    value={leaveUsage.reason}
-                                    onChange={(e) => setLeaveUsage({ ...leaveUsage, reason: e.target.value })}
-                                    placeholder="예: 개인 사유, 가족 행사 등"
-                                    rows="3"
-                                />
-                            </div>
-                        </>
-                    );
-                })()}
-
-                <div className="modal-actions">
-                    <button className="btn-cancel" onClick={() => setIsLeaveModalOpen(false)}>취소</button>
-                    <button className="btn-submit" onClick={handleLeaveUsage}>사용 처리</button>
                 </div>
             </Modal>
 

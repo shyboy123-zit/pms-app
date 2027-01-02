@@ -7,6 +7,8 @@ import { exportToExcel } from '../lib/excel';
 import DonutKpi from '../components/viz/DonutKpi';
 import MiniBar from '../components/viz/MiniBar';
 import AttendanceBoard from '../components/AttendanceBoard';
+import Modal from '../components/Modal';
+import { computePayroll } from '../lib/payrollCalc';
 
 // ===== 4대보험 요율 (근로자 부담분) =====
 //
@@ -14,7 +16,7 @@ import AttendanceBoard from '../components/AttendanceBoard';
 //    국민연금 → 국민연금공단 / 건강보험·장기요양 → 건강보험공단 / 고용보험 → 고용노동부.
 //    아래 '적용연도가 없으면 가장 최근 연도를 쓴다' 규칙 때문에, 빠뜨려도 에러가 나지 않고
 //    조용히 옛 요율로 계산된다. 그래서 화면 상단에 '○○년 요율 적용'을 항상 띄워 둔다.
-const INSURANCE_RATES = {
+export const INSURANCE_RATES = {
     2025: {
         nationalPension: 0.045,       // 국민연금 근로자 4.5%
         healthInsurance: 0.03545,     // 건강보험 근로자 3.545%
@@ -48,7 +50,7 @@ const MINIMUM_WAGE = {
 // ===== 국민연금 기준소득월액 상·하한 =====
 // 🔴 1월이 아니라 매년 7월 1일에 바뀐다 (공단이 전체 가입자 평균소득 변동률로 고시).
 //    그래서 연도가 아니라 '연-월'로 찾아야 한다.
-const PENSION_BASE_LIMITS = [
+export const PENSION_BASE_LIMITS = [
     { from: '2025-07', min: 400000, max: 6370000 },
     { from: '2026-07', min: 410000, max: 6590000 },  // 2026.7 ~ 2027.6 적용
 ];
@@ -67,57 +69,7 @@ const getPensionLimits = (year, month) => {
     return cur;
 };
 
-// ===== 주휴수당 (Weekly Holiday Pay) =====
-//
-// [법적 근거]
-// - 근로기준법 제55조 (휴일): 사용자는 1주간 소정근로일을 개근한 근로자에게
-//   1주일에 평균 1회 이상의 유급휴일을 주어야 한다.
-// - 근로기준법 시행령 제30조: 1주간 소정근로시간이 15시간 미만인 근로자에
-//   대해서는 제55조를 적용하지 아니한다.
-//
-// [계산 공식]
-// 1일 소정근로시간 = 주간 소정근로시간 ÷ 5일
-// 주휴수당(주) = 1일 소정근로시간 × 시급
-// 주휴수당(월) = 주휴수당(주) × 4.345 (= 52주 ÷ 12개월)
-//
-// [적용 조건]
-// - 주 15시간 이상 근무하는 근로자에게만 지급
-// - 해당 주의 소정근로일을 개근해야 지급 (본 시스템에서는 개근 가정)
-// - 월급제의 경우 기본급에 주휴수당이 이미 포함되어 있으므로 별도 계산하지 않음
-//
-// [위반 시 제재]
-// - 주휴수당 미지급 시 근로기준법 제109조에 따라 3년 이하의 징역 또는
-//   3천만원 이하의 벌금에 처할 수 있음
-//
-const calcWeeklyHolidayPay = (hourlyWage, weeklyHours) => {
-    if (weeklyHours < 15) return 0; // 주 15시간 미만: 주휴수당 미적용 (시행령 제30조)
-    const dailyHours = Math.min(weeklyHours, 40) / 5; // 1일 소정근로시간
-    return Math.round(dailyHours * hourlyWage * 4.345); // 월 환산 (52주/12개월 ≒ 4.345)
-};
 
-// ===== 간이세액표 (월급여 기준, 부양가족 1인 기준) =====
-// 근사 계산: 실제 국세청 간이세액표 기준 구간별 세율 적용
-// 2024년 3월 개정 간이세액표 기준 (부양가족 1인)
-const getIncomeTax = (monthlySalary, dependents = 1) => {
-    const taxableIncome = monthlySalary;
-    // 부양가족 수에 따른 비과세 기준 조정 (간이세액표 근사)
-    const exemptionPerDependent = 150000; // 부양가족 1인당 약 15만원 공제 근사
-    const adjustedIncome = Math.max(0, taxableIncome - (dependents - 1) * exemptionPerDependent);
-
-    if (adjustedIncome <= 1060000) return 0;
-    if (adjustedIncome <= 1500000) return Math.round((adjustedIncome - 1060000) * 0.06);
-    if (adjustedIncome <= 2000000) return Math.round(26400 + (adjustedIncome - 1500000) * 0.06);
-    if (adjustedIncome <= 2500000) return Math.round(56400 + (adjustedIncome - 2000000) * 0.06);
-    if (adjustedIncome <= 3000000) return Math.round(86400 + (adjustedIncome - 2500000) * 0.15);
-    if (adjustedIncome <= 3500000) return Math.round(161400 + (adjustedIncome - 3000000) * 0.15);
-    if (adjustedIncome <= 4000000) return Math.round(236400 + (adjustedIncome - 3500000) * 0.15);
-    if (adjustedIncome <= 5000000) return Math.round(311400 + (adjustedIncome - 4000000) * 0.15);
-    if (adjustedIncome <= 6000000) return Math.round(461400 + (adjustedIncome - 5000000) * 0.24);
-    if (adjustedIncome <= 7000000) return Math.round(701400 + (adjustedIncome - 6000000) * 0.24);
-    if (adjustedIncome <= 8000000) return Math.round(941400 + (adjustedIncome - 7000000) * 0.24);
-    if (adjustedIncome <= 10000000) return Math.round(1181400 + (adjustedIncome - 8000000) * 0.35);
-    return Math.round(1881400 + (adjustedIncome - 10000000) * 0.38);
-};
 
 // ===== 연차 발생일수 (근속연수 기준, 근로기준법 제60조) =====
 //
@@ -153,15 +105,6 @@ const getServiceInfo = (joinDate, refDate = new Date()) => {
     return { years: fullYears, months: remMonths, grantedLeave };
 };
 
-// ===== 월 소정근로시간 (주휴 포함) =====
-// 월급제의 통상시급 = 기본급 ÷ 월 소정근로시간.
-// 1주 = 소정근로시간 + 주휴 1일분(min(주,40)/5), 월 환산 × 4.345(=52주/12개월).
-// 주 40시간 → (40 + 8) × 4.345 ≒ 209시간 (법정 기준).
-const getMonthlyContractHours = (weeklyHours = 40) => {
-    const w = parseFloat(weeklyHours) || 40;
-    const weeklyPaid = w + Math.min(w, 40) / 5;
-    return Math.round(weeklyPaid * 4.345);
-};
 
 // ===== 해당 월과 겹치는 실제 주(월~일) 목록 =====
 // 주휴수당은 1주 단위 개근으로 판정하므로, 월 경계를 걸친 주는 전/다음 달 날짜까지 포함해야 한다.
@@ -208,6 +151,45 @@ const DAY_STATUS_CYCLE = [
 const statusShort = (st) => DAY_STATUS_CYCLE.find(s => s.st === st)?.short
     || ({ '지각': '지', '조퇴': '조' }[st]) || (st ? st.slice(0, 1) : '');
 
+// 달력 한 칸의 유급시간 = 적어 넣은 '일한 시간' + 상태별 유급분
+const cellPaidHours = (h, st) => (parseFloat(h) || 0) + (PAID_LEAVE_HOURS[st] || 0);
+
+// dayHours → 주(월~일) 단위 묶음.
+// 이 달 칸은 화면에 적은 값, 전/다음 달 칸은 근태기록에서 읽는다(주휴는 월 경계를 넘어 판정하므로).
+// 🔴 화면과 '전 직원 한번에 만들기'가 이 한 함수를 같이 쓴다. 고칠 땐 여기만.
+const buildWeeksCore = (year, month, yearMonth, attByDate, dh) => getMonthWeeks(year, month).map(w => {
+    let monthHours = 0, monthDays = 0, fullHours = 0, fullDays = 0;
+    const cells = w.days.map(ds => {
+        const inMonth = ds.startsWith(yearMonth);
+        let h = '', st = '';
+        if (inMonth) {
+            const c = (dh || {})[ds] || {};
+            h = c.h ?? ''; st = c.st || '';
+        } else {
+            const a = (attByDate || {})[ds];
+            if (a) { h = a.work_hours ?? ''; st = a.status || ''; }
+        }
+        const paid = cellPaidHours(h, st);
+        // 상태를 골랐으면 그 상태로, 안 골랐으면 시간이 있는지로 출근 여부를 센다
+        const counts = st ? ATTEND_STATUSES.includes(st) : paid > 0;
+        fullHours += paid; if (counts) fullDays += 1;
+        if (inMonth) { monthHours += paid; if (counts) monthDays += 1; }
+        const d = new Date(`${ds}T00:00:00`);
+        return { ds, inMonth, h, st, paid, counts, day: d.getDate(), dow: d.getDay() };
+    });
+    return { ...w, cells, monthHours: Math.round(monthHours * 10) / 10, monthDays, fullHours: Math.round(fullHours * 10) / 10, fullDays };
+});
+
+// 주 묶음 → 계산식이 읽는 배열들. 빈 주도 자리를 지켜야 주차와 칸이 어긋나지 않는다.
+const weeklyArraysFrom = (weeks) => ({
+    weeklyWorkedHours: weeks.map(x => x.monthHours > 0 ? String(x.monthHours) : ''),
+    weeklyWorkedDays: weeks.map(x => x.monthDays > 0 ? String(x.monthDays) : ''),
+    weeklyFullHours: weeks.map(x => x.fullHours),
+    weeklyFullDays: weeks.map(x => x.fullDays),
+    weeklyHolidayMonth: weeks.map(x => x.sundayInMonth),
+    weeklyLabel: weeks.map(x => x.label),
+});
+
 // ===== 급여대장 컬럼 (회계사무소 제출용 — 지급/공제 전 항목) =====
 const LEDGER_COLUMNS = [
     { key: 'emp_id', label: '사번' },
@@ -238,6 +220,45 @@ const LEDGER_COLUMNS = [
     { key: 'netPay', label: '실수령액', num: true },
 ];
 
+
+// 빈 급여 입력값. 화면의 초기값이자 '전 직원 한번에 만들기'의 출발점이다.
+export const EMPTY_PAY_DATA = {
+    baseSalary: '',       // 기본급 (월급제)
+    targetTotal: '',      // 월급 총액 목표 (역산 모드)
+    hourlyWage: '',       // 시급 (시급제)
+    workedHours: '',      // 근무시간 (시급제 - 직접입력 모드)
+    weeklyWorkedHours: ['', '', '', '', ''],  // 주별 근무시간 (시급제 - 주별입력 모드)
+    weeklyWorkedDays: ['', '', '', '', ''],    // 주별 출근일수
+    weeklyHours: '40',    // 주간 소정근로시간 (주휴수당 계산용)
+    scheduledDays: '5',   // 주간 소정근로일수 (개근 판단용, 기본 5일)
+    overtimeHours: '',    // 연장근로시간 (월, 약정)
+    dailyWorkHours: '',   // 1일 근무시간(휴게 제외) — 약정 연장 자동환산용
+    workDays: '5',        // 주 근무일수
+    nightHours: '',       // 야간근로시간
+    holidayHours: '',     // 휴일근로시간
+    bonus: '',            // 상여금
+    annualLeavePay: '',   // 연차수당 (직접입력 시)
+    annualLeaveDays: '',  // 미사용 연차일수 (자동계산용)
+    leavePromotion: false,// 연차사용촉진 시행 여부 (시행 시 수당 미지급)
+    holidayBonus: '',     // 명절수당 (설날/추석)
+    performanceBonus: '', // 성과금
+    mealAllowance: '',    // 식대 (비과세)
+    transportAllowance: '',// 교통비 (비과세)
+    dependents: '1',      // 부양가족 수
+    childDependents: '0', // 자녀 수
+    yearEndTax: '',       // 연말정산 정산세액 (2월)
+    yearEndType: 'refund',// refund(환급) | pay(추가납부)
+    // 시급제 달력 입력: { 'YYYY-MM-DD': { h: '8', st: '출근' } }
+    // h 는 '실제 일한 시간'. 유급휴가분은 st 로 따로 붙는다 (PAID_LEAVE_HOURS 주석 참고)
+    dayHours: {},
+    // 직원·달마다 다른 항목을 직접 만들어 쓰는 칸.
+    // 지급: { id, label, amount, nonTax } / 공제: { id, label, amount }
+    customPayItems: [],
+    customDeductItems: []
+};
+
+
+
 const Payroll = () => {
     const { employees, payrollRecords, addPayrollRecord, deletePayrollRecord,
         attendance, addAttendance, updateAttendance } = useData();
@@ -250,40 +271,7 @@ const Payroll = () => {
         const now = new Date();
         return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     });
-    const [payData, setPayData] = useState({
-        baseSalary: '',       // 기본급 (월급제)
-        targetTotal: '',      // 월급 총액 목표 (역산 모드)
-        hourlyWage: '',       // 시급 (시급제)
-        workedHours: '',      // 근무시간 (시급제 - 직접입력 모드)
-        weeklyWorkedHours: ['', '', '', '', ''],  // 주별 근무시간 (시급제 - 주별입력 모드)
-        weeklyWorkedDays: ['', '', '', '', ''],    // 주별 출근일수
-        weeklyHours: '40',    // 주간 소정근로시간 (주휴수당 계산용)
-        scheduledDays: '5',   // 주간 소정근로일수 (개근 판단용, 기본 5일)
-        overtimeHours: '',    // 연장근로시간 (월, 약정)
-        dailyWorkHours: '',   // 1일 근무시간(휴게 제외) — 약정 연장 자동환산용
-        workDays: '5',        // 주 근무일수
-        nightHours: '',       // 야간근로시간
-        holidayHours: '',     // 휴일근로시간
-        bonus: '',            // 상여금
-        annualLeavePay: '',   // 연차수당 (직접입력 시)
-        annualLeaveDays: '',  // 미사용 연차일수 (자동계산용)
-        leavePromotion: false,// 연차사용촉진 시행 여부 (시행 시 수당 미지급)
-        holidayBonus: '',     // 명절수당 (설날/추석)
-        performanceBonus: '', // 성과금
-        mealAllowance: '',    // 식대 (비과세)
-        transportAllowance: '',// 교통비 (비과세)
-        dependents: '1',      // 부양가족 수
-        childDependents: '0', // 자녀 수
-        yearEndTax: '',       // 연말정산 정산세액 (2월)
-        yearEndType: 'refund',// refund(환급) | pay(추가납부)
-        // 시급제 달력 입력: { 'YYYY-MM-DD': { h: '8', st: '출근' } }
-        // h 는 '실제 일한 시간'. 유급휴가분은 st 로 따로 붙는다 (PAID_LEAVE_HOURS 주석 참고)
-        dayHours: {},
-        // 직원·달마다 다른 항목을 직접 만들어 쓰는 칸.
-        // 지급: { id, label, amount, nonTax } / 공제: { id, label, amount }
-        customPayItems: [],
-        customDeductItems: []
-    });
+    const [payData, setPayData] = useState(EMPTY_PAY_DATA);
     const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
     const [showPaystub, setShowPaystub] = useState(false);
     // 월급제 입력 방식: manual(기본급 직접) | reverse(총액→기본급 역산) | bonusFlex(기본급 고정+나머지 상여)
@@ -337,151 +325,9 @@ const Payroll = () => {
     }, [payData.hourlyWage, payData.baseSalary, payData.weeklyHours, payType, minWage, year]);
 
     // === 급여 계산 ===
-    const calculation = useMemo(() => {
-        const baseSalary = parseFloat(payData.baseSalary) || 0;
-        const hourlyWage = parseFloat(payData.hourlyWage) || 0;
-        const workedHours = parseFloat(payData.workedHours) || 0;
-        const overtimeHours = parseFloat(payData.overtimeHours) || 0;
-        const nightHours = parseFloat(payData.nightHours) || 0;
-        const holidayHours = parseFloat(payData.holidayHours) || 0;
-        const bonus = parseFloat(payData.bonus) || 0;
-        const annualLeavePay = parseFloat(payData.annualLeavePay) || 0;
-        const annualLeaveDays = parseFloat(payData.annualLeaveDays) || 0;
-        const holidayBonus = parseFloat(payData.holidayBonus) || 0;
-        const performanceBonus = parseFloat(payData.performanceBonus) || 0;
-        const weeklyHours = parseFloat(payData.weeklyHours) || 40;
-        const mealAllowance = parseFloat(payData.mealAllowance) || 0;
-        const transportAllowance = parseFloat(payData.transportAllowance) || 0;
-        const dependents = parseInt(payData.dependents) || 1;
-
-        // 기본급 계산
-        let grossBase = 0;
-        if (payType === 'monthly') {
-            grossBase = baseSalary;
-        } else {
-            // 주별 입력이 있으면 합산, 아니면 월 총시간 사용
-            const weeklySum = payData.weeklyWorkedHours.reduce((s, h) => s + (parseFloat(h) || 0), 0);
-            const totalHours = weeklySum > 0 ? weeklySum : workedHours;
-            grossBase = hourlyWage * totalHours;
-        }
-
-        // 연장/야간/휴일 수당 — 통상시급 = 기본급 ÷ 월 소정근로시간(주휴 포함)
-        const monthlyContractHours = getMonthlyContractHours(weeklyHours);
-        const effectiveHourly = payType === 'monthly' ? (baseSalary / monthlyContractHours) : hourlyWage;
-        const overtimePay = Math.round(effectiveHourly * 1.5 * overtimeHours);
-        const nightPay = Math.round(effectiveHourly * 0.5 * nightHours); // 야간수당 가산분
-        const holidayPay = Math.round(effectiveHourly * 1.5 * holidayHours);
-
-        // 1일급 계산 (통상시급 × 1일 소정근로시간 8h)
-        const dailyWage = Math.round(effectiveHourly * 8);
-
-        // 연차수당: 일수 입력 시 자동계산, 없으면 직접입력 금액 사용
-        const calculatedAnnualPay = annualLeaveDays > 0 ? (dailyWage * annualLeaveDays) : annualLeavePay;
-
-        // 주휴수당 (시급제) - 주별 계산
-        let weeklyHolidayPay = 0;
-        let weeklyBreakdown = [];
-        let is209Pattern = false;
-
-        if (payType === 'hourly') {
-            // 주별 근무시간이 입력되었는지 확인
-            const hasWeeklyInput = payData.weeklyWorkedHours.some(h => parseFloat(h) > 0);
-            const scheduledDays = parseInt(payData.scheduledDays) || 5;
-
-            if (hasWeeklyInput) {
-                // 주별 계산 모드. 근태 자동(weeklyFullHours 존재) 시: 개근/15h는 '전체주'로 판정,
-                // 주휴는 일요일이 속한 달(weeklyHolidayMonth)에만 지급. 수동입력 시 기존 방식.
-                const dailyScheduledHours = Math.min(weeklyHours, 40) / 5;
-                const fullArr = payData.weeklyFullHours;
-                const auto = Array.isArray(fullArr);
-                payData.weeklyWorkedHours.forEach((wh, idx) => {
-                    const monthHours = parseFloat(wh) || 0;
-                    const judgeHours = auto && fullArr[idx] != null ? (parseFloat(fullArr[idx]) || 0) : monthHours;
-                    const judgeDays = auto && payData.weeklyFullDays?.[idx] != null
-                        ? (parseInt(payData.weeklyFullDays[idx]) || 0)
-                        : (parseInt(payData.weeklyWorkedDays[idx]) || 0);
-                    const holidayHere = auto ? !!payData.weeklyHolidayMonth?.[idx] : true;
-                    if (monthHours <= 0 && judgeHours <= 0) return;
-                    const hoursOk = judgeHours >= 15;      // 조건 1: 주 15시간 이상
-                    const daysOk = judgeDays >= scheduledDays; // 조건 2: 소정근로일 개근
-                    const qualifies = hoursOk && daysOk && holidayHere;
-                    const weekPay = qualifies ? Math.round(dailyScheduledHours * hourlyWage) : 0;
-                    const reason = !holidayHere ? '주휴일 타월귀속' : !hoursOk ? '15h미만' : !daysOk ? `${judgeDays}/${scheduledDays}일 미개근` : '지급';
-                    weeklyBreakdown.push({ week: idx + 1, label: payData.weeklyLabel?.[idx], hours: judgeHours, days: judgeDays, monthHours, qualifies, pay: weekPay, reason });
-                    weeklyHolidayPay += weekPay;
-                });
-            } else if (workedHours > 0) {
-                // 월 총시간 직접입력 모드
-                const monthlyFullHours = Math.round(weeklyHours * 52 / 12);
-                is209Pattern = workedHours >= monthlyFullHours;
-                if (!is209Pattern) {
-                    weeklyHolidayPay = calcWeeklyHolidayPay(hourlyWage, weeklyHours);
-                }
-            }
-        }
-
-        // 직접 만든 지급 항목 — 이름이 비었거나 금액이 0이면 없는 것으로 친다
-        const customPay = (payData.customPayItems || [])
-            .map(it => ({ ...it, amount: parseFloat(it.amount) || 0 }))
-            .filter(it => (it.label || '').trim() !== '' && it.amount !== 0);
-        const customTaxable = customPay.filter(it => !it.nonTax).reduce((s, it) => s + it.amount, 0);
-        const customNonTax = customPay.filter(it => it.nonTax).reduce((s, it) => s + it.amount, 0);
-
-        // 직접 만든 공제 항목 (노조회비·기숙사비·가불금 등 법정 외 공제)
-        const customDeduct = (payData.customDeductItems || [])
-            .map(it => ({ ...it, amount: parseFloat(it.amount) || 0 }))
-            .filter(it => (it.label || '').trim() !== '' && it.amount !== 0);
-        const customDeductTotal = customDeduct.reduce((s, it) => s + it.amount, 0);
-
-        // 과세 총액 — 직접 만든 과세 항목도 4대보험·소득세 대상에 들어간다
-        const taxableTotal = grossBase + overtimePay + nightPay + holidayPay + bonus + calculatedAnnualPay + holidayBonus + performanceBonus + weeklyHolidayPay + customTaxable;
-        // 비과세 총액 (식대 월 20만원, 교통비 월 20만원 한도)
-        const nonTaxMeal = Math.min(mealAllowance, 200000);
-        const nonTaxTransport = Math.min(transportAllowance, 200000);
-        const nonTaxTotal = nonTaxMeal + nonTaxTransport + customNonTax;
-
-        // 지급 총액
-        const totalPay = taxableTotal + nonTaxTotal;
-
-        // === 공제 계산 ===
-        // 4대보험 (과세 총액 기준)
-        // 국민연금은 기준소득월액 상·하한 안에서만 매긴다 (상·하한은 매년 7월 변경)
-        // 🔴 하한(기준소득월액 최저)은 '급여가 있을 때'만 적용한다.
-        //    지급액 0원인데 하한을 먹이면 '지급 0원 / 공제 -20,500원' 같은 명세서가 나온다.
-        const pensionBase = taxableTotal <= 0 ? 0
-            : Math.min(Math.max(taxableTotal, pensionLimits.min), pensionLimits.max);
-        const nationalPension = Math.round(pensionBase * rates.nationalPension);
-        const healthInsurance = Math.round(taxableTotal * rates.healthInsurance);
-        const longTermCare = Math.round(healthInsurance * rates.longTermCare);
-        const employmentInsurance = Math.round(taxableTotal * rates.employmentInsurance);
-
-        const totalInsurance = nationalPension + healthInsurance + longTermCare + employmentInsurance;
-
-        // 소득세 (갑종근로소득세)
-        const incomeTax = getIncomeTax(taxableTotal, dependents);
-        // 지방소득세 (소득세의 10%)
-        const localIncomeTax = Math.round(incomeTax * 0.1);
-
-        // 연말정산 정산세액 (보통 2월 급여 반영): 환급(+)이면 공제 감소, 추가납부(−)면 공제 증가
-        const yearEndAmount = parseFloat(payData.yearEndTax) || 0;
-        const yearEndType = payData.yearEndType || 'refund';
-        // 공제에 더하는 보정값: 추가납부면 +금액(공제↑), 환급이면 -금액(공제↓)
-        const yearEndAdjust = yearEndType === 'pay' ? yearEndAmount : -yearEndAmount;
-
-        const totalDeduction = totalInsurance + incomeTax + localIncomeTax + yearEndAdjust + customDeductTotal;
-        const netPay = totalPay - totalDeduction;
-
-        return {
-            grossBase, overtimePay, nightPay, holidayPay, bonus,
-            annualLeavePay: calculatedAnnualPay, annualLeaveDays, dailyWage,
-            holidayBonus, performanceBonus, weeklyHolidayPay,
-            customPay, customTaxable, customNonTax, customDeduct, customDeductTotal,
-            taxableTotal, nonTaxMeal, nonTaxTransport, nonTaxTotal, totalPay,
-            nationalPension, healthInsurance, longTermCare, employmentInsurance, totalInsurance,
-            incomeTax, localIncomeTax, yearEndAmount, yearEndType, yearEndAdjust, totalDeduction, netPay,
-            effectiveHourly, monthlyContractHours, is209Pattern, weeklyBreakdown
-        };
-    }, [payData, payType, rates, pensionLimits]);
+    const calculation = useMemo(
+        () => computePayroll(payData, payType, rates, pensionLimits),
+        [payData, payType, rates, pensionLimits]);
 
     const fmt = (n) => Math.round(n).toLocaleString();
 
@@ -602,42 +448,11 @@ const Payroll = () => {
         return m;
     }, [attendance, selectedEmpId]);
 
-    // 달력 한 칸의 유급시간 = 적어 넣은 '일한 시간' + 상태별 유급분
-    const cellPaidHours = (h, st) => (parseFloat(h) || 0) + (PAID_LEAVE_HOURS[st] || 0);
-
-    // dayHours → 주(월~일) 단위 묶음. 이 달 칸은 화면 입력값, 전/다음 달 칸은 근태기록에서 읽는다.
-    const buildWeeks = useCallback((dh) => getMonthWeeks(year, month).map(w => {
-        let monthHours = 0, monthDays = 0, fullHours = 0, fullDays = 0;
-        const cells = w.days.map(ds => {
-            const inMonth = ds.startsWith(yearMonth);
-            let h = '', st = '';
-            if (inMonth) {
-                const c = (dh || {})[ds] || {};
-                h = c.h ?? ''; st = c.st || '';
-            } else {
-                const a = attendanceByDate[ds];
-                if (a) { h = a.work_hours ?? ''; st = a.status || ''; }
-            }
-            const paid = cellPaidHours(h, st);
-            // 상태를 골랐으면 그 상태로, 안 골랐으면 시간이 있는지로 출근 여부를 센다
-            const counts = st ? ATTEND_STATUSES.includes(st) : paid > 0;
-            fullHours += paid; if (counts) fullDays += 1;
-            if (inMonth) { monthHours += paid; if (counts) monthDays += 1; }
-            const d = new Date(`${ds}T00:00:00`);
-            return { ds, inMonth, h, st, paid, counts, day: d.getDate(), dow: d.getDay() };
-        });
-        return { ...w, cells, monthHours: Math.round(monthHours * 10) / 10, monthDays, fullHours: Math.round(fullHours * 10) / 10, fullDays };
-    }), [year, month, yearMonth, attendanceByDate]);
-
-    // 주 묶음 → 계산식이 읽는 배열들. 빈 주도 자리를 지켜야 주차와 칸이 어긋나지 않는다.
-    const weeklyArraysFrom = (weeks) => ({
-        weeklyWorkedHours: weeks.map(x => x.monthHours > 0 ? String(x.monthHours) : ''),
-        weeklyWorkedDays: weeks.map(x => x.monthDays > 0 ? String(x.monthDays) : ''),
-        weeklyFullHours: weeks.map(x => x.fullHours),
-        weeklyFullDays: weeks.map(x => x.fullDays),
-        weeklyHolidayMonth: weeks.map(x => x.sundayInMonth),
-        weeklyLabel: weeks.map(x => x.label),
-    });
+    // dayHours → 주(월~일) 단위 묶음 (실제 계산은 모듈 수준 buildWeeksCore 가 한다.
+    // 화면과 '전 직원 한번에 만들기'가 같은 식을 써야 숫자가 어긋나지 않는다)
+    const buildWeeks = useCallback(
+        (dh) => buildWeeksCore(year, month, yearMonth, attendanceByDate, dh),
+        [year, month, yearMonth, attendanceByDate]);
 
     const calendarWeeks = useMemo(() => buildWeeks(payData.dayHours), [buildWeeks, payData.dayHours]);
     const calendarHasInput = useMemo(
@@ -958,6 +773,120 @@ const Payroll = () => {
         }
     };
 
+
+    // ── 이번 달 진행 현황 ────────────────────────────────
+    // 누구 급여가 아직인지 매번 기억해 둘 수가 없어서, 칩으로 펼쳐 놓고
+    // 누르면 바로 그 직원으로 넘어가게 했다.
+    const monthProgress = useMemo(() => {
+        const done = new Set((payrollRecords || [])
+            .filter(r => r.year_month === yearMonth)
+            .map(r => r.employee_id));
+        return activeEmployees.map(e => ({ emp: e, saved: done.has(e.id) }));
+    }, [activeEmployees, payrollRecords, yearMonth]);
+    const remainCount = monthProgress.filter(p => !p.saved).length;
+
+    // ── 전 직원 한번에 만들기 ────────────────────────────
+    // 직원마다 [선택 → 승계 확인 → 근태 가져오기 → 저장]을 반복하던 것을 한 번으로.
+    // 근거는 화면에서 혼자 할 때와 똑같다: 직전 급여의 고정값 + 이 달 근태.
+    // 🔑 바로 저장하지 않고 먼저 표로 보여 준다. 숫자를 보고 납득한 뒤 저장한다.
+    const [batchRows, setBatchRows] = useState(null);   // null = 닫힘
+    const [batchBusy, setBatchBusy] = useState(false);
+
+    const buildOneEmployee = useCallback((emp) => {
+        // ① 직전 급여에서 고정 항목 승계 (handleEmpSelect 와 같은 규칙)
+        const prev = (payrollRecords || [])
+            .filter(r => r.employee_id === emp.id && r.year_month !== yearMonth)
+            .sort((x, y) => (y.year_month || '').localeCompare(x.year_month || ''))[0];
+        if (!prev) return { emp, skip: '직전 급여 기록이 없어 승계할 값이 없습니다' };
+
+        let p;
+        try { p = JSON.parse(prev.pay_data) || {}; }
+        catch { return { emp, skip: '직전 급여 기록이 손상되어 읽을 수 없습니다' }; }
+
+        const pType = prev.pay_type || 'monthly';
+
+        // ② 이 달 근태 → 달력
+        const attByDate = {};
+        (attendance || []).forEach(a => {
+            if (a.employee_id === emp.id && a.date) attByDate[a.date] = a;
+        });
+        const dayHours = {};
+        Object.entries(attByDate).forEach(([ds, a]) => {
+            if (!ds.startsWith(yearMonth)) return;
+            dayHours[ds] = { h: a.work_hours == null ? '' : String(a.work_hours), st: a.status || '' };
+        });
+        const attDays = Object.keys(dayHours).length;
+
+        // ③ 근속 기준 미사용 연차 (연차사용촉진 중이면 0 — 제61조)
+        const ref = new Date(year, month, 0);
+        const svc = getServiceInfo(emp.join_date, ref);
+        const promo = !!p.leavePromotion;
+        const remainLeave = svc ? Math.max(0, svc.grantedLeave - (parseInt(emp.used_leave) || 0)) : 0;
+
+        const pd = {
+            ...EMPTY_PAY_DATA,
+            baseSalary: p.baseSalary || '', targetTotal: p.targetTotal || '',
+            hourlyWage: p.hourlyWage || '', weeklyHours: p.weeklyHours || '40',
+            scheduledDays: p.scheduledDays || '5',
+            overtimeHours: p.overtimeHours || '', dailyWorkHours: p.dailyWorkHours || '',
+            workDays: p.workDays || '5',
+            mealAllowance: p.mealAllowance || '', transportAllowance: p.transportAllowance || '',
+            dependents: p.dependents || '1', childDependents: p.childDependents || '0',
+            leavePromotion: promo,
+            annualLeaveDays: promo ? '' : (remainLeave ? String(remainLeave) : ''),
+            customPayItems: Array.isArray(p.customPayItems) ? p.customPayItems : [],
+            customDeductItems: Array.isArray(p.customDeductItems) ? p.customDeductItems : [],
+            dayHours,
+        };
+
+        // ④ 시급제면 달력으로 주별 배열을 채운다 (월급제는 달력과 무관)
+        if (pType === 'hourly' && attDays > 0) {
+            Object.assign(pd, weeklyArraysFrom(buildWeeksCore(year, month, yearMonth, attByDate, dayHours)));
+            pd.workedHours = '';
+        }
+
+        const calc = computePayroll(pd, pType, rates, pensionLimits);
+        const warn = pType === 'hourly' && attDays === 0
+            ? '이 달 근태기록이 없어 근무시간이 0입니다'
+            : (calc.totalPay <= 0 ? '지급액이 0원입니다' : null);
+        return { emp, payType: pType, monthlyMode: p.monthlyMode || (p.targetTotal ? 'reverse' : 'manual'),
+                 payData: pd, calc, attDays, warn, from: prev.year_month };
+    }, [payrollRecords, attendance, yearMonth, year, month, rates, pensionLimits]);
+
+    const previewBatch = () => {
+        const targets = monthProgress.filter(p => !p.saved).map(p => p.emp);
+        if (targets.length === 0) { alert(`${yearMonth} 급여는 이미 전원 작성되어 있습니다.`); return; }
+        setBatchRows(targets.map(buildOneEmployee));
+    };
+
+    const commitBatch = async () => {
+        const ok = (batchRows || []).filter(r => !r.skip && r.calc && r.calc.totalPay > 0);
+        if (ok.length === 0) { alert('저장할 수 있는 건이 없습니다.'); return; }
+        if (!confirm(`${yearMonth} 급여 ${ok.length}명분을 저장합니다.\n\n` +
+            ok.map(r => `· ${r.emp.name}  실수령 ${fmt(r.calc.netPay)}원`).join('\n') +
+            `\n\n진행할까요?`)) return;
+        setBatchBusy(true);
+        let saved = 0, failed = [];
+        for (const r of ok) {
+            try {
+                const { error } = await addPayrollRecord({
+                    employee_id: r.emp.id, employee_name: r.emp.name, year_month: yearMonth,
+                    pay_type: r.payType,
+                    pay_data: JSON.stringify({ ...r.payData, monthlyMode: r.monthlyMode }),
+                    calculation: JSON.stringify(r.calc),
+                    total_pay: r.calc.totalPay, net_pay: r.calc.netPay,
+                    total_deduction: r.calc.totalDeduction
+                });
+                if (error) throw error;
+                saved += 1;
+            } catch (e) { failed.push(`${r.emp.name}: ${e.message || e}`); }
+        }
+        setBatchBusy(false);
+        setBatchRows(null);
+        alert(`저장 ${saved}명` + (failed.length ? `\n실패 ${failed.length}명\n` + failed.join('\n') : '') +
+            `\n\n금액을 고칠 직원은 위에서 골라 수정한 뒤 다시 저장하면 덮어쓰입니다.`);
+    };
+
     // === 급여 저장 ===
     const savePayroll = async () => {
         if (!selectedEmpId || calculation.totalPay <= 0) {
@@ -1188,6 +1117,51 @@ const Payroll = () => {
                             ))}
                         </div>
                     </div>
+                </div>
+            </div>
+
+
+            {/* ===== 이번 달 진행 현황 =====
+                누구 급여가 아직인지 매번 기억할 수가 없어서 칩으로 펼쳐 놓았다.
+                누르면 바로 그 직원으로 넘어간다. */}
+            <div style={{
+                background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '10px',
+                padding: '12px 14px', marginBottom: '12px'
+            }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                        🗓 {yearMonth} 진행 현황
+                        <span style={{ fontWeight: 600, fontSize: '0.74rem', marginLeft: 8, color: remainCount > 0 ? 'var(--warning)' : 'var(--primary)' }}>
+                            {monthProgress.length - remainCount} / {monthProgress.length}명 작성
+                            {remainCount > 0 ? ` · 남은 ${remainCount}명` : ' · 전원 완료'}
+                        </span>
+                    </span>
+                    {remainCount > 0 && (
+                        <button type="button" onClick={previewBatch}
+                            title="남은 직원을 직전 급여의 고정값 + 이 달 근태로 한번에 계산합니다 (바로 저장하지 않고 먼저 보여 줍니다)"
+                            style={{
+                                padding: '7px 13px', borderRadius: '8px', border: '1px solid var(--primary)',
+                                background: 'var(--primary)', color: 'var(--primary-text)',
+                                fontWeight: 700, fontSize: '0.76rem', cursor: 'pointer', whiteSpace: 'nowrap'
+                            }}>
+                            ⚡ 남은 {remainCount}명 한번에 만들기
+                        </button>
+                    )}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                    {monthProgress.map(({ emp, saved }) => (
+                        <button key={emp.id} type="button" onClick={() => handleEmpSelect(emp.id)}
+                            title={saved ? '작성 완료 — 눌러서 열기' : '아직 작성 전 — 눌러서 작성'}
+                            style={{
+                                padding: '4px 10px', borderRadius: 999, cursor: 'pointer',
+                                fontSize: '0.74rem', fontWeight: 700, whiteSpace: 'nowrap',
+                                border: `1px solid ${emp.id === selectedEmpId ? 'var(--primary)' : saved ? 'var(--border)' : 'var(--accent-deep)'}`,
+                                background: emp.id === selectedEmpId ? 'var(--primary-soft)' : 'var(--bg-card)',
+                                color: saved ? 'var(--text-muted)' : 'var(--warning)'
+                            }}>
+                            {saved ? '✅' : '⬜'} {emp.name}
+                        </button>
+                    ))}
                 </div>
             </div>
 
@@ -2358,6 +2332,57 @@ const Payroll = () => {
                     </div>
                 )}
             </div>
+
+
+            {/* 전 직원 한번에 만들기 — 미리보기 후 저장 */}
+            <Modal title={`⚡ ${yearMonth} 급여 한번에 만들기`} isOpen={!!batchRows} onClose={() => setBatchRows(null)}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '0.9rem' }}>
+                    각 직원의 <b>직전 급여에서 고정 항목</b>(기본급·시급·수당·부양가족 등)을 가져오고,
+                    <b> 이 달 근태기록</b>으로 근무시간을 채워 계산한 결과입니다.
+                    <br />아직 저장하지 않았습니다 — 숫자를 확인한 뒤 아래에서 저장하세요.
+                </div>
+                <div style={{ maxHeight: '48vh', overflowY: 'auto', overflowX: 'auto' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: 420 }}>
+                        <thead>
+                            <tr style={{ background: 'var(--bg-subtle)' }}>
+                                <th style={{ padding: '7px 8px', textAlign: 'left', color: 'var(--text-muted)' }}>직원</th>
+                                <th style={{ padding: '7px 8px', textAlign: 'right', color: 'var(--text-muted)' }}>지급</th>
+                                <th style={{ padding: '7px 8px', textAlign: 'right', color: 'var(--text-muted)' }}>공제</th>
+                                <th style={{ padding: '7px 8px', textAlign: 'right', color: 'var(--text-muted)' }}>실수령</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {(batchRows || []).map(r => (
+                                <tr key={r.emp.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                                    <td style={{ padding: '7px 8px', fontWeight: 700, color: 'var(--text-main)' }}>
+                                        {r.emp.name}
+                                        <div style={{ fontWeight: 500, fontSize: '0.68rem', color: r.skip || r.warn ? 'var(--warning)' : 'var(--text-muted)' }}>
+                                            {r.skip ? `⚠ ${r.skip}`
+                                                : r.warn ? `⚠ ${r.warn}`
+                                                    : `${r.payType === 'hourly' ? '시급제' : '월급제'} · ${r.from} 기준 · 근태 ${r.attDays}일`}
+                                        </div>
+                                    </td>
+                                    {r.skip ? (
+                                        <td colSpan={3} style={{ padding: '7px 8px', textAlign: 'right', color: 'var(--text-subtle)' }}>건너뜀</td>
+                                    ) : (
+                                        <>
+                                            <td style={{ padding: '7px 8px', textAlign: 'right' }}>{fmt(r.calc.totalPay)}</td>
+                                            <td style={{ padding: '7px 8px', textAlign: 'right', color: 'var(--accent-deep)' }}>{fmt(r.calc.totalDeduction)}</td>
+                                            <td style={{ padding: '7px 8px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>{fmt(r.calc.netPay)}</td>
+                                        </>
+                                    )}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <div className="modal-actions" style={{ marginTop: '1rem' }}>
+                    <button className="btn-cancel" onClick={() => setBatchRows(null)}>취소</button>
+                    <button className="btn-submit" onClick={commitBatch} disabled={batchBusy}>
+                        {batchBusy ? '저장 중…' : '이대로 저장'}
+                    </button>
+                </div>
+            </Modal>
 
             {/* 근태 관리 — 직원관리 맨 아래에 있던 것을 여기로 옮겼다.
                 급여를 계산하다 근태를 고쳐야 할 때 화면을 옮겨 다니지 않게. */}

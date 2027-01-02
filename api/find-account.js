@@ -51,9 +51,11 @@ export default async function handler(req, res) {
     // ilike 는 %_ 를 와일드카드로 보므로 이스케이프한다.
     const nameRaw = String(name).trim();
     const safeName = nameRaw.replace(/[\\%_]/g, (c) => '\\' + c);
+    // 🔑 재직자만 — 퇴사자 계정을 로그인 전 단계에서 조회할 수 있어선 안 된다.
     const { data, error } = await supa
       .from('employees')
       .select('email, name, emp_id')
+      .eq('status', '재직')
       .ilike('name', safeName)
       .limit(50);
 

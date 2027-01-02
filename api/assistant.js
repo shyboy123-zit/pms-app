@@ -163,8 +163,28 @@ async function runTool(name, input, supa, cache, isAdmin) {
     if (!cache.products) cache.products = (await supa.from('products').select('*')).data || [];
     return cache.products;
   };
+  // 원재료 재고는 '도착 예정'(입고일이 아직 안 온 매입 전표)을 빼고 돌려준다.
+  // materials.stock 은 등록된 입고를 전부 더한 총량이라 아직 안 들어온 분까지 들어 있다.
+  // (앱 쪽 src/lib/materialStock.js 와 같은 규칙. api/ 는 src 를 import 하지 않는 것이 이 폴더 관례)
   const getMaterials = async () => {
-    if (!cache.materials) cache.materials = (await supa.from('materials').select('*')).data || [];
+    if (!cache.materials) {
+      const [rows, vchs] = await Promise.all([
+        supa.from('materials').select('*'),
+        fetchAll(() => supa.from('vouchers').select('voucher_date,voucher_type,item_name,quantity,notes').eq('voucher_type', '매입')),
+      ]);
+      const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // KST
+      const pending = {};
+      (vchs || []).forEach((v) => {
+        if (!(v.notes || '').includes('[자동-원재료]')) return;
+        if (!v.voucher_date || String(v.voucher_date) <= today) return;
+        const k = v.item_name || '';
+        pending[k] = (pending[k] || 0) + (parseFloat(v.quantity) || 0);
+      });
+      cache.materials = (rows.data || []).map((m) => {
+        const soon = pending[m.name] || 0;
+        return { ...m, stock: (parseFloat(m.stock) || 0) - soon, 도착예정: soon || undefined };
+      });
+    }
     return cache.materials;
   };
   const getTxns = async () => {
@@ -191,6 +211,7 @@ async function runTool(name, input, supa, cache, isAdmin) {
     const mats = await getMaterials();
     return fuzzy(mats, input.query, ['name', 'material_name']).slice(0, 30).map((m) => ({
       원재료명: m.name || m.material_name, 현재고: m.stock, 단위: m.unit, 안전재고: m.min_stock, 단가: m.unit_price,
+      ...(m.도착예정 ? { 도착예정: m.도착예정, 비고: '입고일이 아직 안 온 분이라 현재고에서 뺐습니다' } : {}),
     }));
   }
 

@@ -3,6 +3,7 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { Download, X, FileText, Calendar } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { pendingQtyMap, onHand } from '../lib/materialStock';
 
 /**
  * 월말 결산 보고서 모달
@@ -75,7 +76,11 @@ const MonthlyReportModal = ({ isOpen, onClose }) => {
         const topProducts = Object.values(productSold).sort((a, b) => b.amount - a.amount).slice(0, 5);
 
         // 안전재고 미달 원재료
-        const lowStock = (materials || []).filter(m => m.min_stock > 0 && parseFloat(m.stock || 0) < parseFloat(m.min_stock));
+        // 도착 예정(입고일이 아직 안 온 입고)은 창고에 없으므로 빼고 따진다
+        const matPendingMap = pendingQtyMap(vouchers);
+        const lowStock = (materials || [])
+            .map(m => ({ ...m, stock: onHand(m, matPendingMap) }))
+            .filter(m => m.min_stock > 0 && m.stock < parseFloat(m.min_stock));
 
         return {
             targetMonth,

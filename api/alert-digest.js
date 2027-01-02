@@ -28,6 +28,21 @@ async function fetchAll(buildQuery) {
 }
 
 // KST 기준 날짜 문자열 (YYYY-MM-DD)
+// 원재료 '도착 예정' — 입고일이 아직 안 온 매입 전표. 창고에는 없으므로 재고에서 뺀다.
+// (앱 쪽 src/lib/materialStock.js 와 같은 규칙. api/ 는 src 를 import 하지 않는 것이 이 폴더 관례라 따로 둔다)
+function pendingMaterialMap(vouchers, today) {
+  const map = {};
+  (vouchers || []).forEach((v) => {
+    if (v.voucher_type !== '매입') return;
+    if (!(v.notes || '').includes('[자동-원재료]')) return;
+    if (!v.voucher_date || String(v.voucher_date) <= today) return;
+    const k = v.item_name || '';
+    map[k] = (map[k] || 0) + (parseFloat(v.quantity) || 0);
+  });
+  return map;
+}
+const matOnHand = (m, map) => (parseFloat(m.stock) || 0) - (map[m.name] || 0);
+
 function kstDate(offsetDays = 0) {
   const now = new Date();
   const kst = new Date(now.getTime() + 9 * 3600 * 1000 + offsetDays * 86400 * 1000);
@@ -86,7 +101,10 @@ export default async function handler(req, res) {
     const defectRate = totalInsp > 0 ? ((ngInsp.length / totalInsp) * 100).toFixed(1) : '0.0';
 
     // 3) 재고 부족 (원재료 + 제품)
-    const lowMaterials = materials.filter((m) => (m.min_stock || 0) > 0 && parseFloat(m.stock || 0) < parseFloat(m.min_stock));
+    const matPending = pendingMaterialMap(vouchers, today);
+    const lowMaterials = materials
+      .map((m) => ({ ...m, stock: matOnHand(m, matPending) }))
+      .filter((m) => (m.min_stock || 0) > 0 && m.stock < parseFloat(m.min_stock));
     const lowProducts = products.filter(
       (p) => p.status !== '단종' && (p.min_stock || 0) > 0 && productStock(txs, p) < p.min_stock
     );

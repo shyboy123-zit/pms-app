@@ -8,6 +8,7 @@ import WorkStandardSheet from '../components/WorkStandardSheet';
 import { useNavigate } from 'react-router-dom';
 import { catStyle, todayKst, daysLeft, ddayText, isDue } from '../lib/scheduleUtils';
 import { isPosted, scheduledSummary } from '../lib/stockUtils';
+import { pendingQtyMap, onHand } from '../lib/materialStock';
 import EquipmentMaterialSheet from '../components/EquipmentMaterialSheet';
 import {
     Activity,
@@ -26,7 +27,9 @@ import {
 } from 'lucide-react';
 
 const Dashboard = () => {
-    const { equipments, materials, inspections, products, workOrders, molds, moldMovement, injectionConditions, productionLogs, employees, inventoryTransactions, schedules, updateSchedule } = useData();
+    const { equipments, materials, inspections, products, workOrders, molds, moldMovement, injectionConditions, productionLogs, employees, inventoryTransactions, schedules, updateSchedule, vouchers } = useData();
+    // 원재료 '도착 예정'(입고일이 아직 안 온 입고)은 창고 재고로 치지 않는다 (lib/materialStock.js)
+    const matPendingMap = pendingQtyMap(vouchers);
     const { user } = useAuth();
     const navigate = useNavigate();
     const isAdmin = user?.position === '관리자';
@@ -188,7 +191,7 @@ const Dashboard = () => {
                 consumptionMap[material.id] = {
                     id: material.id,
                     name: material.name,
-                    stock: material.stock || 0,
+                    stock: onHand(material, matPendingMap),   // 도착 예정분 제외
                     unit: material.unit || 'kg',
                     totalConsumedKg: 0,
                     totalQty: 0,
@@ -267,7 +270,7 @@ const Dashboard = () => {
             const matName = material?.name || '(원재료 미지정)';
             rows.push({ product: product.name, equipment: eqName, material: matName, qty: remainingForCalc,
                 neededKg, virginKg, regrindKg, virginOnly, regPct, basis, noRunner });
-            if (!byMaterial[matName]) byMaterial[matName] = { material: matName, needed: 0, virgin: 0, regrind: 0, stock: material ? parseFloat(material.stock) || 0 : null };
+            if (!byMaterial[matName]) byMaterial[matName] = { material: matName, needed: 0, virgin: 0, regrind: 0, stock: material ? onHand(material, matPendingMap) : null };
             byMaterial[matName].needed += neededKg;
             byMaterial[matName].virgin += virginKg;
             byMaterial[matName].regrind += regrindKg;

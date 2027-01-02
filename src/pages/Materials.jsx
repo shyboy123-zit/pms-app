@@ -9,6 +9,8 @@ import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { parsers } from '../lib/excel';
+import { pendingQtyMap, onHand, pendingOf, pendingSummary, isPendingIncoming } from '../lib/materialStock';
+import { todayKst } from '../lib/scheduleUtils';
 
 const Materials = () => {
     const {
@@ -132,27 +134,42 @@ const Materials = () => {
     const [isEditingMaterial, setIsEditingMaterial] = useState(false);
     const [editingMaterialId, setEditingMaterialId] = useState(null);
 
+    // 도착 예정(입고일이 아직 안 온 입고) 수량 — 화면에 보이는 재고에서는 빼고 센다.
+    // materials.stock 은 '등록된 입고 전부'라 아직 안 온 것까지 들어 있다 (lib/materialStock.js 참고)
+    const pendingMap = useMemo(() => pendingQtyMap(vouchers), [vouchers]);
+    const pending = useMemo(() => pendingSummary(vouchers), [vouchers]);
+
     const columns = [
         { header: '자재명', accessor: 'name' },
         { header: '유형', accessor: 'type' },
         {
-            header: '현재재고', accessor: 'stock', render: (row) => (
-                <div style={{ minWidth: 130 }}>
-                    <span style={{ fontWeight: 600, color: row.stock < row.min_stock ? 'var(--danger)' : 'inherit' }}>
-                        {row.stock.toLocaleString()} {row.unit}
-                        {row.min_stock > 0 && (
-                            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500, marginLeft: 4 }}>
-                                ({Math.round((parseFloat(row.stock || 0) / parseFloat(row.min_stock)) * 100)}%)
-                            </span>
+            header: '현재재고', accessor: 'stock', render: (row) => {
+                const have = onHand(row, pendingMap);    // 창고에 실제로 있는 양
+                const soon = pendingOf(row, pendingMap); // 아직 안 온 양
+                return (
+                    <div style={{ minWidth: 130 }}>
+                        <span style={{ fontWeight: 600, color: have < row.min_stock ? 'var(--danger)' : 'inherit' }}>
+                            {have.toLocaleString()} {row.unit}
+                            {row.min_stock > 0 && (
+                                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500, marginLeft: 4 }}>
+                                    ({Math.round((have / parseFloat(row.min_stock)) * 100)}%)
+                                </span>
+                            )}
+                        </span>
+                        {soon > 0 && (
+                            <div style={{ fontSize: '0.7rem', color: 'var(--accent-deep)', fontWeight: 600, marginTop: 2 }}
+                                title="입고일이 아직 안 된 건입니다. 그 날이 되면 재고에 자동으로 합쳐집니다.">
+                                🚚 도착 예정 +{soon.toLocaleString()} {row.unit}
+                            </div>
                         )}
-                    </span>
-                    {row.min_stock > 0 && (
-                        <div style={{ marginTop: 5 }}>
-                            <LevelGauge value={parseFloat(row.stock || 0)} max={parseFloat(row.min_stock)} height={8} showText={false} />
-                        </div>
-                    )}
-                </div>
-            )
+                        {row.min_stock > 0 && (
+                            <div style={{ marginTop: 5 }}>
+                                <LevelGauge value={have} max={parseFloat(row.min_stock)} height={8} showText={false} />
+                            </div>
+                        )}
+                    </div>
+                );
+            }
         },
         { header: '안전재고', accessor: 'min_stock', render: (row) => `${row.min_stock} ${row.unit}` }, // DB min_stock
         { header: '공급사', accessor: 'supplier' },
@@ -218,9 +235,14 @@ const Materials = () => {
     };
 
     const handleProductionInstruction = (row) => {
+        // 발주 수량은 '창고에 실제로 있는 양' 기준이어야 한다.
+        // 도착 예정분까지 재고로 치면 그만큼 덜 시키게 된다.
+        const have = onHand(row, pendingMap);
         setOrderItem({
             ...row,
-            orderQuantity: row.min_stock - row.stock + 100
+            onHandStock: have,
+            pendingQty: pendingOf(row, pendingMap),
+            orderQuantity: Math.max(0, Math.round(row.min_stock - have + 100))
         });
         setIsOrderModalOpen(true);
     };
@@ -403,7 +425,20 @@ const Materials = () => {
         }
 
         const statusMsg = verificationStatus ? ` [검수: ${verificationStatus}]` : '';
-        alert(`✓ ${incomingData.materialName} ${incomingData.quantity}${incomingData.unit} 입고 처리되었습니다.${statusMsg}\n현재 재고: ${newStock}${incomingData.unit}\n📋 매입 전표가 ${supplierName || '(미지정)'} 업체로 자동 등록되었습니다.`);
+        // 입고일이 아직 안 왔으면 '도착 예정'이다. materials.stock(총량)에는 들어가지만
+        // 화면에 보이는 재고에서는 그 날까지 빠진다 (lib/materialStock.js)
+        const isFuture = incomingData.incoming_date > todayKst();
+        alert(
+            isFuture
+                ? `🚚 ${incomingData.materialName} ${incomingData.quantity}${incomingData.unit} 를 ` +
+                  `${incomingData.incoming_date} 도착 예정으로 등록했습니다.${statusMsg}\n\n` +
+                  `아직 안 들어온 분이라 재고·안전재고 경고에는 잡히지 않습니다. ` +
+                  `${incomingData.incoming_date} 이 되면 자동으로 합쳐집니다.\n` +
+                  `📋 매입 전표는 ${supplierName || '(미지정)'} 업체로 ${incomingData.incoming_date} 자로 등록되었습니다.`
+                : `✓ ${incomingData.materialName} ${incomingData.quantity}${incomingData.unit} 입고 처리되었습니다.${statusMsg}\n` +
+                  `현재 재고: ${newStock}${incomingData.unit}\n` +
+                  `📋 매입 전표가 ${supplierName || '(미지정)'} 업체로 자동 등록되었습니다.`
+        );
 
         setIsIncomingModalOpen(false);
         setIncomingData({
@@ -581,25 +616,58 @@ const Materials = () => {
                     color: 'var(--primary)'
                 },
                 {
+                    // 🔴 도착 예정분을 빼고 따진다. 안 그러면 아직 안 온 물건 덕에
+                    //    "부족한데 충분하다"고 나와 발주가 늦는다.
                     label: '안전재고 미달',
-                    value: `${(materials || []).filter(m => m.min_stock > 0 && parseFloat(m.stock || 0) < parseFloat(m.min_stock)).length}건`,
+                    value: `${(materials || []).filter(m => m.min_stock > 0 && onHand(m, pendingMap) < parseFloat(m.min_stock)).length}건`,
                     icon: <AlertTriangle size={20} />,
                     color: 'var(--danger)',
                     sub: '발주 검토 필요'
                 },
                 {
                     label: '재고 0',
-                    value: `${(materials || []).filter(m => parseFloat(m.stock || 0) <= 0).length}건`,
+                    value: `${(materials || []).filter(m => onHand(m, pendingMap) <= 0).length}건`,
                     icon: <TrendingDown size={20} />,
                     color: 'var(--warning)'
                 },
                 {
                     label: '총 재고 가치',
-                    value: `₩${(materials || []).reduce((sum, m) => sum + (parseFloat(m.stock || 0) * parseFloat(m.unit_price || 0)), 0).toLocaleString()}`,
+                    value: `₩${(materials || []).reduce((sum, m) => sum + (onHand(m, pendingMap) * parseFloat(m.unit_price || 0)), 0).toLocaleString()}`,
                     icon: <CheckCircle size={20} />,
-                    color: 'var(--success)'
+                    color: 'var(--success)',
+                    sub: pending.count > 0 ? `도착 예정 ${pending.count}건 제외` : undefined
                 }
             ]} />
+
+            {/* 도착 예정 — 입고일이 아직 안 온 건. 그 날이 되면 저절로 사라지고 재고에 합쳐진다. */}
+            {pending.count > 0 && (
+                <div style={{
+                    background: 'var(--warning-soft)', border: '1px solid var(--accent-deep)',
+                    borderRadius: 'var(--radius-lg)', padding: '0.9rem 1.1rem', marginBottom: '1.5rem'
+                }}>
+                    <div style={{ fontWeight: 700, color: 'var(--warning)', fontSize: '0.88rem', marginBottom: 6 }}>
+                        🚚 도착 예정 {pending.count}건 · ₩{Math.round(pending.amount).toLocaleString()}
+                        <span style={{ fontWeight: 500, fontSize: '0.75rem', marginLeft: 6 }}>
+                            (입고일이 아직 안 된 건입니다. 재고에는 빠져 있고, 그 날이 되면 자동으로 합쳐집니다)
+                        </span>
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                        {pending.rows
+                            .slice()
+                            .sort((a, b) => (a.voucher_date || '').localeCompare(b.voucher_date || ''))
+                            .map(v => (
+                                <span key={v.id} style={{
+                                    padding: '3px 9px', borderRadius: 999, background: 'var(--bg-card)',
+                                    border: '1px solid var(--accent-deep)', fontSize: '0.74rem',
+                                    color: 'var(--text-main)', whiteSpace: 'nowrap'
+                                }}>
+                                    {v.voucher_date} · {v.item_name} {parseFloat(v.quantity).toLocaleString()}{v.unit || ''}
+                                    {v.client ? ` · ${v.client}` : ''}
+                                </span>
+                            ))}
+                    </div>
+                </div>
+            )}
 
             {/* 월 소모량 분석 — 월별 추이(원재료별) + 전월 대비 */}
             <div className="glass-panel" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
@@ -714,7 +782,7 @@ const Materials = () => {
                         >
                             <Plus size={16} /> 입고 등록
                         </button>
-                        {row.stock < row.min_stock && (
+                        {onHand(row, pendingMap) < row.min_stock && (
                             <button className="alert-btn" onClick={() => handleProductionInstruction(row)}>
                                 <AlertCircle size={16} /> 긴급 생산지시(발주)
                             </button>
@@ -796,7 +864,10 @@ const Materials = () => {
                         <div className="alert-box">
                             <AlertCircle size={20} />
                             <span>
-                                현재 재고({orderItem.stock}{orderItem.unit})가 안전재고({orderItem.min_stock}{orderItem.unit})보다 부족합니다.
+                                현재 재고({(orderItem.onHandStock ?? orderItem.stock).toLocaleString()}{orderItem.unit})가 안전재고({orderItem.min_stock}{orderItem.unit})보다 부족합니다.
+                                {orderItem.pendingQty > 0 && (
+                                    <> (도착 예정 {orderItem.pendingQty.toLocaleString()}{orderItem.unit}은 아직 안 들어온 분이라 뺐습니다)</>
+                                )}
                             </span>
                         </div>
 
@@ -817,7 +888,7 @@ const Materials = () => {
                                 onChange={(e) => setOrderItem({ ...orderItem, orderQuantity: parseInt(e.target.value) || 0 })}
                             />
                             <p className="text-muted" style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
-                                추천 수량: 최소 {orderItem.min_stock - orderItem.stock} {orderItem.unit} 이상 필요
+                                추천 수량: 최소 {Math.max(0, Math.round(orderItem.min_stock - (orderItem.onHandStock ?? orderItem.stock)))} {orderItem.unit} 이상 필요
                             </p>
                         </div>
 
@@ -1008,6 +1079,19 @@ const Materials = () => {
                         value={incomingData.incoming_date}
                         onChange={(e) => setIncomingData({ ...incomingData, incoming_date: e.target.value })}
                     />
+                    {/* 거래처가 "내일 날짜로 전표 끊고 보내겠다"고 할 때 미리 넣어 두는 용도.
+                        날짜가 올 때까지는 재고로 치지 않는다는 걸 여기서 분명히 해 둔다. */}
+                    {incomingData.incoming_date > todayKst() && (
+                        <div style={{
+                            marginTop: 6, padding: '8px 10px', borderRadius: 8,
+                            background: 'var(--warning-soft)', border: '1px solid var(--accent-deep)',
+                            color: 'var(--warning)', fontSize: '0.75rem', lineHeight: 1.6, fontWeight: 600
+                        }}>
+                            🚚 <strong>도착 예정으로 등록됩니다.</strong> 아직 안 들어온 분이라 재고·안전재고 경고에는
+                            잡히지 않고, {incomingData.incoming_date} 이 되면 자동으로 재고에 합쳐집니다.
+                            매입 전표는 그 날짜로 끊깁니다.
+                        </div>
+                    )}
                 </div>
                 <div className="form-group">
                     <label className="form-label">비고 (선택)</label>
@@ -1160,7 +1244,13 @@ const Materials = () => {
                                             {dayIncoming.map((t) => (
                                                 <tr key={`in-${t.id}`} style={{ borderBottom: '1px solid var(--bg-subtle)' }}>
                                                     <td style={{ padding: '0.75rem', textAlign: 'center' }}>
-                                                        <span style={{ background: 'var(--success-soft)', color: 'var(--success)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>입고</span>
+                                                        {/* 입고일이 아직 안 온 건은 '예정' — 재고에는 아직 안 잡혀 있다 */}
+                                                        {isPendingIncoming(t) ? (
+                                                            <span style={{ background: 'var(--warning-soft)', color: 'var(--warning)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}
+                                                                title="도착 예정 — 입고일이 되면 재고에 자동으로 합쳐집니다">🚚 예정</span>
+                                                        ) : (
+                                                            <span style={{ background: 'var(--success-soft)', color: 'var(--success)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 700 }}>입고</span>
+                                                        )}
                                                     </td>
                                                     <td style={{ padding: '0.75rem', fontWeight: 600 }}>{t.item_name}</td>
                                                     <td style={{ padding: '0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--success)' }}>

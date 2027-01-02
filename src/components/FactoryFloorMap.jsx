@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import Modal from './Modal';
 import { useData } from '../context/DataContext';
 import { evaluateCleaning, MOLD_CLEAN_DAYS, CLEAN_TYPE_MOLD, CLEAN_TYPE_SCREW } from '../lib/cleaning';
+import { pendingQtyMap, onHand } from '../lib/materialStock';
 
 // 공장 호기 배치도 (모식도)
 // 실제 공장 레이아웃대로 호기를 사출성형기 모양으로 배치하고,
@@ -60,7 +61,9 @@ const compactNum = (n) => {
 const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], productionLogs = [], materials = [], onMachineClick }) => {
   // 폰에서 우측 패널을 버튼→팝업으로 띄울 때 선택된 패널
   const [mobilePanel, setMobilePanel] = useState(null);
-  const { eqHistory = [], addEqHistory, logAudit } = useData();
+  const { eqHistory = [], addEqHistory, logAudit, vouchers } = useData();
+  // 몇 시간 뒤 원재료가 떨어지는지 보는 칸 — 아직 안 들어온 입고는 빼고 센다
+  const matPendingMap = useMemo(() => pendingQtyMap(vouchers), [vouchers]);
 
   // 청소 완료 기록 모달 — 뱃지는 이 기록으로만 꺼진다
   const [cleanTarget, setCleanTarget] = useState(null); // { eq, type, detail }
@@ -212,7 +215,7 @@ const FactoryFloorMap = ({ equipments = [], workOrders = [], products = [], prod
         const mat = materials.find((m) => m.id === product.material_id);
         matAgg[product.material_id] = {
           name: mat?.name || mat?.material_name || '원재료', unit: mat?.unit || 'kg',
-          stockKg: Number(mat?.stock) || 0, gPerHr: 0, machines: [],
+          stockKg: mat ? onHand(mat, matPendingMap) : 0, gPerHr: 0, machines: [],
         };
       }
       matAgg[product.material_id].gPerHr += gPerHr;

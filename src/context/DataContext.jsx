@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from './AuthContext';
+import { pendingQtyMap, onHand } from '../lib/materialStock';
 
 const DataContext = createContext(null);
 
@@ -1063,9 +1064,11 @@ export const DataProvider = ({ children }) => {
         const toCreate = [];
 
         // 1) 원재료 안전재고 미달
+        // 도착 예정(입고일이 아직 안 온 입고)은 창고에 없으므로 뺀다 (lib/materialStock.js)
+        const matPendingMap = pendingQtyMap(vouchers);
         (materials || []).forEach(m => {
             const minStock = parseFloat(m.min_stock || 0);
-            const currentStock = parseFloat(m.stock || 0);
+            const currentStock = onHand(m, matPendingMap);
             if (minStock > 0 && currentStock < minStock * NOTIF_LOW_STOCK_THRESHOLD_RATIO) {
                 const key = `production:${m.id}`;
                 if (!existingKeys.has(key)) {

@@ -658,6 +658,14 @@ input, select, textarea {
   .cal-cell input, .pay-custom-row input, .pay-custom-row select { max-width: none !important; min-width: 0; }
   .cal-tools { gap: 4px !important; }
   .cal-tools button { font-size: 0.68rem !important; padding: 7px 2px !important; }
+
+  /* 직접 만든 항목: 폰에서 한 줄에 넷을 두면 이름 칸이 90px(5~6글자)까지 눌린다.
+     이름은 윗줄에 통째로, 금액·과세·지우기는 아랫줄에.
+     지급 줄은 '과세/비과세' 고르는 칸이 하나 더 있어 칸 수가 다르다. */
+  .pay-custom-row { row-gap: 4px !important; }
+  .pay-custom-row > :first-child { grid-column: 1 / -1; }
+  .pay-custom-row--pay { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) 30px !important; }
+  .pay-custom-row--ded { grid-template-columns: minmax(0, 1fr) 30px !important; }
 }
 
 /* 달력 칸의 숫자 입력에서 위아래 화살표를 없앤다.

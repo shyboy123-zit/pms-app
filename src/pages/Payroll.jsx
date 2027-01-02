@@ -1738,7 +1738,7 @@ const Payroll = () => {
                         {/* --- 지급 --- */}
                         <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--success)', marginBottom: '5px' }}>＋ 지급</div>
                         {(payData.customPayItems || []).map((it, idx) => (
-                            <div key={it.id} className="pay-custom-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 0.9fr) 30px', gap: '5px', marginBottom: '5px' }}>
+                            <div key={it.id} className="pay-custom-row pay-custom-row--pay" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 0.9fr) 30px', gap: '5px', marginBottom: '5px' }}>
                                 <input type="text" placeholder="항목 이름 (예: 자격수당)" value={it.label}
                                     onChange={(e) => updateCustomItem('customPayItems', idx, { label: e.target.value })}
                                     style={{ width: '100%', padding: '7px 9px', borderRadius: '7px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.78rem' }} />
@@ -1772,7 +1772,7 @@ const Payroll = () => {
                         {/* --- 공제 --- */}
                         <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--danger)', marginBottom: '5px' }}>－ 공제 (4대보험·세금 외)</div>
                         {(payData.customDeductItems || []).map((it, idx) => (
-                            <div key={it.id} className="pay-custom-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1.2fr) 30px', gap: '5px', marginBottom: '5px' }}>
+                            <div key={it.id} className="pay-custom-row pay-custom-row--ded" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1.2fr) 30px', gap: '5px', marginBottom: '5px' }}>
                                 <input type="text" placeholder="항목 이름 (예: 기숙사비)" value={it.label}
                                     onChange={(e) => updateCustomItem('customDeductItems', idx, { label: e.target.value })}
                                     style={{ width: '100%', padding: '7px 9px', borderRadius: '7px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.78rem' }} />

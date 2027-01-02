@@ -646,7 +646,25 @@ input, select, textarea {
   /* 급여 입력(지급/공제)을 폰에서 2칸으로 두면 칸이 115px 로 눌려
      '기본급 직접' 같은 버튼이 세 줄로 쪼개진다 */
   .payroll-2col { grid-template-columns: 1fr !important; }
+
+  /* 근무 달력: 7칸을 폰에서도 그대로 둔다(요일이 맞아야 달력이다).
+     한 칸이 ~40px 까지 좁아지므로 여백·글자를 줄이고, 주 합계 줄은 두 줄로 접는다. */
+  .cal-grid { gap: 2px !important; }
+  .cal-cell { padding: 1px !important; }
+  .cal-cell input { font-size: 0.7rem !important; padding: 1px 0 !important; }
+  .cal-wsum { flex-wrap: wrap; row-gap: 1px; font-size: 0.6rem !important; }
+  /* 달력 칸·직접 만든 항목 칸은 화면별 그리드가 폭을 정한다.
+     .form-input 가드처럼 전역 max-width 가 끼어들면 칸이 어긋난다. */
+  .cal-cell input, .pay-custom-row input, .pay-custom-row select { max-width: none !important; min-width: 0; }
+  .cal-tools { gap: 4px !important; }
+  .cal-tools button { font-size: 0.68rem !important; padding: 7px 2px !important; }
 }
+
+/* 달력 칸의 숫자 입력에서 위아래 화살표를 없앤다.
+   칸이 40px 밖에 안 되는데 화살표가 12px 을 먹으면 '8.5' 가 안 보인다. */
+.cal-cell input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.cal-cell input[type="number"]::-webkit-outer-spin-button,
+.cal-cell input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 /* 본문 영역: 세로만 스크롤한다.
    overflow-y 만 auto 로 두면 CSS 규칙상 overflow-x 가 visible → auto 로 바뀌어

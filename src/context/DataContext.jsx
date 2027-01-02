@@ -258,14 +258,22 @@ export const DataProvider = ({ children }) => {
             }
 
             try {
-                const { data: att } = await supabase.from('attendance').select('*').order('date', { ascending: false });
+                // 🔴 근태는 직원수 × 근무일수로 쌓인다(직원 5명이면 월 100행 남짓).
+                //    페이지네이션 없이 읽으면 1000행에서 조용히 잘리고, 정렬이 날짜 내림차순이라
+                //    '오래된 달'부터 통째로 사라진다 → 급여 달력의 지난달 근무가 빈 칸으로 보인다.
+                const att = await fetchAllRows(() =>
+                    supabase.from('attendance').select('*').order('date', { ascending: false })
+                );
                 if (att) setAttendance(att);
             } catch (e) {
                 console.warn('attendance table not available:', e.message);
             }
 
             try {
-                const { data: pr } = await supabase.from('payroll_records').select('*').order('created_at', { ascending: false });
+                // 급여 기록도 직원수 × 개월수로 쌓인다 (급여대장·인건비 추이가 이걸로 계산된다)
+                const pr = await fetchAllRows(() =>
+                    supabase.from('payroll_records').select('*').order('created_at', { ascending: false })
+                );
                 if (pr) setPayrollRecords(pr);
             } catch (e) {
                 console.warn('payroll_records table not available:', e.message);
